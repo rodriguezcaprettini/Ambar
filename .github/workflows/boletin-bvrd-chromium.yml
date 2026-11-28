@@ -18,7 +18,7 @@ on:
         default: false
   schedule:
     # 21:30 hora de República Dominicana (UTC-4); ejecuta después del cierre diario.
-    - cron: "30 1 * * 1-5"
+    - cron: "30 1 * * 2-6"
 
 permissions:
   contents: read
