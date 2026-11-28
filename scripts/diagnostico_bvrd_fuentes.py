@@ -347,3 +347,33 @@ for u in CP_URLS:
         rr.close()
     except Exception as exc:
         print("CP_PAGE_ERROR", type(exc).__name__, str(exc)[:150])
+
+
+print("=== INDICES BVRD: JSON PUBLICOS REFERENCIADOS POR LA APP ===")
+# Son recursos estáticos referenciados directamente por el JavaScript público
+# de indices.bvrd.com.do; se prueban como GET ordinarios, sin autenticación.
+for u in (
+    "https://prod-data.bvrd.com.do/json/renta-fija.json",
+    "https://prod-data.bvrd.com.do/json/historico_indice_accionario.json",
+):
+    try:
+        rr = S.get(u, timeout=TIMEOUT, headers={"Accept": "application/json"})
+        try:
+            payload = rr.json() if rr.status_code == 200 else None
+        except Exception:
+            payload = None
+        if isinstance(payload, dict):
+            keys = list(payload.keys())
+            rows = payload.get("datos", payload.get("indice_accionario", []))
+        elif isinstance(payload, list):
+            keys, rows = [], payload
+        else:
+            keys, rows = [], []
+        print(f"INDICES_JSON url={u} status={rr.status_code} type={rr.headers.get('content-type')} bytes={len(rr.content)} keys={keys[:20]} rows={len(rows) if isinstance(rows, list) else 'n/a'}")
+        if isinstance(rows, list) and rows:
+            print("INDICES_JSON_SAMPLE", brief_json(rows[:3], 1800))
+        elif rr.status_code != 200:
+            print("INDICES_JSON_BODY", rr.text[:350].replace("\\n", " "))
+        rr.close()
+    except Exception as exc:
+        print("INDICES_JSON_ERROR", u, type(exc).__name__, str(exc)[:180])
