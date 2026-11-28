@@ -5,6 +5,7 @@ on:
     branches: [investigar-bvrd-cdn]
     paths:
       - "scripts/diagnostico_bvrd_fuentes.py"
+      - "scripts/inspeccionar_indices_bvrd.py"
       - ".github/workflows/diagnostico-bvrd-fuentes.yml"
 permissions:
   contents: read
