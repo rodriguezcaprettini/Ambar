@@ -1,0 +1,49 @@
+name: Recuperacion boletin BVRD con Chromium
+
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Fecha inicial YYYY-MM-DD (vacío = hoy en República Dominicana)"
+        required: false
+        type: string
+      hasta:
+        description: "Fecha final YYYY-MM-DD (vacío = igual a fecha inicial)"
+        required: false
+        type: string
+      no_subir:
+        description: "Solo descargar y procesar; no subir a Supabase"
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    # 21:30 hora de República Dominicana (UTC-4); ejecuta después del cierre diario.
+    - cron: "30 1 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  boletin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Instalar dependencias Python
+        run: python -m pip install pandas requests openpyxl playwright
+      - name: Instalar Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Recuperar y procesar boletín
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          ARGS=()
+          if [ -n "${{ inputs.desde }}" ]; then ARGS+=("${{ inputs.desde }}"); fi
+          if [ -n "${{ inputs.hasta }}" ]; then ARGS+=("${{ inputs.hasta }}"); fi
+          if [ "${{ inputs.no_subir }}" = "true" ]; then ARGS+=(--no-subir); fi
+          python scripts/boletin_cf.py "${ARGS[@]}"
