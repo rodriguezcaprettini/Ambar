@@ -10,7 +10,7 @@ BASE = "https://indices.bvrd.com.do/"
 r = S.get(BASE, timeout=25)
 print("INDEX_PAGE", r.status_code, r.url, r.headers.get("content-type"), len(r.content))
 html = r.text
-scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html, re.I)
+scripts = re.findall("<script[^>]+src=['\\\"]([^'\\\"]+)['\\\"]", html, re.I)
 print("SCRIPT_COUNT", len(scripts))
 for src in scripts:
     url = urljoin(r.url, src)
@@ -19,16 +19,15 @@ for src in scripts:
     if a.status_code != 200:
         continue
     js = a.text
-    # URLs absolutas, rutas API y nombres de ficheros JSON/CSV.
     patterns = [
-        r'https?://[^"\'\s<>]+',
-        r'["\'](/[^"\']{1,240})["\']',
-        r'["\'][^"\']+\.(?:json|csv|xlsx)(?:\?[^"\']*)?["\']',
+        r"""https?://[^"'\\s<>]+""",
+        r"""['"](/[^'"]{1,240})['"]""",
+        r"""['"][^'"]+\\.(?:json|csv|xlsx)(?:\\?[^'"]*)?['"]""",
     ]
     seen = set()
     for pat in patterns:
         for hit in re.findall(pat, js, re.I):
-            if re.search(r'api|json|csv|indice|renta|precio|data|histor|\.xlsx', hit, re.I):
+            if re.search(r"api|json|csv|indice|renta|precio|data|histor|\\.xlsx", hit, re.I):
                 if hit not in seen:
                     seen.add(hit)
                     print("ASSET_REFERENCE", hit[:500])
