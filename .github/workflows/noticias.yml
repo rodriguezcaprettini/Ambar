@@ -20,11 +20,12 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install requests pandas openpyxl beautifulsoup4
-      - name: Traer estado desde Supabase
-        run: python scripts/supa.py bajar-estado
+      - name: Traer estado desde Supabase (solo noticias.json, para ahorrar egress)
+        run: python scripts/supa.py bajar-estado noticias
       - name: Titulares nuevos
         run: python scripts/noticias.py
-      - name: Preparar datos de la terminal
-        run: python scripts/build_data.py
-      - name: Subir a Supabase (almacenamiento privado)
+      # No se reconstruye data.json aquí: la terminal muestra las noticias recientes en vivo desde la tabla
+      # public.noticias (newsLive + realtime), que noticias.py alimenta en cada corrida. data.json lo rehace el
+      # robot del boletín (diario.yml), que sí baja todos los CSV. Así este robot no descarga ~8 MB cada 15 min.
+      - name: Subir a Supabase (solo noticias.json)
         run: python scripts/supa.py subir

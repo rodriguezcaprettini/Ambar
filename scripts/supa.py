@@ -16,6 +16,12 @@ BUCKET = "ambar-data"
 ESTADO = ["operaciones.csv", "primario.csv", "puestos.csv", "precios.csv", "emisiones.csv", "emisiones_fecha.txt", "noticias.json",
           "descargas.json", "publicacion.json", "calendario_red.txt"]
 
+# Subconjuntos de estado por robot, para no bajar archivos que ese robot no usa (ahorra egress).
+# "bajar-estado <grupo>" baja solo esos archivos; sin grupo, baja todo ESTADO (como siempre).
+GRUPOS = {
+    "noticias": ["noticias.json"],          # el robot de noticias solo lee/escribe noticias.json
+}
+
 def headers(extra=None, bearer=None):
     h = {"apikey": KEY}
     if bearer if bearer is not None else not KEY.startswith("sb_"):
@@ -92,8 +98,14 @@ def main():
         raise SystemExit("Faltan los secretos SUPABASE_URL y/o SUPABASE_SERVICE_KEY en GitHub.")
     accion = sys.argv[1] if len(sys.argv) > 1 else ""
     if accion == "bajar-estado":
-        n = sum(bajar_archivo(f"estado/{f}", f"data/{f}") for f in ESTADO)
-        print(f"Estado bajado de Supabase: {n} de {len(ESTADO)} archivos" + (" (primera vez: se usan los del repositorio)" if n == 0 else ""))
+        grupo = sys.argv[2] if len(sys.argv) > 2 else ""
+        lista = GRUPOS.get(grupo, ESTADO)            # grupo conocido -> solo esos archivos; nada o desconocido -> todo
+        if grupo and grupo not in GRUPOS:
+            print(f"Aviso: grupo '{grupo}' no reconocido; se baja el estado completo.")
+        n = sum(bajar_archivo(f"estado/{f}", f"data/{f}") for f in lista)
+        print(f"Estado bajado de Supabase: {n} de {len(lista)} archivos"
+              + (f" (grupo {grupo})" if grupo in GRUPOS else "")
+              + (" (primera vez: se usan los del repositorio)" if n == 0 else ""))
     elif accion == "subir":
         archivos = [(f, f[len("data/out/"):]) for f in glob.glob("data/out/**/*.json", recursive=True)]
         archivos += [(f"data/{f}", f"estado/{f}") for f in ESTADO if os.path.exists(f"data/{f}")]
