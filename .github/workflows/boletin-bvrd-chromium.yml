@@ -1,6 +1,11 @@
 name: Recuperacion boletin BVRD con Chromium
 
 on:
+  push:
+    branches: [investigar-bvrd-cdn]
+    paths:
+      - ".github/workflows/boletin-bvrd-chromium.yml"
+      - "scripts/boletin_cf.py"
   workflow_dispatch:
     inputs:
       desde:
@@ -43,7 +48,11 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           ARGS=()
-          if [ -n "${{ inputs.desde }}" ]; then ARGS+=("${{ inputs.desde }}"); fi
-          if [ -n "${{ inputs.hasta }}" ]; then ARGS+=("${{ inputs.hasta }}"); fi
-          if [ "${{ inputs.no_subir }}" = "true" ]; then ARGS+=(--no-subir); fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            ARGS+=("2026-11-26" "2026-11-27" "--no-subir")
+          else
+            if [ -n "${{ inputs.desde }}" ]; then ARGS+=("${{ inputs.desde }}"); fi
+            if [ -n "${{ inputs.hasta }}" ]; then ARGS+=("${{ inputs.hasta }}"); fi
+            if [ "${{ inputs.no_subir }}" = "true" ]; then ARGS+=(--no-subir); fi
+          fi
           python scripts/boletin_cf.py "${ARGS[@]}"
