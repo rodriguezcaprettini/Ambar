@@ -24,6 +24,9 @@ jobs:
       - name: Traer estado desde Supabase
         run: python scripts/supa.py bajar-estado
       - name: Boletín BVRD del día (servidor)
+        env:
+          HTTPS_PROXY: http://${{ secrets.WEBSHARE_PROXY_USER }}:${{ secrets.WEBSHARE_PROXY_PASS }}@${{ secrets.WEBSHARE_PROXY_HOST }}:${{ secrets.WEBSHARE_PROXY_PORT }}
+          HTTP_PROXY: http://${{ secrets.WEBSHARE_PROXY_USER }}:${{ secrets.WEBSHARE_PROXY_PASS }}@${{ secrets.WEBSHARE_PROXY_HOST }}:${{ secrets.WEBSHARE_PROXY_PORT }}
         run: python scripts/boletin.py
       - name: ¿Ya aparece en la página web de la BVRD?
         continue-on-error: true   # si la página falla, el resto del robot sigue
