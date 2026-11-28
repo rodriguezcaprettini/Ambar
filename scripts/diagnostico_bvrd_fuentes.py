@@ -288,3 +288,62 @@ DATASET_PAGES = [
 ]
 for page in DATASET_PAGES:
     check(page, show_links=True)
+
+
+print("=== CEVALDOM: REPORTE OTC DIARIO, CARGA DINAMICA Y ARCHIVOS ===")
+CEVALDOM_URL = "https://www.cevaldom.com/mercado/otc/"
+try:
+    page = S.get(CEVALDOM_URL, timeout=TIMEOUT)
+    print("CEVALDOM_PAGE", page.status_code, page.url, page.headers.get("content-type"), len(page.content))
+    html = page.text[:5_000_000]
+    for pat in (r'<script[^>]+src=["\\']([^"\\']+)',
+                r'<iframe[^>]+src=["\\']([^"\\']+)'):
+        for src in re.findall(pat, html, re.I)[:40]:
+            asset_url = urljoin(page.url, src)
+            try:
+                asset = S.get(asset_url, timeout=TIMEOUT)
+                print("CEVALDOM_ASSET", asset.status_code, asset_url, asset.headers.get("content-type"), len(asset.content))
+                if asset.status_code == 200:
+                    js = asset.text
+                    for kw in ("api", "graphql", "operacion", "reporte", "otc", "axios", "fetch(", "json"):
+                        positions = [m.start() for m in re.finditer(re.escape(kw), js, re.I)]
+                        for pos in positions[:5]:
+                            print("CEVALDOM_JS_CONTEXT", kw, js[max(0,pos-180):pos+400].replace("\\n"," ")[:580])
+                    candidates = re.findall(r'''(?:https?://[^"\\'\\s<>]+|["\\']/(?:api|wp-json|graphql|data|reports?)[^"\\']*)''', js, re.I)
+                    for endpoint in sorted(set(candidates))[:100]:
+                        print("CEVALDOM_JS_ENDPOINT", endpoint[:400])
+                asset.close()
+            except Exception as exc:
+                print("CEVALDOM_ASSET_ERROR", type(exc).__name__, str(exc)[:150])
+    # Inspect page markup for direct report/download links and embedded data.
+    for match in re.findall(r'''(?:href|src|data-src)=["\\']([^"\\']+)''', html, re.I):
+        if re.search(r"otc|reporte|operacion|\.xlsx|\.csv|\.json|\.pdf", match, re.I):
+            print("CEVALDOM_PAGE_LINK", urljoin(page.url, match))
+    page.close()
+except Exception as exc:
+    print("CEVALDOM_PAGE_ERROR", type(exc).__name__, str(exc)[:180])
+
+print("=== CREDITO PUBLICO: MERCADO DE CAPITALES / DESCARGAS DIARIAS ===")
+CP_URLS = [
+    "https://www.creditopublico.gob.do/inicio/mercado_de_capitales",
+    "https://www.creditopublico.gob.do/",
+]
+for u in CP_URLS:
+    check(u, show_links=True)
+    try:
+        rr = S.get(u, timeout=TIMEOUT)
+        if rr.status_code == 200:
+            html = rr.text[:5_000_000]
+            for src in re.findall(r'<script[^>]+src=["\\']([^"\\']+)', html, re.I)[:40]:
+                au = urljoin(rr.url, src)
+                try:
+                    jsr = S.get(au, timeout=TIMEOUT)
+                    if jsr.status_code == 200:
+                        for endpoint in re.findall(r'''(?:https?://[^"\\'\\s<>]+|["\\']/(?:api|data|files|uploads|documents)[^"\\']*)''', jsr.text, re.I)[:60]:
+                            print("CREDITO_PUBLICO_JS_ENDPOINT", endpoint[:400])
+                    jsr.close()
+                except Exception as exc:
+                    print("CP_JS_ERROR", type(exc).__name__, str(exc)[:120])
+        rr.close()
+    except Exception as exc:
+        print("CP_PAGE_ERROR", type(exc).__name__, str(exc)[:150])
