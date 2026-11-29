@@ -196,7 +196,7 @@ def agregar(df, ruta, claves):
     df.sort_values("fecha", kind="stable").to_csv(ruta, index=False)
 
 RD = ZoneInfo("America/Santo_Domingo")
-HORA_FINAL = 21  # a partir de las 9:00 pm hora RD el boletín del día se considera definitivo
+HORA_FINAL = 16  # a partir de las 4:00 pm hora RD el boletín del día se considera definitivo
 
 def leer_registro():
     try:
@@ -208,28 +208,83 @@ def guardar_registro(reg):
     json.dump(dict(sorted(reg.items())), open("data/descargas.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 def es_final(fecha):
-    """Un boletín es definitivo si se descarga a partir de las 9 pm del mismo día o cualquier día posterior."""
+    """Un boletín es definitivo si se descarga a partir de las 4 pm del mismo día o cualquier día posterior."""
     ahora = dt.datetime.now(RD)
     return fecha < ahora.date() or ahora.hour >= HORA_FINAL
 
-def un_dia(fecha, archivo=None):
+# ---- Bandeja de entrada: Excel que la PC del propietario baja con su navegador y sube a Supabase ----
+# Ruta: incoming/bvrd/DD-MM-AAAA-<nombre original>-<sha16>.xlsx. Si la descarga directa falla (403), se usa
+# el archivo más reciente de esa fecha. El robot de producción sigue siendo el ÚNICO que procesa y publica.
+BANDEJA = "incoming/bvrd/"
+# Días recuperados y auditados a mano: la bandeja NUNCA los reprocesa, aunque llegue un archivo con otra huella
+NO_REPROCESAR = {"2026-11-26", "2026-11-27"}
+
+def _supa():
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import supa
+        return supa if supa.URL and supa.KEY else None
+    except Exception:
+        return None
+
+def bandeja(dias=15):
+    """{fecha: objeto más reciente} de los últimos `dias` días. Objeto = {name, created_at, ...} de Supabase."""
+    s = _supa()
+    if not s: return {}
+    r = s.pedir("POST", f"object/list/{s.BUCKET}", json={"prefix": BANDEJA.rstrip("/"), "limit": 1000,
+                "sortBy": {"column": "created_at", "order": "desc"}}, extra={"content-type": "application/json"})
+    if r.status_code >= 300:
+        print(f"Bandeja: no se pudo listar ({r.status_code})"); return {}
+    out, desde = {}, hoy_rd() - dt.timedelta(days=dias)
+    for o in r.json():
+        try:
+            f = dt.datetime.strptime(o["name"][:10], "%d-%m-%Y").date()
+        except (ValueError, KeyError):
+            continue
+        o["_t"] = o.get("updated_at") or o.get("created_at")  # una re-subida (upsert) actualiza updated_at
+        if f >= desde and o["_t"] and (f not in out or o["_t"] > out[f]["_t"]):
+            out[f] = o
+    return out
+
+def bajar_bandeja(obj):
+    s = _supa(); r = s.pedir("GET", f"object/authenticated/{s.BUCKET}/{BANDEJA}{obj['name']}")
+    return r.content if r.status_code == 200 and r.content[:2] == b"PK" else None
+
+def momento_rd(iso):
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(RD)
+
+def un_dia(fecha, archivo=None, obj=None):
     reg = leer_registro(); k = fecha.isoformat(); ahora = dt.datetime.now(RD).strftime("%Y-%m-%d %H:%M")
+    bajado = None  # hora (RD) en que se descargó el archivo, si vino de la bandeja
     if archivo:
         xls = archivo
         contenido = open(archivo, "rb").read()
     else:
         r = None
-        for u in urls(fecha):
-            r = requests.get(u, timeout=60, headers={"User-Agent": "Mozilla/5.0 (Ambar)"})
-            if r.status_code == 200 and r.content[:2] == b"PK":
-                break
+        if obj is None:
+            for u in urls(fecha):
+                r = requests.get(u, timeout=60, headers={"User-Agent": "Mozilla/5.0 (Ambar)"})
+                if r.status_code == 200 and r.content[:2] == b"PK":
+                    break
+            else:
+                obj = bandeja().get(fecha)
+        if obj is not None:
+            contenido = bajar_bandeja(obj)
+            if contenido is None:
+                print(f"{fecha}: el archivo de la bandeja no es un Excel válido ({obj['name']})"); return False
+            bajado = momento_rd(obj["_t"])
+            print(f"{fecha}: se usa la bandeja ({obj['name']}, subido {bajado:%Y-%m-%d %H:%M} RD)")
+        elif r is None or r.status_code != 200 or r.content[:2] != b"PK":
+            print(f"{fecha}: sin boletín ({r.status_code if r is not None else '-'}) y nada en la bandeja"); return False
         else:
-            print(f"{fecha}: sin boletín ({r.status_code if r is not None else '-'}) {urls(fecha)[0]}"); return False
-        xls = io.BytesIO(r.content)
-        contenido = r.content
+            contenido = r.content
+        xls = io.BytesIO(contenido)
     sha = hashlib.sha256(contenido).hexdigest()[:16]
     previo = reg.get(k, {})
-    final = True if archivo else es_final(fecha)
+    # Definitivo: archivo manual, o descargado a partir de las 4 pm RD de ese día (o cualquier día posterior)
+    if archivo: final = True
+    elif bajado: final = bajado.date() > fecha or bajado.hour >= HORA_FINAL
+    else: final = es_final(fecha)
     if previo.get("sha") == sha:  # mismo archivo que la última vez: no se reprocesa
         if final and not previo.get("final"):
             previo.update(final=True, confirmado=ahora); reg[k] = previo; guardar_registro(reg)
@@ -285,9 +340,19 @@ if __name__ == "__main__":
     elif a:
         un_dia(dt.date.fromisoformat(a[0]))
     else:
-        # Días anteriores que quedaron preliminares (p. ej., si GitHub se saltó la corrida de las 9 pm)
+        # Días anteriores que quedaron preliminares (p. ej., si no hubo descarga después de las 4 pm)
         for k, v in leer_registro().items():
             if not v.get("final", True) and dt.date.fromisoformat(k) < hoy_rd():
                 un_dia(dt.date.fromisoformat(k))
         if hoy_rd().weekday() < 5:
             un_dia(hoy_rd())
+        # Bandeja: archivos subidos por la PC que el robot aún no procesó (p. ej. el de las 9:15 pm, que llega
+        # después de la última corrida). Se compara la huella (sha16 del nombre) con la del registro.
+        # Un día ya DEFINITIVO solo se reprocesa si el archivo de la bandeja es posterior a su última descarga.
+        reg = leer_registro()
+        for f, o in sorted(bandeja().items()):
+            if f.isoformat() in NO_REPROCESAR: continue
+            v = reg.get(f.isoformat(), {}); huella = o["name"].rsplit("-", 1)[-1].split(".")[0]
+            if v.get("sha") == huella: continue
+            if v.get("final") and v.get("ultima", "") >= momento_rd(o["_t"]).strftime("%Y-%m-%d %H:%M"): continue
+            un_dia(f, obj=o)

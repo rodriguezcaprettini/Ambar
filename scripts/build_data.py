@@ -99,7 +99,7 @@ try:
     pub = json.load(open("data/publicacion.json", encoding="utf-8"))
 except FileNotFoundError:
     pub = {}
-# Preliminar = se bajó del servidor pero aún no aparece en la página de la BVRD ni pasó la descarga de las 9 pm
+# Preliminar = se bajó del servidor pero aún no aparece en la página de la BVRD ni pasó la descarga de las 4 pm
 prelim = {d: v.get("primera_vez") for d, v in reg.items()
           if d in FI and not v.get("final", True) and not pub.get(d, {}).get("en_pagina")}
 
