@@ -1,0 +1,26 @@
+# Vigilante: si el boletín BVRD del día no llegó o no quedó definitivo, esta corrida FALLA
+# y GitHub envía un correo al dueño del repositorio. Lo lanza Supabase (pg_cron) a las 9:30 pm RD.
+name: Vigilante del boletín
+on:
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: "Fecha a revisar (AAAA-MM-DD). Vacío = automático."
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Revisar el boletín
+        run: python scripts/vigilante.py "${{ inputs.fecha }}"
