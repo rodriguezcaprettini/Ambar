@@ -8,15 +8,15 @@ Qué hace (lo mismo que haces tú a mano, a horas fijas):
      El robot de producción (diario.yml) lo procesa y publica; esta PC no toca el estado ni los JSON.
 
 Límites (regla de acceso de Ámbar):
-  - Una sola apertura de la URL por cuarto de hora, solo en días hábiles. Sin reintentos en bucle.
+  - Una sola apertura de la URL por media hora, solo en días hábiles. Sin reintentos en bucle.
   - Si Cloudflare muestra un desafío, NO se resuelve: se registra en el log y la pestaña queda para ti.
   - No se ocultan señales de automatización, no se cambia el User-Agent, no se usan proxies.
 
 Horario (hora de RD, lunes a viernes; el Programador de tareas lo llama cada 15 min y este script decide):
-  - Búsqueda: cada 15 min de 12:00 a 21:00 hasta encontrar el boletín del día.
-  - Al encontrarlo: 2 revisiones más (los 2 cuartos de hora siguientes) por si la BVRD lo corrige.
-  - Definitivo: el boletín cuenta como DEFINITIVO si se descargó a partir de las 4:00 pm RD. Si se encontró
-    y revisó antes de esa hora, se hace UNA revisión más en el primer cuarto de hora desde las 4:00 pm.
+  - Búsqueda: cada 30 min de 12:00 a 16:00 (9 intentos máximo) hasta encontrar el boletín del día.
+  - Al encontrarlo: 2 revisiones más (las 2 medias horas siguientes, dentro de la ventana) por si la BVRD lo corrige.
+  - Definitivo: cuenta como DEFINITIVO si se descargó a partir de las 4:00 pm RD; por eso, si se encontró y
+    revisó antes, se hace UNA última descarga a las 16:00.
 
 Uso: .\\.venv\\Scripts\\pythonw.exe .\\herramientas\\descarga_navegador.py   (desde la raíz del repo)
      agrega --ahora para probar en este momento con el boletín de hoy (o --ahora 2026-11-27).
@@ -33,7 +33,8 @@ DESCARGAS = os.path.join(os.path.expanduser("~"), "Downloads")
 CHROME = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
           r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
           os.path.join(os.environ.get("LOCALAPPDATA", ""), r"Google\Chrome\Application\chrome.exe")]
-INICIO, FIN = (12, 0), (21, 0)  # ventana de búsqueda, hora RD (21:00 incluido)
+INICIO, FIN = (12, 0), (16, 0)  # ventana de búsqueda, hora RD (16:00 incluido)
+PASO_MIN = 30                   # un intento cada media hora
 REVISIONES_EXTRA = 2            # revisiones después de encontrar el boletín
 HORA_DEFINITIVO = 16            # 4:00 pm RD; debe coincidir con HORA_FINAL de scripts/boletin.py
 ESPERA_SEG = 120        # tiempo máximo esperando que Chrome termine la descarga
@@ -63,12 +64,12 @@ def cargar_env():
 def que_toca(ahora, estado):
     """Devuelve (fecha_boletin, etiqueta, clave_cuarto) si en este cuarto de hora toca abrir la URL; si no, None."""
     if ahora.weekday() >= 5: return None
-    cuarto = ahora.replace(minute=ahora.minute // 15 * 15, second=0, microsecond=0)
+    cuarto = ahora.replace(minute=ahora.minute // PASO_MIN * PASO_MIN, second=0, microsecond=0)
     if not (ahora.replace(hour=INICIO[0], minute=INICIO[1], second=0, microsecond=0) <= cuarto
             <= ahora.replace(hour=FIN[0], minute=FIN[1], second=0, microsecond=0)):
         return None
     clave = f"{cuarto:%Y-%m-%d %H:%M}"
-    if clave in estado["slots"]: return None  # ya se intentó en este cuarto de hora
+    if clave in estado["slots"]: return None  # ya se intentó en esta media hora
     s = estado["subidos"].get(ahora.date().isoformat(), {})
     if not s.get("sha"):
         etiqueta = "búsqueda"
