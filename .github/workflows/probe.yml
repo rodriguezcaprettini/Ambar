@@ -6,12 +6,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probar la pagina de actividades (peticion normal)
+      - name: Probar host boletin.bvrd.com.do (PDF), peticion normal
         run: |
           for u in \
-            "https://bvrd.com.do/mercados/actividades" \
-            "https://bvrd.com.do/"; do
+            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/1.+Enero/14-01-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
+            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/26-11-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
+            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/27-11-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
+            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/28-11-2026-Boletin+BVRD+Consolidado+pdf.pdf"; do
             echo "== $u"
-            curl -s -L -o /tmp/o.bin -w "status=%{http_code} type=%{content_type} bytes=%{size_download}\n" -A "AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)" "$u"
-            head -c 160 /tmp/o.bin | tr -d '\0'; echo; echo
+            curl -s -o /tmp/o.bin -w "status=%{http_code} type=%{content_type} bytes=%{size_download}\n" -A "AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)" "$u"
+            head -c 20 /tmp/o.bin | xxd | head -1
+            echo
           done
