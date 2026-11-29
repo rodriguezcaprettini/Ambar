@@ -6,6 +6,14 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Una peticion, identificacion honesta
+      - name: Petición normal (AmbarBot), una por URL
         run: |
-          curl -s -o /tmp/out.bin -w "status=%{http_code} type=%{content_type} bytes=%{size_download}\n" -A "AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)" "https://prod-data.bvrd.com.do/documentos/boletines/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/27-11-2026-Boletin+BVRD+Consolidado+excel.xlsx"
+          for u in \
+            "https://prod-data.bvrd.com.do/json/boletines.json" \
+            "https://prod-data.bvrd.com.do/documentos/boletines/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/26-11-2026-Boletin+BVRD+Consolidado+excel.xlsx" \
+            "https://prod-data.bvrd.com.do/documentos/boletines/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/27-11-2026-Boletin+BVRD+Consolidado+excel.xlsx" \
+            "https://prod-data.bvrd.com.do/documentos/boletines/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/28-11-2026-Boletin+BVRD+Consolidado+excel.xlsx"; do
+            echo "== $u"
+            curl -s -o /tmp/o.bin -w "status=%{http_code} type=%{content_type} bytes=%{size_download}\n" -A "AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)" "$u"
+            head -c 90 /tmp/o.bin | tr -d '\0'; echo; echo
+          done
