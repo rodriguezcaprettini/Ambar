@@ -1,5 +1,10 @@
 name: Feed auxiliar diario BVRD
 on:
+  push:
+    branches: [investigar-bvrd-cdn]
+    paths:
+      - ".github/workflows/feed-bvrd-dashboard-diario.yml"
+      - "scripts/feed_bvrd_dashboard_diario.py"
   schedule:
     # 21:15 hora de Santo Domingo (UTC-4), de lunes a viernes.
     - cron: "15 1 * * 2-6"
