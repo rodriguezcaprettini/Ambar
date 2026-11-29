@@ -13,8 +13,9 @@ Límites (regla de acceso de Ámbar):
   - No se ocultan señales de automatización, no se cambia el User-Agent, no se usan proxies.
 
 Horario (hora de RD, lunes a viernes; el Programador de tareas lo llama cada 15 min y este script decide):
-  - Búsqueda: cada 30 min de 12:00 a 16:00 (9 intentos máximo) hasta encontrar el boletín del día.
-  - Al encontrarlo: 2 revisiones más (las 2 medias horas siguientes, dentro de la ventana) por si la BVRD lo corrige.
+  - Búsqueda: cada 30 min de 12:00 a 16:00 y luego cada hora de 17:00 a 21:00 (14 intentos máximo)
+    hasta encontrar el boletín del día.
+  - Al encontrarlo: 2 revisiones más (los 2 horarios siguientes) por si la BVRD lo corrige.
   - Definitivo: cuenta como DEFINITIVO si se descargó a partir de las 4:00 pm RD; por eso, si se encontró y
     revisó antes, se hace UNA última descarga a las 16:00.
 
@@ -33,8 +34,9 @@ DESCARGAS = os.path.join(os.path.expanduser("~"), "Downloads")
 CHROME = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
           r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
           os.path.join(os.environ.get("LOCALAPPDATA", ""), r"Google\Chrome\Application\chrome.exe")]
-INICIO, FIN = (12, 0), (16, 0)  # ventana de búsqueda, hora RD (16:00 incluido)
-PASO_MIN = 30                   # un intento cada media hora
+# Horarios de intento (hora RD): cada 30 min de 12:00 a 16:00, luego cada hora hasta las 21:00
+HORARIOS = [dt.time(h, m) for h in range(12, 16) for m in (0, 30)] + [dt.time(h, 0) for h in range(16, 22)]
+TOLERANCIA_MIN = 15             # la tarea corre cada 15 min: el horario vale hasta 15 min después
 REVISIONES_EXTRA = 2            # revisiones después de encontrar el boletín
 HORA_DEFINITIVO = 16            # 4:00 pm RD; debe coincidir con HORA_FINAL de scripts/boletin.py
 ESPERA_SEG = 120        # tiempo máximo esperando que Chrome termine la descarga
@@ -64,12 +66,12 @@ def cargar_env():
 def que_toca(ahora, estado):
     """Devuelve (fecha_boletin, etiqueta, clave_cuarto) si en este cuarto de hora toca abrir la URL; si no, None."""
     if ahora.weekday() >= 5: return None
-    cuarto = ahora.replace(minute=ahora.minute // PASO_MIN * PASO_MIN, second=0, microsecond=0)
-    if not (ahora.replace(hour=INICIO[0], minute=INICIO[1], second=0, microsecond=0) <= cuarto
-            <= ahora.replace(hour=FIN[0], minute=FIN[1], second=0, microsecond=0)):
-        return None
+    cuarto = next((ahora.replace(hour=h.hour, minute=h.minute, second=0, microsecond=0) for h in HORARIOS
+                   if dt.timedelta(0) <= ahora - ahora.replace(hour=h.hour, minute=h.minute, second=0, microsecond=0)
+                   < dt.timedelta(minutes=TOLERANCIA_MIN)), None)
+    if cuarto is None: return None
     clave = f"{cuarto:%Y-%m-%d %H:%M}"
-    if clave in estado["slots"]: return None  # ya se intentó en esta media hora
+    if clave in estado["slots"]: return None  # ya se intentó en este horario
     s = estado["subidos"].get(ahora.date().isoformat(), {})
     if not s.get("sha"):
         etiqueta = "búsqueda"
