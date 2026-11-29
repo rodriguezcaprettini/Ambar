@@ -6,15 +6,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probar host boletin.bvrd.com.do (PDF), peticion normal
+      - name: Buscar un JSON de PDFs y probar el PDF en prod-data
         run: |
           for u in \
-            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/1.+Enero/14-01-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
-            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/26-11-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
-            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/27-11-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
-            "https://boletin.bvrd.com.do/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/28-11-2026-Boletin+BVRD+Consolidado+pdf.pdf"; do
+            "https://prod-data.bvrd.com.do/documentos/boletines/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/11.+Noviembre/27-11-2026-Boletin+BVRD+Consolidado+pdf.pdf" \
+            "https://prod-data.bvrd.com.do/json/boletines.json" \
+            "https://prod-data.bvrd.com.do/json/consolidado.json" \
+            "https://prod-data.bvrd.com.do/json/pdfs.json" \
+            "https://prod-data.bvrd.com.do/documentos/boletines/BOLETINES+Y+PRECIOS+2026/Boletin+Consolidado/boletines.json"; do
             echo "== $u"
             curl -s -o /tmp/o.bin -w "status=%{http_code} type=%{content_type} bytes=%{size_download}\n" -A "AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)" "$u"
-            head -c 20 /tmp/o.bin | xxd | head -1
-            echo
+            head -c 60 /tmp/o.bin | tr -d '\0'; echo; echo
           done
