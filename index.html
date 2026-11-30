@@ -1742,7 +1742,7 @@ function grPan(c,cur){let d=null;
    if(d.per){const t1=Date.parse(d.per[0]+"T12:00:00"),t2=Date.parse(d.per[1]+"T12:00:00"),span=t2-t1;let sh=Math.round(-dx/px*span/diaMs)*diaMs;
     const mn=d.Rg.min?Date.parse(d.Rg.min+"T12:00:00"):-Infinity,mx=d.Rg.max?Date.parse(d.Rg.max+"T12:00:00"):Infinity;
     if(t1+sh<mn)sh=mn-t1;if(t2+sh>mx)sh=mx-t2;d.na=isoD(t1+sh);d.nb=isoD(t2+sh);
-    if(d.Rg.vivo){if(!d.raf){d.raf=requestAnimationFrame(()=>{d.raf=0;if(d&&d.na){d.Rg.set(d.na,d.nb);grSinTip(c)}})}}else c.style.transform=`translateX(${Math.round(-sh/span*px)}px)`;
+    if(d.Rg.vivo){if(!d.raf){d.raf=requestAnimationFrame(()=>{d.raf=0;if(d&&d.na){d.Rg.set(d.na,d.nb);grSinTip(c)}})}}
     if(!d.lab){d.lab=document.createElement("div");d.lab.className="grlab";document.body.appendChild(d.lab)}
     d.lab.textContent=`${tr("Desde")} ${fd(d.na)} · ${tr("Hasta")} ${fd(d.nb)}`;d.lab.style.left=(ev.clientX+14)+"px";d.lab.style.top=(ev.clientY-30)+"px";return}
    if(!ch.$full)ch.$full={min:ch.options.scales.x.min,max:ch.options.scales.x.max,vmin:x.min,vmax:x.max,ymin:ch.options.scales.y?.min,ymax:ch.options.scales.y?.max};
