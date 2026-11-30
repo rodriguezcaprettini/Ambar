@@ -657,9 +657,8 @@ function pubCuando(ts){const x=new Date(ts),min=(Date.now()-x)/6e4;if(min<60)ret
 const pubPer=(p,c)=>/^\d{4}-\d{2}$/.test(p)?cap(bpMesN(+p.slice(5,7)))+" "+p.slice(0,4):/^\d{4}-\d{2}-\d{2}$/.test(p)?fd(p):p;
 async function pubPanel(){const el=$("mpub");if(!el)return;const[L]=await Promise.all([pubCargar(),pubLeer()]);if(!$("mpub"))return;
  if(!L.length){el.innerHTML=`<p class=src>${tr("Todavía no hay publicaciones registradas. Los robots anotan aquí cada dato nuevo del Banco Central y de la BVRD en cuanto lo encuentran.")}</p>`;return}
- const nuevos=L.filter(r=>pubNuevo(pubKey(r),r.detectado,r.inicial)).length;
- $("mpubn").innerHTML=nuevos?`${tr(`${nuevos} sin abrir`)} · <a class=lk id=mpubl>${tr("Marcar todo como leído")}</a>`:"";if($("mpubl"))$("mpubl").onclick=e=>{e.stopPropagation();pubTodoLeido();pubPanel()};
- el.innerHTML=L.map(r=>{const k=pubKey(r),nu=pubNuevo(k,r.detectado,r.inicial),[fe,ho]=r.inicial?["—","—"]:pubFH(r.detectado);return `<a class="nl1 pubr ${nu?"nu":""} ${PUBL.leidos.has(k)?"leido":""}" href="${esc(r.url||"#")}" data-k="${k}" data-r="${esc(r.ruta||"")}" data-u="${esc(r.url||"")}" title="${r.url?tr("Abrir el documento en el sitio del Banco Central"):tr("Ver estos datos en la terminal")+" ("+esc(wtNombre(r.ruta||"mercado"))+")"}"><span class=nt1><span class=publk>${esc(r.cat&&BPI[r.cat]?tr(BPI[r.cat][0]):tr(r.titulo))}</span> <i class=pubic>${r.url?bpFmt(r.url)+" ↗":"→"}</i>${nu?` <b class=pubnew>${tr("NUEVO")}</b>`:""}</span><em class=np>${esc(r.cat?bpPer({py:r.py,pm:r.pm},{id:r.cat,frec:BPFR[r.cat]||"I"}):pubPer(r.periodo))}</em><em class=nd>${fe}</em><em class=nh>${ho}</em><em class=ns>${r.fuente=="BVRD"?"BVRD":tr("Banco Central")}</em></a>`}).join("");
+ $("mpubn").innerHTML="";
+ el.innerHTML=L.map(r=>{const k=pubKey(r),[fe,ho]=r.inicial?["—","—"]:pubFH(r.detectado);return `<a class="nl1 pubr ${PUBL.leidos.has(k)?"leido":""}" href="${esc(r.url||"#")}" data-k="${k}" data-r="${esc(r.ruta||"")}" data-u="${esc(r.url||"")}" title="${r.url?tr("Abrir el documento en el sitio del Banco Central"):tr("Ver estos datos en la terminal")+" ("+esc(wtNombre(r.ruta||"mercado"))+")"}"><span class=nt1><span class=publk>${esc(r.cat&&BPI[r.cat]?tr(BPI[r.cat][0]):tr(r.titulo))}</span> <i class=pubic>${r.url?bpFmt(r.url)+" ↗":"→"}</i></span><em class=np>${esc(r.cat?bpPer({py:r.py,pm:r.pm},{id:r.cat,frec:BPFR[r.cat]||"I"}):pubPer(r.periodo))}</em><em class=nd>${fe}</em><em class=nh>${ho}</em><em class=ns>${r.fuente=="BVRD"?"BVRD":tr("Banco Central")}</em></a>`}).join("");
  el.querySelectorAll("a.pubr").forEach(t=>t.onclick=e=>{e.preventDefault();pubLeido(t.dataset.k);if(t.dataset.u){window.open(t.dataset.u,"_blank","noopener");pubPanel();return}const r=t.dataset.r;if(r)go(r)})}
 // ---------- terminal en vivo: los robots anotan cada dato nuevo en "publicaciones" y la terminal lo recibe al instante (mismo canal que el chat) ----------
 const VIVO={pend:new Set(),info:{}};
@@ -1107,16 +1106,18 @@ function reSort(){document.querySelectorAll("#main table").forEach(t=>{const s=S
 const CW=(()=>{try{return JSON.parse(localStorage.getItem("ambar_colw")||"{}")}catch(e){return {}}})();
 function colResize(){document.querySelectorAll("#main table.rsz").forEach(t=>{
  if(t.__cr)return;const hd=t.rows[0];if(!hd||hd.children.length<2)return;const ths=[...hd.children],key=tKey(t);
+ const wrap=t.parentNode;if(wrap&&wrap.nodeType==1&&!wrap.__rw){wrap.style.overflowX="auto";wrap.__rw=1}
  const colg=()=>{let g=t.querySelector("colgroup");if(!g){g=document.createElement("colgroup");ths.forEach(()=>g.appendChild(document.createElement("col")));t.insertBefore(g,t.firstChild)}return [...g.children]};
- const fijar=ws=>{t.style.tableLayout="fixed";const C=colg();C.forEach((c,i)=>{if(ws[i])c.style.width=ws[i]+"px"})};
+ const ancho=C=>C.reduce((s,c)=>s+(parseFloat(c.style.width)||0),0);
+ const fijar=ws=>{t.style.tableLayout="fixed";const C=colg();C.forEach((c,i)=>{if(ws[i])c.style.width=ws[i]+"px"});t.style.width=ancho(C)+"px"};
  const saved=CW[key];if(saved&&saved.length==ths.length)fijar(saved);
- ths.forEach((th,i)=>{if(i>=ths.length-1)return;if(getComputedStyle(th).position=="static")th.style.position="relative";const g=document.createElement("span");g.className="colrs";g.title=tr("Arrastra para ajustar el ancho");th.appendChild(g);
+ ths.forEach((th,i)=>{if(getComputedStyle(th).position=="static")th.style.position="relative";const g=document.createElement("span");g.className="colrs";g.title=tr("Arrastra para ajustar el ancho");th.appendChild(g);
   g.onclick=e=>e.stopPropagation();
   g.onmousedown=e=>{e.preventDefault();e.stopPropagation();g.classList.add("on");
    if(t.style.tableLayout!="fixed")fijar(ths.map(x=>Math.round(x.getBoundingClientRect().width)));
-   const C=colg(),x0=e.clientX,wa=parseFloat(C[i].style.width)||Math.round(ths[i].getBoundingClientRect().width),wb=parseFloat(C[i+1].style.width)||Math.round(ths[i+1].getBoundingClientRect().width);
+   const C=colg(),x0=e.clientX,wa=parseFloat(C[i].style.width)||Math.round(ths[i].getBoundingClientRect().width);
    document.body.classList.add("dragx");
-   const mm=ev=>{let d=ev.clientX-x0;d=Math.max(40-wa,Math.min(wb-40,d));C[i].style.width=(wa+d)+"px";C[i+1].style.width=(wb-d)+"px"};
+   const mm=ev=>{const w=Math.max(40,wa+(ev.clientX-x0));C[i].style.width=w+"px";t.style.width=ancho(C)+"px"};
    const mu=()=>{document.removeEventListener("mousemove",mm);document.removeEventListener("mouseup",mu);document.body.classList.remove("dragx");g.classList.remove("on");CW[key]=C.map(c=>Math.round(parseFloat(c.style.width)||0));try{localStorage.setItem("ambar_colw",JSON.stringify(CW))}catch(e){}};
    document.addEventListener("mousemove",mm);document.addEventListener("mouseup",mu)}});
  t.__cr=1})}
@@ -1815,17 +1816,17 @@ async function mcPub(){const el=$("mcb");await pubLeer();if(!$("mcb"))return;if(
  const nn=I.filter(nuevo).length;
  let cuerpo;
  if(q.length){const R=I.filter(i=>{const c=CB[i.cat];return c&&q.every(w=>sinAc(nom(c)+" "+c.nombre+" "+i.t+" "+bpPer(i,c)+" "+(i.py||"")).includes(w))}).sort((a,b)=>b.sub>a.sub?1:-1);
-  cuerpo=`<div class=bpres>${R.length?tbl([tr("Publicación"),tr("Periodo"),tr("Subida al sitio"),""],R.slice(0,300).map(i=>{const c=CB[i.cat];return [esc(nom(c)),esc(bpPer(i,c))+(nuevo(i)?` <b class=pubnew>${tr("NUEVO")}</b>`:""),i.sub?fd(bpSub(i)):"—",`<a class=bpdl data-k="b${i.id}" href="${esc(i.u)}" target=_blank rel=noopener>${bpFmt(i.u)} ↗</a>`]}),[0,1]):`<p class=src>${tr("Sin resultados")}</p>`}</div>`}
+  cuerpo=`<div class=bpres>${R.length?tbl([tr("Publicación"),tr("Periodo"),tr("Subida al sitio"),""],R.slice(0,300).map(i=>{const c=CB[i.cat];return [esc(nom(c)),esc(bpPer(i,c)),i.sub?fd(bpSub(i)):"—",`<a class=bpdl data-k="b${i.id}" href="${esc(i.u)}" target=_blank rel=noopener>${bpFmt(i.u)} ↗</a>`]}),[0,1]):`<p class=src>${tr("Sin resultados")}</p>`}</div>`}
  else{const c=CB[BPSEL],L=c?by[c.id]:[],u=L[0],E=c?bpEstado(c,L):{};
-  const filas=lista.map(c=>{const u=ult(c),E=bpEstado(c,by[c.id]),dot=E.k=="ok"?"ok":E.k=="pau"?"pau":"his";return `<tr class="click ${c.id==BPSEL?"on":""}" data-c=${c.id}><td><i class="bpdot ${dot}" title="${esc(E.t||"")}"></i></td><td class=l><b>${esc(nom(c))}</b></td><td class=l>${tr(FR[c.frec])}</td><td class=l>${esc(bpPer(u,c))}${nuevo(u)?` <b class=pubnew>${tr("NUEVO")}</b>`:""}</td><td>${u.sub?fd(bpSub(u)):"—"}</td></tr>`}).join("");
+  const filas=lista.map(c=>{const u=ult(c),E=bpEstado(c,by[c.id]),dot=E.k=="ok"?"ok":E.k=="pau"?"pau":"his";return `<tr class="click ${c.id==BPSEL?"on":""}" data-c=${c.id}><td><i class="bpdot ${dot}" title="${esc(E.t||"")}"></i></td><td class=l><b>${esc(nom(c))}</b></td><td class=l>${tr(FR[c.frec])}</td><td class=l>${esc(bpPer(u,c))}</td><td>${u.sub?fd(bpSub(u)):"—"}</td></tr>`}).join("");
   cuerpo=`<div class=bpmd><div class=bpl><table class=bpt><tr><th></th><th class=l>${tr("Serie")}</th><th class=l>${tr("Frecuencia")}</th><th class=l>${tr("Última edición")}</th><th>${tr("Subida")}</th></tr>${filas}</table>
    ${his.length&&(BPF=="all"||BPF=="H")?`<a class="lk bphx" id=bphx>${BPH?tr("Ocultar series que ya no se publican"):tr("Mostrar series que ya no se publican")+` (${his.length})`}</a>`:""}
    <div class=bpley><span><i class="bpdot ok"></i>${tr("al día")}</span><span><i class="bpdot pau"></i>${tr("sin ediciones recientes")}</span><span><i class="bpdot his"></i>${tr("histórica")}</span></div></div>
    <div class=bpd>${c&&u?`<div class=bpdh><b>${esc(nom(c))}</b><span class=bpf>${tr(FR[c.frec])}</span></div><p>${esc(tr(BPI[c.id]?.[2]||""))}</p>
-    <a class=bpbig data-k="b${u.id}" href="${esc(u.u)}" target=_blank rel=noopener><span>${tr("Abrir última edición")}</span><b>${esc(bpPer(u,c))}</b><small>${bpFmt(u.u)} · ${tr("subida al sitio")} ${u.sub?fd(bpSub(u)):"—"}${nuevo(u)?` · <i class=pubnew>${tr("NUEVO")}</i>`:""}</small></a>
+    <a class=bpbig data-k="b${u.id}" href="${esc(u.u)}" target=_blank rel=noopener><span>${tr("Abrir última edición")}</span><b>${esc(bpPer(u,c))}</b><small>${bpFmt(u.u)} · ${tr("subida al sitio")} ${u.sub?fd(bpSub(u)):"—"}</small></a>
     ${E.t?`<div class="bpe ${E.k}">${E.t}</div>`:""}
-    ${L.length>1?`<div class=bpdh2>${tr("Ediciones anteriores")} (${L.length-1})</div><div class=bphl>${[...new Set(L.slice(1).map(i=>i.py))].map(y=>`<div class=bpy><span>${y||"—"}</span><div>${L.slice(1).filter(i=>i.py==y).map(i=>`<a data-k="b${i.id}" href="${esc(i.u)}" target=_blank rel=noopener title="${tr("Subida al sitio")} ${i.sub?fd(bpSub(i)):"—"}">${esc(c.frec=="A"||c.frec=="H"||!i.pm?bpFmt(i.u):c.frec=="M"||c.id==93?cap(bpMesN(i.pm).slice(0,3)):bpPer(i,c).replace(" "+y,""))}${nuevo(i)?" •":""}</a>`).join("")}</div></div>`).join("")}</div>`:""}`:`<p class=src>${tr("Elige una serie de la lista.")}</p>`}</div></div>`}
- el.innerHTML=`<div class=pn><h2>${tr("Publicaciones del Banco Central")} <span class=cnt>${act.length} ${tr("series vigentes")}${nn?` · <b class=pubnew>${nn} ${tr("sin abrir")}</b> · <a class=lk id=bpall>${tr("Marcar todo como leído")}</a>`:""}</span></h2>
+    ${L.length>1?`<div class=bpdh2>${tr("Ediciones anteriores")} (${L.length-1})</div><div class=bphl>${[...new Set(L.slice(1).map(i=>i.py))].map(y=>`<div class=bpy><span>${y||"—"}</span><div>${L.slice(1).filter(i=>i.py==y).map(i=>`<a data-k="b${i.id}" href="${esc(i.u)}" target=_blank rel=noopener title="${tr("Subida al sitio")} ${i.sub?fd(bpSub(i)):"—"}">${esc(c.frec=="A"||c.frec=="H"||!i.pm?bpFmt(i.u):c.frec=="M"||c.id==93?cap(bpMesN(i.pm).slice(0,3)):bpPer(i,c).replace(" "+y,""))}</a>`).join("")}</div></div>`).join("")}</div>`:""}`:`<p class=src>${tr("Elige una serie de la lista.")}</p>`}</div></div>`}
+ el.innerHTML=`<div class=pn><h2>${tr("Publicaciones del Banco Central")} <span class=cnt>${act.length} ${tr("series vigentes")}</span></h2>
  <div class=ctl><input id=bpq placeholder="${tr("Buscar (ej. remesas, IPoM 2025, mercado laboral)…")}" style="width:320px" value="${esc(BPQ)}"> ${q.length?"":seg("bpfr",[["all","Todas"],["M","Mensual"],["T","Trimestral"],["S","Semestral"],["A","Anual"]],BPF)}</div>${cuerpo}
  <div class=src>${tr("Fuente: Banco Central de la República Dominicana, sección Publicaciones. “Subida al sitio” es la fecha en que el BCRD la publicó en su página; la próxima edición se estima con el ritmo de las últimas ediciones. Los documentos se abren en el sitio del Banco Central.")}</div></div>`;
  if($("bpfr"))segBind("bpfr",v=>{BPF=v;BPSEL=null;mcPub()});if($("bpall"))$("bpall").onclick=()=>{pubTodoLeido();mcPub()};if($("bphx"))$("bphx").onclick=()=>{BPH=!BPH;mcPub()};
