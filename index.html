@@ -2135,7 +2135,9 @@ function splQuitar(){if(SPL.fin)return;SPL.fin=true;clearTimeout(SPL.to);const h
  const resto=Math.max(0,450-(performance.now()-SPL.on));setTimeout(()=>{d.classList.add("fuera");setTimeout(()=>{h.classList.remove("ses");d.remove()},280)},resto)}
 if(document.documentElement.classList.contains("ses")){MED.m.forEach(r=>splPaso(r[0]));SPL.to=setTimeout(()=>{const e=document.querySelector("#splash .sple");if(!e)return;e.hidden=false;e.innerHTML=`${LANG=="en"?"THIS IS TAKING LONGER THAN USUAL. CHECK YOUR CONNECTION.":"ESTÁ TARDANDO MÁS DE LO NORMAL. REVISA TU CONEXIÓN."}<br><button onclick="location.reload()">${LANG=="en"?"TRY AGAIN":"REINTENTAR"}</button>`},10000)}else document.getElementById("splash")?.remove();
 const SB_URL="https://xuspbkdedaaymngynmxe.supabase.co",SB_KEY="sb_publishable_rH-wBH7A3whEBeVzKCplgA_oxn5mgzS";
-const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+// los archivos de datos (boletín, divisas, macro, publicaciones) se piden siempre frescos: sin copia del navegador ni del CDN, como Ctrl+Shift+R
+const SB_FRESCO=/\/storage\/v1\/object\/(authenticated\/)?ambar-data\/(data\.json|fx\.json\.gz|macro\.json\.gz|bcpub\.json\.gz)(\?|$)/;
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o={})=>fetch(u,SB_FRESCO.test(String(u&&u.url||u))?{...o,cache:"reload"}:o)}});
 let MODE="in",STARTED=false;
 const MODES={in:["Bienvenido","Inicia sesión para entrar a la terminal.","Entrar"],up:["Crear cuenta","Necesitas un código de invitación del desarrollador.","Crear cuenta"],
  fg:["Recuperar contraseña","Te enviaremos un enlace a tu correo.","Enviar enlace"],rc:["Nueva contraseña","Escribe tu nueva contraseña.","Guardar contraseña"]};
