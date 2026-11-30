@@ -393,6 +393,7 @@ body,table,td,th,input,button,select,textarea{font-variant-numeric:tabular-nums}
 .nbr.brk .nbh:not(.leido){display:inline-block}
 .nl1.brk.leido .nt1,.nbr.brk .nbh.leido{color:#b98a8a}
 .nl1.nlh em{position:relative}.colrs.izq{right:auto;left:-4px}
+.fxrs{margin-left:10px;text-transform:none;letter-spacing:0;font:500 11px var(--sans)}
 .grlab{position:fixed;z-index:9500;pointer-events:none;background:#14233b;color:#fff;font:600 11px var(--mono);padding:4px 8px;border-radius:5px;white-space:nowrap}
 /* leído vs no leído (noticias y publicaciones) */
 .nl1.leido .nt1,.nl1.pubr.leido .nt1,.nbh.leido{color:#9aa6b4!important;font-weight:400}
@@ -1722,16 +1723,18 @@ function grRango(c,ch){if(c.$rango)return c.$rango;let el=c.parentElement;const 
     hasta=()=>{if(i2.value)return i2.value;const x=ch.scales.x;if(x&&x.max>1e11)return isoD(x.max);const L=ch.data.labels||[],l=L[Math.min(L.length-1,Math.round(x?.max??L.length-1))];return /^\d{4}-\d{2}-\d{2}/.test(l||"")?l.slice(0,10):null};
    return {get:()=>[desde(),hasta()],min:i1.min||null,max:i2.max||null,set:(a,b)=>{i1.value=a;i2.value=b;i2.dispatchEvent(new Event("input",{bubbles:true}));i2.dispatchEvent(new Event("change",{bubbles:true}))}}}
   if(el==top)break;el=el.parentElement}return null}
+function grSinTip(c){const k=Chart.getChart(c);if(k&&k.options.plugins&&k.options.plugins.tooltip?.enabled!==false){k.options.plugins.tooltip.enabled=false;try{k.tooltip.setActiveElements([],{x:0,y:0})}catch(e){}k.update("none")}}
 function grPan(c,cur){let d=null;
  c.addEventListener("mousedown",e=>{if(e.button!=0)return;const ch=cur();if(!ch||!ch.scales.x||ch.config.type=="doughnut")return;const x=ch.scales.x;
   const Rg=grRango(c,ch),rr=Rg&&Rg.get();const per=rr&&rr[0]&&rr[1]?rr:null;
-  d={ch,x0:e.clientX,a:x.min,b:x.max,mov:false,per,Rg,lab:null,na:null,nb:null};
-  const mm=ev=>{if(!d)return;const dx=ev.clientX-d.x0;if(!d.mov&&Math.abs(dx)<4)return;d.mov=true;document.body.style.cursor="grabbing";
-   const ch=d.ch,x=ch.scales.x,px=x.right-x.left||1;
+  d={ch,x0:e.clientX,a:x.min,b:x.max,mov:false,per,Rg,lab:null,na:null,nb:null,px:(x.right-x.left)||1,tit:c.title,raf:0};
+  const mm=ev=>{if(!d)return;const dx=ev.clientX-d.x0;if(!d.mov&&Math.abs(dx)<4)return;if(!d.mov){c.title="";}d.mov=true;document.body.style.cursor="grabbing";
+   grSinTip(c);
+   const ch=d.ch,x=ch.scales.x,px=d.px;
    if(d.per){const t1=Date.parse(d.per[0]+"T12:00:00"),t2=Date.parse(d.per[1]+"T12:00:00"),span=t2-t1;let sh=Math.round(-dx/px*span/diaMs)*diaMs;
     const mn=d.Rg.min?Date.parse(d.Rg.min+"T12:00:00"):-Infinity,mx=d.Rg.max?Date.parse(d.Rg.max+"T12:00:00"):Infinity;
     if(t1+sh<mn)sh=mn-t1;if(t2+sh>mx)sh=mx-t2;d.na=isoD(t1+sh);d.nb=isoD(t2+sh);
-    c.style.transform=`translateX(${Math.round(-sh/span*px)}px)`;c.style.opacity=".55";
+    if(d.Rg.vivo){if(!d.raf){d.raf=requestAnimationFrame(()=>{d.raf=0;if(d&&d.na){d.Rg.set(d.na,d.nb);grSinTip(c)}})}}else c.style.transform=`translateX(${Math.round(-sh/span*px)}px)`;
     if(!d.lab){d.lab=document.createElement("div");d.lab.className="grlab";document.body.appendChild(d.lab)}
     d.lab.textContent=`${tr("Desde")} ${fd(d.na)} · ${tr("Hasta")} ${fd(d.nb)}`;d.lab.style.left=(ev.clientX+14)+"px";d.lab.style.top=(ev.clientY-30)+"px";return}
    if(!ch.$full)ch.$full={min:ch.options.scales.x.min,max:ch.options.scales.x.max,vmin:x.min,vmax:x.max,ymin:ch.options.scales.y?.min,ymax:ch.options.scales.y?.max};
@@ -1740,9 +1743,9 @@ function grPan(c,cur){let d=null;
    if(a==ch.options.scales.x.min&&b==ch.options.scales.x.max)return;if(a<=F.vmin&&b>=F.vmax)return;
    ch.options.scales.x.min=a;ch.options.scales.x.max=b;ch.update("none");grAutoY(ch);grZoomAviso(ch,true)};
   const mu=()=>{document.removeEventListener("mousemove",mm);document.removeEventListener("mouseup",mu);document.body.style.cursor="";
-   if(d&&d.lab)d.lab.remove();c.style.transform="";c.style.opacity="";
+   if(d&&d.lab)d.lab.remove();c.style.transform="";if(d){if(d.raf)cancelAnimationFrame(d.raf);if(d.mov)c.title=d.tit||""}
    if(d&&d.mov){const k=ev=>{ev.stopPropagation();ev.preventDefault()};c.addEventListener("click",k,{capture:true,once:true});setTimeout(()=>c.removeEventListener("click",k,{capture:true}),50);
-    if(d.per&&d.na&&(d.na!=d.per[0]||d.nb!=d.per[1])){const R=d.Rg,a=d.na,b=d.nb;d=null;setTimeout(()=>R.set(a,b),0);return}}d=null};
+    if(d.per&&d.na&&(d.na!=d.per[0]||d.nb!=d.per[1]||d.Rg.vivo)){const R=d.Rg,a=d.na,b=d.nb;d=null;setTimeout(()=>R.set(a,b),0);return}}d=null};
   document.addEventListener("mousemove",mm);document.addEventListener("mouseup",mu)})}
 function grZoom(ch,e){const x=ch.scales.x;if(!x||ch.config.type=="doughnut")return;e.preventDefault();
  if(!ch.$full)ch.$full={min:ch.options.scales.x.min,max:ch.options.scales.x.max,vmin:x.min,vmax:x.max,ymin:ch.options.scales.y?.min,ymax:ch.options.scales.y?.max};
@@ -2039,9 +2042,9 @@ function fxMiniChart(c,d,small,rg){const U=rg?fxSerieR(FX.ref,2,rg[0],rg[1]):fxS
  options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:!small,labels:{boxWidth:8,font:{size:10}}},tooltip:{mode:"index",intersect:false,callbacks:{title:c=>fd(grF(c[0].raw.x)),label:c=>`${c.dataset.label}: ${f(c.raw.y,4)}`}}},scales:{x:{type:"linear",min:Math.min(...U.map(p=>p.x),...E.map(p=>p.x)),max:Math.max(...U.map(p=>p.x),...E.map(p=>p.x))+1.5*864e5,offset:false,ticks:{maxTicksLimit:small?4:6,callback:v=>fd(grF(v)).slice(0,6),font:{size:9}}},y:{position:"left",ticks:{color:"#14233b",font:{size:9},maxTicksLimit:5,callback:v=>f(v,2)},title:{display:!small,text:"USD/DOP",font:{size:9}}},y2:{position:"right",grid:{display:false},ticks:{color:"#b06f12",font:{size:9},maxTicksLimit:5,callback:v=>f(v,2)},title:{display:!small,text:"EUR/DOP",font:{size:9}}}}}})}
 function fxMini(){const c=$("fxmini");if(!c||!FX)return;Chart.getChart(c)?.destroy();const d=fxD(KSEL>=0?D.fechas[KSEL]:D.fecha);
  const fin=(FX.ref.filter(r=>r[0]<=d&&r[2]!=null).at(-1)||FX.ref.at(-1)||[D.fecha])[0],def=[isoD(Date.parse(fin+"T12:00:00")-30*diaMs),fin],rg=FXMR.d1?[FXMR.d1,FXMR.d2]:def;
- const t=$("fxmt");if(t)t.innerHTML=FXMR.d1?`${tr("Divisas")} · ${fd(rg[0])} – ${fd(rg[1])} <a class=lk id=fxmrs>${tr("últimos 30 días")}</a>`:tr("Divisas · últimos 30 días");
+ const t=$("fxmt");if(t)t.innerHTML=FXMR.d1?`${tr("Divisas")} · ${fd(rg[0])} – ${fd(rg[1])} <a class="lk fxrs" id=fxmrs>↺ ${tr("últimos 30 días")}</a>`:tr("Divisas · últimos 30 días");
  if($("fxmrs"))$("fxmrs").onclick=e=>{e.stopPropagation();FXMR.d1=FXMR.d2=null;fxMini()};
- c.$rango={get:()=>rg,min:FX.ref[0]?.[0]||null,max:FX.ref[FX.ref.length-1]?.[0]||null,set:(a,b)=>{FXMR.d1=a;FXMR.d2=b;fxMini()}};
+ c.$rango={vivo:true,get:()=>rg,min:FX.ref[0]?.[0]||null,max:FX.ref[FX.ref.length-1]?.[0]||null,set:(a,b)=>{FXMR.d1=a;FXMR.d2=b;fxMini()}};
  charts.push(fxMiniChart(c,d,false,rg))}
 
 fxCargar();
