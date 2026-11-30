@@ -184,6 +184,12 @@ def el_brifin(url=None):
     return out
 
 EXCLUIR_U = ("elbrifin.com/brifeos-por", "elbrifin.com/para-entender-los-talibanes")
+# temas que no van en la terminal (por titular): loterías y resultados de sorteos
+import unicodedata as _ud
+_EXCL_T = re.compile(r"\b(loter[ia]as?|quinielas?|loto|leidsa|loteka|numeros (que )?salieron|te sacaste|resultados de (los|las|la) (sorteos?|loterias?))\b")
+def excluir_titular(t):
+    t = "".join(c for c in _ud.normalize("NFD", t or "") if _ud.category(c) != "Mn").lower()
+    return bool(_EXCL_T.search(t))
 MESES_C = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6, "jul": 7, "ago": 8, "sep": 9, "oct": 10, "nov": 11, "dic": 12}
 
 def cevaldom(url="https://www.cevaldom.com/noticias/"):
@@ -451,7 +457,7 @@ def main():
     nuevas = [n for n in nuevas if not n.get("d") or n["d"] >= DESDE]
     vistos, todas = set(), []
     for n in nuevas + viejas:  # sin duplicados por enlace
-        if n["u"] in vistos or "/categoria/" in n["u"] or "/category/" in n["u"] or any(x in n["u"] for x in EXCLUIR_U): continue  # páginas de sección o notas descartadas
+        if n["u"] in vistos or "/categoria/" in n["u"] or "/category/" in n["u"] or any(x in n["u"] for x in EXCLUIR_U) or excluir_titular(n.get("t")): continue  # páginas de sección o notas descartadas
         vistos.add(n["u"])
         p = previas.get(n["u"])
         n["v"] = (p or {}).get("v") or n.get("v") or (None if p else HOY)  # primera vez que Ámbar vio el titular

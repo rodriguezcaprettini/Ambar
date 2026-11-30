@@ -73,6 +73,11 @@ COLS_NOT = ("u", "s", "t", "d", "h", "vh", "v", "c")
 
 def subir_noticias(filas):
     """Inserta o actualiza titulares en la tabla public.noticias (clave: el enlace)."""
+    try:
+        from noticias import excluir_titular
+        filas = [f for f in filas if not excluir_titular(f.get("t"))]
+    except Exception:
+        pass
     unicas = {}
     for f in filas:  # un mismo enlace no puede ir dos veces en el mismo envío
         if f.get("u") and f.get("t"): unicas[f["u"]] = {k: (f.get(k) or None) for k in COLS_NOT}
