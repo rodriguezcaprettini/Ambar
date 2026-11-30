@@ -859,16 +859,16 @@ function pueData(seg){const R=PUE.filter(r=>(seg=="tot"?PSEG.some(x=>x[0]!="tot"
  return {ms,MO,MU,yrs,YR,YF,FE,USD,parts}}
 const mL=v=>v?MES3[LANG=="en"?"en":"es"][+v.slice(5,7)-1]+"-"+v.slice(0,4):"";
 // selector de mes propio (con HOY), para las casillas MMM-AAAA
-function monPop(anc,cur,min,max,onPick){document.querySelector(".calp")?.remove();const P=document.createElement("div");P.className="calp";const hoy=(()=>{const h=hoyRD().slice(0,7);return max&&h>max?max:h})();
+function monPop(anc,cur,min,max,onPick,base){document.querySelector(".calp")?.remove();const P=document.createElement("div");P.className="calp";const hoy=(()=>{const h=hoyRD().slice(0,7);return max&&h>max?max:h})();
  let y=+(cur||hoy).slice(0,4);const M=MES3[LANG=="en"?"en":"es"];
- const paint=()=>{P.innerHTML=`<div class=calh><button data-mv=-1>‹</button><span>${y}</span><button data-mv=1>›</button></div><div class=calm>${M.map((n,i)=>{const v=`${y}-${String(i+1).padStart(2,"0")}`,off=(min&&v<min)||(max&&v>max);return `<b class="${v==cur?"sel":""} ${off?"off":""}" data-d="${v}">${n}</b>`}).join("")}</div><div class=calf><button data-x=clr>${tr("Borrar")}</button><button data-x=hoy class=calhoy>${tr("HOY")}</button></div>`};
+ const paint=()=>{P.innerHTML=`<div class=calh><button data-mv=-1>‹</button><span>${y}</span><button data-mv=1>›</button></div><div class=calm>${M.map((n,i)=>{const v=`${y}-${String(i+1).padStart(2,"0")}`,off=(min&&v<min)||(max&&v>max);return `<b class="${v==cur?"sel":""} ${off?"off":""}" data-d="${v}">${n}</b>`}).join("")}</div><div class=calf><button data-x=clr>${tr("Borrar")}</button><button data-x=hoy class=calhoy>${tr("HOY")}</button></div>${base?`<div class=calq><span>${LANG=="en"?"Ago:":"Hace:"}</span>${[[6,"6M"],[12,LANG=="en"?"1Y":"1A"],[36,LANG=="en"?"3Y":"3A"],[60,LANG=="en"?"5Y":"5A"],[120,LANG=="en"?"10Y":"10A"]].map(([k,l])=>`<button data-q="${k}">${l}</button>`).join("")}<button data-q=ytd>YTD</button></div>`:""}`};
  paint();document.body.appendChild(P);const r=anc.getBoundingClientRect();P.style.left=Math.min(innerWidth-P.offsetWidth-6,r.left)+"px";P.style.top=(r.bottom+4+P.offsetHeight>innerHeight?r.top-P.offsetHeight-4:r.bottom+4)+"px";
  const close=()=>{P.remove();document.removeEventListener("mousedown",out,true)},out=e=>{if(!P.contains(e.target)&&e.target!==anc)close()};setTimeout(()=>document.addEventListener("mousedown",out,true),0);
- P.onclick=e=>{const t=e.target;if(t.dataset.mv){y+=+t.dataset.mv;paint();return}if(t.dataset.d&&!t.classList.contains("off")){close();onPick(t.dataset.d);return}if(t.dataset.x=="clr"){close();onPick("");return}if(t.dataset.x=="hoy"){close();onPick(hoy)}}}
+ P.onclick=e=>{const t=e.target;if(t.dataset.q&&base){let v=t.dataset.q=="ytd"?base.slice(0,4)+"-01":ymAdd(base,-(+t.dataset.q));if(min&&v<min)v=min;close();onPick(v);return}if(t.dataset.mv){y+=+t.dataset.mv;paint();return}if(t.dataset.d&&!t.classList.contains("off")){close();onPick(t.dataset.d);return}if(t.dataset.x=="clr"){close();onPick("");return}if(t.dataset.x=="hoy"){close();onPick(hoy)}}}
 // casilla de mes MMM-AAAA con calendario: html + enlace
 const mesCaja=(id,v)=>`<input id=${id} class="mdate notr" value="${mL(v)}" placeholder="MMM-AAAA" title="MMM-AAAA · Enter" spellcheck=false autocomplete=off><button type=button class=mcal id=${id}c title="${tr("Calendario")}">&#128197;</button>`;
-function mesBind(id,get,min,max,set,err){const el=$(id);if(!el)return;const ap=()=>{if(!el.value.trim()){return}const v=mParse(el.value);if(!v||(min&&v<min)||(max&&v>max)){el.classList.add("bad");if(err)err(LANG=="en"?`ERROR! USE MMM-YYYY (${mL(min)} – ${mL(max)})`:`¡ERROR! USA MMM-AAAA (${mL(min)} – ${mL(max)})`);return}el.classList.remove("bad");if(err)err("");if(v!=get())set(v);else el.value=mL(v)};
- el.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();ap()}};el.onblur=()=>{if(el.value!=mL(get()))ap()};$(id+"c").onclick=()=>monPop($(id+"c"),get(),min,max,v=>{if(v){el.value=mL(v);ap()}})}
+function mesBind(id,get,min,max,set,err,base){const el=$(id);if(!el)return;const ap=()=>{if(!el.value.trim()){return}const v=mParse(el.value);if(!v||(min&&v<min)||(max&&v>max)){el.classList.add("bad");if(err)err(LANG=="en"?`ERROR! USE MMM-YYYY (${mL(min)} – ${mL(max)})`:`¡ERROR! USA MMM-AAAA (${mL(min)} – ${mL(max)})`);return}el.classList.remove("bad");if(err)err("");if(v!=get())set(v);else el.value=mL(v)};
+ el.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();ap()}};el.onblur=()=>{if(el.value!=mL(get()))ap()};$(id+"c").onclick=()=>monPop($(id+"c"),get(),min,max,v=>{if(v){el.value=mL(v);ap()}},base?base():null)}
 function mParse(t){t=String(t||"").trim().toUpperCase();let m;if(m=t.match(/^(\d{4})[-\/ ](\d{1,2})$/))return +m[2]>=1&&+m[2]<=12?m[1]+"-"+m[2].padStart(2,"0"):null;
  if(m=t.match(/^(\d{1,2})[-\/ .](\d{4})$/))return +m[1]>=1&&+m[1]<=12?m[2]+"-"+m[1].padStart(2,"0"):null;
  if(m=t.match(/^([A-Z]{3})[A-Z]*[-\/ .]?(\d{4})$/)){const k=[...MES3.es,...MES3.en].indexOf(m[1]);return k<0?null:m[2]+"-"+String(k%12+1).padStart(2,"0")}return null}
@@ -1744,7 +1744,7 @@ function grPan(c,cur){let d=null;
     if(t1+sh<mn)sh=mn-t1;if(t2+sh>mx)sh=mx-t2;d.na=isoD(t1+sh);d.nb=isoD(t2+sh);
     if(d.Rg.vivo){if(!d.raf){d.raf=requestAnimationFrame(()=>{d.raf=0;if(d&&d.na){d.Rg.set(d.na,d.nb);grSinTip(c)}})}}
     if(!d.lab){d.lab=document.createElement("div");d.lab.className="grlab";document.body.appendChild(d.lab)}
-    d.lab.textContent=`${tr("Desde")} ${fd(d.na)} · ${tr("Hasta")} ${fd(d.nb)}`;d.lab.style.left=(ev.clientX+14)+"px";d.lab.style.top=(ev.clientY-30)+"px";return}
+    {const ff=d.Rg.fmt||fd;d.lab.textContent=`${tr("Desde")} ${ff(d.na)} · ${tr("Hasta")} ${ff(d.nb)}`}d.lab.style.left=(ev.clientX+14)+"px";d.lab.style.top=(ev.clientY-30)+"px";return}
    if(!ch.$full)ch.$full={min:ch.options.scales.x.min,max:ch.options.scales.x.max,vmin:x.min,vmax:x.max,ymin:ch.options.scales.y?.min,ymax:ch.options.scales.y?.max};
    const F=ch.$full,lin=ch.options.scales.x?.type=="linear",span=d.b-d.a;let sh=-dx/px*span;
    let a=d.a+sh,b=d.b+sh;if(a<F.vmin){b+=F.vmin-a;a=F.vmin}if(b>F.vmax){a-=b-F.vmax;b=F.vmax}if(!lin){a=Math.round(a);b=Math.round(b)}
@@ -1805,7 +1805,7 @@ async function misGraficas(){const m=$("main");m.innerHTML=`<div class=pn><h2>${
   el.querySelector("[data-a=ren]").onclick=async()=>{const t=prompt(tr("Nuevo nombre:"),g.titulo);if(t&&t.trim()){await sb.from("graficas").update({titulo:t.trim().slice(0,120)}).eq("id",g.id);misGraficas()}}})}
 
 // ================= MACRO — datos del Banco Central (precios / inflación) =================
-let MC=null,MCP=null,MCS="inf",MCV="gen",MCM="yoy",MCQ="60",MCD1="",MCD2="",MCA="",MCQA="";
+let MC=null,MCP=null,MCS="inf",MCV="gen",MCM="yoy",MCQ="60",MCC=0,MCD1="",MCD2="",MCA="",MCQA="";
 async function mcCargar(){if(MC||MCP)return MCP;MCP=(async()=>{try{const{data,error}=await sb.storage.from("ambar-data").download("macro.json.gz");if(error||!data)return null;
  let t;try{t=await new Response(data.stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){t=await data.text()}MC=JSON.parse(t);MC.ix=Object.fromEntries(MC.fechas.map((f,i)=>[f,i]));return MC}catch(e){return null}})();return MCP}
 const mcMes=f=>{const M=LANG=="en"?["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"]:["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];return f?M[+f.slice(5,7)-1]+"-"+f.slice(0,4):"—"};
@@ -1895,14 +1895,16 @@ function mcInf(){const F=MC.fechas,n=F.length-1,g=MC.series.gen,su=MC.series.sub
  const [a,b]=mcRango();
  $("mcb").innerHTML=`<div class=fxk>${K.map(([k,v,c,s])=>`<div class=fxkc><span>${k}</span><b>${v}</b>${c||""}<small>${s}</small></div>`).join("")}</div>
  <div class=mseg>${seg("mcv",MCVIS,MCV)}</div>
- <div class=mseg><span class=rng>${tr("Desde")} ${mesCaja("mcd1",a)} ${tr("Hasta")} ${mesCaja("mcd2",b)} <b class=terr id=mcerr></b> ${seg("mcq",[["12","1A"],["36","3A"],["60","5A"],["120","10A"],["all","Todo"]],MCQ)}</span> ${tr("Graficar")} ${seg("mcm",MCMED,MCM)}</div>
+ <div class=mseg><span class=rng>${seg("mcq",[["6","6M"],["ytd","YTD"],["12","1A"],["36","3A"],["60","5A"],["120","10A"],["all","Todo"],["c","Personalizado"]],MCQ==""||MCC?"c":MCQ)} <span class=rngd ${MCQ==""||MCC?"":"hidden"}>${tr("Desde")} ${mesCaja("mcd1",a)} ${tr("Hasta")} ${mesCaja("mcd2",b)}</span> <b class=terr id=mcerr></b> <a class="lk rngr" id=mcrx title="${tr("Restablecer fechas")}" ${MCQ==""||MCC?"":"hidden"}>↺ ${tr("Restablecer")}</a></span> ${tr("Graficar")} ${seg("mcm",MCMED,MCM)}</div>
  <div class=pn><h2 id=mch></h2><div class=ctl id=mcc2>${gCtl("mcg")}</div><div class=chartbox style="height:min(360px,44vh)"><canvas id=mccv></canvas></div><div id=mct style="margin-top:12px"></div><div class=src>${tr("Fuente: Banco Central de la República Dominicana, Índice de Precios al Consumidor (base octubre 2019 – septiembre 2020). Las variaciones se calculan con los índices publicados. Actualizado")}: ${esc(MC.actualizado||"—")}.</div></div>`;
- segBind("mcv",v=>{MCV=v;mcInf()});segBind("mcm",v=>{MCM=v;mcDraw()});segBind("mcq",v=>{MCQ=v;MCD1=MCD2="";mcInf()});
- const mset=(w,v)=>{const [x,y]=mcRango();MCD1=w==1?v:x;MCD2=w==2?v:y;if(MCD1>MCD2)[MCD1,MCD2]=[MCD2,MCD1];MCQ="";mcInf()},me=t=>$("mcerr").textContent=t;
- mesBind("mcd1",()=>mcRango()[0],F[0],F.at(-1),v=>mset(1,v),me);mesBind("mcd2",()=>mcRango()[1],F[0],F.at(-1),v=>mset(2,v),me);
+ segBind("mcv",v=>{MCV=v;mcInf()});segBind("mcm",v=>{MCM=v;mcDraw()});segBind("mcq",v=>{if(v=="c"){MCC=1;mcInf();return}MCC=0;MCQ=v;MCD1=MCD2="";mcInf()});if($("mcrx"))$("mcrx").onclick=()=>{MCC=0;MCQ="60";MCD1=MCD2="";mcInf()};
+ const mset=(w,v)=>{const [x,y]=mcRango();MCD1=w==1?v:x;MCD2=w==2?v:y;if(MCD1>MCD2)[MCD1,MCD2]=[MCD2,MCD1];MCQ="";MCC=0;mcInf()},me=t=>$("mcerr").textContent=t;
+ mesBind("mcd1",()=>mcRango()[0],F[0],F.at(-1),v=>mset(1,v),me,()=>mcRango()[1]);mesBind("mcd2",()=>mcRango()[1],F[0],F.at(-1),v=>mset(2,v),me);
  ["mcgy1","mcgy2","mcgp1","mcgp2"].forEach(i=>$(i)&&($(i).onchange=mcDraw));mcDraw()}
-function mcRango(){const F=MC.fechas,n=F.length-1;if(MCD1&&MCD2)return [MCD1,MCD2];return [MCQ=="all"?F[0]:F[Math.max(0,n-(+MCQ||60)+1)],F[n]]}
-function mcDraw(){kill();const F=MC.fechas,[a,b]=mcRango(),i0=MC.ix[a],i1=MC.ix[b],med=MCM,pct=med!="niv",S=mcSeries();
+function mcRango(){const F=MC.fechas,n=F.length-1;if(MCD1&&MCD2)return [MCD1,MCD2];return [MCQ=="all"?F[0]:MCQ=="ytd"?(F.find(f=>f>=F[n].slice(0,4)+"-01")||F[0]):F[Math.max(0,n-(+MCQ||60)+1)],F[n]]}
+const ymAdd=(ym,k)=>{let y=+ym.slice(0,4),m=+ym.slice(5,7)-1+k;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+"-"+String(m+1).padStart(2,"0")},ymDif=(a,b)=>(+b.slice(0,4)-a.slice(0,4))*12+(+b.slice(5,7)-a.slice(5,7));
+function mcDraw(){kill();{const cv=$("mccv"),F=MC.fechas;if(cv){const [ra,rb]=mcRango();cv.$rango={get:()=>[ra+"-01",rb+"-01"],min:F[0]+"-01",max:F.at(-1)+"-01",fmt:v=>mL(v.slice(0,7)),
+ set:(a,b)=>{const sp=ymDif(ra,rb);let e=b.slice(0,7);if(e>F.at(-1))e=F.at(-1);let i=ymAdd(e,-sp);if(i<F[0]){i=F[0];e=ymAdd(i,sp)}MCD1=i;MCD2=e;MCQ="";MCC=0;mcInf()}}}}const F=MC.fechas,[a,b]=mcRango(),i0=MC.ix[a],i1=MC.ix[b],med=MCM,pct=med!="niv",S=mcSeries();
  let DS;if(MCV=="art"){const r=mcArt(MCA);DS=[{k:"gen",l:tr("IPC general"),s:MC.series.gen}];if(r)DS.push({k:r[0],l:r[1],s:mcArtSerie(r)})}else DS=S.map(k=>({k,l:tr(MC.nombres[k]),s:MC.series[k]}));
  const ds=DS.map((d,j)=>{const P=[];for(let i=i0;i<=i1;i++){const v=mcMed(d.s,i,med);if(v!=null)P.push({x:mcX(F[i]),y:v})}const c=MCCOL[j%MCCOL.length];return {label:d.l,data:P,borderColor:c,backgroundColor:c,borderWidth:d.k=="gen"&&DS.length>2?2.4:1.6,pointRadius:P.length>60?0:2,tension:.1,type:med=="mom"&&DS.length==1?"bar":"line"}});
  if(med=="yoy"&&(MCV=="gen"||MCV=="art")){const M0=MC.meta,x0=mcX(F[i0]),x1=mcX(F[i1]);[[M0.centro+M0.rango,"Límite superior de la meta"],[M0.centro-M0.rango,"Límite inferior de la meta"]].forEach(([y,l])=>ds.push({label:tr(l),data:[{x:x0,y},{x:x1,y}],borderColor:"#9aa6b6",borderDash:[5,4],borderWidth:1,pointRadius:0,type:"line"}))}
