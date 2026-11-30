@@ -386,10 +386,12 @@ body,table,td,th,input,button,select,textarea{font-variant-numeric:tabular-nums}
 .pubr .publk{text-decoration:none}.pubr:hover .publk{text-decoration:underline;text-underline-offset:2px}.pubic{font:600 9.5px var(--mono);font-style:normal;color:#a8701a;margin-left:2px}.pubr:hover .pubic{color:#c7861f}
 .calp{position:fixed;z-index:9999;background:#fff;border:1px solid #c9d1dc;border-radius:6px;box-shadow:0 6px 22px #14233b33;padding:8px;width:236px;font:13px var(--sans,inherit)}.calh{display:flex;align-items:center;justify-content:space-between;font-weight:600;color:#14233b;margin-bottom:6px}.calh button{background:none;border:0;font-size:18px;cursor:pointer;color:#14233b;padding:0 8px}.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.calg u{text-decoration:none;font-size:11px;color:#6b7789;padding:3px 0}.calg b{font-weight:400;padding:5px 0;border-radius:4px;cursor:pointer}.calg b:hover{background:#fdf3e1}.calg b.td{outline:1px solid #e09a2c}.calg b.sel{background:#14233b;color:#fff}.calg b.off{color:#c3cad4;cursor:default;background:none}.calf{display:flex;justify-content:space-between;margin-top:8px;border-top:1px solid #eef1f5;padding-top:6px}.calf button{background:none;border:0;color:#2a62c9;cursor:pointer;font-size:12.5px}.calf .calhoy{font:700 11.5px var(--mono);color:#a8701a;letter-spacing:.5px}
 /* Noticias importantes (breaking): ** y parpadeo rojo */
-.nl1.brk .nt1::before,.nbr.brk .nbh::before{content:"** ";color:#c62828;font-weight:700}
-.nl1.brk .nt1,.nbr.brk .nbh{color:#c62828!important;font-weight:700}
-@keyframes nflash{0%,100%{background:transparent}50%{background:#fbe3e3}}
-.nl1.brk:not(.leido),.nbr.brk:not(:has(.leido)){animation:nflash 1.1s ease-in-out infinite}
+.nl1.brk .nt1::before,.nbr.brk .nbh::before{content:"** ";font-weight:700}
+.nl1.brk .nt1,.nbr.brk .nbh{font-weight:700}
+@keyframes nflash{0%,100%{color:#d50000;background:#fff3e0;border-color:#ff9800}50%{color:#ffb3b3;background:#ffe0b2;border-color:#ffc266}}
+.nl1.brk:not(.leido) .nt1,.nbr.brk .nbh:not(.leido){color:#d50000;background:#fff3e0;border:1.5px solid #ff9800;border-radius:3px;padding:0 5px;animation:nflash 1s steps(1,end) infinite}
+.nbr.brk .nbh:not(.leido){display:inline-block}
+.nl1.brk.leido .nt1,.nbr.brk .nbh.leido{color:#b98a8a}
 .nl1.nlh em{position:relative}.colrs.izq{right:auto;left:-4px}
 .grlab{position:fixed;z-index:9500;pointer-events:none;background:#14233b;color:#fff;font:600 11px var(--mono);padding:4px 8px;border-radius:5px;white-space:nowrap}
 /* leído vs no leído (noticias y publicaciones) */
