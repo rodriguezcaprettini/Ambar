@@ -395,7 +395,7 @@ body,table,td,th,input,button,select,textarea{font-variant-numeric:tabular-nums}
 .nl1.nlh em{position:relative}.colrs.izq{right:auto;left:-4px}
 .fxrs{margin-left:10px;text-transform:none;letter-spacing:0;font:500 11px var(--sans)}
 .rngr{margin-left:4px;white-space:nowrap}.rngd{display:inline-flex;align-items:center;gap:6px}.rngd[hidden]{display:none}
-.fxmr{display:flex;align-items:center;gap:6px;padding:4px 0 2px;font-size:11.5px;color:#6b7789}.fxmr[hidden]{display:none}
+.fxmr{display:inline-flex;align-items:center;gap:4px;text-transform:none;letter-spacing:0;font-weight:400;vertical-align:middle}.fxmr .dmat{width:96px;padding:2px 5px;font:600 11.5px var(--mono);color:#14233b}.fxmr .dmac{padding:0 3px}
 .calq{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-top:1px solid #e3e8ef;margin-top:6px;padding-top:6px;font-size:11px;color:#6b7789}.calq button{border:1px solid #c9d1dc;background:#fff;border-radius:4px;padding:2px 6px;font:500 11px var(--sans);color:#14233b;cursor:pointer}.calq button:hover{border-color:#e09a2c;color:#a8701a}
 .grlab{position:fixed;z-index:9500;pointer-events:none;background:#14233b;color:#fff;font:600 11px var(--mono);padding:4px 8px;border-radius:5px;white-space:nowrap}
 /* leído vs no leído (noticias y publicaciones) */
@@ -715,7 +715,7 @@ function mktDrag(){const g=document.querySelector(".dflex");if(!g)return;mktMove
 // mover paneles arrastrándolos por su título (a otra posición o a la otra columna)
 function mktMove(g){let src=null,mark=null;const clear=()=>{g.querySelectorAll(".drop-a,.drop-b,.drop-c").forEach(e=>e.classList.remove("drop-a","drop-b","drop-c"))};
  g.querySelectorAll(".pn[data-p]>h2").forEach(hd=>{const pn=hd.parentElement;hd.classList.add("grab");hd.title=tr("Arrastra el título para mover el panel");
-  hd.onmousedown=e=>{pn.draggable=!e.target.closest("button,a,input,select,label")};
+  hd.onmousedown=e=>{pn.draggable=!e.target.closest("button,a,input,select,label");document.addEventListener("mouseup",()=>{pn.draggable=false},{once:true})};
   pn.ondragstart=e=>{if(!pn.draggable){e.preventDefault();return}src=pn.dataset.p;e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",src);setTimeout(()=>pn.classList.add("dragsrc"),0)};
   pn.ondragend=()=>{pn.draggable=false;pn.classList.remove("dragsrc");clear();src=null}});
  g.querySelectorAll(".dcol").forEach(col=>{
@@ -1732,7 +1732,7 @@ function grRango(c,ch){if(c.$rango)return c.$rango;let el=c.parentElement;const 
   if(el==top)break;el=el.parentElement}return null}
 function grSinTip(c){const k=Chart.getChart(c);if(k&&k.options.plugins&&k.options.plugins.tooltip?.enabled!==false){k.options.plugins.tooltip.enabled=false;try{k.tooltip.setActiveElements([],{x:0,y:0})}catch(e){}k.update("none")}}
 function grPan(c,cur){let d=null;
- c.addEventListener("mousedown",e=>{if(e.button!=0)return;const ch=cur();if(!ch||!ch.scales.x||ch.config.type=="doughnut")return;const x=ch.scales.x;
+ c.addEventListener("mousedown",e=>{if(e.button!=0)return;{const dp=c.closest("[draggable=true]");if(dp)dp.draggable=false}const ch=cur();if(!ch||!ch.scales.x||ch.config.type=="doughnut")return;const x=ch.scales.x;
   const Rg=grRango(c,ch),rr=Rg&&Rg.get();const per=rr&&rr[0]&&rr[1]?rr:null;
   d={ch,x0:e.clientX,a:x.min,b:x.max,mov:false,per,Rg,lab:null,na:null,nb:null,px:(x.right-x.left)||1,tit:c.title,raf:0};
   const mm=ev=>{if(!d)return;const dx=ev.clientX-d.x0;if(!d.mov&&Math.abs(dx)<4)return;if(!d.mov){c.title="";}d.mov=true;document.body.style.cursor="grabbing";
@@ -1749,11 +1749,11 @@ function grPan(c,cur){let d=null;
    let a=d.a+sh,b=d.b+sh;if(a<F.vmin){b+=F.vmin-a;a=F.vmin}if(b>F.vmax){a-=b-F.vmax;b=F.vmax}if(!lin){a=Math.round(a);b=Math.round(b)}
    if(a==ch.options.scales.x.min&&b==ch.options.scales.x.max)return;if(a<=F.vmin&&b>=F.vmax)return;
    ch.options.scales.x.min=a;ch.options.scales.x.max=b;ch.update("none");grAutoY(ch);grZoomAviso(ch,true)};
-  const mu=()=>{document.removeEventListener("mousemove",mm);document.removeEventListener("mouseup",mu);document.body.style.cursor="";
+  const mu=()=>{document.removeEventListener("mousemove",mm);document.removeEventListener("mouseup",mu);document.removeEventListener("dragstart",mu);window.removeEventListener("blur",mu);document.body.style.cursor="";
    if(d&&d.lab)d.lab.remove();c.style.transform="";if(d){if(d.raf)cancelAnimationFrame(d.raf);if(d.mov)c.title=d.tit||""}
    if(d&&d.mov){const k=ev=>{ev.stopPropagation();ev.preventDefault()};c.addEventListener("click",k,{capture:true,once:true});setTimeout(()=>c.removeEventListener("click",k,{capture:true}),50);
     if(d.per&&d.na&&(d.na!=d.per[0]||d.nb!=d.per[1]||d.Rg.vivo)){const R=d.Rg,a=d.na,b=d.nb;d=null;setTimeout(()=>R.set(a,b),0);return}}d=null};
-  document.addEventListener("mousemove",mm);document.addEventListener("mouseup",mu)})}
+  document.addEventListener("mousemove",mm);document.addEventListener("mouseup",mu);document.addEventListener("dragstart",mu,{once:true});window.addEventListener("blur",mu,{once:true})})}
 function grZoom(ch,e){const x=ch.scales.x;if(!x||ch.config.type=="doughnut")return;e.preventDefault();
  if(!ch.$full)ch.$full={min:ch.options.scales.x.min,max:ch.options.scales.x.max,vmin:x.min,vmax:x.max,ymin:ch.options.scales.y?.min,ymax:ch.options.scales.y?.max};
  const F=ch.$full,lin=ch.options.scales.x?.type=="linear",r=ch.canvas.getBoundingClientRect(),pos=x.getValueForPixel(e.clientX-r.left);if(pos==null||!isFinite(pos))return;
@@ -2040,7 +2040,7 @@ function fxDraw0(){const h=$("fxh"),src=$("fxsrc"),c2=$("fxc2");if(!h)return;if(
 // panel de MKT
 function fxPanel(){if(!FX)return `<div class="pn dfx"><h2>${tr("Divisas")} <a class=more onclick="go('fx')">${tr("Ver más")} →</a></h2><div class=body><p class=src>${tr("Cargando…")}</p></div></div>`;
  const d=fxD(KSEL>=0?D.fechas[KSEL]:D.fecha),a=fxPar(FX.ref,d,2),b=fxPar(FX.ref,d,1),e=fxPar(FX.eur,d,1);/*30d*/
- return `<div class="pn dfx"><h2><span id=fxmt>${tr("Divisas · últimos 30 días")}</span> <a class=more onclick="go('fx')">${tr("Ver más")} →</a></h2><div class=fxm><span>USD/DOP ${tr("venta")}<b>${fxF(a?.v)}</b>${fxChg(a?.c)}</span><span>EUR/DOP ${tr("venta ventanilla")}<b>${fxF(e?.v)}</b>${fxChg(e?.c)}</span><small>${fd(a?.f)}</small></div><div class=fxmr id=fxmrow hidden>${tr("Desde")} <input type=date id=fxm1> ${tr("Hasta")} <input type=date id=fxm2></div><div class=body style="position:relative;min-height:0;overflow:hidden"><canvas id=fxmini></canvas></div></div>`}
+ return `<div class="pn dfx"><h2><span id=fxmt>${tr("Divisas · últimos 30 días")}</span> <a class=more onclick="go('fx')">${tr("Ver más")} →</a></h2><div class=fxm><span>USD/DOP ${tr("venta")}<b>${fxF(a?.v)}</b>${fxChg(a?.c)}</span><span>EUR/DOP ${tr("venta ventanilla")}<b>${fxF(e?.v)}</b>${fxChg(e?.c)}</span><small>${fd(a?.f)}</small></div><div class=body style="position:relative;min-height:0;overflow:hidden"><canvas id=fxmini></canvas></div></div>`}
 const FXMR={d1:null,d2:null};
 function fxSerieR(rows,col,a,b){return rows.filter(r=>r[0]>=a&&r[0]<=b&&r[col]!=null).map(r=>({x:fxTs(r[0]),y:r[col]}))}
 function fxSerie30(rows,col,d){const k=fxEn(rows,d);if(k<0)return [];const lim=new Date(new Date(rows[k][0]+"T12:00:00")-30*864e5).toISOString().slice(0,10);return rows.slice(0,k+1).filter(r=>r[0]>=lim&&r[col]!=null).map(r=>({x:fxTs(r[0]),y:r[col]}))}
@@ -2049,13 +2049,11 @@ function fxMiniChart(c,d,small,rg){const U=rg?fxSerieR(FX.ref,2,rg[0],rg[1]):fxS
  options:{maintainAspectRatio:false,animation:false,plugins:{legend:{display:!small,labels:{boxWidth:8,font:{size:10}}},tooltip:{mode:"index",intersect:false,callbacks:{title:c=>fd(grF(c[0].raw.x)),label:c=>`${c.dataset.label}: ${f(c.raw.y,4)}`}}},scales:{x:{type:"linear",min:Math.min(...U.map(p=>p.x),...E.map(p=>p.x)),max:Math.max(...U.map(p=>p.x),...E.map(p=>p.x))+1.5*864e5,offset:false,ticks:{maxTicksLimit:small?4:6,callback:v=>fd(grF(v)).slice(0,6),font:{size:9}}},y:{position:"left",ticks:{color:"#14233b",font:{size:9},maxTicksLimit:5,callback:v=>f(v,2)},title:{display:!small,text:"USD/DOP",font:{size:9}}},y2:{position:"right",grid:{display:false},ticks:{color:"#b06f12",font:{size:9},maxTicksLimit:5,callback:v=>f(v,2)},title:{display:!small,text:"EUR/DOP",font:{size:9}}}}}})}
 function fxMini(){const c=$("fxmini");if(!c||!FX)return;Chart.getChart(c)?.destroy();const d=fxD(KSEL>=0?D.fechas[KSEL]:D.fecha);
  const fin=(FX.ref.filter(r=>r[0]<=d&&r[2]!=null).at(-1)||FX.ref.at(-1)||[D.fecha])[0],def=[isoD(Date.parse(fin+"T12:00:00")-30*diaMs),fin],rg=FXMR.d1?[FXMR.d1,FXMR.d2]:def;
- const t=$("fxmt");if(t)t.innerHTML=(FXMR.d1?`${tr("Divisas")} · ${fd(rg[0])} – ${fd(rg[1])} <a class="lk fxrs" id=fxmrs>↺ ${tr("últimos 30 días")}</a>`:tr("Divisas · últimos 30 días"))+` <a class="lk fxrs" id=fxmcal>📅 ${tr("Fechas")}</a>`;
- const row=$("fxmrow"),i1=$("fxm1"),i2=$("fxm2"),mn=FX.ref[0]?.[0]||"",mx=FX.ref.at(-1)?.[0]||"";
- if(row&&i1&&i2){[i1,i2].forEach(i=>{i.min=mn;i.max=mx});i1.value=rg[0];i2.value=rg[1];if(FXMR.d1)row.hidden=false;
-  const ap=()=>{let a=i1.value||mn,b=i2.value||mx;if(a>b)[a,b]=[b,a];FXMR.d1=a;FXMR.d2=b;fxMini()};i1.onchange=ap;i2.onchange=ap;
-  if($("fxmcal"))$("fxmcal").onclick=e=>{e.stopPropagation();row.hidden=!row.hidden}}
- if($("fxmrs"))$("fxmrs").onclick=e=>{e.stopPropagation();FXMR.d1=FXMR.d2=null;if($("fxmrow"))$("fxmrow").hidden=true;fxMini()};
- c.$rango={vivo:true,get:()=>rg,min:FX.ref[0]?.[0]||null,max:FX.ref[FX.ref.length-1]?.[0]||null,set:(a,b)=>{FXMR.d1=a;FXMR.d2=b;fxMini()}};
+ const mn=FX.ref[0]?.[0]||"",mx=FX.ref.at(-1)?.[0]||"",t=$("fxmt");
+ if(t)t.innerHTML=`${tr("Divisas")} · <span class=fxmr><input type=date id=fxm1 value="${rg[0]}" min="${mn}" max="${mx}"> – <input type=date id=fxm2 value="${rg[1]}" min="${mn}" max="${mx}"></span>${FXMR.d1?` <a class="lk fxrs" id=fxmrs>↺ ${tr("últimos 30 días")}</a>`:""}`;
+ const i1=$("fxm1"),i2=$("fxm2");if(i1&&i2){const ap=()=>{let a=i1.value||mn,b=i2.value||mx;if(a>b)[a,b]=[b,a];FXMR.d1=a;FXMR.d2=b;fxMini()};i1.onchange=ap;i2.onchange=ap}
+ if($("fxmrs"))$("fxmrs").onclick=e=>{e.stopPropagation();FXMR.d1=FXMR.d2=null;fxMini()};
+ c.$rango={vivo:true,get:()=>rg,min:mn||null,max:mx||null,set:(a,b)=>{FXMR.d1=a;FXMR.d2=b;fxMini()}};
  charts.push(fxMiniChart(c,d,false,rg))}
 
 fxCargar();
