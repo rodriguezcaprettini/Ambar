@@ -389,7 +389,8 @@ body,table,td,th,input,button,select,textarea{font-variant-numeric:tabular-nums}
 .nl1.brk .nt1::before,.nbr.brk .nbh::before{content:"** ";font-weight:700}
 .nl1.brk .nt1,.nbr.brk .nbh{font-weight:700}
 @keyframes nflash{0%,100%{color:#d50000;background:#fff3e0;border-color:#ff9800}50%{color:#ffb3b3;background:#ffe0b2;border-color:#ffc266}}
-.nl1.brk:not(.leido) .nt1,.nbr.brk .nbh:not(.leido){color:#d50000;background:#fff3e0;border:1.5px solid #ff9800;border-radius:3px;padding:0 5px;animation:nflash 1s steps(1,end) infinite}
+.nl1.brk:not(.leido) .nt1,.nbr.brk .nbh:not(.leido){color:#d50000;background:#fff3e0;border:1.5px solid #ff9800;border-radius:3px;padding:0 5px}
+.nl1.brkv:not(.leido) .nt1,.nbr.brkv .nbh:not(.leido){animation:nflash 1s steps(1,end) infinite}
 .nbr.brk .nbh:not(.leido){display:inline-block}
 .nl1.brk.leido .nt1,.nbr.brk .nbh.leido{color:#b98a8a}
 .nl1.nlh em{position:relative}.colrs.izq{right:auto;left:-4px}
@@ -767,14 +768,22 @@ const nD=n=>{const h=nHraw(n);return h?tzConv(n.d,h).d:n.d};
 const nH=n=>{const h=nHraw(n);if(!h)return tr("sin hora");const c=tzConv(n.d,h).h;return (n.h&&n.h!="00:00"?"":tr("Aprox")+" ")+c};
 const nfd=n=>fd(n.d)+" · "+nH(n),nkey=n=>(n.d||"")+(n.h&&n.h!="00:00"?n.h:(n.vh||""))+(n.v||"");
 // Noticias importantes (breaking): palabras clave editables. Marcan el titular con ** y un parpadeo rojo estilo Bloomberg.
-const NBREAK=["ultima hora"," urgente:","de ultimo minuto","ultimo minuto","breaking","tasa de politica monetaria","tasa de referencia","sube la tasa","baja la tasa","recorta la tasa","aumenta la tasa","reduce la tasa","rebaja de calificacion","baja la calificacion","degradacion crediticia","entra en default","cae en default","impago de deuda","estado de emergencia"];
-const esBreak=n=>{let s0=n&&n.t||"";try{s0=decodeURIComponent(escape(s0))}catch(e){}const t=" "+(s0?s0.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase():"")+" ";return NBREAK.some(w=>t.includes(w))};
+// noticias importantes: urgentes + temas que mueven la economía y el mercado (palabras completas, sin acentos)
+const NBREAK=["ultima hora","urgente:","ultimo minuto","breaking","tasa de politica monetaria","tasa de referencia","(sube|baja|recorta|aumenta|reduce|eleva|mantiene) (la |su )?tasa","calificacion (crediticia|soberana|de riesgo)","(rebaja|baja|mejora|sube|ratifica|asigna|degrada)[a-z]* (la |su |a [a-z ]+ la (maxima )?)?calificacion","fitch","moody['’]?s","s&p","standard (&|and) poor['’]?s","default","impago","estado de emergencia",
+ "dgii","impuestos?","itbis","reforma fiscal","presupuesto (general|nacional|complementario|reformulado)","facturacion electronica","aranceles?","black friday","viernes negro","cyber monday",
+ "inflacion","ipc","pib","crecimiento economico","imae","remesas","reservas internacionales","fmi","deuda publica","bonos soberanos","emision de bonos","bvrd","bolsa de valores","salario minimo","precios? de los combustibles"];
+const NBRX=new RegExp("(^|[^a-z0-9&])("+NBREAK.join("|")+")(?=$|[^a-z0-9])");
+const nTxt=n=>{let s0=n&&n.t||"";try{s0=decodeURIComponent(escape(s0))}catch(e){}return s0.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
+const esBreak=n=>NBRX.test(nTxt(n));
+// solo parpadean las importantes de hoy y ayer (hora RD); las más viejas quedan marcadas sin parpadear
+const nReciente=n=>{if(!n||!n.d)return false;const h=new Date(hoyRD()+"T12:00:00Z");h.setUTCDate(h.getUTCDate()-1);return String(n.d).slice(0,10)>=h.toISOString().slice(0,10)};
+const brkC=n=>esBreak(n)?(nReciente(n)?" brk brkv":" brk"):"";
 // Noticias leídas (clic): se recuerda en este navegador para diferenciar leído vs no leído.
 const NREAD=(()=>{try{return new Set(JSON.parse(localStorage.getItem("ambar_news_l")||"[]"))}catch(e){return new Set()}})();
 function nLeido(u){if(u&&!NREAD.has(u)){NREAD.add(u);try{localStorage.setItem("ambar_news_l",JSON.stringify([...NREAD].slice(-4000)))}catch(e){}}}
 // marcar leído al hacer clic en cualquier titular (abre en pestaña nueva de forma nativa)
 document.addEventListener("click",e=>{const a=e.target.closest("#main a.nl1:not(.pubr)[href],#main a.nbh[href]");if(a){const u=a.getAttribute("href");if(u&&u!="#"){nLeido(u);a.classList.add("leido")}}});
-const newsHTML=()=>[...NEWS].sort((a,b)=>((b.d||"")+(b.h&&b.h!="00:00"?b.h:""))<((a.d||"")+(a.h&&a.h!="00:00"?a.h:""))?-1:1).slice(0,30).map(n=>`<a class="nl1${esBreak(n)?" brk":""}${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" title="${(n.t||"").replace(/"/g,"&quot;")}"><span class="nt1" data-t="${(n.t||"").replace(/"/g,"&quot;")}">${n.t}</span><em class=nd>${n.d?fd(nD(n)):""}</em><em class=nh>${nH(n)}</em><em class=ns>${n.s}</em></a>`).join("")||`<p class=src>${tr("Sin noticias.")}</p>`;
+const newsHTML=()=>[...NEWS].sort((a,b)=>((b.d||"")+(b.h&&b.h!="00:00"?b.h:""))<((a.d||"")+(a.h&&a.h!="00:00"?a.h:""))?-1:1).slice(0,30).map(n=>`<a class="nl1${brkC(n)}${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" title="${(n.t||"").replace(/"/g,"&quot;")}"><span class="nt1" data-t="${(n.t||"").replace(/"/g,"&quot;")}">${n.t}</span><em class=nd>${n.d?fd(nD(n)):""}</em><em class=nh>${nH(n)}</em><em class=ns>${n.s}</em></a>`).join("")||`<p class=src>${tr("Sin noticias.")}</p>`;
 // MKT: titulares en vivo desde la tabla (cada 5 minutos), para no depender del archivo cargado al entrar
 async function newsLive(){try{const {data,error}=await qNews({n:250,cuenta:false});medir("Noticias en vivo");if(!error&&data&&data.length){const vistos=new Set(data.map(n=>n.u));NEWS.splice(0,NEWS.length,...data,...NEWS.filter(n=>!vistos.has(n.u)));if($("mnews"))$("mnews").innerHTML=newsHTML()}}catch(e){}}
 setInterval(()=>{if((location.hash.slice(1)||"mercado")=="mercado")newsLive()},900000);setTimeout(()=>{try{vivoIniciar()}catch(e){}},1500);
@@ -1215,7 +1224,7 @@ async function newsTema(k){const m=$("main"),T={fx:"Divisas",puestos:"Puestos de
   rows=rows.concat(add);paint(add.length==NPAG)};
  const paint=mas=>{let dia="",i=0;$("ntc").textContent=tr(`${rows.length} titulares`);
   $("ntl").innerHTML=rows.length?`<div class=nbb>`+rows.map(n=>{const dd=n.d?nD(n):"",sep=dd!=dia?(dia=dd,`<div class=nbday>${dd?nDia(dd):tr("Sin fecha")}</div>`):"";i++;
-   return sep+`<div class="nbr${esBreak(n)?" brk":""}"><span class=nbn>${i})</span><span class=nbt>${esc(nH(n))}</span><span class=nbs>${esc(n.s)}</span><a class="nbh nt${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" data-t="${esc(n.t)}">${esc(n.t)}</a></div>`}).join("")+`</div>`:`<p class=src>${tr("Sin resultados")}</p>`;
+   return sep+`<div class="nbr${brkC(n)}"><span class=nbn>${i})</span><span class=nbt>${esc(nH(n))}</span><span class=nbs>${esc(n.s)}</span><a class="nbh nt${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" data-t="${esc(n.t)}">${esc(n.t)}</a></div>`}).join("")+`</div>`:`<p class=src>${tr("Sin resultados")}</p>`;
   if(LANG=="en")trTitulares($("ntl"));
   $("ntm").innerHTML=mas?`<button class=selb id=ntmb>${tr("Mostrar más")}</button>`:"";if($("ntmb"))$("ntmb").onclick=load};
  $("ntq").onkeydown=e=>{if(e.key=="Enter"){rows=[];load()}};
@@ -1238,7 +1247,7 @@ function noticias(){const m=$("main"),srcs=[...new Set([...FUENTES_N,...NEWS.map
  const paint=()=>{const q=sinAc($("nq").value).split(/\s+/).filter(Boolean);
   $("ncnt").textContent=tr(`${total.toLocaleString("en-US")} titulares`);
   let dia="",k=0;$("nl").innerHTML=rows.length?`<div class=nbb>`+rows.map(n=>{const dd=n.d?nD(n):"",sep=dd!=dia?(dia=dd,`<div class=nbday>${dd?nDia(dd):tr("Sin fecha")}</div>`):"";k++;
-    return sep+`<div class="nbr${esBreak(n)?" brk":""}"><span class=nbn>${k})</span><span class=nbt>${esc(nH(n))}</span><span class=nbs>${esc(n.s)}</span><a class="nbh nt${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" data-t="${esc(n.t)}">${hl(n.t,q)}</a></div>`}).join("")+`</div>`:`<p class=src>${tr("Sin resultados")}</p>`;
+    return sep+`<div class="nbr${brkC(n)}"><span class=nbn>${k})</span><span class=nbt>${esc(nH(n))}</span><span class=nbs>${esc(n.s)}</span><a class="nbh nt${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" data-t="${esc(n.t)}">${hl(n.t,q)}</a></div>`}).join("")+`</div>`:`<p class=src>${tr("Sin resultados")}</p>`;
   if(LANG=="en")trTitulares($("nl"));
   $("nmore").innerHTML=total>rows.length?`<button class=selb id=nmb>${tr("Mostrar más")} (${(total-rows.length).toLocaleString("en-US")})</button>`:"";if($("nmb"))$("nmb").onclick=()=>load(true)};
  const args=()=>({q:$("nq").value,s:$("nsrc").value,d1:$("nd1").value,d2:$("nd2").value});
@@ -1729,7 +1738,7 @@ function grRango(c,ch){if(c.$rango)return c.$rango;let el=c.parentElement;const 
  while(el&&el!=document.body){const I=[...el.querySelectorAll('input[type=date]:not(.tpick)')].filter(i=>i.offsetParent||i.classList.contains("dmah"));
   if(I.length>=2){const [i1,i2]=I;const desde=()=>{if(i1.value)return i1.value;const x=ch.scales.x;if(x&&x.min>1e11)return isoD(x.min);const l=ch.data.labels?.[Math.max(0,Math.round(x?.min||0))];return /^\d{4}-\d{2}-\d{2}/.test(l||"")?l.slice(0,10):null},
     hasta=()=>{if(i2.value)return i2.value;const x=ch.scales.x;if(x&&x.max>1e11)return isoD(x.max);const L=ch.data.labels||[],l=L[Math.min(L.length-1,Math.round(x?.max??L.length-1))];return /^\d{4}-\d{2}-\d{2}/.test(l||"")?l.slice(0,10):null};
-   return {get:()=>[desde(),hasta()],min:i1.min||null,max:i2.max||null,set:(a,b)=>{i1.value=a;i2.value=b;i2.dispatchEvent(new Event("input",{bubbles:true}));i2.dispatchEvent(new Event("change",{bubbles:true}))}}}
+   return {vivo:true,get:()=>[desde(),hasta()],min:i1.min||null,max:i2.max||null,set:(a,b)=>{i1.value=a;i2.value=b;i2.dispatchEvent(new Event("input",{bubbles:true}));i2.dispatchEvent(new Event("change",{bubbles:true}))}}}
   if(el==top)break;el=el.parentElement}return null}
 function grSinTip(c){const k=Chart.getChart(c);if(k&&k.options.plugins&&k.options.plugins.tooltip?.enabled!==false){k.options.plugins.tooltip.enabled=false;try{k.tooltip.setActiveElements([],{x:0,y:0})}catch(e){}k.update("none")}}
 function grPan(c,cur){let d=null;
@@ -1742,7 +1751,7 @@ function grPan(c,cur){let d=null;
    if(d.per){const t1=Date.parse(d.per[0]+"T12:00:00"),t2=Date.parse(d.per[1]+"T12:00:00"),span=t2-t1;let sh=Math.round(-dx/px*span/diaMs)*diaMs;
     const mn=d.Rg.min?Date.parse(d.Rg.min+"T12:00:00"):-Infinity,mx=d.Rg.max?Date.parse(d.Rg.max+"T12:00:00"):Infinity;
     if(t1+sh<mn)sh=mn-t1;if(t2+sh>mx)sh=mx-t2;d.na=isoD(t1+sh);d.nb=isoD(t2+sh);
-    if(d.Rg.vivo){if(!d.raf){d.raf=requestAnimationFrame(()=>{d.raf=0;if(d&&d.na){d.Rg.set(d.na,d.nb);grSinTip(c)}})}}
+    if(d.Rg.vivo){const ah=performance.now();if(!d.raf&&(!d.tl||ah-d.tl>140)){d.raf=requestAnimationFrame(()=>{d.raf=0;if(d&&d.na&&(d.na!=d.ya||d.nb!=d.yb)){d.tl=performance.now();d.ya=d.na;d.yb=d.nb;d.Rg.set(d.na,d.nb);grSinTip((c.id&&document.getElementById(c.id))||c)}})}}
     if(!d.lab){d.lab=document.createElement("div");d.lab.className="grlab";document.body.appendChild(d.lab)}
     {const ff=d.Rg.fmt||fd;d.lab.textContent=`${tr("Desde")} ${ff(d.na)} · ${tr("Hasta")} ${ff(d.nb)}`}d.lab.style.left=(ev.clientX+14)+"px";d.lab.style.top=(ev.clientY-30)+"px";return}
    if(!ch.$full)ch.$full={min:ch.options.scales.x.min,max:ch.options.scales.x.max,vmin:x.min,vmax:x.max,ymin:ch.options.scales.y?.min,ymax:ch.options.scales.y?.max};
