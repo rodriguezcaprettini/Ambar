@@ -62,5 +62,13 @@
     "rama": "respaldo-2026-11-29",
     "fecha": "2026-11-29",
     "resumen": "Terminal más parecida a Bloomberg y gráficas navegables: noticias importantes en cajita naranja con letras rojas que parpadean hasta abrirlas, leído/no leído en noticias y publicaciones (sin el indicador NUEVO), columnas ajustables en las tablas y en los paneles de noticias y publicaciones de MKT, arrastrar las gráficas con clic izquierdo para moverse entre fechas (actualiza Desde/Hasta), botones de periodo estándar en mayúsculas con YTD y PERSONALIZADO, ↺ Restablecer, atajos 1M–5A/YTD en el calendario de Desde y fechas editables en el panel de Divisas de MKT. Incluye también cambios de robots hechos fuera de esta sesión: vigilante con aviso por correo si el boletín no llega o queda preliminar, bandeja incoming/bvrd y horarios de descarga con navegador."
+  },
+  {
+    "version": "9",
+    "nombre": "v2026.11.30",
+    "commit": "524dfea",
+    "rama": "respaldo-2026-11-30",
+    "fecha": "2026-11-30",
+    "resumen": "MKT con tableros con nombre (crear, cambiar, renombrar, duplicar y borrar; comando MKT <nombre>; cada tablero guarda paneles, tamaños, métricas y ajustes), basurero para quitar paneles y métricas arrastrándolos, franja de métricas en tarjetas con fondo verde/rojo/blanco según la variación, ancho ajustable y nueva métrica EUR/DOP, separadores de paneles rediseñados, Divisas de MKT sin temblor al arrastrar, Inflación con los botones de periodo y arrastre por meses, noticias importantes con criterio ampliado (DGII, Black Friday, tasas, calificaciones, indicadores macro, petróleo, grado de inversión, sistema financiero) que parpadean solo si son de hoy o ayer, noticias de loterías fuera, datos siempre frescos al recargar y aviso de boletín preliminar más corto."
   }
 ]
