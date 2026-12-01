@@ -66,6 +66,17 @@ if sr:
     poner(BC, "sr_usd", "PIB anual en dólares y per cápita", a(ultimo("usd", "usd_pcu")), "macro:real")
     poner(BC, "sr_fbkf", "Formación bruta de capital fijo", a(ultimo("fbkf", "fbkf0")), "macro:real")
 
+fs = leer("fiscal.json")
+if fs:
+    G = {g["id"]: g for g in fs.get("grupos", [])}
+    def ult(gid, sid):
+        s = next((x for x in G.get(gid, {}).get("series", []) if x["id"] == sid), None)
+        return s["p"][-1] if s and s.get("p") else None
+    poner(BC, "fs_gc", "Operaciones del Gobierno Central (mensual)", ult("gc", "gc_1"), "macro:fiscal")
+    poner(BC, "fs_spnf", "Balance del sector público no financiero (mensual)", ult("spnf", "spnf_NLB"), "macro:fiscal")
+    p = ult("gcp", "gcp_1")
+    poner(BC, "fs_anual", "Operaciones fiscales anuales y en % del PIB", f"Año {p[:4]}" if p else None, "macro:fiscal")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,

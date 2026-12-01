@@ -145,18 +145,9 @@ def grupo_matriz(f, gid_n, gid_v, prefijo, nom_n, nom_v):
 
 
 def archivos():
-    from bs4 import BeautifulSoup
-    from urllib.parse import urljoin
-    r = requests.get(PAG, headers=UA, timeout=60)
-    r.raise_for_status()
-    s = BeautifulSoup(r.text, "html.parser")
-    L = []
-    for a in s.find_all("a", href=True):
-        u = urljoin("https://www.bancentral.gov.do/", a["href"].strip())
-        if not re.search(r"\.(xlsx?|pdf|csv|zip)(\?|$)", u, re.I): continue
-        enc = a.find_previous(["h1", "h2", "h3", "h4", "h5", "strong"])
-        L.append({"g": " ".join(enc.get_text(" ").split()) if enc else "", "t": " ".join(a.get_text(" ").split()), "u": u})
-    return L
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from bcrd_archivos import lista
+    return lista("2533-sector-real")
 
 
 ARCH = ["imae_2018.xlsx", "pib_2018.xlsx", "pib_deflactor_2018.xlsx", "pib_origen_retro_2018.xlsx", "pib_origen_retro_2018_2007.xlsx",

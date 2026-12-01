@@ -25,6 +25,9 @@ jobs:
       - name: Sector real (PIB, IMAE y cuentas nacionales)
         continue-on-error: true
         run: python scripts/sector_real.py
+      - name: Sector fiscal (Gobierno Central y SPNF)
+        continue-on-error: true
+        run: python scripts/fiscal.py
       - name: Publicaciones del Banco Central (informes periódicos y anuales)
         continue-on-error: true
         run: python scripts/bcpub.py

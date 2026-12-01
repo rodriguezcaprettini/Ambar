@@ -138,6 +138,13 @@ def main():
 
     cuerpo = json.dumps(M, sort_keys=True).encode()
     M["hash"] = hashlib.sha1(cuerpo).hexdigest()
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from bcrd_archivos import lista
+        M["archivos"] = lista("2534-precios")
+        print("archivos", len(M["archivos"]))
+    except Exception as e:
+        print("archivos: no se pudo leer la página", e)
     M["actualizado"] = pd.Timestamp.now(tz="America/Santo_Domingo").strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
     crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
