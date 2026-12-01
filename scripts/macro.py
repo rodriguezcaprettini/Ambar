@@ -136,8 +136,6 @@ def main():
     print("artículos", len(arts), M["art"]["fechas"][0], "→", M["art"]["fechas"][-1])
     print("ponderaciones grupos", M["pond_grupos"])
 
-    cuerpo = json.dumps(M, sort_keys=True).encode()
-    M["hash"] = hashlib.sha1(cuerpo).hexdigest()
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from bcrd_archivos import lista
@@ -145,6 +143,8 @@ def main():
         print("archivos", len(M["archivos"]))
     except Exception as e:
         print("archivos: no se pudo leer la página", e)
+    cuerpo = json.dumps(M, sort_keys=True).encode()
+    M["hash"] = hashlib.sha1(cuerpo).hexdigest()
     M["actualizado"] = pd.Timestamp.now(tz="America/Santo_Domingo").strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
     crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
