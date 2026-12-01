@@ -53,6 +53,19 @@ if mc:
     poner(BC, "ipc_sub", "IPC subyacente", mes("sub"), "macro:inf")
     poner(BC, "ipc_art", "IPC por artículos", (mc.get("art", {}).get("fechas") or [None])[-1], "macro:inf")
 
+sr = leer("sreal.json")
+if sr:
+    G = {g["id"]: g for g in sr.get("grupos", [])}
+    def ultimo(gid, sid):
+        s = next((x for x in G.get(gid, {}).get("series", []) if x["id"] == sid), None)
+        return s["p"][-1] if s and s.get("p") else None
+    t = lambda p: f"T{(int(p[5:7]) + 2) // 3} {p[:4]}" if p else None   # trimestre: mes inicial -> "T2 2026"
+    a = lambda p: f"Año {p[:4]}" if p else None
+    poner(BC, "sr_imae", "Indicador Mensual de Actividad Económica (IMAE)", ultimo("imae", "imae_o"), "macro:real")
+    poner(BC, "sr_pib", "PIB trimestral (cuentas nacionales)", t(ultimo("pib", "pib_o")), "macro:real")
+    poner(BC, "sr_usd", "PIB anual en dólares y per cápita", a(ultimo("usd", "usd_pcu")), "macro:real")
+    poner(BC, "sr_fbkf", "Formación bruta de capital fijo", a(ultimo("fbkf", "fbkf0")), "macro:real")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,
