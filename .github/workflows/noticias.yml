@@ -1,9 +1,10 @@
-# Robot de noticias de Ámbar: revisa titulares nuevos cada 15 minutos, todos los días.
+# Robot de noticias de Ámbar: revisa titulares nuevos cada 5 minutos, todos los días. Si no hay titulares nuevos,
+# termina sin descargar ni subir nada a Supabase.
 # GitHub puede retrasar unos minutos las corridas programadas cuando sus servidores están cargados.
-name: Noticias cada 15 minutos
+name: Noticias cada 5 minutos
 on:
   schedule:
-    - cron: "44 */2 * * *"   # respaldo: el horario principal (cada 15 min) lo lanza Supabase (pg_cron) a la hora exacta
+    - cron: "44 */2 * * *"   # respaldo: el horario principal (cada 5 min) lo lanza Supabase (pg_cron) a la hora exacta
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -14,18 +15,18 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install requests pandas openpyxl beautifulsoup4
-      - name: Traer estado desde Supabase (solo noticias.json, para ahorrar egress)
-        run: python scripts/supa.py bajar-estado noticias
-      - name: Titulares nuevos
+      - name: Titulares nuevos (baja noticias.json solo si hay algo nuevo)
+        id: nt
         run: python scripts/noticias.py
       # No se reconstruye data.json aquí: la terminal muestra las noticias recientes en vivo desde la tabla
       # public.noticias (newsLive + realtime), que noticias.py alimenta en cada corrida. data.json lo rehace el
       # robot del boletín (diario.yml), que sí baja todos los CSV. Así este robot no descarga ~8 MB cada 15 min.
       - name: Subir a Supabase (solo noticias.json)
+        if: steps.nt.outputs.nuevo == 'true'
         run: python scripts/supa.py subir

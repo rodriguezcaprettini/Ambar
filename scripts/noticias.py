@@ -205,9 +205,35 @@ def cevaldom(url="https://www.cevaldom.com/noticias/"):
         out.append({"s": "CEVALDOM", "t": t if hd else re.sub(r"\s\d{1,2}\s+\w{3,5}\.?\s+\d{4}.*$", "", t), "u": u, "c": "Mercado de valores", "d": d})
     return out
 
-# Bloqueados por Cloudflare para robots (no se intenta saltar esa protección): El Caribe, SIMV (Superintendencia del Mercado de Valores), BVRD, Ministerio de Hacienda, MEPyD.
+def _rss(url, fuente, cat):
+    """Lee un feed RSS (WordPress): título, enlace y fecha/hora de publicación (convertida a hora RD)."""
+    import email.utils, html as _h
+    x = requests.get(url, headers=UA, timeout=40).text
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        g = lambda tag: (re.search(rf"<{tag}>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{tag}>", it, re.S) or [None, ""])[1].strip()
+        t, u, fp = limpio(_h.unescape(g("title"))), g("link"), g("pubDate")
+        if not t or not u or len(t) < 20: continue
+        n = {"s": fuente, "t": t, "u": u.split("?")[0], "c": cat}
+        try:
+            f = email.utils.parsedate_to_datetime(fp).astimezone(RDZ); n["d"], n["h"] = f.strftime("%Y-%m-%d"), f.strftime("%H:%M")
+        except Exception: pass
+        out.append(n)
+    return out
+
+def de_ultimo_minuto(): return _rss("https://www.deultimominuto.net/economia/feed/", "De Último Minuto", "Economía")
+def arecoa(): return _rss("https://www.arecoa.com/feed/", "Arecoa", "Turismo")
+def panorama(): return _rss("https://panorama.com.do/category/economia/feed/", "Panorama", "Economía")
+def hacienda(): return _rss("https://www.hacienda.gob.do/feed/", "Ministerio de Hacienda y Economía", "Finanzas públicas")
+def mem(): return _rss("https://mem.gob.do/feed/", "Ministerio de Energía y Minas", "Energía")
+def cnzfe(): return _rss("https://www.cnzfe.gob.do/feed/", "CNZFE", "Zonas francas")
+def indotel(): return _rss("https://indotel.gob.do/feed/", "Indotel", "Telecomunicaciones")
+def proconsumidor(): return _rss("https://proconsumidor.gob.do/feed/", "Pro Consumidor", "Consumo")
+
+# Bloqueados por Cloudflare para robots (no se intenta saltar esa protección): El Caribe, SIMV, BVRD, MEPyD, MIC, El Periódico, DGCP, Infotep. Hacienda se lee por su RSS público.
 FUENTES = (diario_libre, diario_financiero, revista_mercado, el_dinero, listin, hoy, el_dia, banco_central,
-           el_nuevo_diario, n_digital, cdn, acento, micm, dgii, superintendencia_bancos, el_brifin, cevaldom)
+           el_nuevo_diario, n_digital, cdn, acento, micm, dgii, superintendencia_bancos, el_brifin, cevaldom,
+           de_ultimo_minuto, arecoa, panorama, hacienda, mem, cnzfe, indotel, proconsumidor)
 
 RDZ = ZoneInfo("America/Santo_Domingo")
 _ISO = r'(\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:?\d\d)?)?)'
@@ -419,11 +445,6 @@ def main():
     if "--archivo" in sys.argv:
         i = sys.argv.index("--archivo")
         return solo_archivo(int(sys.argv[i + 1]) if len(sys.argv) > i + 1 else 12000)
-    try:
-        viejas = json.load(open("data/noticias.json", encoding="utf-8"))
-    except FileNotFoundError:
-        viejas = []
-    previas = {n["u"]: n for n in viejas}
     nuevas, de_archivo = [], set()
     AHORA = dt.datetime.now(RDZ).strftime("%H:%M")  # hora en que el robot ve el titular (hora RD)
     for fuente in FUENTES:
@@ -431,6 +452,26 @@ def main():
             n = fuente(); nuevas += n; print(f"{fuente.__name__}: {len(n)} titulares")
         except Exception as e:  # si una fuente falla, no detiene el resto
             print(f"{fuente.__name__}: ERROR {e}", file=sys.stderr)
+    # ¿Hay algo nuevo? Se compara con la lista pequeña de enlaces vistos en la corrida anterior; si no hay nada nuevo,
+    # no se descarga el archivo completo de noticias (ahorra egress de Supabase).
+    escaneo = sorted({n["u"] for n in nuevas})
+    hay_supa = bool(os.environ.get("SUPABASE_URL"))
+    if hay_supa:
+        import supa
+        vistos = set()
+        if supa.bajar_archivo("estado/noticias_vistos.txt", "data/noticias_vistos.txt"):
+            vistos = set(open("data/noticias_vistos.txt", encoding="utf-8").read().split())
+        nuevo = not vistos or not set(escaneo) <= vistos or "--forzar" in sys.argv
+        if os.environ.get("GITHUB_OUTPUT"): open(os.environ["GITHUB_OUTPUT"], "a").write(f"nuevo={'true' if nuevo else 'false'}\n")
+        if not nuevo:
+            print("Sin titulares nuevos: no se descarga ni se sube nada."); return
+        print(f"Titulares nuevos: {len(set(escaneo) - vistos)}")
+        if not os.path.exists("data/noticias.json"): supa.bajar_archivo("estado/noticias.json", "data/noticias.json")
+    try:
+        viejas = json.load(open("data/noticias.json", encoding="utf-8"))
+    except FileNotFoundError:
+        viejas = []
+    previas = {n["u"]: n for n in viejas}
     # titulares nuevos: se lee la fecha y la hora de publicación en la propia nota (máx. 150 por corrida)
     vistas_ahora, sin_hora = set(), []
     for n in nuevas:
@@ -476,6 +517,8 @@ def main():
     if os.environ.get("SUPABASE_URL"):
         import supa
         print(f"Titulares enviados a la tabla de Supabase: {supa.subir_noticias(todas)}")
+        open("data/noticias_vistos.txt", "w", encoding="utf-8").write("\n".join(escaneo))
+        supa.subir_archivo("data/noticias_vistos.txt", "estado/noticias_vistos.txt")
     print(f"Total guardado: {len(final)} · " + ", ".join(f"{k}: {min(v, POR_FUENTE)}" for k, v in cuenta.items()))
 
 if __name__ == "__main__":
