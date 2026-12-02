@@ -1,0 +1,17 @@
+name: limpieza
+on: { push: { branches: [limpieza] } }
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install requests
+      - run: |
+          cd scripts && python -c "
+          import supa
+          for n in ['fx.json','noticias.json']:
+              r=supa.pedir('DELETE',f'object/{supa.BUCKET}/{n}');print(n,r.status_code,r.text[:120])
+          "
