@@ -128,13 +128,6 @@ if pg:
     poner(BC, "pg_lbtr", "Sistema de pagos: LBTR y pagos al instante", mes(upg("lbtr_prom")), "macro:pagos")
     poner(BC, "pg_tarj", "Pagos con tarjetas, cajeros y puntos de venta", mes(upg("pos_ops")), "macro:pagos")
 
-vv = leer("viviendas.json")
-if vv:
-    s = ((vv.get("grupos") or [{}])[0].get("series") or [None])[-1]
-    if s and s.get("p"):
-        poner("MIVHED", "vv_est", "Viviendas: soluciones habitacionales, familias y personas (MIVHED)",
-              f"T{(int(s['p'][-1][5:7]) - 1) // 3 + 1} {s['p'][-1][:4]}", "viv")
-
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,
