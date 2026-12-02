@@ -8,6 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: pip install requests beautifulsoup4 pandas openpyxl xlrd
-      - run: python -W ignore sonda/p.py > probe.txt 2>&1 || true
+      - run: (python -W ignore scripts/pagos.py --no-subir; python -W ignore scripts/engih.py --no-subir) > probe.txt 2>&1 || true
       - run: |
-          cp probe.txt sonda/ && git config user.name s && git config user.email s@x && git add -f sonda && git commit -qm out && git push -q
+          rm -f sonda/*; cp probe.txt sonda/ && (cp data/out/pagos.json data/out/engih.json sonda/ || true) && git config user.name s && git config user.email s@x && git add -A sonda && git add -f sonda && git commit -qm out && git push -q
