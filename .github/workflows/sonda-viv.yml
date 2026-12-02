@@ -4,39 +4,6 @@ jobs:
   s:
     runs-on: ubuntu-latest
     steps:
-      - run: pip install requests openpyxl beautifulsoup4 pandas
-      - run: |
-          cat > p.py <<'P'
-          import requests,re,io,openpyxl
-          from bs4 import BeautifulSoup
-          H={"User-Agent":"Mozilla/5.0"}
-          base="https://mivhed.gob.do/transparencia/estadisticas-institucionales/"
-          pags=[base]+[base+f"estadisticas-institucionales-{y}/" for y in range(2018,2026)]
-          for u in pags:
-            try:
-              r=requests.get(u,headers=H,timeout=60);print("PAG",u,r.status_code)
-              s=BeautifulSoup(r.text,"html.parser")
-              for a in s.find_all("a",href=True):
-                h=a["href"]
-                if re.search(r"\.(xlsx?|pdf|csv)$",h,re.I): print("  F",h)
-                elif "estadisticas" in h and h!=u and "mivhed" in h: print("  L",h)
-            except Exception as e: print("ERR",u,e)
-          import collections
-          fs=[]
-          for u in pags:
-            try:
-              s=BeautifulSoup(requests.get(u,headers=H,timeout=60).text,"html.parser")
-              fs+=[a["href"] for a in s.find_all("a",href=True) if a["href"].lower().endswith(".xlsx")]
-            except Exception: pass
-          for h in fs:
-            u=h if h.startswith("http") else "https://mivhed.gob.do"+h
-            try:
-              wb=openpyxl.load_workbook(io.BytesIO(requests.get(u,headers=H,timeout=60).content),data_only=True)
-            except Exception as e: print("ERR",u,e);continue
-            for ws in wb:
-              print("=== ",u.split("/")[-1],"|",ws.title,ws.max_row,ws.max_column)
-              for row in ws.iter_rows(values_only=True,max_row=60):
-                v=[c for c in row if c is not None and str(c).strip()]
-                if v and not (len(v)==1 and len(str(v[0]))>60): print("  ",[str(c)[:45] for c in v][:8])
-          P
-          python p.py
+      - uses: actions/checkout@v5
+      - run: pip install requests openpyxl beautifulsoup4
+      - run: python scripts/viviendas.py --no-subir && echo JSONSTART && cat data/out/viviendas.json && echo && echo JSONEND
