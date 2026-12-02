@@ -110,5 +110,13 @@
   "rama": "respaldo-2026-12-02-2",
   "fecha": "2026-12-02",
   "resumen": "Sector turismo y Mercado de trabajo (ENCFT) en MACRO con robots y series en CREAR (ingreso por hora, deciles, informalidad); Inflación con menú lateral; CREAR: series de divisas, vista Tabla con Excel y arrastre en el tiempo; cajita presentable con solo series visibles; barra de anuncios rotativa (ES/EN); logo nuevo, tipografía Inter y textos más oscuros; chat minimizado más angosto."
+ },
+ {
+  "version": "15",
+  "nombre": "v2026.12.02-3",
+  "commit": "bffafe0",
+  "rama": "respaldo-2026-12-02-3",
+  "fecha": "2026-12-02",
+  "resumen": "Tablas con menú ⋯ en toda la terminal (guardar en GRAF, compartir, imagen PDF/PNG/JPEG con marca de agua, Excel, copiar); compartir noticias y publicaciones; compartir gráficas y tablas guardadas que se abren en la terminal de quien las recibe (CREAR con series, anotaciones, límites y datos quitados); CREAR con límites mín./máx. por eje; Ver más con botón Volver; títulos de paneles en azul claro de altura fija; cinta continua; cuadrícula visible; MKT con barra de tableros y resumen ocultables; aviso de versión nueva y versión en la pantalla de carga."
  }
 ]
