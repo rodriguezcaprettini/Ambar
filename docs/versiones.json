@@ -86,5 +86,13 @@
   "rama": "respaldo-2026-12-01-2",
   "fecha": "2026-12-01",
   "resumen": "MACRO · Sector externo (balanza de pagos, exportaciones, importaciones, turismo, IED, remesas, reservas y deuda), compartir tablas y gráficas por chat o con enlace externo con marca de agua, biblioteca de archivos con secciones y archivos por año, tipo de gráfica a elección, lista del IPC por artículos plegable, botones de panel estandarizados, noticias cada 5 minutos con 8 fuentes nuevas y menor consumo de Supabase."
+ },
+ {
+  "version": "12",
+  "nombre": "v2026.12.01-3",
+  "commit": "5db89d2",
+  "rama": "respaldo-2026-12-01-3",
+  "fecha": "2026-12-01",
+  "resumen": "MACRO · Sector monetario y financiero (TPM, base monetaria, M1/M2/M3, crédito privado y tasas de interés), constructor de gráficas CREAR con todas las series, anotaciones y paneles en MKT, recuadro de resumen tipo Bloomberg en todas las gráficas, tablas plegadas bajo las gráficas, tema de colores con más contraste, compartir que abre la gráfica exacta, renombrar pestañas y tableros con doble clic y un tablero de MKT por pestaña."
  }
 ]
