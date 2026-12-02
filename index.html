@@ -447,6 +447,29 @@ body.dragx,body.dragx *{cursor:col-resize!important;user-select:none!important}
 .vsz::after{left:calc(50% - 16px);top:2.5px;width:32px;height:3px}.hsz::after{top:calc(50% - 16px);left:2.5px;width:3px;height:32px}
 .vsz:hover::after,.vsz:active::after{background:#e09a2c;transform:scaleX(1.35)}.hsz:hover::after,.hsz:active::after{background:#e09a2c;transform:scaleY(1.35)}
 body.dragy .vsz::after,body.dragx .hsz::after{background:#e09a2c}
+
+/* ===== Tema Ámbar: contraste profesional (fondo pizarra, paneles con banda de título, tablas cebra) ===== */
+:root{--bg:#dfe5ee;--ln:#c9d2de}
+body{background:#dfe5ee!important}
+#main{background:transparent}
+#main .pn{background:#fff;border:1px solid #c9d2de!important;box-shadow:0 1px 3px rgba(15,28,48,.07)}
+#main .pn>h2,#main .pn>.srh2,#main #srb>h2{background:linear-gradient(90deg,#eef2f8,#f7f9fc);border-left:3px solid #c7861f;border-radius:4px;padding:6px 10px!important;color:#14233b}
+#main table tbody tr:nth-child(even) td{background:#f6f8fb}
+#main table tbody tr:hover td{background:#fdf6e9!important}
+#main th{background:#eef2f7!important;color:#4a5a70!important;border-bottom:1px solid #d3dbe6}
+#main .seg{border-color:#c3ccd8;background:#f4f6f9}
+#main .seg button{background:#f4f6f9;color:#243753}
+#main .seg button:hover{background:#e9eef5}
+#main .seg button.on{background:#14233b!important;color:#fff}
+#main .srnav button:not(.on),#main .lbg,#main .libg{border-color:#c9d2de}
+#main .srnav button:not(.on){background:#fbfcfe}
+#main .srk .srkc:not(.ksup):not(.ksdn),#main .fxk>div{background:#fff;border:1px solid #c9d2de}
+#main .chartbox,#main canvas{background:#fff}
+#main .mseg>.seg button.on{background:#c7861f!important;color:#fff}
+#main .src{color:#5d6b80}
+#main .srlist{background:#fafbfd;border-right:1px solid #dde3ec}
+#main .ctl{background:#f7f9fc;border:1px solid #e1e7ef;border-radius:6px;padding:6px 8px}
+#main .ctl.flt{background:#f7f9fc}
 </style></head><body><div id="splash"><div class="splc"><svg viewBox="0 0 64 64" width="72" height="72" aria-label="Ámbar"><defs><clipPath id="lgs"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="30" fill="#e09a2c"/><g clip-path="url(#lgs)"><path d="M0 58 L12 47 L18 50 L30 34 L35 38 L52 12 L64 14.5 L64 64 L0 64 Z" fill="#0f1c30"/><path d="M52 12 L47.4 18.3 L50 17.2 L52 19 L54.3 17.4 L57.2 17.7 Z" fill="#ffffff"/></g></svg><div class="splt">TERMINAL ÁMBAR</div><div class="spls"><span class="spl-es">TERMINAL FINANCIERA PARA LA REPÚBLICA DOMINICANA</span><span class="spl-en">FINANCIAL TERMINAL FOR THE DOMINICAN REPUBLIC</span></div><div class="splb"><i></i></div><ul class="splp"><li data-s="s"><b>○</b><span class="spl-es">VERIFICANDO SESIÓN</span><span class="spl-en">VERIFYING SESSION</span></li><li data-s="f"><b>○</b><span class="spl-es">VERIFICANDO FUENTES</span><span class="spl-en">CHECKING SOURCES</span></li><li data-s="t"><b>○</b><span class="spl-es">PREPARANDO TERMINAL</span><span class="spl-en">PREPARING TERMINAL</span></li></ul><div class="sple" hidden></div></div></div>
 <div id="login"><div class="hero"><div class="loglang"><span class="lang"><button data-l="es">ES</button><button data-l="en">EN</button></span></div><div class="lock"><div class="lrow"><svg viewBox="0 0 64 64" width="72" height="72" aria-label="Ámbar"><defs><clipPath id="lg1"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="30" fill="#e09a2c"/><g clip-path="url(#lg1)"><path d="M0 58 L12 47 L18 50 L30 34 L35 38 L52 12 L64 14.5 L64 64 L0 64 Z" fill="#0f1c30"/><path d="M52 12 L47.4 18.3 L50 17.2 L52 19 L54.3 17.4 L57.2 17.7 Z" fill="#ffffff"/></g></svg><div class="wm">ÁMBAR</div></div><div class="slogan">TERMINAL FINANCIERA PARA <br>LA REPÚBLICA DOMINICANA</div></div></div>
 <div class="form"><div><div class="mlogo"><svg viewBox="0 0 64 64" width="30" height="30" aria-label="Ámbar"><defs><clipPath id="lg2"><circle cx="32" cy="32" r="30"/></clipPath></defs><circle cx="32" cy="32" r="30" fill="#e09a2c"/><g clip-path="url(#lg2)"><path d="M0 58 L12 47 L18 50 L30 34 L35 38 L52 12 L64 14.5 L64 64 L0 64 Z" fill="#0f1c30"/><path d="M52 12 L47.4 18.3 L50 17.2 L52 19 L54.3 17.4 L57.2 17.7 Z" fill="#ffffff"/></g></svg><span class="bw">ÁMBAR<small>TERMINAL FINANCIERA PARA <br>LA REPÚBLICA DOMINICANA</small></span></div><div class="side"><h2 id="fh">Bienvenido</h2><p id="fs">Inicia sesión para entrar a la terminal.</p></div><div class="main"><div class="tabs" id="tabs"><button data-t="in" class="on">Iniciar sesión</button><button data-t="up">Crear cuenta</button></div>
