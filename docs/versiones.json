@@ -134,5 +134,13 @@
   "rama": "respaldo-2026-12-02-5",
   "fecha": "2026-12-02",
   "resumen": "MACRO: Sistemas de pago (SIPARD, 27 grupos). MKT: 22 paneles de macroeconomía y Editar paneles rediseñado (Tu tablero / Agregar / Ajustes, buscador de series). CREAR: alinear ejes en valores elegidos. Menús laterales con desplazamiento propio. Menos peticiones a Supabase. Reporte de errores en pantalla; arreglado el tablero MKT en blanco."
+ },
+ {
+  "version": "18",
+  "nombre": "v2026.12.02-6",
+  "commit": "25657b1",
+  "rama": "respaldo-2026-12-02-6",
+  "fecha": "2026-12-02",
+  "resumen": "MKT: cada panel guarda su cuadro de resumen por separado; buscador de Editar paneles con todos los instrumentos. Cuadro de resumen: cambiar el color de una serie con la paleta. Compartir: varios destinatarios seguidos y la ventana se cierra al enviar. MACRO: menú lateral que cabe en la ventana con barra visible."
  }
 ]
