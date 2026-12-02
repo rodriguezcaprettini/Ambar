@@ -18,6 +18,7 @@ OUT = "data/out/trabajo.json"
 PAG = ["2541-encuesta-continua-encft", "2540-mercado-de-trabajo-enft-con-poblacion-ajustada-por-zona-y-regiones"]
 URL, MOD = {}, {}
 ROM = {"i": 1, "ii": 2, "iii": 3, "iv": 4}
+VER = 2   # súbelo cuando cambie lo que el robot extrae, para que vuelva a leer aunque el Banco Central no haya publicado nada nuevo
 
 
 def sin(s):
@@ -322,7 +323,7 @@ def main():
         for f in CLAVE:
             try: ahora[f] = requests.head(URL[f], params={"v": time.time_ns()}, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
             except Exception: ahora[f] = None
-        if prev and all(ahora.get(f) and ahora[f] == prev.get(f) for f in ahora) and "--forzar" not in sys.argv:
+        if prev and prev.get("_v") == VER and all(ahora.get(f) and ahora[f] == prev.get(f) for f in ahora) and "--forzar" not in sys.argv:
             print("Mercado de trabajo: ningún archivo cambió en el Banco Central."); return
     G = []
     def intenta(k, fn):
@@ -354,7 +355,7 @@ def main():
     open(OUT + ".gz", "wb").write(gzip.compress(crudo, 9))
     print("trabajo.json", len(crudo) // 1024, "KB")
     if not subir: return
-    json.dump(MOD, open("data/trabajo_mod.json", "w"))
+    json.dump({**MOD, "_v": VER}, open("data/trabajo_mod.json", "w"))
     supa.subir_archivo("data/trabajo_mod.json", "estado/trabajo_mod.json")
     anterior = None
     if supa.bajar_archivo("estado/trabajo_hash.txt", "data/trabajo_hash.txt"): anterior = open("data/trabajo_hash.txt").read().strip()
