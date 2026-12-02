@@ -1,0 +1,31 @@
+name: sonda-viv
+on: { push: { branches: [sonda-viv] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests openpyxl beautifulsoup4 pandas
+      - run: |
+          cat > p.py <<'P'
+          import requests,re,io,openpyxl
+          from bs4 import BeautifulSoup
+          H={"User-Agent":"Mozilla/5.0"}
+          base="https://mivhed.gob.do/transparencia/estadisticas-institucionales/"
+          pags=[base]+[base+f"estadisticas-institucionales-{y}/" for y in range(2018,2026)]
+          for u in pags:
+            try:
+              r=requests.get(u,headers=H,timeout=60);print("PAG",u,r.status_code)
+              s=BeautifulSoup(r.text,"html.parser")
+              for a in s.find_all("a",href=True):
+                h=a["href"]
+                if re.search(r"\.(xlsx?|pdf|csv)$",h,re.I): print("  F",h)
+                elif "estadisticas" in h and h!=u and "mivhed" in h: print("  L",h)
+            except Exception as e: print("ERR",u,e)
+          for u in ["https://mivhed.gob.do/wp-content/uploads/2026/10/Estadisticas_Institucionales_julio-septiembre-2026.xlsx","https://mivhed.gob.do/wp-content/uploads/2026/10/Estadisitca-Institucionales-Julio-Septiembre-2026-1.xlsx"]:
+            b=requests.get(u,headers=H,timeout=60).content;wb=openpyxl.load_workbook(io.BytesIO(b),data_only=True)
+            for ws in wb:
+              print("=== ",u[-40:],ws.title,ws.max_row,ws.max_column)
+              for row in ws.iter_rows(values_only=True,max_row=80):
+                if any(c is not None for c in row): print("  ",[c for c in row if c is not None][:14])
+          P
+          python p.py
