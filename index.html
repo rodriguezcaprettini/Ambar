@@ -1866,7 +1866,7 @@ const convOtro=c=>(CMEM[c.id]||[]).map(m=>m.user_id).find(u=>u!=ME.id);
 const convNom=c=>c.tipo=="grupo"?c.nombre:pNom(PF[convOtro(c)]);
 async function marcarLeido(c){const now=new Date().toISOString(),m=(CMEM[c]||[]).find(m=>m.user_id==ME.id);if(m)m.leido=now;await sb.from("miembros").update({leido:now}).eq("conv_id",c).eq("user_id",ME.id);chatBadge()}
 const TIT0=document.title;function chatBadge(){const n=CONVS.reduce((s,c)=>s+noLeidos(c.id),0),b=$("chbn");document.title=(n?`(${n}) `:"")+TIT0;if(b)b.textContent=n?n:"";$("chdock")?.classList.toggle("nuevo",!!n)}
-async function chatInit(){if($("chdock"))return;if(ntfOn())document.addEventListener("pointerdown",ntfPedir,{once:true});const lat=()=>sb.rpc("latido");lat();setInterval(lat,45000);window.addEventListener("focus",lat);document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")lat()});
+async function chatInit(){if($("chdock"))return;if(ntfOn())document.addEventListener("pointerdown",ntfPedir,{once:true});const lat=()=>sb.rpc("latido");lat();setInterval(lat,120000);window.addEventListener("focus",lat);document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")lat()});
  setInterval(async()=>{if(!CHV.open)return;await estCargar([...Object.keys(PF)].filter(i=>i!=ME.id));if(CHV.view=="list")chatDraw(true);else if(CHV.view=="conv"){const c=CONVS.find(c=>c.id==CHV.conv),o=c&&c.tipo=="dm"&&PF[convOtro(c)],el=document.querySelector(".chhn small");if(o&&el)el.textContent=pSubE(o)}},60000);const d=document.createElement("div");d.id="chdock";d.className="min";document.body.appendChild(d);
  d.innerHTML=`<div class=chbar id=chbar><span>💬 ${tr("Chat")} <b id=chbn></b></span><span id=chst class=chst></span><span class=chbx2><a id=chbell title="${tr("Notificaciones")}">🔔</a></span><span class=chbx><a id=chmin title="${tr("Minimizar")}">▁</a></span></div><div id=chpv class=chpv hidden></div><div class=chbody id=chbody></div>`;
  $("chbell").onclick=chatCampana;d.addEventListener("click",e=>{if(e.target.id=="chpv"){e.target.hidden=true;CHV.open=true;d.classList.remove("min");chatDraw()}});$("chbar").onclick=()=>{$("chpv").hidden=true;CHV.open=!CHV.open;d.classList.toggle("min",!CHV.open);if(CHV.open)chatDraw()};
@@ -3023,7 +3023,7 @@ async function sesTomar(uid){SES.uid=uid;SES.fuera=false;
  try{await sb.from("sesion_activa").upsert({user_id:uid,sesion:SES.id,dispositivo:sesDisp(),inicio:new Date().toISOString()})}catch(e){}
  try{await sb.auth.signOut({scope:"others"})}catch(e){}   // invalida en el servidor las sesiones de otros dispositivos
  try{sb.channel("ambar-sesion").on("postgres_changes",{event:"*",schema:"public",table:"sesion_activa",filter:"user_id=eq."+uid},({new:r})=>{if(r&&r.sesion&&r.sesion!=SES.id)sesFuera(r)}).subscribe()}catch(e){}
- if(!SES.t){SES.t=setInterval(sesRevisar,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sesRevisar()})}}
+ if(!SES.t){SES.t=setInterval(()=>{if(!document.hidden)sesRevisar()},300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sesRevisar()})}}
 async function sesRevisar(){if(!SES.uid||SES.fuera)return;try{const{data}=await sb.from("sesion_activa").select("sesion,dispositivo,inicio").eq("user_id",SES.uid).maybeSingle();if(data&&data.sesion!=SES.id)sesFuera(data)}catch(e){}}
 async function sesFuera(r){if(SES.fuera)return;SES.fuera=true;const en=LANG=="en";
  const cu=(()=>{try{return typeof pubFH=="function"?pubFH(r.inicio).join(" "):""}catch(e){return ""}})();
