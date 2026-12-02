@@ -5,7 +5,9 @@ on:
     - cron: "40 12 * * 1-5"
     - cron: "40 18,20,22 * * 1-5"
     - cron: "25 1 * * 2-6"
-  workflow_dispatch: {}       # botón "Run workflow" para correrlo a mano
+  workflow_dispatch:          # botón "Run workflow" para correrlo a mano (marca "forzar" para correr aunque no haya nada nuevo)
+    inputs:
+      forzar: { description: "Correr completo aunque no haya nada nuevo", type: boolean, default: false }
 permissions:
   contents: read            # el robot ya no escribe en el repositorio: los datos viven en Supabase
 concurrency: datos            # evita que dos robots escriban a la vez
@@ -21,19 +23,30 @@ jobs:
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install requests pandas openpyxl beautifulsoup4
+      - name: ¿Hay algo nuevo? (si no, el robot termina sin descargar nada)
+        id: chk
+        env: { FORZAR: "${{ inputs.forzar }}" }
+        run: python scripts/hay_nuevo.py
       - name: Traer estado desde Supabase
+        if: steps.chk.outputs.nuevo == 'true'
         run: python scripts/supa.py bajar-estado
       - name: Boletín BVRD del día (servidor)
+        if: steps.chk.outputs.nuevo == 'true'
         run: python scripts/boletin.py
       - name: ¿Ya aparece en la página web de la BVRD?
+        if: steps.chk.outputs.nuevo == 'true'
         continue-on-error: true   # si la página falla, el resto del robot sigue
         run: python scripts/calendario.py
       - name: Noticias
+        if: steps.chk.outputs.nuevo == 'true'
         run: python scripts/noticias.py
       - name: Preparar datos de la terminal
+        if: steps.chk.outputs.nuevo == 'true'
         run: python scripts/build_data.py
       - name: Subir a Supabase (almacenamiento privado)
+        if: steps.chk.outputs.nuevo == 'true'
         run: python scripts/supa.py subir
       - name: Registrar publicaciones nuevas
+        if: steps.chk.outputs.nuevo == 'true'
         continue-on-error: true
         run: python scripts/publicar.py
