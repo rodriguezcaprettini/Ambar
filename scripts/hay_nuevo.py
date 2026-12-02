@@ -2,7 +2,6 @@
 ¿Hay algo nuevo para el robot diario? Revisa sin descargar los archivos pesados:
 - un boletín en la bandeja (incoming/bvrd) que el registro todavía no tiene;
 - el boletín de hoy disponible en la BVRD y aún no procesado;
-- días preliminares que ya pueden confirmarse (después de las 4:00 pm);
 - corridas fijas de control (8 am, 1 pm, 4 pm, 6 pm y 9 pm RD), por si algo se escapa.
 Escribe nuevo=true/false en GITHUB_OUTPUT. Si algo falla, responde true (mejor correr de más que perder un boletín).
 """
@@ -17,9 +16,6 @@ def decidir():
     if ahora.hour in (8, 13, 16, 18, 21) and ahora.minute < 15: return True, "corrida de control"
     supa.bajar_archivo("estado/descargas.json", "data/descargas.json")
     reg = b.leer_registro(); hoy = ahora.date()
-    for k, v in reg.items():
-        if not v.get("final", True) and (dt.date.fromisoformat(k) < hoy or ahora.hour >= b.HORA_FINAL):
-            return True, f"{k} preliminar por confirmar"
     for f, o in b.bandeja().items():
         if f.isoformat() in b.NO_REPROCESAR: continue
         v = reg.get(f.isoformat(), {}); huella = o["name"].rsplit("-", 1)[-1].split(".")[0]
