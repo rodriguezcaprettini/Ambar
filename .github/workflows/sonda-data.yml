@@ -1,0 +1,14 @@
+name: sonda-data
+on: { push: { branches: [sonda-data] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install requests
+      - env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: cd scripts && python -c "import supa;print(supa.bajar_archivo('data.json.gz','../d.json.gz'))"
+      - uses: actions/upload-artifact@v4
+        with: { name: d, path: d.json.gz, retention-days: 1 }
