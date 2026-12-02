@@ -100,6 +100,18 @@ if mn:
     poner(BC, "mn_cred", "Crédito al sector privado por destino", mes(um("cred")), "macro:monet")
     poner(BC, "mn_tasas", "Tasas de interés bancarias", mes(um("tpas")), "macro:monet")
 
+tu = leer("turismo.json")
+if tu:
+    G = {g["id"]: g for g in tu.get("grupos", [])}
+    def ut(gid):
+        s = (G.get(gid) or {}).get("series") or []
+        return s[0]["p"][-1] if s and s[0].get("p") else None
+    mes = lambda p: p and f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(p[5:7])-1]}-{p[:4]}"
+    tri = lambda p: p and f"T{(int(p[5:7]) - 1) // 3 + 1} {p[:4]}"
+    poner(BC, "tu_lleg", "Llegada de visitantes (flujo turístico)", mes(ut("lleg")), "macro:turismo")
+    poner(BC, "tu_cruc", "Llegada de cruceros", mes(ut("cruc")), "macro:turismo")
+    poner(BC, "tu_ing", "Ingresos por turismo y ocupación hotelera", tri(ut("ingq")), "macro:turismo")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,

@@ -34,6 +34,9 @@ jobs:
       - name: Sector monetario y financiero (TPM, agregados, crédito, tasas)
         continue-on-error: true
         run: python scripts/monetario.py
+      - name: Sector turismo (llegadas, cruceros, gasto, ocupación, ingresos)
+        continue-on-error: true
+        run: python scripts/turismo.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py
