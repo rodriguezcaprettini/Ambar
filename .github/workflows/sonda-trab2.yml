@@ -8,6 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: pip install requests beautifulsoup4 pandas openpyxl xlrd
-      - run: python -W ignore scripts/_probe.py > probe.txt 2>&1 || true
+      - run: python -W ignore scripts/trabajo.py --no-subir > probe.txt 2>&1 || true
       - run: |
           mkdir -p sonda && cp probe.txt sonda/ && (cp data/out/trabajo.json sonda/ || true) && git config user.name s && git config user.email s@x && git add -f sonda && git commit -qm out && git push -q
