@@ -1,98 +1,106 @@
 [
- {
-  "version": "1",
-  "nombre": "v2026.11.19",
-  "commit": "cc50d5c",
-  "rama": "respaldo-2026-11-19",
-  "fecha": "2026-11-19",
-  "resumen": "Base de la terminal: acceso con cuenta y código de invitación, datos privados en Supabase, MKT como tablero personalizable (curva soberana, noticias, puestos, más negociados, variaciones), RF, FND, EMI, OPS, PDB, NEWS con archivo histórico y 15+ medios, cinta con fecha y ficha flotante, métricas, filtros desplegables y herramientas de gráfica. Robots: boletín BVRD, calendario y noticias."
- },
- {
-  "version": "2",
-  "nombre": "v2026.11.19b",
-  "commit": "ac8914b",
-  "rama": "respaldo-2026-11-19-b",
-  "fecha": "2026-11-19",
-  "resumen": "Ajustes de filtros (mín./máx. visibles, caben en pantalla), OPS con un solo filtro, PDB total por defecto y rango por mes con cajitas MMM-AAAA."
- },
- {
-  "version": "3",
-  "nombre": "v2026.11.20",
-  "commit": "169a97f",
-  "rama": "respaldo-2026-11-20",
-  "fecha": "2026-11-20",
-  "resumen": "Usuarios y chat en tiempo real (perfil, foto, privacidad, DMs y grupos, bloqueo, reportes, silenciar, no molestar), zona horaria y eliminar cuenta, gráficas guardables y exportables (GRAF), gráfica de OPS estilo Bloomberg, respaldo semanal de Supabase, pestaña FX con datos del BCRD y su robot, DOP/USD en toda la terminal."
- },
- {
-  "version": "4",
-  "nombre": "v2026.11.22",
-  "commit": "7495fa9",
-  "rama": "respaldo-2026-11-22-a",
-  "fecha": "2026-11-22",
-  "resumen": "Nuevo logo (Sol de ámbar), herramientas de gráfica (quitar puntos, eje fijo, zoom con rueda, colores en Herramientas), MKT sin scroll con divisores, GRAF con carpetas y selección múltiple, sección MACRO (inflación IPC y publicaciones del BCRD), Publicaciones recientes con NUEVO por usuario, tipografía IBM Plex, pantalla de carga y tablas de MKT estandarizadas."
- },
- {
-  "version": "5",
-  "nombre": "v2026.11.22b",
-  "commit": "eae3466",
-  "rama": "respaldo-2026-11-22",
-  "fecha": "2026-11-22",
-  "resumen": "Cinta con USD/DOP y EUR/DOP VENTA (ASK en inglés), pestañas dentro de la terminal (Ctrl+clic) y apertura en pestaña o ventana del navegador (clic derecho / clic del medio)."
- },
- {
-  "version": "6",
-  "nombre": "v2026.11.24",
-  "commit": "179e17a",
-  "rama": "respaldo-2026-11-24",
-  "fecha": "2026-11-24",
-  "resumen": "Terminal en vivo (aviso instantáneo de datos nuevos del BCRD, la BVRD y noticias), robots cada 15 minutos lanzados a la hora exacta desde Supabase (pg_cron) con GitHub como respaldo."
- },
- {
-  "version": "7",
-  "nombre": "v2026.11.28",
-  "commit": "92810af",
-  "rama": "respaldo-2026-11-28",
-  "fecha": "2026-11-28",
-  "resumen": "Robots más eficientes y correcciones de datos: el robot de noticias baja solo noticias.json en vez de todo el estado (ahorro de egress en Supabase), los robots del BCRD piden siempre la versión fresca de los archivos (sin caché viejo del CDN), FX muestra el último dato del BCRD aunque la BVRD no haya publicado el boletín del día, y el calendario ya no usa navegador automático de respaldo."
- },
- {
-  "version": "8",
-  "nombre": "v2026.11.29",
-  "commit": "3696242",
-  "rama": "respaldo-2026-11-29",
-  "fecha": "2026-11-29",
-  "resumen": "Terminal más parecida a Bloomberg y gráficas navegables: noticias importantes en cajita naranja con letras rojas que parpadean hasta abrirlas, leído/no leído en noticias y publicaciones (sin el indicador NUEVO), columnas ajustables en las tablas y en los paneles de noticias y publicaciones de MKT, arrastrar las gráficas con clic izquierdo para moverse entre fechas (actualiza Desde/Hasta), botones de periodo estándar en mayúsculas con YTD y PERSONALIZADO, ↺ Restablecer, atajos 1M–5A/YTD en el calendario de Desde y fechas editables en el panel de Divisas de MKT. Incluye también cambios de robots hechos fuera de esta sesión: vigilante con aviso por correo si el boletín no llega o queda preliminar, bandeja incoming/bvrd y horarios de descarga con navegador."
- },
- {
-  "version": "9",
-  "nombre": "v2026.11.30",
-  "commit": "524dfea",
-  "rama": "respaldo-2026-11-30",
-  "fecha": "2026-11-30",
-  "resumen": "MKT con tableros con nombre (crear, cambiar, renombrar, duplicar y borrar; comando MKT <nombre>; cada tablero guarda paneles, tamaños, métricas y ajustes), basurero para quitar paneles y métricas arrastrándolos, franja de métricas en tarjetas con fondo verde/rojo/blanco según la variación, ancho ajustable y nueva métrica EUR/DOP, separadores de paneles rediseñados, Divisas de MKT sin temblor al arrastrar, Inflación con los botones de periodo y arrastre por meses, noticias importantes con criterio ampliado (DGII, Black Friday, tasas, calificaciones, indicadores macro, petróleo, grado de inversión, sistema financiero) que parpadean solo si son de hoy o ayer, noticias de loterías fuera, datos siempre frescos al recargar y aviso de boletín preliminar más corto."
- },
- {
-  "version": "10",
-  "nombre": "v2026.12.01",
-  "commit": "7d38060",
-  "rama": "respaldo-2026-12-01",
-  "fecha": "2026-12-01",
-  "resumen": "MACRO con Sector real y Sector fiscal (robots nuevos), bibliotecas de archivos con buscador en títulos y contenido, búsqueda de series en la barra de comandos con gráfica, noticias y archivos, IPC por artículos con lista y buscador, arrastre fluido en todas las gráficas, instrumentos con YTD/Personalizado/Restablecer, Herramientas en las gráficas de MACRO, descripciones al pasar el mouse, diseño para pantallas más pequeñas y noticias que parpadean solo si traen un dato."
- },
- {
-  "version": "11",
-  "nombre": "v2026.12.01-2",
-  "commit": "8a944f8",
-  "rama": "respaldo-2026-12-01-2",
-  "fecha": "2026-12-01",
-  "resumen": "MACRO · Sector externo (balanza de pagos, exportaciones, importaciones, turismo, IED, remesas, reservas y deuda), compartir tablas y gráficas por chat o con enlace externo con marca de agua, biblioteca de archivos con secciones y archivos por año, tipo de gráfica a elección, lista del IPC por artículos plegable, botones de panel estandarizados, noticias cada 5 minutos con 8 fuentes nuevas y menor consumo de Supabase."
- },
- {
-  "version": "12",
-  "nombre": "v2026.12.01-3",
-  "commit": "5db89d2",
-  "rama": "respaldo-2026-12-01-3",
-  "fecha": "2026-12-01",
-  "resumen": "MACRO · Sector monetario y financiero (TPM, base monetaria, M1/M2/M3, crédito privado y tasas de interés), constructor de gráficas CREAR con todas las series, anotaciones y paneles en MKT, recuadro de resumen tipo Bloomberg en todas las gráficas, tablas plegadas bajo las gráficas, tema de colores con más contraste, compartir que abre la gráfica exacta, renombrar pestañas y tableros con doble clic y un tablero de MKT por pestaña."
- }
+  {
+    "version": "1",
+    "nombre": "v2026.11.19",
+    "commit": "cc50d5c",
+    "rama": "respaldo-2026-11-19",
+    "fecha": "2026-11-19",
+    "resumen": "Base de la terminal: acceso con cuenta y código de invitación, datos privados en Supabase, MKT como tablero personalizable (curva soberana, noticias, puestos, más negociados, variaciones), RF, FND, EMI, OPS, PDB, NEWS con archivo histórico y 15+ medios, cinta con fecha y ficha flotante, métricas, filtros desplegables y herramientas de gráfica. Robots: boletín BVRD, calendario y noticias."
+  },
+  {
+    "version": "2",
+    "nombre": "v2026.11.19b",
+    "commit": "ac8914b",
+    "rama": "respaldo-2026-11-19-b",
+    "fecha": "2026-11-19",
+    "resumen": "Ajustes de filtros (mín./máx. visibles, caben en pantalla), OPS con un solo filtro, PDB total por defecto y rango por mes con cajitas MMM-AAAA."
+  },
+  {
+    "version": "3",
+    "nombre": "v2026.11.20",
+    "commit": "169a97f",
+    "rama": "respaldo-2026-11-20",
+    "fecha": "2026-11-20",
+    "resumen": "Usuarios y chat en tiempo real (perfil, foto, privacidad, DMs y grupos, bloqueo, reportes, silenciar, no molestar), zona horaria y eliminar cuenta, gráficas guardables y exportables (GRAF), gráfica de OPS estilo Bloomberg, respaldo semanal de Supabase, pestaña FX con datos del BCRD y su robot, DOP/USD en toda la terminal."
+  },
+  {
+    "version": "4",
+    "nombre": "v2026.11.22",
+    "commit": "7495fa9",
+    "rama": "respaldo-2026-11-22-a",
+    "fecha": "2026-11-22",
+    "resumen": "Nuevo logo (Sol de ámbar), herramientas de gráfica (quitar puntos, eje fijo, zoom con rueda, colores en Herramientas), MKT sin scroll con divisores, GRAF con carpetas y selección múltiple, sección MACRO (inflación IPC y publicaciones del BCRD), Publicaciones recientes con NUEVO por usuario, tipografía IBM Plex, pantalla de carga y tablas de MKT estandarizadas."
+  },
+  {
+    "version": "5",
+    "nombre": "v2026.11.22b",
+    "commit": "eae3466",
+    "rama": "respaldo-2026-11-22",
+    "fecha": "2026-11-22",
+    "resumen": "Cinta con USD/DOP y EUR/DOP VENTA (ASK en inglés), pestañas dentro de la terminal (Ctrl+clic) y apertura en pestaña o ventana del navegador (clic derecho / clic del medio)."
+  },
+  {
+    "version": "6",
+    "nombre": "v2026.11.24",
+    "commit": "179e17a",
+    "rama": "respaldo-2026-11-24",
+    "fecha": "2026-11-24",
+    "resumen": "Terminal en vivo (aviso instantáneo de datos nuevos del BCRD, la BVRD y noticias), robots cada 15 minutos lanzados a la hora exacta desde Supabase (pg_cron) con GitHub como respaldo."
+  },
+  {
+    "version": "7",
+    "nombre": "v2026.11.28",
+    "commit": "92810af",
+    "rama": "respaldo-2026-11-28",
+    "fecha": "2026-11-28",
+    "resumen": "Robots más eficientes y correcciones de datos: el robot de noticias baja solo noticias.json en vez de todo el estado (ahorro de egress en Supabase), los robots del BCRD piden siempre la versión fresca de los archivos (sin caché viejo del CDN), FX muestra el último dato del BCRD aunque la BVRD no haya publicado el boletín del día, y el calendario ya no usa navegador automático de respaldo."
+  },
+  {
+    "version": "8",
+    "nombre": "v2026.11.29",
+    "commit": "3696242",
+    "rama": "respaldo-2026-11-29",
+    "fecha": "2026-11-29",
+    "resumen": "Terminal más parecida a Bloomberg y gráficas navegables: noticias importantes en cajita naranja con letras rojas que parpadean hasta abrirlas, leído/no leído en noticias y publicaciones (sin el indicador NUEVO), columnas ajustables en las tablas y en los paneles de noticias y publicaciones de MKT, arrastrar las gráficas con clic izquierdo para moverse entre fechas (actualiza Desde/Hasta), botones de periodo estándar en mayúsculas con YTD y PERSONALIZADO, ↺ Restablecer, atajos 1M–5A/YTD en el calendario de Desde y fechas editables en el panel de Divisas de MKT. Incluye también cambios de robots hechos fuera de esta sesión: vigilante con aviso por correo si el boletín no llega o queda preliminar, bandeja incoming/bvrd y horarios de descarga con navegador."
+  },
+  {
+    "version": "9",
+    "nombre": "v2026.11.30",
+    "commit": "524dfea",
+    "rama": "respaldo-2026-11-30",
+    "fecha": "2026-11-30",
+    "resumen": "MKT con tableros con nombre (crear, cambiar, renombrar, duplicar y borrar; comando MKT <nombre>; cada tablero guarda paneles, tamaños, métricas y ajustes), basurero para quitar paneles y métricas arrastrándolos, franja de métricas en tarjetas con fondo verde/rojo/blanco según la variación, ancho ajustable y nueva métrica EUR/DOP, separadores de paneles rediseñados, Divisas de MKT sin temblor al arrastrar, Inflación con los botones de periodo y arrastre por meses, noticias importantes con criterio ampliado (DGII, Black Friday, tasas, calificaciones, indicadores macro, petróleo, grado de inversión, sistema financiero) que parpadean solo si son de hoy o ayer, noticias de loterías fuera, datos siempre frescos al recargar y aviso de boletín preliminar más corto."
+  },
+  {
+    "version": "10",
+    "nombre": "v2026.12.01",
+    "commit": "7d38060",
+    "rama": "respaldo-2026-12-01",
+    "fecha": "2026-12-01",
+    "resumen": "MACRO con Sector real y Sector fiscal (robots nuevos), bibliotecas de archivos con buscador en títulos y contenido, búsqueda de series en la barra de comandos con gráfica, noticias y archivos, IPC por artículos con lista y buscador, arrastre fluido en todas las gráficas, instrumentos con YTD/Personalizado/Restablecer, Herramientas en las gráficas de MACRO, descripciones al pasar el mouse, diseño para pantallas más pequeñas y noticias que parpadean solo si traen un dato."
+  },
+  {
+    "version": "11",
+    "nombre": "v2026.12.01-2",
+    "commit": "8a944f8",
+    "rama": "respaldo-2026-12-01-2",
+    "fecha": "2026-12-01",
+    "resumen": "MACRO · Sector externo (balanza de pagos, exportaciones, importaciones, turismo, IED, remesas, reservas y deuda), compartir tablas y gráficas por chat o con enlace externo con marca de agua, biblioteca de archivos con secciones y archivos por año, tipo de gráfica a elección, lista del IPC por artículos plegable, botones de panel estandarizados, noticias cada 5 minutos con 8 fuentes nuevas y menor consumo de Supabase."
+  },
+  {
+    "version": "12",
+    "nombre": "v2026.12.01-3",
+    "commit": "5db89d2",
+    "rama": "respaldo-2026-12-01-3",
+    "fecha": "2026-12-01",
+    "resumen": "MACRO · Sector monetario y financiero (TPM, base monetaria, M1/M2/M3, crédito privado y tasas de interés), constructor de gráficas CREAR con todas las series, anotaciones y paneles en MKT, recuadro de resumen tipo Bloomberg en todas las gráficas, tablas plegadas bajo las gráficas, tema de colores con más contraste, compartir que abre la gráfica exacta, renombrar pestañas y tableros con doble clic y un tablero de MKT por pestaña."
+  },
+  {
+    "version": "13",
+    "nombre": "v2026.12.02",
+    "commit": "019c6de",
+    "rama": "respaldo-2026-12-02",
+    "fecha": "2026-12-02",
+    "resumen": "Gráficas: la cajita de resumen indica desde cuándo se mide la variación (elegible: mes anterior, 1 año, cierre del año…) y el último dato, reemplaza la leyenda y marca el eje de cada serie; ejes coloreados por serie y opción de alinear los ceros; descargas en tamaño a elegir, sin barra superior, con marca de agua de Ámbar y la cajita sin tapar las series; Excel con la gráfica incluida; Compartir dentro del menú ⋯. CREAR: pestañas, abrir y editar gráficas guardadas, tabla de datos, instrumentos, anotaciones editables y borrables una a una, línea horizontal por nivel y texto sin ventanas. MKT: agregar gráficas guardadas desde Configuración con buscador. Volver a Mis gráficas desde GRAF."
+  }
 ]
