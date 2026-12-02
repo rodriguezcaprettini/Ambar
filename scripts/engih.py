@@ -97,9 +97,10 @@ def main():
         k = 0
         for nom, df in X.items():
             if sin(nom) in ("portada", "indice") or df.shape[0] < 3: continue
+            if re.search(r"tabulaci|estructura original|^engih|^transferencias$|corriente por quintil|precisi|^prec", sin(nom)): continue
             try: c = cuadro(df, nom)
             except Exception as e: print("  ", nom, "error:", e); c = None
-            if not c: continue
+            if not c or re.search(r"precision estadistica|estructura original|^engih 2018 \(", sin(c["n"])): continue
             k += 1; c["id"] = f"{tema[0].lower()}{k}"; c["tema"] = tema; c["hoja"] = nom
             G.append(c)
             print(c["id"], "|", c["n"][:90], "|", len(c["filas"]), "filas ·", len(c["h"]) - 1, "columnas |", " / ".join(c["h"][1:4])[:120])

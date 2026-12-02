@@ -93,7 +93,7 @@ def es_mes(c):
 
 def es_ano(c):
     s = str(c).strip()
-    m = re.match(r"^((19|20)\d\d)(\.0)?\b", s)
+    m = re.match(r"^((19|20)\d\d)(\.0)?\s*(/\s*\d+|\*+)?\s*$", s)
     return int(m.group(1)) if m else None
 
 
@@ -105,6 +105,23 @@ def unidad_titulo(txt):
     return None
 
 
+def unidad(et, titulo):
+    s, t = sin(et), sin(titulo)
+    if re.search(r"\bvalor\b|importe|monto|absoluto", s): dinero = True
+    elif re.search(r"volumen|cantidad|numero", s): dinero = False
+    elif re.search(r"numero de operaciones|cantidad|usuarios|terminales|tarjetas vigentes|tarjetas en billeteras", t): dinero = False
+    elif re.search(r"millones|valor|rd\$|us\$", t): dinero = True
+    else: dinero = False
+    if not dinero: return "unidades"
+    def mon(x):
+        if re.search(r"us\$|dolar", x): return "USD"
+        if re.search(r"eu\$|eur\$|euro", x): return "EUR"
+        if re.search(r"rd\$|pesos", x): return "DOP"
+        return None
+    m = mon(s) or ("DOP" if re.search(r"rd\$|pesos", t) else mon(t)) or "DOP"
+    return ("MM " if "millones" in s + " " + t or "millon" in t else "") + m
+
+
 def hoja(df):
     """Lee una hoja con bloque anual y bloque mensual. Devuelve [(etiqueta, unidad, {AAAA-MM: valor})]."""
     R = [[df.iat[i, j] for j in range(df.shape[1])] for i in range(df.shape[0])]
@@ -114,18 +131,20 @@ def hoja(df):
     if ip is None: raise RuntimeError("sin fila de encabezado")
     titulo = " ".join(txt(c) for r in R[:ip] for c in r if txt(c))
     # filas mensuales y columna donde empiezan los datos
-    filas, ano, c0, ult = [], None, None, 0
+    filas, ano, c0, ult, nuevo = [], None, None, 0, False
     for i in range(ip + 1, len(R)):
         r = R[i]
         k = next((j for j in range(min(4, len(r))) if es_mes(txt(r[j]))), None)
         for j in range(min(4, len(r))):
             a = es_ano(txt(r[j]))
-            if a and (k is None or j < k): ano = a
+            if a and (k is None or j < k): ano = a; nuevo = True
         if k is None:
             continue
         m, a2 = es_mes(txt(r[k]))
-        if a2: ano = a2
-        elif ano and m < ult and not any(es_ano(txt(r[j])) for j in range(k)): ano += 1
+        if nuevo: pass                      # el año escrito en su propia fila manda (el BCRD a veces repite el sufijo viejo)
+        elif a2: ano = a2
+        elif ano and m < ult: ano += 1
+        nuevo = False
         ult = m
         if not ano: continue
         filas.append((f"{ano:04d}-{m:02d}", i, k))
@@ -136,16 +155,21 @@ def hoja(df):
     idat = next((i for i in range(ip + 1, i1 + 1) if any(num(R[i][j]) is not None for j in range(c0, len(R[i]))) and
                  (any(es_ano(txt(R[i][j])) or sin(txt(R[i][j])).startswith("anual") for j in range(c0)))), i1)
     H = R[ip:idat]
+    titulo = titulo + " " + " ".join(txt(c) for r in R[ip:idat] for c in r if txt(c) and re.search(r"[a-z]", sin(txt(c))))
     ncol = max(len(r) for r in R)
     cols = [j for j in range(c0, ncol) if any(num(R[i][j]) is not None for _, i, _ in filas)]
     # etiquetas: niveles superiores se arrastran a la derecha; el último nivel no
+    def crudo(r, j):
+        t = txt(R[r][j]) if j < len(R[r]) else ""
+        if t and num(t) is not None and not re.search(r"[a-z]", sin(t)): t = ""
+        return "" if sin(t) in ("periodo", "fecha") else t
     niveles = []
-    for r in H:
+    for li, r in enumerate(range(ip, idat)):
         fila, act = {}, ""
         for j in range(c0, ncol):
-            t = txt(r[j]) if j < len(r) else ""
-            if t and num(t) is not None and not re.search(r"[a-z]", sin(t)): t = ""
-            if t and sin(t) not in ("periodo", "fecha"): act = limpio(t)
+            t = crudo(r, j)
+            if t: act = limpio(t)
+            elif any(crudo(rr, j) for rr in range(ip, r)): act = ""   # empieza otro grupo arriba: no se arrastra
             fila[j] = act
         niveles.append(fila)
     hojas_ = []
@@ -154,11 +178,15 @@ def hoja(df):
         for li, f in enumerate(niveles):
             t = f[j]
             if li == len(niveles) - 1:
-                t = limpio(txt(H[li][j])) if j < len(H[li]) else ""
-                if not t:
-                    t = ""
+                t = limpio(crudo(ip + li, j))
             if t and (not partes or partes[-1] != t): partes.append(t)
         hojas_.append((j, partes))
+    ult_grupo = ""
+    for k, (j, partes) in enumerate(hojas_):
+        if partes and re.fullmatch(r"total", sin(partes[0])) and ult_grupo:
+            hojas_[k] = (j, [ult_grupo] + partes)
+        elif partes and not sin(partes[0]).startswith("total"):
+            ult_grupo = partes[0]
     out, vistos = [], {}
     for j, partes in hojas_:
         et = " · ".join(partes) or f"Columna {j}"
@@ -166,12 +194,7 @@ def hoja(df):
             vistos[et] += 1; et = f"{et} ({vistos[et]})"
         else: vistos[et] = 1
         s = sin(et)
-        uc = unidad_titulo(et)
-        if uc: u = uc
-        elif re.search(r"\bvalor\b|importe|monto", s): u = unidad_titulo(titulo) or "MM DOP"
-        elif re.search(r"volumen|cantidad|usuarios|numero|operaciones|cuentas|tarjetas|cajeros|pos\b|terminal|total", s) or not unidad_titulo(titulo):
-            u = "unidades"
-        else: u = unidad_titulo(titulo)
+        u = unidad(et, titulo)
         vals = {}
         for p, i, _ in filas:
             v = num(R[i][j]) if j < len(R[i]) else None
@@ -179,6 +202,8 @@ def hoja(df):
         # meses futuros en cero: se descartan
         for p, i, _ in filas:
             if all((num(R[i][jj]) or 0) == 0 for jj in cols if jj < len(R[i])): vals[p] = None
+        if u == "DOP":   # montos en pesos: se pasan a millones para que se lean igual que el resto
+            u = "MM DOP"; vals = {p: (None if v is None else v / 1e6) for p, v in vals.items()}
         P = sorted(p for p, v in vals.items() if v is not None)
         if len(P) < 3: continue
         dec = 0 if u == "unidades" else 2
