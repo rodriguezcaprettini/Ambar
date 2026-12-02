@@ -37,6 +37,9 @@ jobs:
       - name: Sector turismo (llegadas, cruceros, gasto, ocupación, ingresos)
         continue-on-error: true
         run: python scripts/turismo.py
+      - name: Mercado de trabajo (ENCFT)
+        continue-on-error: true
+        run: python scripts/trabajo.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py

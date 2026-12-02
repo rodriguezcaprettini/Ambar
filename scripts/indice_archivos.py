@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bcrd_archivos import lista
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"}
-PAGS = ["2534-precios", "2533-sector-real", "2535-sector-fiscal", "4419-sector-fiscal-historico", "2532-sector-externo", "2536-sector-monetario-y-financiero", "2537-sector-turismo"]
+PAGS = ["2534-precios", "2533-sector-real", "2535-sector-fiscal", "4419-sector-fiscal-historico", "2532-sector-externo", "2536-sector-monetario-y-financiero", "2537-sector-turismo", "2541-encuesta-continua-encft"]
 OUT = "data/out/archivos_idx.json"
 MAXC = 12000
 

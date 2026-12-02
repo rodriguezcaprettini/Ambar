@@ -112,6 +112,12 @@ if tu:
     poner(BC, "tu_cruc", "Llegada de cruceros", mes(ut("cruc")), "macro:turismo")
     poner(BC, "tu_ing", "Ingresos por turismo y ocupación hotelera", tri(ut("ingq")), "macro:turismo")
 
+tb = leer("trabajo.json")
+if tb:
+    G = {g["id"]: g for g in tb.get("grupos", [])}
+    s = ((G.get("tasas") or {}).get("series") or [None])[0]
+    if s and s.get("p"): poner(BC, "tr_encft", "Mercado de trabajo (ENCFT): desempleo, participación y ocupados", f"T{(int(s['p'][-1][5:7]) - 1) // 3 + 1} {s['p'][-1][:4]}", "macro:trabajo")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,
