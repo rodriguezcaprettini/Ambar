@@ -2432,7 +2432,7 @@ function splQuitar(){if(SPL.fin)return;SPL.fin=true;clearTimeout(SPL.to);const h
 if(document.documentElement.classList.contains("ses")){MED.m.forEach(r=>splPaso(r[0]));SPL.to=setTimeout(()=>{const e=document.querySelector("#splash .sple");if(!e)return;e.hidden=false;e.innerHTML=`${LANG=="en"?"THIS IS TAKING LONGER THAN USUAL. CHECK YOUR CONNECTION.":"ESTÁ TARDANDO MÁS DE LO NORMAL. REVISA TU CONEXIÓN."}<br><button onclick="location.reload()">${LANG=="en"?"TRY AGAIN":"REINTENTAR"}</button>`},10000)}else document.getElementById("splash")?.remove();
 const SB_URL="https://xuspbkdedaaymngynmxe.supabase.co",SB_KEY="sb_publishable_rH-wBH7A3whEBeVzKCplgA_oxn5mgzS";
 // los archivos de datos (boletín, divisas, macro, publicaciones) se piden siempre frescos: sin copia del navegador ni del CDN, como Ctrl+Shift+R
-const SB_FRESCO=/\/storage\/v1\/object\/(authenticated\/)?ambar-data\/(data\.json|fx\.json\.gz|macro\.json\.gz|bcpub\.json\.gz|sreal\.json\.gz|fiscal\.json\.gz|archivos_idx\.json\.gz)(\?|$)/;
+const SB_FRESCO=/\/storage\/v1\/object\/(authenticated\/)?ambar-data\/(data\.json|fx\.json\.gz|macro\.json\.gz|bcpub\.json\.gz|data\.json\.gz|sreal\.json\.gz|fiscal\.json\.gz|archivos_idx\.json\.gz)(\?|$)/;
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o={})=>fetch(u,SB_FRESCO.test(String(u&&u.url||u))?{...o,cache:"reload"}:o)}});
 let MODE="in",STARTED=false;
 const MODES={in:["Bienvenido","Inicia sesión para entrar a la terminal.","Entrar"],up:["Crear cuenta","Necesitas un código de invitación del desarrollador.","Crear cuenta"],
@@ -2473,9 +2473,11 @@ const esc0=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 async function enter(){if(STARTED||MODE=="rc")return;const{data:{session}}=await sb.auth.getSession();if(!session)return;STARTED=true;medir("Sesión verificada");sesTomar(session.user.id);
  if(location.search)history.replaceState(null,"",location.pathname+location.hash);
  $("go").disabled=true;say(tr("Cargando datos…"),true);
- const{data,error}=await sb.storage.from("ambar-data").download("data.json");
- if(error||!data){splQuitar();STARTED=false;$("go").disabled=false;say(tr("Tu sesión es válida, pero no se pudieron cargar los datos. Intenta más tarde."));return}
- medir("Mercado descargado",Math.round(data.size/1024)+" KB");const j=JSON.parse(await data.text());window.D=j.D;window.NEWS=j.NEWS||[];medir("Mercado procesado");
+ let{data,error}=await sb.storage.from("ambar-data").download("data.json.gz"),txt=null;
+ if(!error&&data){try{txt=await new Response(data.stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){txt=null}}
+ if(txt==null){({data,error}=await sb.storage.from("ambar-data").download("data.json"));if(!error&&data)txt=await data.text()}
+ if(error||!data||txt==null){splQuitar();STARTED=false;$("go").disabled=false;say(tr("Tu sesión es válida, pero no se pudieron cargar los datos. Intenta más tarde."));return}
+ medir("Mercado descargado",Math.round(data.size/1024)+" KB");const j=JSON.parse(txt);window.D=j.D;window.NEWS=j.NEWS||[];medir("Mercado procesado");
  $("login").style.setProperty("display","none","important");$("app").hidden=false;$("who").textContent=session.user.email;
  const s=document.createElement("script");s.textContent=$("appcode").textContent;document.body.appendChild(s);tAll();if(typeof mktLoad=="function")mktLoad();requestAnimationFrame(()=>requestAnimationFrame(()=>medir("Terminal visible")))}
 $("logout").onclick=async()=>{await sb.auth.signOut();location.hash="";location.reload()};

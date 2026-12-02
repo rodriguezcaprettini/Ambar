@@ -7,7 +7,7 @@ Uso (desde la raíz del repositorio):
   python scripts/supa.py bajar-estado   -> trae los CSV/JSON de trabajo del robot (si existen en Supabase)
   python scripts/supa.py subir          -> sube lo que lee la terminal (data/out) y el estado del robot
 """
-import glob, mimetypes, os, sys
+import gzip, hashlib, glob, mimetypes, os, sys
 import requests
 
 URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
@@ -44,7 +44,17 @@ def pedir(metodo, ruta, **kw):
         r = requests.request(metodo, f"{URL}/storage/v1/{ruta}", headers=headers(extra, bearer=True), timeout=120, **kw)
     return r
 
+SUBIDOS = {}
+
 def subir_archivo(local, remoto):
+    if remoto.startswith("estado/") and not remoto.endswith(".gz"):
+        with open(local, "rb") as fh: crudo = fh.read()
+        h = hashlib.sha1(crudo).hexdigest()
+        if SUBIDOS.get(remoto) == h: return
+        r = pedir("POST", f"object/{BUCKET}/{remoto}.gz", data=gzip.compress(crudo, 9), extra={"x-upsert": "true", "content-type": "application/gzip", "cache-control": "max-age=60"})
+        if r.status_code >= 300:
+            raise SystemExit(f"Error subiendo {remoto}.gz: {r.status_code} {r.text[:300]}")
+        return
     tipo = "application/json" if local.endswith(".json") else (mimetypes.guess_type(local)[0] or "text/plain")
     with open(local, "rb") as fh:
         r = pedir("POST", f"object/{BUCKET}/{remoto}", data=fh.read(), extra={"x-upsert": "true", "content-type": tipo, "cache-control": "max-age=60"})  # el navegador no guarda copias viejas más de 1 min
@@ -52,6 +62,13 @@ def subir_archivo(local, remoto):
         raise SystemExit(f"Error subiendo {remoto}: {r.status_code} {r.text[:300]}")
 
 def bajar_archivo(remoto, local):
+    # el estado de los robots se guarda comprimido (.gz): baja ~10 veces menos datos en cada corrida
+    if remoto.startswith("estado/") and not remoto.endswith(".gz"):
+        r = pedir("GET", f"object/authenticated/{BUCKET}/{remoto}.gz")
+        if r.status_code == 200:
+            os.makedirs(os.path.dirname(local) or ".", exist_ok=True)
+            d = gzip.decompress(r.content); SUBIDOS[remoto] = hashlib.sha1(d).hexdigest()
+            open(local, "wb").write(d); return True
     r = pedir("GET", f"object/authenticated/{BUCKET}/{remoto}")
     if r.status_code == 200:
         os.makedirs(os.path.dirname(local) or ".", exist_ok=True)
@@ -116,6 +133,10 @@ def main():
         archivos += [(f"data/{f}", f"estado/{f}") for f in ESTADO if os.path.exists(f"data/{f}")]
         for local, remoto in archivos:
             subir_archivo(local, remoto)
+        if os.path.exists("data/out/data.json"):   # copia comprimida para el navegador (~6 veces menos datos)
+            with open("data/out/data.json", "rb") as fh: crudo = fh.read()
+            r = pedir("POST", f"object/{BUCKET}/data.json.gz", data=gzip.compress(crudo, 9), extra={"x-upsert": "true", "content-type": "application/gzip", "cache-control": "max-age=60"})
+            if r.status_code >= 300: raise SystemExit(f"Error subiendo data.json.gz: {r.status_code}")
         print(f"Subidos a Supabase ({BUCKET}): {len(archivos)} archivos")
     else:
         raise SystemExit(__doc__)
