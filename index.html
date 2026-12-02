@@ -570,6 +570,10 @@ a.nl1:hover .nshb{display:block}
 /* menús laterales con su propio desplazamiento: la gráfica queda a la vista */
 .srlay>.srnav,.lbwrap>.lbsec,.gbwrap>aside{position:sticky!important;top:8px;align-self:start;max-height:calc(100vh - 175px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .srlay>.srnav{padding-right:4px}
+.srlay>.srnav,.lbwrap>.lbsec,.gbwrap>aside{max-height:calc(100vh - 250px)!important;scrollbar-width:auto!important;scrollbar-color:#9aa7b8 #eef1f6;border-bottom:1px solid var(--ln);padding-bottom:6px}
+.srlay>.srnav::-webkit-scrollbar,.lbwrap>.lbsec::-webkit-scrollbar,.gbwrap>aside::-webkit-scrollbar{width:9px}
+.srlay>.srnav::-webkit-scrollbar-thumb,.lbwrap>.lbsec::-webkit-scrollbar-thumb,.gbwrap>aside::-webkit-scrollbar-thumb{background:#9aa7b8;border-radius:5px}
+.srlay>.srnav button{flex-shrink:0}
 .srwrap .srlist{position:sticky;top:8px;align-self:start;max-height:calc(100vh - 190px)!important}.gbwrap>aside #gbres{overflow-y:auto;min-height:0;flex:1}
 .mkcats button{color:#0a1628!important;opacity:1!important}.mkcats button.on{color:#fff!important}
 .mkch{font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a8701a;padding:12px 12px 4px}.mkch:first-child{padding-top:2px}
