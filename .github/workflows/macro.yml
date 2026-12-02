@@ -31,6 +31,9 @@ jobs:
       - name: Sector externo (balanza de pagos, remesas, reservas, deuda)
         continue-on-error: true
         run: python scripts/externo.py
+      - name: Sector monetario y financiero (TPM, agregados, crédito, tasas)
+        continue-on-error: true
+        run: python scripts/monetario.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py

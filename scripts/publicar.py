@@ -89,6 +89,17 @@ if ex:
     poner(BC, "ex_rem", "Remesas familiares recibidas", mes(ul("rem")), "macro:externo")
     poner(BC, "ex_res", "Reservas internacionales", mes(ul("res")), "macro:externo")
 
+mn = leer("monetario.json")
+if mn:
+    G = {g["id"]: g for g in mn.get("grupos", [])}
+    def um(gid):
+        s = (G.get(gid) or {}).get("series") or []
+        return s[0]["p"][-1] if s and s[0].get("p") else None
+    mes = lambda p: p and f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(p[5:7])-1]}-{p[:4]}"
+    poner(BC, "mn_agr", "Agregados monetarios (M1, M2, M3)", mes(um("agr")), "macro:monet")
+    poner(BC, "mn_cred", "Crédito al sector privado por destino", mes(um("cred")), "macro:monet")
+    poner(BC, "mn_tasas", "Tasas de interés bancarias", mes(um("tpas")), "macro:monet")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,
