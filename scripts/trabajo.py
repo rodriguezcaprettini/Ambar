@@ -37,7 +37,11 @@ def limpio(t):
     t = re.sub(r"\s*\d/\s*$", "", t)
     t = re.sub(r"\s*/\d\s*$", "", t)
     t = re.sub(r"\s+\d/(?=\s|$)", "", t).strip()
-    return t.replace("Agrícultura", "Agricultura")
+    t = t.replace("Agrícultura", "Agricultura")
+    m = re.fullmatch(r"(\d+)\s*-\s*(\d+)", t)
+    if m: return f"{m.group(1)} a {m.group(2)} años"
+    m = re.fullmatch(r"(\d+)\s*y\s*m[aá]s", t)
+    return f"{m.group(1)} años y más" if m else t
 
 
 def bajar(nom):
@@ -193,6 +197,110 @@ def regiones():
     return G
 
 
+# ---------- ingresos y horas por deciles (archivos 3_x: un bloque por trimestre, uno debajo de otro) ----------
+MESQ = {"enero": 1, "abril": 2, "julio": 3, "octubre": 4}
+DIMS = [("rama", "rama de actividad"), ("ocup", "grupo ocupacional"), ("cat", "categoría ocupacional"), ("edad", "tramos de edad"), ("edu", "nivel educativo")]
+
+
+def deciles(nom):
+    df = list(bajar(nom).values())[0]
+    I, Hh, D, orden = {}, {}, {}, []
+    p, sec = None, None
+    for i in range(df.shape[0]):
+        a = df.iat[i, 0]
+        if pd.isna(a): continue
+        t = sin(a)
+        m = re.match(r"trimestre:\s*(\w+)\s+(\d{4})", t)
+        if m and m.group(1) in MESQ: p = per(int(m.group(2)), MESQ[m.group(1)]); sec = "n"; continue
+        if not p: continue
+        if t.startswith("ingresos por hora"): sec = "i"; lab = "Total"
+        elif t.startswith("horas trabajadas"): sec = "h"; lab = "Total"
+        elif t.startswith(("fuente", "nota")) or re.match(r"^\d/", str(a).strip()): continue
+        else: lab = "Total" if t == "total" else limpio(a)
+        v = num(df.iat[i, 1])
+        if v is None: continue
+        if lab not in orden: orden.append(lab)
+        if sec == "i": I.setdefault(lab, {})[p] = v
+        elif sec == "h": Hh.setdefault(lab, {})[p] = v
+        if lab == "Total" and sec in ("i", "h"):
+            for d in range(1, 11):
+                x = num(df.iat[i, 1 + d])
+                if x is not None: D.setdefault((sec, d), {})[p] = x
+    return I, Hh, D, orden
+
+
+def ingresos():
+    GI, GH, vistos = [], [], {}
+    decs = None
+    for dim, ndim in DIMS:
+        f = next((n for n in URL if re.match(r"3_\d_Deciles_", n) and {"rama": "Rama", "ocup": "Ocupacion", "cat": "Categoria", "edad": "Edad", "edu": "Educacion"}[dim] in n), None)
+        if not f: continue
+        try: I, Hh, D, orden = deciles(f)
+        except Exception as e: print(f, "no se pudo leer:", e); continue
+        if decs is None: decs = D
+        if not GI:
+            GI.append(serie("Ingreso promedio por hora · todos los ocupados", "RD$ por hora", 0, I.get("Total", {})))
+            GH.append(serie("Horas trabajadas por semana · todos los ocupados", "horas", 0, Hh.get("Total", {})))
+        for lab in orden:
+            if lab == "Total": continue
+            n = lab if lab not in vistos else f"{lab} ({ndim})"
+            vistos[n] = 1
+            if lab in I: GI.append(serie(f"{n}", "RD$ por hora", 1, I[lab]))
+            if lab in Hh: GH.append(serie(f"{n}", "horas", 1, Hh[lab]))
+    G = [grupo("ingh", "Ingreso promedio por hora de los ocupados (trimestral, RD$)", "q", GI, ["niv", "yoy"]),
+         grupo("hrs", "Horas trabajadas por semana (trimestral, promedio)", "q", GH, ["niv", "dif"])]
+    if decs:
+        F = [serie(f"Decil {d} · ingreso promedio por hora", "RD$ por hora", 0, decs[("i", d)]) for d in range(1, 11) if ("i", d) in decs]
+        F += [serie(f"Decil {d} · horas trabajadas por semana", "horas", 1, decs[("h", d)]) for d in range(1, 11) if ("h", d) in decs]
+        G.append(grupo("decil", "Ingresos y horas por decil de ingreso (trimestral)", "q", F, ["niv", "yoy"], [0, 4, 9]))
+    return G
+
+
+# ---------- sector formal e informal (archivos 2_x: encabezado en dos niveles) ----------
+def dos_niveles(df):
+    h = next(i for i in range(min(15, df.shape[0])) if sin(df.iat[i, 0]) in ("trimestre", "trimestres"))
+    sec, cols = None, {}
+    for c in range(2, df.shape[1]):
+        a = df.iat[h, c]
+        if isinstance(a, str) and a.strip(): sec = "formal" if "formal" in sin(a) and "informal" not in sin(a) else "informal" if "informal" in sin(a) else None
+        b = df.iat[h + 1, c]
+        if sec and isinstance(b, str) and b.strip(): cols[c] = (sec, "Total" if sin(b) == "total" else limpio(b))
+    R, a = {}, None
+    for i in range(h + 2, df.shape[0]):
+        y = num(df.iat[i, 0])
+        if y and 1990 < y < 2100: a = int(y)
+        q = trim(df.iat[i, 1])
+        if not (a and q): continue
+        for c, k in cols.items():
+            v = num(df.iat[i, c])
+            if v is not None: R.setdefault(k, {})[per(a, q)] = v
+    return R, list(dict.fromkeys(k[1] for k in cols.values()))
+
+
+def formal_informal():
+    SH, LV, vistos = [], [], {}
+    for dim, ndim in DIMS:
+        f = next((n for n in URL if re.match(r"2_\d_Sectores_", n) and {"rama": "Rama", "ocup": "Ocupacion", "cat": "Categoria", "edad": "Edad", "edu": "Educacion"}[dim] in n), None)
+        if not f: continue
+        try: R, cats = dos_niveles(list(bajar(f).values())[0])
+        except Exception as e: print(f, "no se pudo leer:", e); continue
+        for c in cats:
+            fo, inf = R.get(("formal", c), {}), R.get(("informal", c), {})
+            if c == "Total":
+                if not SH: SH.append(serie("En el sector informal · todos los ocupados", "%", 0, {p: inf[p] / (fo[p] + inf[p]) * 100 for p in inf if p in fo and fo[p] + inf[p] > 0}))
+                continue
+            n = c if c not in vistos else f"{c} ({ndim})"
+            vistos[n] = 1
+            sh = {p: inf[p] / (fo[p] + inf[p]) * 100 for p in inf if p in fo and fo[p] + inf[p] > 0}
+            if sh: SH.append(serie(n, "%", 1, sh))
+            if dim in ("rama", "cat"):
+                LV.append(serie(f"{n} · sector formal", "personas", 0, fo, 0))
+                LV.append(serie(f"{n} · sector informal", "personas", 1, inf, 0))
+    G = [grupo("sinf", "Ocupados en el sector informal por rama, ocupación, categoría, edad y educación (% de cada grupo)", "q", SH, ["niv", "dif"], [0])]
+    if LV: G.append(grupo("sfi", "Ocupados en el sector formal e informal por rama y categoría (trimestral, personas)", "q", LV, ["niv", "yoy", "dif"], [0, 1]))
+    return G
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     A = []
@@ -228,6 +336,8 @@ def main():
     intenta("edad", lambda: apertura("1_4_Ocupados_Edad.xlsx", "edad", "Ocupados por tramos de edad (trimestral, personas)"))
     intenta("ocup", lambda: apertura("1_2_Ocupados_Ocupacion.xlsx", "ocup", "Ocupados por grupo ocupacional (trimestral, personas)"))
     intenta("reg", regiones)
+    intenta("ingh", ingresos)
+    intenta("sinf", formal_informal)
     for g in G:
         s0 = g["series"][0]
         print(g["id"], g["f"], len(g["series"]), "series", s0["p"][0], "→", s0["p"][-1])
