@@ -43,21 +43,31 @@ def texto_pdf(b):
 def main():
     subir = "--no-subir" not in sys.argv
     prev = {}
-    if subir:
-        import supa
-        if supa.bajar_archivo("archivos_idx.json.gz", "data/archivos_idx_prev.json.gz"):
-            try: prev = json.loads(gzip.decompress(open("data/archivos_idx_prev.json.gz", "rb").read()))
-            except Exception: prev = {}
     A = []
     for p in PAGS:
         try: A += lista(p)
         except Exception as e: print("No se pudo leer", p, e)
+    MODS = {}
+    for x in A:
+        u = x["u"]
+        if u in MODS: continue
+        try: MODS[u] = requests.head(u, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
+        except Exception: MODS[u] = None
+    # ¿cambió la lista de archivos o alguna fecha? si no, termina sin bajar el índice anterior (ahorra egress de Supabase)
+    import hashlib
+    hm = hashlib.sha1(json.dumps(MODS, sort_keys=True).encode()).hexdigest()
+    if subir:
+        import supa
+        if supa.bajar_archivo("estado/archivos_mods_hash.txt", "data/archivos_mods_hash.txt") and open("data/archivos_mods_hash.txt").read().strip() == hm:
+            print("Archivos sin cambios: no se descarga ni se sube nada."); return
+        if supa.bajar_archivo("archivos_idx.json.gz", "data/archivos_idx_prev.json.gz"):
+            try: prev = json.loads(gzip.decompress(open("data/archivos_idx_prev.json.gz", "rb").read()))
+            except Exception: prev = {}
     idx, nuevos = {}, 0
     for x in A:
         u = x["u"]
         if u in idx: continue
-        try: mod = requests.head(u, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
-        except Exception: mod = None
+        mod = MODS.get(u)
         old = prev.get(u)
         if old and mod and old.get("m") == mod:
             idx[u] = old; continue
@@ -75,6 +85,8 @@ def main():
     print("archivos_idx", len(crudo) // 1024, "KB · comprimido", os.path.getsize(OUT + ".gz") // 1024, "KB")
     if subir and nuevos:
         supa.subir_archivo(OUT + ".gz", "archivos_idx.json.gz"); print("Subido archivos_idx.json")
+    if subir:
+        open("data/archivos_mods_hash.txt", "w").write(hm); supa.subir_archivo("data/archivos_mods_hash.txt", "estado/archivos_mods_hash.txt")
 
 
 if __name__ == "__main__":

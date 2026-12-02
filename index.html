@@ -1711,7 +1711,7 @@ async function estCargar(ids){ids=[...new Set(ids.filter(Boolean))];if(!ids.leng
 function estTxt(id){const e=EST[id];if(!e)return "";if(e.online)return tr("en línea");if(!e.visto)return "";const m=(Date.now()-new Date(e.visto))/6e4;
  const en=LANG=="en",t=m<60?Math.max(1,Math.round(m))+" min":m<1440?Math.round(m/60)+" h":m<10080?Math.round(m/1440)+" d":null;return t?(en?"last seen "+t+" ago":"últ. vez hace "+t):(en?"last seen ":"últ. vez ")+fd(e.visto.slice(0,10))}
 const pSubE=p=>!p?"":[pSub(p),EST[p.id]?.dnd?"⛔ "+tr("No molestar"):estTxt(p.id)].filter(Boolean).join(" · ");
-async function avLoad(list){const need=[...new Set(list.map(p=>p&&p.foto).filter(f=>f&&!AV[f]))];if(!need.length)return;const{data}=await sb.storage.from("avatars").createSignedUrls(need,3600*12);(data||[]).forEach(d=>{if(d.signedUrl)AV[d.path]=d.signedUrl})}
+async function avLoad(list){let C={};try{C=JSON.parse(localStorage.getItem("ambar_av")||"{}")}catch(e){}const now=Date.now();Object.entries(C).forEach(([k,v])=>{if(v&&v[1]>now+36e5&&!AV[k])AV[k]=v[0]});const need=[...new Set(list.map(p=>p&&p.foto).filter(f=>f&&!AV[f]))];if(!need.length)return;const{data}=await sb.storage.from("avatars").createSignedUrls(need,3600*24*6);(data||[]).forEach(d=>{if(d.signedUrl){AV[d.path]=d.signedUrl;C[d.path]=[d.signedUrl,now+864e5*6]}});Object.keys(C).forEach(k=>{if(C[k][1]<now)delete C[k]});try{localStorage.setItem("ambar_av",JSON.stringify(C))}catch(e){}}
 async function perfiles(ids){const f=ids.filter(i=>i&&!PF[i]);if(f.length){const{data}=await sb.from("perfiles").select("*").in("id",f);(data||[]).forEach(p=>PF[p.id]=p);
   const g=f.filter(i=>!PF[i]);if(g.length){const{data:A}=await sb.from("perfiles_archivo").select("id,nombre,apellido,tipo,compania,titulo").in("id",g);(A||[]).forEach(p=>PF[p.id]={...p,ex:true,contactable:false})}}await avLoad(ids.map(i=>PF[i]))}
 // sonido suave (dos notas) al recibir mensajes
@@ -2993,7 +2993,7 @@ if(document.documentElement.classList.contains("ses")){MED.m.forEach(r=>splPaso(
 const SB_URL="https://xuspbkdedaaymngynmxe.supabase.co",SB_KEY="sb_publishable_rH-wBH7A3whEBeVzKCplgA_oxn5mgzS";
 // los archivos de datos (boletín, divisas, macro, publicaciones) se piden siempre frescos: sin copia del navegador ni del CDN, como Ctrl+Shift+R
 const SB_FRESCO=/\/storage\/v1\/object\/(authenticated\/)?ambar-data\/(data\.json|fx\.json\.gz|macro\.json\.gz|bcpub\.json\.gz|data\.json\.gz|sreal\.json\.gz|fiscal\.json\.gz|externo\.json\.gz|monetario\.json\.gz|turismo\.json\.gz|trabajo\.json\.gz|archivos_idx\.json\.gz)(\?|$)/;
-const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o={})=>fetch(u,SB_FRESCO.test(String(u&&u.url||u))?{...o,cache:"reload"}:o)}});
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o={})=>fetch(u,SB_FRESCO.test(String(u&&u.url||u))?{...o,cache:"no-cache"}:o)}});
 let MODE="in",STARTED=false;
 const MODES={in:["Bienvenido","Inicia sesión para entrar a la terminal.","Entrar"],up:["Crear cuenta","Necesitas un código de invitación del desarrollador.","Crear cuenta"],
  fg:["Recuperar contraseña","Te enviaremos un enlace a tu correo.","Enviar enlace"],rc:["Nueva contraseña","Escribe tu nueva contraseña.","Guardar contraseña"]};

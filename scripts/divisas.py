@@ -207,6 +207,19 @@ def main():
             v = [num(x, 3) for x in r[2:14]]
             if any(x is not None for x in v): filas.append([f"{ano:04d}-{mm:02d}"] + v)
     fx["volumen"] = {"cols": ["ef_net_c", "ef_net_v", "ef_br_c", "ef_br_v", "ag_net_c", "ag_net_v", "ag_br_c", "ag_br_v", "tot_net_c", "tot_net_v", "tot_br_c", "tot_br_v"], "rows": filas}
+    for paso in (hoy_referencia, hoy_otras, hoy_sondeo, hoy_promedio):
+        try: paso(fx)
+        except Exception as e: print(paso.__name__, "error:", e)
+    # ¿cambió algo en las fuentes del Banco Central? si no, termina sin bajar fx.json.gz (ahorra egress de Supabase)
+    h0 = hashlib.sha1(json.dumps(fx, sort_keys=True, default=str).encode()).hexdigest()
+    if "--no-subir" not in sys.argv and "--forzar" not in sys.argv:
+        try:
+            sys.path.insert(0, os.path.dirname(__file__))
+            import supa
+            if supa.URL and supa.bajar_archivo("estado/fx_src_hash.txt", "data/fx_src_hash.txt") and open("data/fx_src_hash.txt").read().strip() == h0:
+                print("Fuentes sin cambios: no se descarga ni se sube nada."); return
+        except SystemExit: raise
+        except Exception as e: print("no se pudo comparar fuentes:", e)
     # no perder días ya publicados: se combinan con la versión anterior (lo nuevo manda)
     try:
         import gzip
@@ -227,9 +240,6 @@ def main():
             print("combinado con la versión anterior")
     except Exception as e:
         print("sin versión anterior:", e)
-    for paso in (hoy_referencia, hoy_otras, hoy_sondeo, hoy_promedio):
-        try: paso(fx)
-        except Exception as e: print(paso.__name__, "error:", e)
     fx["actualizado"] = pd.Timestamp.now(tz="America/Santo_Domingo").strftime("%Y-%m-%d %H:%M")
     for k in ("ref", "ef", "ag", "der"): print(k, len(fx[k]), fx[k][-1] if fx[k] else None)
     print("otras", len(fx["otras"]["rows"]), fx["otras"]["monedas"])
@@ -250,11 +260,14 @@ def main():
     import supa
     anterior = os.path.exists("data/fx_hash.txt") and open("data/fx_hash.txt").read().strip()
     if supa.bajar_archivo("estado/fx_hash.txt", "data/fx_hash.txt"): anterior = open("data/fx_hash.txt").read().strip()
+    open("data/fx_src_hash.txt", "w").write(h0)
     if anterior == h:
+        supa.subir_archivo("data/fx_src_hash.txt", "estado/fx_src_hash.txt")
         print("Sin cambios en los datos del Banco Central."); return
     supa.subir_archivo(OUT + ".gz", "fx.json.gz")
     open("data/fx_hash.txt", "w").write(h)
     supa.subir_archivo("data/fx_hash.txt", "estado/fx_hash.txt")
+    supa.subir_archivo("data/fx_src_hash.txt", "estado/fx_src_hash.txt")
     print("Subido fx.json (datos nuevos).")
 
 
