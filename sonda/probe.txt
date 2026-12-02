@@ -1,54 +1,54 @@
-lbtr_prom 5 series 2008-04 → 2027-10
-    lbtr_prom_0 | En Cuentas en Pesos (RD$) · Sistemas de Pago de Bajo Valor | DOP | 2027-10 110.98
-    lbtr_prom_1 | En Cuentas en Pesos (RD$) · Operaciones entre EIF y BCRD | DOP | 2027-10 4884.41
-    lbtr_prom_2 | Total RD$ · Operaciones entre EIF y BCRD | unidades | 2027-10 4995
-    lbtr_prom_3 | En Cuentas en Dólares (US$) · Operaciones entre EIF y BCRD · (Millones de US$) | MM USD | 2027-10 802.14
-    lbtr_prom_4 | En Cuentas en Euros (EU$) · Operaciones entre EIF y BCRD · (Millones de EU$) | MM EUR | 2027-10 3.84
-lbtr_tipo 9 series 1972-05 → 2024-12
-    lbtr_tipo_0 | Operaciones Interbancarias · Entre EIF | unidades | 2024-12 1083
-    lbtr_tipo_1 | Operaciones Interbancarias · Entre Clientes | unidades | 2024-12 10821
-    lbtr_tipo_2 | Operaciones Interbancarias · Total | unidades | 2024-12 11904
-    lbtr_tipo_3 | Operaciones de Mercado Abierto · Total · 2009 | unidades | 2024-12 80452
-    lbtr_tipo_4 | Otras Operaciones · Total · 2010 | unidades | 2024-12 6557
-    lbtr_tipo_5 | Operaciones Mercado Valores · Total · 2012 | unidades | 2024-12 19933
-    lbtr_tipo_6 | Operaciones Seguridad Social · Total · 2013 | unidades | 2024-12 682
-    lbtr_tipo_7 | Sistemas de pago de bajo valor · Total · 2014 | MM DOP | 2024-12 2205.87
-    lbtr_tipo_8 | Total lbtr · Total · 2015 | unidades | 2024-12 121734
-lbtr_tipo_us 7 series 2009-06 → 2024-12
-    lbtr_tipo_us_0 | Operaciones Interbancarias · Entre EIF · 2009 | unidades | 2024-12 278
-    lbtr_tipo_us_1 | Operaciones Interbancarias · Entre Clientes · 2010 | unidades | 2024-12 3187
-    lbtr_tipo_us_2 | Operaciones Interbancarias · Total · 2011 | unidades | 2024-12 3465
-    lbtr_tipo_us_3 | Operaciones con BCRD · Total · 2012 | unidades | 2024-12 2727
-    lbtr_tipo_us_4 | Operaciones Mercado Valores · Total · 2013 | unidades | 2024-12 10718
-    lbtr_tipo_us_5 | Operaciones Cambiarias · Total · 2014 | unidades | 2024-12 1429
-    lbtr_tipo_us_6 | Total lbtr · Total | unidades | 2024-12 18340
+lbtr_prom 5 series 2008-04 → 2026-10
+    lbtr_prom_0 | En Cuentas en Pesos (RD$) · Sistemas de Pago de Bajo Valor | MM DOP | 2026-10 110.98
+    lbtr_prom_1 | En Cuentas en Pesos (RD$) · Operaciones entre EIF y BCRD | MM DOP | 2026-10 4884.41
+    lbtr_prom_2 | Total RD$ | MM DOP | 2026-10 4995.39
+    lbtr_prom_3 | En Cuentas en Dólares (US$) · Operaciones entre EIF y BCRD · (Millones de US$) | MM USD | 2026-10 802.14
+    lbtr_prom_4 | En Cuentas en Euros (EU$) · Operaciones entre EIF y BCRD · (Millones de EU$) | MM EUR | 2026-10 3.84
+lbtr_tipo 9 series 2008-04 → 2026-10
+    lbtr_tipo_0 | Operaciones Interbancarias · Entre EIF | MM DOP | 2026-10 1093.79
+    lbtr_tipo_1 | Operaciones Interbancarias · Entre Clientes | MM DOP | 2026-10 10128.17
+    lbtr_tipo_2 | Operaciones Interbancarias · Total | MM DOP | 2026-10 11221.96
+    lbtr_tipo_3 | Operaciones de Mercado Abierto | MM DOP | 2026-10 55682.96
+    lbtr_tipo_4 | Otras Operaciones | MM DOP | 2026-10 8118.69
+    lbtr_tipo_5 | Operaciones Mercado Valores | MM DOP | 2026-10 31632.74
+    lbtr_tipo_6 | Operaciones Seguridad Social | MM DOP | 2026-10 833.29
+    lbtr_tipo_7 | Sistemas de pago de bajo valor | MM DOP | 2026-10 2440.65
+    lbtr_tipo_8 | Total lbtr | MM DOP | 2026-10 109930.29
+lbtr_tipo_us 7 series 2009-06 → 2026-10
+    lbtr_tipo_us_0 | Operaciones Interbancarias · Entre EIF | MM USD | 2026-10 215.9
+    lbtr_tipo_us_1 | Operaciones Interbancarias · Entre Clientes | MM USD | 2026-10 3211.26
+    lbtr_tipo_us_2 | Operaciones Interbancarias · Total | MM USD | 2026-10 3427.16
+    lbtr_tipo_us_3 | Operaciones con BCRD | MM USD | 2026-10 2776.73
+    lbtr_tipo_us_4 | Operaciones Mercado Valores | MM USD | 2026-10 9826.66
+    lbtr_tipo_us_5 | Operaciones Cambiarias | MM USD | 2026-10 1520.03
+    lbtr_tipo_us_6 | Total lbtr | MM USD | 2026-10 17550.58
 lbtr_ent 14 series 2008-04 → 2026-10
-    lbtr_ent_0 | Bancos Múltiples | DOP | 2026-10 43122.66
-    lbtr_ent_1 | Asociaciones de Ahorros y Préstamos | DOP | 2026-10 6892.4
-    lbtr_ent_2 | Bancos de Ahorro y Crédito | DOP | 2026-10 752.25
-    lbtr_ent_3 | Corporaciones de Crédito | DOP | 2026-10 2.3
-    lbtr_ent_4 | Entidades de Pago Electrónico | DOP | 2026-05 0.0
-    lbtr_ent_5 | Instituciones Financieras no Monetarias Sector Público | DOP | 2026-10 374.03
-    lbtr_ent_6 | Total EIF | unidades | 2026-10 51144
-    lbtr_ent_7 | Depósito Centralizado de Valores | DOP | 2026-10 9453.19
-    lbtr_ent_8 | Tesorería de la Seguridad Social (TSS) | DOP | 2026-10 411.45
-    lbtr_ent_9 | Intermediarios de Valores (Puestos de Bolsa) | DOP | 2026-10 15271.34
-    lbtr_ent_10 | Agentes de Cambio y Agentes de Remesa y Cambio | DOP | 2026-10 783.17
-    lbtr_ent_11 | Empresas de Adquirencia o Adquirentes | DOP | 2026-10 1379.08
-    lbtr_ent_12 | Banco Central | DOP | 2026-10 31488.43
-    lbtr_ent_13 | Total | unidades | 2026-10 109930
+    lbtr_ent_0 | Bancos Múltiples | MM DOP | 2026-10 43122.66
+    lbtr_ent_1 | Asociaciones de Ahorros y Préstamos | MM DOP | 2026-10 6892.4
+    lbtr_ent_2 | Bancos de Ahorro y Crédito | MM DOP | 2026-10 752.25
+    lbtr_ent_3 | Corporaciones de Crédito | MM DOP | 2026-10 2.3
+    lbtr_ent_4 | Entidades de Pago Electrónico | MM DOP | 2026-05 0.0
+    lbtr_ent_5 | Instituciones Financieras no Monetarias Sector Público | MM DOP | 2026-10 374.03
+    lbtr_ent_6 | Total EIF | MM DOP | 2026-10 51143.63
+    lbtr_ent_7 | Depósito Centralizado de Valores | MM DOP | 2026-10 9453.19
+    lbtr_ent_8 | Tesorería de la Seguridad Social (TSS) | MM DOP | 2026-10 411.45
+    lbtr_ent_9 | Intermediarios de Valores (Puestos de Bolsa) | MM DOP | 2026-10 15271.34
+    lbtr_ent_10 | Agentes de Cambio y Agentes de Remesa y Cambio | MM DOP | 2026-10 783.17
+    lbtr_ent_11 | Empresas de Adquirencia o Adquirentes | MM DOP | 2026-10 1379.08
+    lbtr_ent_12 | Banco Central | MM DOP | 2026-10 31488.43
+    lbtr_ent_13 | Banco Central · Total | MM DOP | 2026-10 109930.29
 lbtr_ent_us 11 series 2008-12 → 2026-10
     lbtr_ent_us_0 | Bancos Múltiples | MM USD | 2026-10 8574.04
     lbtr_ent_us_1 | Asociaciones de Ahorros y Préstamos | MM USD | 2026-10 61.83
     lbtr_ent_us_2 | Bancos de Ahorro y Crédito | MM USD | 2026-10 82.08
-    lbtr_ent_us_3 | Total EIF | unidades | 2026-10 8718
+    lbtr_ent_us_3 | Total EIF | MM USD | 2026-10 8717.95
     lbtr_ent_us_4 | Depósito Centralizado de Valores | MM USD | 2026-10 1798.98
     lbtr_ent_us_5 | Intermediarios de Valores (Puestos de Bolsa) | MM USD | 2026-10 4927.44
     lbtr_ent_us_6 | Banco Central | MM USD | 2026-10 1238.46
     lbtr_ent_us_7 | Tesorería Nacional | MM USD | 2026-10 239.67
     lbtr_ent_us_8 | Instituciones Financieras no Monetarias Sector Público | MM USD | 2026-10 1.38
     lbtr_ent_us_9 | Agentes de Cambio y Agentes de Remesa y Cambio | MM USD | 2026-10 626.7
-    lbtr_ent_us_10 | Total | unidades | 2026-10 17551
+    lbtr_ent_us_10 | Agentes de Cambio y Agentes de Remesa y Cambio · Total | MM USD | 2026-10 17550.58
 lbtr_vol 6 series 2008-04 → 2026-10
     lbtr_vol_0 | En Cuentas en RD$ · Total | unidades | 2026-10 4333387
     lbtr_vol_1 | En Cuentas en RD$ · Promedio Diario | unidades | 2026-10 196972
@@ -56,49 +56,49 @@ lbtr_vol 6 series 2008-04 → 2026-10
     lbtr_vol_3 | En Cuentas en US$ · Promedio Diario | unidades | 2026-10 9653
     lbtr_vol_4 | En Cuentas en EUR$ · Total | unidades | 2026-10 438
     lbtr_vol_5 | En Cuentas en EUR$ · Promedio Diario | unidades | 2026-10 20
-instante 14 series 2014-11 → 2024-12
-    instante_0 | Hasta 5,000.00 · Volumen | unidades | 2024-12 1971898
-    instante_1 | Hasta 5,000.00 · Valor | MM DOP | 2024-12 4664.08
-    instante_2 | 5,000.01 a 50,000.00 · Volumen | unidades | 2024-12 2147445
-    instante_3 | 5,000.01 a 50,000.00 · Valor | MM DOP | 2024-12 38134.43
-    instante_4 | 50,000.01 a 100,000.00 · Volumen | unidades | 2024-12 257878
-    instante_5 | 50,000.01 a 100,000.00 · Valor | MM DOP | 2024-12 19138.8
-    instante_6 | 100,000.01 a 1,000,000.00 · Volumen | unidades | 2024-12 246960
-    instante_7 | 100,000.01 a 1,000,000.00 · Valor | MM DOP | 2024-12 70673.27
-    instante_8 | 1,000,000.01 a 10,000,000.00 · Volumen | unidades | 2024-12 28308
-    instante_9 | 1,000,000.01 a 10,000,000.00 · Valor | MM DOP | 2024-12 83548.12
-    instante_10 | Mas de 10,000,000.01 · Volumen | unidades | 2024-12 4833
-    instante_11 | Mas de 10,000,000.01 · Valor | MM DOP | 2024-12 239191.41
-    instante_12 | Total · Volumen | unidades | 2024-12 4657322
-    instante_13 | Total · Valor | MM DOP | 2024-12 455350.11
-instante_us 14 series 2014-11 → 2024-12
-    instante_us_0 | Hasta 100.00 · Volumen | unidades | 2024-12 17356
-    instante_us_1 | Hasta 100.00 · Valor | MM USD | 2024-12 0.99
-    instante_us_2 | 100.01 a 1,000.00 · Volumen | unidades | 2024-12 69746
-    instante_us_3 | 100.01 a 1,000.00 · Valor | MM USD | 2024-12 34.46
-    instante_us_4 | 1,000.01 a 2,000.00 · Volumen | unidades | 2024-12 25604
-    instante_us_5 | 1,000.01 a 2,000.00 · Valor | MM USD | 2024-12 38.44
-    instante_us_6 | 2,000.01 a 20,000.00 · Volumen | unidades | 2024-12 47934
-    instante_us_7 | 2,000.01 a 20,000.00 · Valor | MM USD | 2024-12 311.14
-    instante_us_8 | 20,000.01 a 200,000.00 · Volumen | unidades | 2024-12 10588
-    instante_us_9 | 20,000.01 a 200,000.00 · Valor | MM USD | 2024-12 632.97
-    instante_us_10 | Mas de 200,000.01 · Volumen | unidades | 2024-12 1118
-    instante_us_11 | Mas de 200,000.01 · Valor | MM USD | 2024-12 782.43
-    instante_us_12 | Total · Volumen | unidades | 2024-12 172346
-    instante_us_13 | Total · Valor | MM USD | 2024-12 1800.43
+instante 14 series 2014-11 → 2026-10
+    instante_0 | Hasta 5,000.00 · Volumen | unidades | 2026-10 1884036
+    instante_1 | Hasta 5,000.00 · Valor | MM DOP | 2026-10 4263.6
+    instante_2 | 5,000.01 a 50,000.00 · Volumen | unidades | 2026-10 1790851
+    instante_3 | 5,000.01 a 50,000.00 · Valor | MM DOP | 2026-10 31238.35
+    instante_4 | 50,000.01 a 100,000.00 · Volumen | unidades | 2026-10 209530
+    instante_5 | 50,000.01 a 100,000.00 · Valor | MM DOP | 2026-10 15522.25
+    instante_6 | 100,000.01 a 1,000,000.00 · Volumen | unidades | 2026-10 206274
+    instante_7 | 100,000.01 a 1,000,000.00 · Valor | MM DOP | 2026-10 59265.31
+    instante_8 | 1,000,000.01 a 10,000,000.00 · Volumen | unidades | 2026-10 26187
+    instante_9 | 1,000,000.01 a 10,000,000.00 · Valor | MM DOP | 2026-10 76968.8
+    instante_10 | Mas de 10,000,000.01 · Volumen | unidades | 2026-10 4687
+    instante_11 | Mas de 10,000,000.01 · Valor | MM DOP | 2026-10 232149.93
+    instante_12 | Mas de 10,000,000.01 · Total · Volumen | unidades | 2026-10 4121565
+    instante_13 | Mas de 10,000,000.01 · Total · Valor | MM DOP | 2026-10 419408.25
+instante_us 14 series 2014-11 → 2026-10
+    instante_us_0 | Hasta 100.00 · Volumen | unidades | 2026-10 18408
+    instante_us_1 | Hasta 100.00 · Valor | MM USD | 2026-10 1.04
+    instante_us_2 | 100.01 a 1,000.00 · Volumen | unidades | 2026-10 73484
+    instante_us_3 | 100.01 a 1,000.00 · Valor | MM USD | 2026-10 36.27
+    instante_us_4 | 1,000.01 a 2,000.00 · Volumen | unidades | 2026-10 27097
+    instante_us_5 | 1,000.01 a 2,000.00 · Valor | MM USD | 2026-10 40.71
+    instante_us_6 | 2,000.01 a 20,000.00 · Volumen | unidades | 2026-10 51073
+    instante_us_7 | 2,000.01 a 20,000.00 · Valor | MM USD | 2026-10 336.41
+    instante_us_8 | 20,000.01 a 200,000.00 · Volumen | unidades | 2026-10 11363
+    instante_us_9 | 20,000.01 a 200,000.00 · Valor | MM USD | 2026-10 656.98
+    instante_us_10 | Mas de 200,000.01 · Volumen | unidades | 2026-10 1292
+    instante_us_11 | Mas de 200,000.01 · Valor | MM USD | 2026-10 900.42
+    instante_us_12 | Mas de 200,000.01 · Total · Volumen | unidades | 2026-10 182717
+    instante_us_13 | Mas de 200,000.01 · Total · Valor | MM USD | 2026-10 1971.83
 cheq_comp 4 series 2007-01 → 2026-10
     cheq_comp_0 | Presentaciones · Cantidad | unidades | 2026-10 301896
     cheq_comp_1 | Presentaciones · Importe | MM DOP | 2026-10 63399.48
     cheq_comp_2 | Devoluciones · Cantidad | unidades | 2026-10 7681
     cheq_comp_3 | Devoluciones · Importe | MM DOP | 2026-10 1596.21
-bajo_valor 7 series 2006-01 → 2023-10
-    bajo_valor_0 | Operaciones liquidadas · Cheques | unidades | 2023-10 15161
-    bajo_valor_1 | Operaciones liquidadas · Débitos y Créditos Directos (ACH) | unidades | 2023-10 36142
-    bajo_valor_2 | Operaciones liquidadas · Tarjetas | unidades | 2023-10 99254
-    bajo_valor_3 | Operaciones liquidadas · Pagos Móviles | unidades | 2023-10 356
-    bajo_valor_4 | Operaciones liquidadas · Recargas y Pagos de Facturas | unidades | 2022-12 516
-    bajo_valor_5 | Operaciones liquidadas · Subagentes Bancarios | unidades | 2023-10 1899
-    bajo_valor_6 | Total · Subagentes Bancarios | unidades | 2023-10 152812
+bajo_valor 7 series 2006-01 → 2026-10
+    bajo_valor_0 | Operaciones liquidadas · Cheques | MM DOP | 2026-10 15160.94
+    bajo_valor_1 | Operaciones liquidadas · Débitos y Créditos Directos (ACH) | MM DOP | 2026-10 36141.69
+    bajo_valor_2 | Operaciones liquidadas · Tarjetas | MM DOP | 2026-10 99253.72
+    bajo_valor_3 | Operaciones liquidadas · Pagos Móviles | MM DOP | 2026-10 356.5
+    bajo_valor_4 | Operaciones liquidadas · Recargas y Pagos de Facturas | MM DOP | 2025-03 709.38
+    bajo_valor_5 | Operaciones liquidadas · Subagentes Bancarios | MM DOP | 2026-10 1898.79
+    bajo_valor_6 | Operaciones liquidadas · Total | MM DOP | 2026-10 152811.64
 cheques 14 series 2008-01 → 2026-10
     cheques_0 | Cheques Pagados · En Ventanilla · Volumen | unidades | 2026-10 767209
     cheques_1 | Cheques Pagados · En Ventanilla · Valor | MM DOP | 2026-10 101788.82
@@ -106,214 +106,214 @@ cheques 14 series 2008-01 → 2026-10
     cheques_3 | Cheques Pagados · Capturados por Dispositivos Móviles · Valor | MM DOP | 2026-10 524.44
     cheques_4 | Cheques Pagados · A través del SCC · Volumen | unidades | 2026-10 301896
     cheques_5 | Cheques Pagados · A través del SCC · Valor | MM DOP | 2026-10 63399.48
-    cheques_6 | Total · Volumen | unidades | 2026-10 1071961
-    cheques_7 | Total · Valor | MM DOP | 2026-10 165712.74
+    cheques_6 | Cheques Pagados · Total · Volumen | unidades | 2026-10 1071961
+    cheques_7 | Cheques Pagados · Total · Valor | MM DOP | 2026-10 165712.74
     cheques_8 | Devueltos por Insuficiencia de Fondos · Recibidos en Depósito · Volumen | unidades | 2026-10 1687
     cheques_9 | Devueltos por Insuficiencia de Fondos · Recibidos en Depósito · Valor | MM DOP | 2026-10 486.81
     cheques_10 | Devueltos por Insuficiencia de Fondos · A través del SCC · Volumen | unidades | 2026-10 7681
     cheques_11 | Devueltos por Insuficiencia de Fondos · A través del SCC · Valor | MM DOP | 2026-10 1596.21
-    cheques_12 | Total · Volumen (2) | unidades | 2026-10 9368
-    cheques_13 | Total · Valor (2) | MM DOP | 2026-10 2083.01
-debcred 12 series 2008-01 → 2021-10
-    debcred_0 | Débitos Directos · Intrabancarios · Volumen | unidades | 2021-10 1342386
-    debcred_1 | Débitos Directos · Intrabancarios · Valor | MM DOP | 2021-10 31984.87
-    debcred_2 | Débitos Directos · Interbancarios · Volumen | unidades | 2021-10 3767691
-    debcred_3 | Débitos Directos · Interbancarios · Valor | MM DOP | 2021-10 56684.75
-    debcred_4 | Total · Volumen | unidades | 2021-10 5110077
-    debcred_5 | Total · Valor | MM DOP | 2021-10 88669.62
-    debcred_6 | Créditos Directos · Intrabancarios · Volumen | unidades | 2021-10 27173837
-    debcred_7 | Créditos Directos · Intrabancarios · Valor | MM DOP | 2021-10 683791.08
-    debcred_8 | Créditos Directos · Interbancarios · Volumen | unidades | 2021-10 5998174
-    debcred_9 | Créditos Directos · Interbancarios · Valor | MM DOP | 2021-10 297594.03
-    debcred_10 | Total · Volumen (2) | unidades | 2021-10 33172011
-    debcred_11 | Total · Valor (2) | MM DOP | 2021-10 981385.11
-atm_ops 18 series 2008-01 → 2021-10
-    atm_ops_0 | Tarjetas de Débito · Clientes Propios · Volumen | unidades | 2021-10 9661948
-    atm_ops_1 | Tarjetas de Débito · Clientes Propios · Valor | MM DOP | 2021-10 55689.8
-    atm_ops_2 | Tarjetas de Débito · Clientes Otras Entidades · Volumen | unidades | 2021-10 2902114
-    atm_ops_3 | Tarjetas de Débito · Clientes Otras Entidades · Valor | MM DOP | 2021-10 13366.28
-    atm_ops_4 | Total · Volumen | unidades | 2021-10 12564062
-    atm_ops_5 | Total · Valor | MM DOP | 2021-10 69056.08
-    atm_ops_6 | Tarjetas de Crédito · Clientes Propios · Volumen | unidades | 2021-10 159306
-    atm_ops_7 | Tarjetas de Crédito · Clientes Propios · Valor | MM DOP | 2021-10 996.22
-    atm_ops_8 | Tarjetas de Crédito · Clientes Otras Entidades · Volumen | unidades | 2021-10 58182
-    atm_ops_9 | Tarjetas de Crédito · Clientes Otras Entidades · Valor | MM DOP | 2021-10 319.28
-    atm_ops_10 | Total · Volumen (2) | unidades | 2021-10 217488
-    atm_ops_11 | Total · Valor (2) | MM DOP | 2021-10 1315.5
-    atm_ops_12 | Tarjetas Prepagadas · Clientes Propios · Volumen | unidades | 2021-10 89
-    atm_ops_13 | Tarjetas Prepagadas · Clientes Propios · Valor | MM DOP | 2021-10 0.29
-    atm_ops_14 | Tarjetas Prepagadas · Clientes Otras Entidades · Volumen | unidades | 2021-10 32
-    atm_ops_15 | Tarjetas Prepagadas · Clientes Otras Entidades · Valor | MM DOP | 2021-10 0.1
-    atm_ops_16 | Total · Volumen (3) | unidades | 2021-10 121
-    atm_ops_17 | Total · Valor (3) | MM DOP | 2021-10 0.39
-pos_ops 18 series 2008-01 → 2022-12
-    pos_ops_0 | Locales · Tarjetas de Débito · Volumen | unidades | 2022-12 18680251
-    pos_ops_1 | Locales · Tarjetas de Débito · Valor | MM DOP | 2022-12 29272.68
-    pos_ops_2 | Locales · Tarjetas de Crédito · Volumen | unidades | 2022-12 17744574
-    pos_ops_3 | Locales · Tarjetas de Crédito · Valor | MM DOP | 2022-12 50652.57
-    pos_ops_4 | Locales · Tarjetas Prepagadas · Volumen | unidades | 2022-12 8501
-    pos_ops_5 | Locales · Tarjetas Prepagadas · Valor | MM DOP | 2022-12 12.81
-    pos_ops_6 | Locales · Tarjetas de Subsidios Gubernamentales · Volumen | unidades | 2022-12 3211899
-    pos_ops_7 | Locales · Tarjetas de Subsidios Gubernamentales · Valor | MM DOP | 2022-12 3290.29
-    pos_ops_8 | Locales · Total · Volumen | unidades | 2022-12 39645225
-    pos_ops_9 | Locales · Total · Valor | MM DOP | 2022-12 83228.35
-    pos_ops_10 | Internacionales · Tarjetas de Débito · Volumen | unidades | 2022-12 740118
-    pos_ops_11 | Internacionales · Tarjetas de Débito · Valor | MM DOP | 2022-12 1502.1
-    pos_ops_12 | Internacionales · Tarjetas de Crédito · Volumen | unidades | 2022-12 1411872
-    pos_ops_13 | Internacionales · Tarjetas de Crédito · Valor | MM DOP | 2022-12 6240.92
-    pos_ops_14 | Internacionales · Tarjetas Prepagadas · Volumen | unidades | 2022-12 1222
-    pos_ops_15 | Internacionales · Tarjetas Prepagadas · Valor | MM DOP | 2022-12 1.55
-    pos_ops_16 | Internacionales · Total · Volumen | unidades | 2022-12 2153212
-    pos_ops_17 | Internacionales · Total · Valor | MM DOP | 2022-12 7744.58
-internet 16 series 2018-01 → 2021-10
-    internet_0 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Débito · Volumen | unidades | 2021-10 8028373
-    internet_1 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Débito · Valor | MM DOP | 2021-10 5126.3
-    internet_2 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Crédito · Volumen | unidades | 2021-10 6350058
-    internet_3 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Crédito · Valor | MM DOP | 2021-10 13004.53
-    internet_4 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas Prepagadas · Volumen | unidades | 2021-10 1468
-    internet_5 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas Prepagadas · Valor | MM DOP | 2021-10 0.83
-    internet_6 | Pagos de Bienes y Servicios por Internet · Total Locales · Volumen | unidades | 2021-10 14379899
-    internet_7 | Pagos de Bienes y Servicios por Internet · Total Locales · Valor | MM DOP | 2021-10 18131.67
-    internet_8 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | unidades | 2021-10 2697580
-    internet_9 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | MM DOP | 2021-10 3429.62
-    internet_10 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | unidades | 2021-10 3099349
-    internet_11 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | MM DOP | 2021-10 12012.61
-    internet_12 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | unidades | 2021-10 931
-    internet_13 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | MM DOP | 2021-10 0.89
-    internet_14 | Pagos de Bienes y Servicios por Internet · Total Internacionales · Volumen | unidades | 2021-10 5797860
-    internet_15 | Pagos de Bienes y Servicios por Internet · Total Internacionales · Valor | MM DOP | 2021-10 15443.12
-telefono 16 series 2018-01 → 2022-12
-    telefono_0 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Débito  | unidades | 2022-12 106734
-    telefono_1 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Débito  | MM DOP | 2022-12 251.99
-    telefono_2 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Crédito | unidades | 2022-12 528179
-    telefono_3 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Crédito | MM DOP | 2022-12 1963.09
-    telefono_4 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas Prepagadas | unidades | 2022-12 199
-    telefono_5 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas Prepagadas | MM DOP | 2022-12 0.24
-    telefono_6 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Locales · Volumen | unidades | 2022-12 635112
-    telefono_7 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Locales · Valor | MM DOP | 2022-12 2215.31
-    telefono_8 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | unidades | 2022-12 15347
-    telefono_9 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | MM DOP | 2022-12 57.99
-    telefono_10 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | unidades | 2022-12 144443
-    telefono_11 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | MM DOP | 2022-12 1102.26
-    telefono_12 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas Pr | unidades | 2022-12 49
-    telefono_13 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas Pr | MM DOP | 2022-12 0.14
-    telefono_14 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Internacionales · Volum | unidades | 2022-12 159839
-    telefono_15 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Internacionales · Valor | MM DOP | 2022-12 1160.39
-moviles 14 series 2011-01 → 2021-10
-    moviles_0 | Pagos Móviles · Recarga de Minutos · Volumen | unidades | 2021-10 431783
-    moviles_1 | Pagos Móviles · Recarga de Minutos · Valor | MM DOP | 2021-10 55.3
-    moviles_2 | Pagos Móviles · Pago de Facturas · Volumen | unidades | 2021-10 28366
-    moviles_3 | Pagos Móviles · Pago de Facturas · Valor | MM DOP | 2021-10 72.5
-    moviles_4 | Pagos Móviles · Transferencias de Fondos · Volumen | unidades | 2021-10 196201
-    moviles_5 | Pagos Móviles · Transferencias de Fondos · Valor | MM DOP | 2021-10 731.72
-    moviles_6 | Pagos Móviles · Consumo en Puntos de Venta (POS) · Volumen | unidades | 2021-10 1
-    moviles_7 | Pagos Móviles · Consumo en Puntos de Venta (POS) · Valor | MM DOP | 2021-10 0.0
-    moviles_8 | Pagos Móviles · Retiro de Efectivo · Volumen | unidades | 2021-10 752
-    moviles_9 | Pagos Móviles · Retiro de Efectivo · Valor | MM DOP | 2021-10 2.22
-    moviles_10 | Pagos Móviles · Otras transacciones · Volumen | unidades | 2021-10 6377
-    moviles_11 | Pagos Móviles · Otras transacciones · Valor | MM DOP | 2021-10 0.04
-    moviles_12 | Total · Volumen | unidades | 2021-10 663480
-    moviles_13 | Total · Valor | MM DOP | 2021-10 861.79
-pe_trans 28 series 2022-04 → 2027-10
-    pe_trans_0 | Transferencia de Fondos · Créditos Directos · Entre clientes propios · Volumen | unidades | 2027-10 909900
-    pe_trans_1 | Transferencia de Fondos · Créditos Directos · Entre clientes propios · Valor | DOP | 2027-10 1588781157.74
-    pe_trans_2 | Transferencia de Fondos · Créditos Directos · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 29571
-    pe_trans_3 | Transferencia de Fondos · Créditos Directos · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 99815794.33
-    pe_trans_4 | Transferencia de Fondos · Total · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 939471
-    pe_trans_5 | Transferencia de Fondos · Total · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 1688596952.07
-    pe_trans_6 | Operaciones en Terminales de Puntos de Venta (POS) · Locales · Entre clientes fuera de la  | unidades | 2027-10 526213
-    pe_trans_7 | Operaciones en Terminales de Puntos de Venta (POS) · Locales · Entre clientes fuera de la  | DOP | 2027-10 337826182.54
-    pe_trans_8 | Operaciones en Terminales de Puntos de Venta (POS) · Internacionales · Entre clientes fuer | unidades | 2027-10 178
-    pe_trans_9 | Operaciones en Terminales de Puntos de Venta (POS) · Internacionales · Entre clientes fuer | DOP | 2027-10 109356.48
-    pe_trans_10 | Operaciones en Terminales de Puntos de Venta (POS) · Total · Entre clientes fuera de la en | unidades | 2027-10 526391
-    pe_trans_11 | Operaciones en Terminales de Puntos de Venta (POS) · Total · Entre clientes fuera de la en | DOP | 2027-10 337935539.02
-    pe_trans_12 | Comercio Electrónico · Locales · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 17152
-    pe_trans_13 | Comercio Electrónico · Locales · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 7790269.94
-    pe_trans_14 | Comercio Electrónico · Internacionales · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 28285
-    pe_trans_15 | Comercio Electrónico · Internacionales · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 13197779.61
-    pe_trans_16 | Comercio Electrónico · Total · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 45437
-    pe_trans_17 | Comercio Electrónico · Total · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 20988049.55
-    pe_trans_18 | Otras Operaciones · Recarga de Minutos o Data · Entre clientes fuera de la entidad · Volum | unidades | 2027-10 13992
-    pe_trans_19 | Otras Operaciones · Recarga de Minutos o Data · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 1498102.54
-    pe_trans_20 | Otras Operaciones · Pago de Facturas · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 358834
-    pe_trans_21 | Otras Operaciones · Pago de Facturas · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 56633163.82
-    pe_trans_22 | Otras Operaciones · Otras · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 369
-    pe_trans_23 | Otras Operaciones · Otras · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 166870.0
-    pe_trans_24 | Otras Operaciones · Total · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 373195
-    pe_trans_25 | Otras Operaciones · Total · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 58298136.36
-    pe_trans_26 | Total General · Total · Entre clientes fuera de la entidad · Volumen | unidades | 2027-10 1884494
-    pe_trans_27 | Total General · Total · Entre clientes fuera de la entidad · Valor | DOP | 2027-10 2105818677.0
-tarjetas 15 series 2008-01 → 2022-10
-    tarjetas_0 | Tarjetas de Débito · Con Contacto | unidades | 2022-10 699701
-    tarjetas_1 | Tarjetas de Débito · Sin Contacto | unidades | 2022-10 7714099
-    tarjetas_2 | Tarjetas de Débito · Total | unidades | 2022-10 8413800
-    tarjetas_3 | Tarjetas de Crédito · Principal · Con Contacto | unidades | 2022-10 391997
-    tarjetas_4 | Tarjetas de Crédito · Principal · Sin Contacto | unidades | 2022-10 3226642
-    tarjetas_5 | Tarjetas de Crédito · Adicional · Con Contacto | unidades | 2022-10 40889
-    tarjetas_6 | Tarjetas de Crédito · Adicional · Sin Contacto | unidades | 2022-10 408360
-    tarjetas_7 | Tarjetas de Crédito · Total | unidades | 2022-10 4067888
-    tarjetas_8 | Tarjetas Pre-Pagadas · Físicas · Con Contacto | unidades | 2021-12 13627
-    tarjetas_9 | Tarjetas Pre-Pagadas · Físicas · Sin Contacto | unidades | 2022-10 9058
-    tarjetas_10 | Tarjetas Pre-Pagadas · Virtuales (TPV) | unidades | 2022-10 22448
-    tarjetas_11 | Tarjetas Pre-Pagadas · Total | unidades | 2022-10 31506
-    tarjetas_12 | Tarjetas de Subsidios Gubernamentales · Total · Con Contacto | unidades | 2022-10 855414
-    tarjetas_13 | Tarjetas de Subsidios Gubernamentales · Total · Sin Contacto | unidades | 2022-10 584785
-    tarjetas_14 | Tarjetas de Subsidios Gubernamentales · Total | unidades | 2022-10 1440199
-billeteras 11 series 2025-01 → 2027-10
-    billeteras_0 | Apple Wallet · Tarjetas de Débito | unidades | 2027-10 1393063
-    billeteras_1 | Apple Wallet · Tarjetas de Crédito | unidades | 2027-10 805972
-    billeteras_2 | Apple Wallet · Tarjetas Prepagadas | unidades | 2027-10 64
-    billeteras_3 | Google Wallet · Tarjetas de Débito | unidades | 2027-10 311322
-    billeteras_4 | Google Wallet · Tarjetas de Crédito | unidades | 2027-10 174125
-    billeteras_5 | Google Wallet · Tarjetas Prepagadas | unidades | 2027-10 18
-    billeteras_6 | Otras · Tarjetas de Débito | unidades | 2027-10 16675
-    billeteras_7 | Otras · Tarjetas de Crédito | unidades | 2027-10 6892
-    billeteras_8 | Total · Tarjetas de Débito | unidades | 2027-10 1721060
-    billeteras_9 | Total · Tarjetas de Crédito | unidades | 2027-10 986989
-    billeteras_10 | Total · Tarjetas Prepagadas | unidades | 2027-10 82
-ib_users 1 series 2014-01 → 2021-10
-    ib_users_0 | Usuarios Internet Banking · Volumen | unidades | 2021-10 10210137
-mov_users 1 series 2011-01 → 2021-10
-    mov_users_0 | Usuarios Pagos Móviles · Volumen | unidades | 2021-10 1437597
-pe_cuentas 1 series 2022-04 → 2027-10
-    pe_cuentas_0 | Cantidad de Cuentas de Pago Electrónico | unidades | 2027-10 970451
-atm_cant 13 series 2008-01 → 2027-10
-    atm_cant_0 | Cajeros Automáticos · Zona Metropolitana · Con función de Retiro de Efectivo | unidades | 2027-10 1226
-    atm_cant_1 | Cajeros Automáticos · Zona Metropolitana · Con función de Depósito de Efectivo | unidades | 2027-10 657
-    atm_cant_2 | Cajeros Automáticos · Zona Metropolitana · Total | unidades | 2027-10 1883
-    atm_cant_3 | Cajeros Automáticos · Zona Norte · Con función de Retiro de Efectivo | unidades | 2027-10 892
-    atm_cant_4 | Cajeros Automáticos · Zona Norte · Con función de Depósito de Efectivo | unidades | 2027-10 351
-    atm_cant_5 | Cajeros Automáticos · Zona Norte · Total | unidades | 2027-10 1243
-    atm_cant_6 | Cajeros Automáticos · Zona Este · Con función de Retiro de Efectivo | unidades | 2027-10 584
-    atm_cant_7 | Cajeros Automáticos · Zona Este · Con función de Depósito de Efectivo | unidades | 2027-10 169
-    atm_cant_8 | Cajeros Automáticos · Zona Este · Total | unidades | 2027-10 753
-    atm_cant_9 | Cajeros Automáticos · Zona Sur · Con función de Retiro de Efectivo | unidades | 2027-10 227
-    atm_cant_10 | Cajeros Automáticos · Zona Sur · Con función de Depósito de Efectivo | unidades | 2027-10 129
-    atm_cant_11 | Cajeros Automáticos · Zona Sur · Total | unidades | 2027-10 356
-    atm_cant_12 | Cajeros Automáticos · Total General | unidades | 2027-10 4235
-pos_term 1 series 2013-01 → 2021-10
-    pos_term_0 | Total | unidades | 2021-10 243741
-pos_tipo 5 series 2018-01 → 2027-10
-    pos_tipo_0 | POS · POS Físicos · Con Contacto | unidades | 2027-10 58
-    pos_tipo_1 | POS · POS Físicos · Sin Contacto | unidades | 2027-10 212468
-    pos_tipo_2 | POS · POS Físicos · Total | unidades | 2027-10 212526
-    pos_tipo_3 | POS · POS Virtuales | unidades | 2027-10 31215
-    pos_tipo_4 | Total · POS Virtuales | unidades | 2027-10 243741
-pos_reg 13 series 2018-01 → 2020-10
-    pos_reg_0 | POS Físicos · Zona Metropolitana · Con Contacto | unidades | 2020-10 39
-    pos_reg_1 | POS Físicos · Zona Metropolitana · Sin Contacto | unidades | 2020-10 103433
-    pos_reg_2 | POS Físicos · Zona Metropolitana · Total | unidades | 2020-10 103472
-    pos_reg_3 | POS Físicos · Zona Norte · Con Contacto | unidades | 2020-10 7
-    pos_reg_4 | POS Físicos · Zona Norte · Sin Contacto | unidades | 2020-10 58569
-    pos_reg_5 | POS Físicos · Zona Norte · Total | unidades | 2020-10 58576
-    pos_reg_6 | POS Físicos · Zona Este · Con Contacto | unidades | 2020-10 12
-    pos_reg_7 | POS Físicos · Zona Este · Sin Contacto | unidades | 2020-10 32546
-    pos_reg_8 | POS Físicos · Zona Este · Total | unidades | 2020-10 32558
-    pos_reg_9 | POS Físicos · Zona Sur · Con Contacto | unidades | 2020-06 45
-    pos_reg_10 | POS Físicos · Zona Sur · Sin Contacto | unidades | 2020-10 17920
-    pos_reg_11 | POS Físicos · Zona Sur · Total | unidades | 2020-10 17920
-    pos_reg_12 | Total general · Zona Sur | unidades | 2020-10 212526
-pagos.json 640 KB · comprimido 120 KB
+    cheques_12 | Devueltos por Insuficiencia de Fondos · Total · Volumen | unidades | 2026-10 9368
+    cheques_13 | Devueltos por Insuficiencia de Fondos · Total · Valor | MM DOP | 2026-10 2083.01
+debcred 12 series 2008-01 → 2026-10
+    debcred_0 | Débitos Directos · Intrabancarios · Volumen | unidades | 2026-10 1342386
+    debcred_1 | Débitos Directos · Intrabancarios · Valor | MM DOP | 2026-10 31984.87
+    debcred_2 | Débitos Directos · Interbancarios · Volumen | unidades | 2026-10 3767691
+    debcred_3 | Débitos Directos · Interbancarios · Valor | MM DOP | 2026-10 56684.75
+    debcred_4 | Débitos Directos · Total · Volumen | unidades | 2026-10 5110077
+    debcred_5 | Débitos Directos · Total · Valor | MM DOP | 2026-10 88669.62
+    debcred_6 | Créditos Directos · Intrabancarios · Volumen | unidades | 2026-10 27173837
+    debcred_7 | Créditos Directos · Intrabancarios · Valor | MM DOP | 2026-10 683791.08
+    debcred_8 | Créditos Directos · Interbancarios · Volumen | unidades | 2026-10 5998174
+    debcred_9 | Créditos Directos · Interbancarios · Valor | MM DOP | 2026-10 297594.03
+    debcred_10 | Créditos Directos · Total · Volumen | unidades | 2026-10 33172011
+    debcred_11 | Créditos Directos · Total · Valor | MM DOP | 2026-10 981385.11
+atm_ops 18 series 2008-01 → 2026-10
+    atm_ops_0 | Tarjetas de Débito · Clientes Propios · Volumen | unidades | 2026-10 9661948
+    atm_ops_1 | Tarjetas de Débito · Clientes Propios · Valor | MM DOP | 2026-10 55689.8
+    atm_ops_2 | Tarjetas de Débito · Clientes Otras Entidades · Volumen | unidades | 2026-10 2902114
+    atm_ops_3 | Tarjetas de Débito · Clientes Otras Entidades · Valor | MM DOP | 2026-10 13366.28
+    atm_ops_4 | Tarjetas de Débito · Total · Volumen | unidades | 2026-10 12564062
+    atm_ops_5 | Tarjetas de Débito · Total · Valor | MM DOP | 2026-10 69056.08
+    atm_ops_6 | Tarjetas de Crédito · Clientes Propios · Volumen | unidades | 2026-10 159306
+    atm_ops_7 | Tarjetas de Crédito · Clientes Propios · Valor | MM DOP | 2026-10 996.22
+    atm_ops_8 | Tarjetas de Crédito · Clientes Otras Entidades · Volumen | unidades | 2026-10 58182
+    atm_ops_9 | Tarjetas de Crédito · Clientes Otras Entidades · Valor | MM DOP | 2026-10 319.28
+    atm_ops_10 | Tarjetas de Crédito · Total · Volumen | unidades | 2026-10 217488
+    atm_ops_11 | Tarjetas de Crédito · Total · Valor | MM DOP | 2026-10 1315.5
+    atm_ops_12 | Tarjetas Prepagadas · Clientes Propios · Volumen | unidades | 2026-10 89
+    atm_ops_13 | Tarjetas Prepagadas · Clientes Propios · Valor | MM DOP | 2026-10 0.29
+    atm_ops_14 | Tarjetas Prepagadas · Clientes Otras Entidades · Volumen | unidades | 2026-10 32
+    atm_ops_15 | Tarjetas Prepagadas · Clientes Otras Entidades · Valor | MM DOP | 2026-10 0.1
+    atm_ops_16 | Tarjetas Prepagadas · Total · Volumen | unidades | 2026-10 121
+    atm_ops_17 | Tarjetas Prepagadas · Total · Valor | MM DOP | 2026-10 0.39
+pos_ops 18 series 2008-01 → 2026-10
+    pos_ops_0 | Locales · Tarjetas de Débito · Volumen | unidades | 2026-10 19877006
+    pos_ops_1 | Locales · Tarjetas de Débito · Valor | MM DOP | 2026-10 27191.45
+    pos_ops_2 | Locales · Tarjetas de Crédito · Volumen | unidades | 2026-10 20219271
+    pos_ops_3 | Locales · Tarjetas de Crédito · Valor | MM DOP | 2026-10 52122.92
+    pos_ops_4 | Locales · Tarjetas Prepagadas · Volumen | unidades | 2026-10 4899
+    pos_ops_5 | Locales · Tarjetas Prepagadas · Valor | MM DOP | 2026-10 7.84
+    pos_ops_6 | Locales · Tarjetas de Subsidios Gubernamentales · Volumen | unidades | 2026-10 3241097
+    pos_ops_7 | Locales · Tarjetas de Subsidios Gubernamentales · Valor | MM DOP | 2026-10 3340.82
+    pos_ops_8 | Locales · Total · Volumen | unidades | 2026-10 43342273
+    pos_ops_9 | Locales · Total · Valor | MM DOP | 2026-10 82663.03
+    pos_ops_10 | Internacionales · Tarjetas de Débito · Volumen | unidades | 2026-10 601273
+    pos_ops_11 | Internacionales · Tarjetas de Débito · Valor | MM DOP | 2026-10 1071.87
+    pos_ops_12 | Internacionales · Tarjetas de Crédito · Volumen | unidades | 2026-10 1491661
+    pos_ops_13 | Internacionales · Tarjetas de Crédito · Valor | MM DOP | 2026-10 6486.26
+    pos_ops_14 | Internacionales · Tarjetas Prepagadas · Volumen | unidades | 2026-10 273
+    pos_ops_15 | Internacionales · Tarjetas Prepagadas · Valor | MM DOP | 2026-10 0.27
+    pos_ops_16 | Internacionales · Total · Volumen | unidades | 2026-10 2093207
+    pos_ops_17 | Internacionales · Total · Valor | MM DOP | 2026-10 7558.4
+internet 16 series 2018-01 → 2026-10
+    internet_0 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Débito · Volumen | unidades | 2026-10 8028373
+    internet_1 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Débito · Valor | MM DOP | 2026-10 5126.3
+    internet_2 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Crédito · Volumen | unidades | 2026-10 6350058
+    internet_3 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas de Crédito · Valor | MM DOP | 2026-10 13004.53
+    internet_4 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas Prepagadas · Volumen | unidades | 2026-10 1468
+    internet_5 | Pagos de Bienes y Servicios por Internet · Locales · Tarjetas Prepagadas · Valor | MM DOP | 2026-10 0.83
+    internet_6 | Pagos de Bienes y Servicios por Internet · Total Locales · Volumen | unidades | 2026-10 14379899
+    internet_7 | Pagos de Bienes y Servicios por Internet · Total Locales · Valor | MM DOP | 2026-10 18131.67
+    internet_8 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | unidades | 2026-10 2697580
+    internet_9 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | MM DOP | 2026-10 3429.62
+    internet_10 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | unidades | 2026-10 3099349
+    internet_11 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | MM DOP | 2026-10 12012.61
+    internet_12 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | unidades | 2026-10 931
+    internet_13 | Pagos de Bienes y Servicios por Internet · Internacionales (Expresadas en RD$) · Tarjetas  | MM DOP | 2026-10 0.89
+    internet_14 | Pagos de Bienes y Servicios por Internet · Total Internacionales · Volumen | unidades | 2026-10 5797860
+    internet_15 | Pagos de Bienes y Servicios por Internet · Total Internacionales · Valor | MM DOP | 2026-10 15443.12
+telefono 16 series 2018-01 → 2026-10
+    telefono_0 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Débito  | unidades | 2026-10 331441
+    telefono_1 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Débito  | MM DOP | 2026-10 234.97
+    telefono_2 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Crédito | unidades | 2026-10 707840
+    telefono_3 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas de Crédito | MM DOP | 2026-10 2876.84
+    telefono_4 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas Prepagadas | unidades | 2026-10 27
+    telefono_5 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Locales · Tarjetas Prepagadas | MM DOP | 2026-10 0.06
+    telefono_6 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Locales · Volumen | unidades | 2026-10 1039308
+    telefono_7 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Locales · Valor | MM DOP | 2026-10 3111.88
+    telefono_8 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | unidades | 2026-10 55228
+    telefono_9 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | MM DOP | 2026-10 94.41
+    telefono_10 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | unidades | 2026-10 170291
+    telefono_11 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas de | MM DOP | 2026-10 1317.58
+    telefono_12 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas Pr | unidades | 2026-10 4
+    telefono_13 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Internacionales · Tarjetas Pr | MM DOP | 2026-10 0.01
+    telefono_14 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Internacionales · Volum | unidades | 2026-10 225523
+    telefono_15 | Transacciones Vía Telefónica (Pagos de Bienes y Servicios) · Total Internacionales · Valor | MM DOP | 2026-10 1412.0
+moviles 14 series 2011-01 → 2026-10
+    moviles_0 | Pagos Móviles · Recarga de Minutos · Volumen | unidades | 2026-10 431783
+    moviles_1 | Pagos Móviles · Recarga de Minutos · Valor | MM DOP | 2026-10 55.3
+    moviles_2 | Pagos Móviles · Pago de Facturas · Volumen | unidades | 2026-10 28366
+    moviles_3 | Pagos Móviles · Pago de Facturas · Valor | MM DOP | 2026-10 72.5
+    moviles_4 | Pagos Móviles · Transferencias de Fondos · Volumen | unidades | 2026-10 196201
+    moviles_5 | Pagos Móviles · Transferencias de Fondos · Valor | MM DOP | 2026-10 731.72
+    moviles_6 | Pagos Móviles · Consumo en Puntos de Venta (POS) · Volumen | unidades | 2026-10 1
+    moviles_7 | Pagos Móviles · Consumo en Puntos de Venta (POS) · Valor | MM DOP | 2026-10 0.0
+    moviles_8 | Pagos Móviles · Retiro de Efectivo · Volumen | unidades | 2026-10 752
+    moviles_9 | Pagos Móviles · Retiro de Efectivo · Valor | MM DOP | 2026-10 2.22
+    moviles_10 | Pagos Móviles · Otras transacciones · Volumen | unidades | 2026-10 6377
+    moviles_11 | Pagos Móviles · Otras transacciones · Valor | MM DOP | 2026-10 0.04
+    moviles_12 | Pagos Móviles · Total · Volumen | unidades | 2026-10 663480
+    moviles_13 | Pagos Móviles · Total · Valor | MM DOP | 2026-10 861.79
+pe_trans 28 series 2022-04 → 2026-10
+    pe_trans_0 | Transferencia de Fondos · Créditos Directos · Entre clientes propios · Volumen | unidades | 2026-10 909900
+    pe_trans_1 | Transferencia de Fondos · Créditos Directos · Entre clientes propios · Valor | MM DOP | 2026-10 1588.78
+    pe_trans_2 | Transferencia de Fondos · Créditos Directos · Entre clientes fuera de la entidad · Volumen | unidades | 2026-10 29571
+    pe_trans_3 | Transferencia de Fondos · Créditos Directos · Entre clientes fuera de la entidad · Valor | MM DOP | 2026-10 99.82
+    pe_trans_4 | Transferencia de Fondos · Total · Volumen | unidades | 2026-10 939471
+    pe_trans_5 | Transferencia de Fondos · Total · Valor | MM DOP | 2026-10 1688.6
+    pe_trans_6 | Operaciones en Terminales de Puntos de Venta (POS) · Locales · Volumen | unidades | 2026-10 526213
+    pe_trans_7 | Operaciones en Terminales de Puntos de Venta (POS) · Locales · Valor | MM DOP | 2026-10 337.83
+    pe_trans_8 | Operaciones en Terminales de Puntos de Venta (POS) · Internacionales · Volumen | unidades | 2026-10 178
+    pe_trans_9 | Operaciones en Terminales de Puntos de Venta (POS) · Internacionales · Valor | MM DOP | 2026-10 0.11
+    pe_trans_10 | Operaciones en Terminales de Puntos de Venta (POS) · Total · Volumen | unidades | 2026-10 526391
+    pe_trans_11 | Operaciones en Terminales de Puntos de Venta (POS) · Total · Valor | MM DOP | 2026-10 337.94
+    pe_trans_12 | Comercio Electrónico · Locales · Volumen | unidades | 2026-10 17152
+    pe_trans_13 | Comercio Electrónico · Locales · Valor | MM DOP | 2026-10 7.79
+    pe_trans_14 | Comercio Electrónico · Internacionales · Volumen | unidades | 2026-10 28285
+    pe_trans_15 | Comercio Electrónico · Internacionales · Valor | MM DOP | 2026-10 13.2
+    pe_trans_16 | Comercio Electrónico · Total · Volumen | unidades | 2026-10 45437
+    pe_trans_17 | Comercio Electrónico · Total · Valor | MM DOP | 2026-10 20.99
+    pe_trans_18 | Otras Operaciones · Recarga de Minutos o Data · Volumen | unidades | 2026-10 13992
+    pe_trans_19 | Otras Operaciones · Recarga de Minutos o Data · Valor | MM DOP | 2026-10 1.5
+    pe_trans_20 | Otras Operaciones · Pago de Facturas · Volumen | unidades | 2026-10 358834
+    pe_trans_21 | Otras Operaciones · Pago de Facturas · Valor | MM DOP | 2026-10 56.63
+    pe_trans_22 | Otras Operaciones · Otras · Volumen | unidades | 2026-10 369
+    pe_trans_23 | Otras Operaciones · Otras · Valor | MM DOP | 2026-10 0.17
+    pe_trans_24 | Otras Operaciones · Total · Volumen | unidades | 2026-10 373195
+    pe_trans_25 | Otras Operaciones · Total · Valor | MM DOP | 2026-10 58.3
+    pe_trans_26 | Total General · Volumen | unidades | 2026-10 1884494
+    pe_trans_27 | Total General · Valor | MM DOP | 2026-10 2105.82
+tarjetas 15 series 2008-01 → 2026-10
+    tarjetas_0 | Tarjetas de Débito · Con Contacto | unidades | 2026-10 699701
+    tarjetas_1 | Tarjetas de Débito · Sin Contacto | unidades | 2026-10 7714099
+    tarjetas_2 | Tarjetas de Débito · Total | unidades | 2026-10 8413800
+    tarjetas_3 | Tarjetas de Crédito · Principal · Con Contacto | unidades | 2026-10 391997
+    tarjetas_4 | Tarjetas de Crédito · Principal · Sin Contacto | unidades | 2026-10 3226642
+    tarjetas_5 | Tarjetas de Crédito · Adicional · Con Contacto | unidades | 2026-10 40889
+    tarjetas_6 | Tarjetas de Crédito · Adicional · Sin Contacto | unidades | 2026-10 408360
+    tarjetas_7 | Tarjetas de Crédito · Total | unidades | 2026-10 4067888
+    tarjetas_8 | Tarjetas Pre-Pagadas · Físicas · Con Contacto | unidades | 2024-12 4
+    tarjetas_9 | Tarjetas Pre-Pagadas · Físicas · Sin Contacto | unidades | 2026-10 9058
+    tarjetas_10 | Tarjetas Pre-Pagadas · Virtuales (TPV) | unidades | 2026-10 22448
+    tarjetas_11 | Tarjetas Pre-Pagadas · Total | unidades | 2026-10 31506
+    tarjetas_12 | Tarjetas de Subsidios Gubernamentales · Con Contacto | unidades | 2026-10 855414
+    tarjetas_13 | Tarjetas de Subsidios Gubernamentales · Sin Contacto | unidades | 2026-10 584785
+    tarjetas_14 | Tarjetas de Subsidios Gubernamentales · Total | unidades | 2026-10 1440199
+billeteras 11 series 2025-01 → 2026-10
+    billeteras_0 | Apple Wallet · Tarjetas de Débito | unidades | 2026-10 1393063
+    billeteras_1 | Apple Wallet · Tarjetas de Crédito | unidades | 2026-10 805972
+    billeteras_2 | Apple Wallet · Tarjetas Prepagadas | unidades | 2026-10 64
+    billeteras_3 | Google Wallet · Tarjetas de Débito | unidades | 2026-10 311322
+    billeteras_4 | Google Wallet · Tarjetas de Crédito | unidades | 2026-10 174125
+    billeteras_5 | Google Wallet · Tarjetas Prepagadas | unidades | 2026-10 18
+    billeteras_6 | Otras · Tarjetas de Débito | unidades | 2026-10 16675
+    billeteras_7 | Otras · Tarjetas de Crédito | unidades | 2026-10 6892
+    billeteras_8 | Otras · Total · Tarjetas de Débito | unidades | 2026-10 1721060
+    billeteras_9 | Otras · Total · Tarjetas de Crédito | unidades | 2026-10 986989
+    billeteras_10 | Otras · Total · Tarjetas Prepagadas | unidades | 2026-10 82
+ib_users 1 series 2014-01 → 2026-10
+    ib_users_0 | Usuarios Internet Banking · Volumen | unidades | 2026-10 10210137
+mov_users 1 series 2011-01 → 2026-10
+    mov_users_0 | Usuarios Pagos Móviles · Volumen | unidades | 2026-10 1437597
+pe_cuentas 1 series 2022-04 → 2026-10
+    pe_cuentas_0 | Cantidad de Cuentas de Pago Electrónico | unidades | 2026-10 970451
+atm_cant 13 series 2008-01 → 2026-10
+    atm_cant_0 | Cajeros Automáticos · Zona Metropolitana · Con función de Retiro de Efectivo | unidades | 2026-10 1226
+    atm_cant_1 | Cajeros Automáticos · Zona Metropolitana · Con función de Depósito de Efectivo | unidades | 2026-10 657
+    atm_cant_2 | Cajeros Automáticos · Zona Metropolitana · Total | unidades | 2026-10 1883
+    atm_cant_3 | Cajeros Automáticos · Zona Norte · Con función de Retiro de Efectivo | unidades | 2026-10 892
+    atm_cant_4 | Cajeros Automáticos · Zona Norte · Con función de Depósito de Efectivo | unidades | 2026-10 351
+    atm_cant_5 | Cajeros Automáticos · Zona Norte · Total | unidades | 2026-10 1243
+    atm_cant_6 | Cajeros Automáticos · Zona Este · Con función de Retiro de Efectivo | unidades | 2026-10 584
+    atm_cant_7 | Cajeros Automáticos · Zona Este · Con función de Depósito de Efectivo | unidades | 2026-10 169
+    atm_cant_8 | Cajeros Automáticos · Zona Este · Total | unidades | 2026-10 753
+    atm_cant_9 | Cajeros Automáticos · Zona Sur · Con función de Retiro de Efectivo | unidades | 2026-10 227
+    atm_cant_10 | Cajeros Automáticos · Zona Sur · Con función de Depósito de Efectivo | unidades | 2026-10 129
+    atm_cant_11 | Cajeros Automáticos · Zona Sur · Total | unidades | 2026-10 356
+    atm_cant_12 | Cajeros Automáticos · Total General | unidades | 2026-10 4235
+pos_term 1 series 2011-01 → 2026-10
+    pos_term_0 | Total | unidades | 2026-10 243741
+pos_tipo 5 series 2018-01 → 2026-10
+    pos_tipo_0 | POS · POS Físicos · Con Contacto | unidades | 2026-10 58
+    pos_tipo_1 | POS · POS Físicos · Sin Contacto | unidades | 2026-10 212468
+    pos_tipo_2 | POS · POS Físicos · Total | unidades | 2026-10 212526
+    pos_tipo_3 | POS · POS Virtuales | unidades | 2026-10 31215
+    pos_tipo_4 | POS · Total | unidades | 2026-10 243741
+pos_reg 13 series 2018-01 → 2026-10
+    pos_reg_0 | POS Físicos · Zona Metropolitana · Con Contacto | unidades | 2026-10 39
+    pos_reg_1 | POS Físicos · Zona Metropolitana · Sin Contacto | unidades | 2026-10 103433
+    pos_reg_2 | POS Físicos · Zona Metropolitana · Total | unidades | 2026-10 103472
+    pos_reg_3 | POS Físicos · Zona Norte · Con Contacto | unidades | 2026-10 7
+    pos_reg_4 | POS Físicos · Zona Norte · Sin Contacto | unidades | 2026-10 58569
+    pos_reg_5 | POS Físicos · Zona Norte · Total | unidades | 2026-10 58576
+    pos_reg_6 | POS Físicos · Zona Este · Con Contacto | unidades | 2026-10 12
+    pos_reg_7 | POS Físicos · Zona Este · Sin Contacto | unidades | 2026-10 32546
+    pos_reg_8 | POS Físicos · Zona Este · Total | unidades | 2026-10 32558
+    pos_reg_9 | POS Físicos · Zona Sur · Con Contacto | unidades | 2026-06 45
+    pos_reg_10 | POS Físicos · Zona Sur · Sin Contacto | unidades | 2026-10 17920
+    pos_reg_11 | POS Físicos · Zona Sur · Total | unidades | 2026-10 17920
+    pos_reg_12 | Total general | unidades | 2026-10 212526
+pagos.json 795 KB · comprimido 152 KB
 g1 | Características sociodemográficas y económicas de los hogares y sus interantes según zona  | 14 filas · 3 columnas | Total país / Zona de residencia · Urbana / Zona de residencia · Rural
 g2 | Características sociodemográficas y económicas de los hogares y sus integrantes según regi | 14 filas · 4 columnas | Región · Gran Santo Domingo / Región · Norte o Cibao / Región · Sur
 g3 | Estructura de gasto corriente mensual de los hogares según grupo de gasto | 18 filas · 3 columnas | Absoluto (millones de RD$) / Promedio por hogar (RD$) / Distribución porcentual
@@ -335,29 +335,14 @@ g18 | Gasto de consumo de los hogares en productos no alimentarios por forma de 
 g19 | Gasto de consumo de los hogares por forma de pago y zona de residencia según grupo de gast | 26 filas · 8 columnas | Efectivo / Tarjeta crédito / Fiado o crédito
 g20 | Gasto de consumo de los hogares por forma de pago y macroregiones según grupo de gasto Gra | 52 filas · 8 columnas | Efectivo / Tarjeta crédito / Fiado o crédito
 g21 | Coeficiente de Gini de la distribución del gasto corriente por hogar y personas según dema | 14 filas · 4 columnas | Coeficiente / Error estándar1/1/ / Intervalo de confianza al nivel del 95% · Límite inferior
-g22 | Precisión estadística del gasto corriente mensual y promedio por hogar según grupo de gast | 53 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-g23 | Precisión estadística del gasto corriente mensual y promedio por hogar según grupo de gast | 53 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-g24 | Precisión estadística del gasto corriente mensual y promedio por hogar según grupo de gast | 53 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-g25 | Precisión estadística del gasto corriente mensual y promedio por hogar según grupo de gast | 53 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-g26 | Precisión estadística del gasto corriente mensual y promedio por hogar según grupo de gast | 53 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-i1 | Estructura original | 40 filas · 10 columnas | TRIMESTRE · 1 / TRIMESTRE · 2 / TRIMESTRE · 3.0
-i2 | ENGIH 2018 ( con manutención en dinero y especie en remesas) | 42 filas · 8 columnas | ANTES · Total / ANTES · Estructura / DESPUES · Total
-i3 | Ingreso corriente mensual de los hogares, según fuente de ingreso total país | 19 filas · 3 columnas | Absoluto (en millones de RD$) / Promedio por hogar / Participación (%)
-i4 | Ingreso corriente mensual de los hogares por zona de residencia, según fuente de ingreso e | 19 filas · 4 columnas | Urbana · Absoluto / Urbana · Participación (%) / Rural · Absoluto
-i5 | Ingreso corriente mensual de los hogares por regiones, según fuente de ingreso en millones | 19 filas · 8 columnas | Gran Santo Domingo · Absoluto / Gran Santo Domingo · Participación (%) / Región Norte o Cibao · Absoluto
-i6 | Ingreso corriente mensual por quintil de ingreso per cápita según fuente de ingreso | 18 filas · 6 columnas | Total País (RD$) / Promedio por hogar (RD$) · Quintil de ingreso per cápita · I / Promedio por hogar (RD$) · Quintil de 
-i7 | Ingreso corriente mensual por quintil de ingreso per cápita según fuente de ingreso | 18 filas · 6 columnas | Total País / Participación (%) · Quintil de ingreso per cápita · I / Participación (%) · Quintil de ingreso per cápita ·
-i8 | Tipo de transferencia según quintil de ingreso per cápita | 16 filas · 6 columnas | Total país / Participación (%) · Quintil · I / Participación (%) · Quintil · II
-i9 | Ingreso corriente mensual de los hogares sin alquiler imputado por zona de residencia segú | 18 filas · 4 columnas | Urbana · Absoluto / Urbana · Participación (%) / Rural · Absoluto
-i10 | Ingreso corriente mensual de los hogares sin alquiler imputado por regiones según fuente d | 18 filas · 8 columnas | Gran Santo Domingo · Absoluto / Gran Santo Domingo · Participación (%) / Región Norte o Cibao · Absoluto
-i11 | Coeficiente de Gini de la distribución del ingreso corriente por hogar y personas según de | 14 filas · 4 columnas | Coeficiente / Error estándar1/1/ / Intervalo de confianza al nivel del 95% · Límite inferior
-i12 | Relación del gasto de consumo e ingreso disponible por quintil de ingreso per cápita | 6 filas · 11 columnas | Hogares / Promedio personas por hogar / Personas · Total
-i13 | Precisión estadística del ingreso corriente mensual y promedio por hogar según fuente de i | 50 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-i14 | Precisión estadística del ingreso corriente mensual y promedio por hogar según fuente de i | 50 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-i15 | Precisión estadística del ingreso corriente mensual y promedio por hogar según fuente de i | 50 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-i16 | Precisión estadística del ingreso corriente mensual y promedio por hogar según fuente de i | 50 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-i17 | Precisión estadística del ingreso corriente mensual y promedio por hogar según fuente de i | 50 filas · 6 columnas | Estimación / Error estándar / Intervalo de confianza al 95% · Límite inferior
-i18 | Ingreso corriente por quintil | 97 filas · 12 columnas | Quintiles de ingreso Percapita corriente · Quintil 1 / Quintiles de ingreso Percapita corriente · Quintil 2 / Quintiles 
-i19 | Transferencias | 55 filas · 16 columnas | Nacional / Quintil 1 / Quintil 2
-i20 | Tabulación SPSS | 156 filas · 7 columnas | Sum / Columna 2 / Columna 3
-engih.json 150 KB · comprimido 43 KB
+i1 | Ingreso corriente mensual de los hogares, según fuente de ingreso total país | 19 filas · 3 columnas | Absoluto (en millones de RD$) / Promedio por hogar / Participación (%)
+i2 | Ingreso corriente mensual de los hogares por zona de residencia, según fuente de ingreso e | 19 filas · 4 columnas | Urbana · Absoluto / Urbana · Participación (%) / Rural · Absoluto
+i3 | Ingreso corriente mensual de los hogares por regiones, según fuente de ingreso en millones | 19 filas · 8 columnas | Gran Santo Domingo · Absoluto / Gran Santo Domingo · Participación (%) / Región Norte o Cibao · Absoluto
+i4 | Ingreso corriente mensual por quintil de ingreso per cápita según fuente de ingreso | 18 filas · 6 columnas | Total País (RD$) / Promedio por hogar (RD$) · Quintil de ingreso per cápita · I / Promedio por hogar (RD$) · Quintil de 
+i5 | Ingreso corriente mensual por quintil de ingreso per cápita según fuente de ingreso | 18 filas · 6 columnas | Total País / Participación (%) · Quintil de ingreso per cápita · I / Participación (%) · Quintil de ingreso per cápita ·
+i6 | Tipo de transferencia según quintil de ingreso per cápita | 16 filas · 6 columnas | Total país / Participación (%) · Quintil · I / Participación (%) · Quintil · II
+i7 | Ingreso corriente mensual de los hogares sin alquiler imputado por zona de residencia segú | 18 filas · 4 columnas | Urbana · Absoluto / Urbana · Participación (%) / Rural · Absoluto
+i8 | Ingreso corriente mensual de los hogares sin alquiler imputado por regiones según fuente d | 18 filas · 8 columnas | Gran Santo Domingo · Absoluto / Gran Santo Domingo · Participación (%) / Región Norte o Cibao · Absoluto
+i9 | Coeficiente de Gini de la distribución del ingreso corriente por hogar y personas según de | 14 filas · 4 columnas | Coeficiente / Error estándar1/1/ / Intervalo de confianza al nivel del 95% · Límite inferior
+i10 | Relación del gasto de consumo e ingreso disponible por quintil de ingreso per cápita | 6 filas · 11 columnas | Hogares / Promedio personas por hogar / Personas · Total
+engih.json 58 KB · comprimido 15 KB
