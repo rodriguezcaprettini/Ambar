@@ -142,5 +142,13 @@
   "rama": "respaldo-2026-12-02-6",
   "fecha": "2026-12-02",
   "resumen": "MKT: cada panel guarda su cuadro de resumen por separado; buscador de Editar paneles con todos los instrumentos. Cuadro de resumen: cambiar el color de una serie con la paleta. Compartir: varios destinatarios seguidos y la ventana se cierra al enviar. MACRO: menú lateral que cabe en la ventana con barra visible."
+ },
+ {
+  "version": "19",
+  "nombre": "v2026.12.02-7",
+  "commit": "1b41006",
+  "rama": "respaldo-2026-12-02-7",
+  "fecha": "2026-12-02",
+  "resumen": "Nueva función VIV · Viviendas y edificaciones con las estadísticas institucionales del MIVHED (soluciones habitacionales, familias y personas por programa, trimestral desde 2022; 57 archivos), disponible en CREAR, buscadores, Editar paneles, comando VIV y publicaciones recientes. Reporte de errores ignora el aviso benigno de ResizeObserver."
  }
 ]
