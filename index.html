@@ -1295,7 +1295,7 @@ let TRNG=null;function titulo(isin){const x=BYI[isin],m=$("main");if(!TRNG||TRNG
 const nItem=n=>`<a class=ni href="${n.u}" target="_blank" rel="noopener"><span class=nt>${n.t}</span><span class=nm>${n.s} · ${n.c}${n.d?" · "+fd(n.d):""}</span></a>`;
 let NEWSALL=null,NPAG=150;
 const sinAc=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const FUENTES_N=["Acento","Banco Central","CDN","CEVALDOM","DGII","El Brifin","Diario Financiero","Diario Libre","El Día","El Nuevo Diario","elDinero","Hoy","Listín Diario","MICM","N Digital","Revista Mercado","Superintendencia de Bancos"];
+const FUENTES_N=["Acento","Arecoa","Banco Central","CDN","CEVALDOM","CNZFE","De Último Minuto","DGII","El Brifin","Diario Financiero","Diario Libre","El Día","El Nuevo Diario","elDinero","Hoy","Indotel","Listín Diario","MICM","Ministerio de Energía y Minas","Ministerio de Hacienda y Economía","N Digital","Panorama","Pro Consumidor","Revista Mercado","Superintendencia de Bancos"];
 // consulta a la tabla public.noticias (búsqueda en el servidor, sin tildes, todas las palabras)
 function qNews({q="",s="",d1="",d2="",desde=0,n=NPAG,cuenta=true}={}){let x=sb.from("noticias").select("u,s,t,d,h,vh,v",cuenta?{count:"exact"}:{});
  sinAc(q).split(/\s+/).filter(Boolean).forEach(w=>{x=x.ilike("tn",`%${w.replace(/[%_,()]/g,"")}%`)});
