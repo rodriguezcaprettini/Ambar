@@ -21,11 +21,22 @@ jobs:
                 if re.search(r"\.(xlsx?|pdf|csv)$",h,re.I): print("  F",h)
                 elif "estadisticas" in h and h!=u and "mivhed" in h: print("  L",h)
             except Exception as e: print("ERR",u,e)
-          for u in ["https://mivhed.gob.do/wp-content/uploads/2026/10/Estadisticas_Institucionales_julio-septiembre-2026.xlsx","https://mivhed.gob.do/wp-content/uploads/2026/10/Estadisitca-Institucionales-Julio-Septiembre-2026-1.xlsx"]:
-            b=requests.get(u,headers=H,timeout=60).content;wb=openpyxl.load_workbook(io.BytesIO(b),data_only=True)
+          import collections
+          fs=[]
+          for u in pags:
+            try:
+              s=BeautifulSoup(requests.get(u,headers=H,timeout=60).text,"html.parser")
+              fs+=[a["href"] for a in s.find_all("a",href=True) if a["href"].lower().endswith(".xlsx")]
+            except Exception: pass
+          for h in fs:
+            u=h if h.startswith("http") else "https://mivhed.gob.do"+h
+            try:
+              wb=openpyxl.load_workbook(io.BytesIO(requests.get(u,headers=H,timeout=60).content),data_only=True)
+            except Exception as e: print("ERR",u,e);continue
             for ws in wb:
-              print("=== ",u[-40:],ws.title,ws.max_row,ws.max_column)
-              for row in ws.iter_rows(values_only=True,max_row=80):
-                if any(c is not None for c in row): print("  ",[c for c in row if c is not None][:14])
+              print("=== ",u.split("/")[-1],"|",ws.title,ws.max_row,ws.max_column)
+              for row in ws.iter_rows(values_only=True,max_row=60):
+                v=[c for c in row if c is not None and str(c).strip()]
+                if v and not (len(v)==1 and len(str(v[0]))>60): print("  ",[str(c)[:45] for c in v][:8])
           P
           python p.py
