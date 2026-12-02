@@ -126,5 +126,13 @@
   "rama": "respaldo-2026-12-02-4",
   "fecha": "2026-12-02",
   "resumen": "CREAR: × en todas las pestañas con aviso para guardar antes de cerrar; reintento de carga de secciones del catálogo. Supabase: menos egress (revalidación de archivos, robots de divisas e índice que no descargan si no hay cambios, fotos de perfil reutilizables), reglas de acceso más rápidas, índices nuevos y funciones internas sin acceso externo."
+ },
+ {
+  "version": "17",
+  "nombre": "v2026.12.02-5",
+  "commit": "411d86e",
+  "rama": "respaldo-2026-12-02-5",
+  "fecha": "2026-12-02",
+  "resumen": "MACRO: Sistemas de pago (SIPARD, 27 grupos). MKT: 22 paneles de macroeconomía y Editar paneles rediseñado (Tu tablero / Agregar / Ajustes, buscador de series). CREAR: alinear ejes en valores elegidos. Menús laterales con desplazamiento propio. Menos peticiones a Supabase. Reporte de errores en pantalla; arreglado el tablero MKT en blanco."
  }
 ]
