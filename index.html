@@ -2471,7 +2471,7 @@ const SRPRE={m:[["6","6M"],["ytd","YTD"],["12","1A"],["36","3A"],["60","5A"],["1
 const SRDEF={m:"60",q:"120",a:"all"},SRPASO={m:1,q:3,a:12};
 const SRX={real:{D:null,P:null,S:SRS,f:"sreal.json.gz"},monet:{D:null,P:null,f:"monetario.json.gz",S:{g:"tpm",fq:"",vis:"v",det:"91",sel:{},medg:{},qf:{m:"60",q:"120",a:"all"},cf:{m:0,q:0,a:0},df:{m:["",""],q:["",""],a:["",""]}}},externo:{D:null,P:null,f:"externo.json.gz",S:{g:"bop",fq:"",vis:"v",det:"91",sel:{},medg:{},qf:{m:"60",q:"120",a:"all"},cf:{m:0,q:0,a:0},df:{m:["",""],q:["",""],a:["",""]}}},ipcart:{D:null,P:null,f:"",S:{g:"art",fq:"",vis:"v",det:"91",sel:{},medg:{},qf:{m:"60",q:"120",a:"all"},cf:{m:0,q:0,a:0},df:{m:["",""],q:["",""],a:["",""]}}},trabajo:{D:null,P:null,f:"trabajo.json.gz",S:{g:"tasas",fq:"",vis:"v",det:"91",sel:{},medg:{},qf:{m:"60",q:"40",a:"all"},cf:{m:0,q:0,a:0},df:{m:["",""],q:["",""],a:["",""]}}},turismo:{D:null,P:null,f:"turismo.json.gz",S:{g:"lleg",fq:"",vis:"v",det:"91",sel:{},medg:{},qf:{m:"60",q:"120",a:"all"},cf:{m:0,q:0,a:0},df:{m:["",""],q:["",""],a:["",""]}}},fiscal:{D:null,P:null,f:"fiscal.json.gz",S:{g:"gc",fq:"",vis:"v",det:"91",sel:{},medg:{},qf:{m:"60",q:"120",a:"all"},cf:{m:0,q:0,a:0},df:{m:["",""],q:["",""],a:["",""]}}}};let SRK="real";
 function srUsar(k){if(SRK==k)return;SRX[SRK].D=SR;SRX[SRK].S=SRS;SRK=k;SR=SRX[k].D;SRS=SRX[k].S}
-function srCargarK(k){const X=SRX[k],cur=SRK==k?SR:X.D;if(cur)return Promise.resolve(cur);if(X.P)return X.P;X.P=(async()=>{try{const{data,error}=await sb.storage.from("ambar-data").download(X.f);if(error||!data)return null;let t;try{t=await new Response(data.stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){t=await data.text()}
+function srCargarK(k){const X=SRX[k],cur=SRK==k?SR:X.D;if(cur)return Promise.resolve(cur);if(X.P)return X.P;X.P=(async()=>{try{let t=null;for(let i=0;i<3&&t==null;i++){if(i){window.SB_RECARGA=1;await new Promise(r=>setTimeout(r,800*i))}try{const{data,error}=await sb.storage.from("ambar-data").download(X.f);if(error||!data)continue;try{t=await new Response(data.stream().pipeThrough(new DecompressionStream("gzip"))).text()}catch(e){t=await data.text()}JSON.parse(t)}catch(e){t=null}finally{window.SB_RECARGA=0}}if(t==null)return null;
  const J=JSON.parse(t);J.G={};J.grupos.forEach(g=>{J.G[g.id]=g;g.series.forEach(s=>{s.ix={};s.p.forEach((p,i)=>s.ix[p]=i)})});X.D=J;if(SRK==k)SR=J;return J}catch(e){return null}finally{X.P=null}})();return X.P}
 const srCargar=()=>srCargarK(SRK);
 const srGid=()=>SRK=="fiscal"||SRK=="externo"||SRK=="monet"||SRK=="turismo"||SRK=="trabajo"?SRS.g+(SRS.fq||""):SRS.g=="act"?"act"+SRS.det+SRS.vis:SRS.g=="gas"?"gas"+SRS.vis:SRS.g;
@@ -2574,7 +2574,7 @@ function serCat(gb){const L=[];
  if(FX)try{L.push(...fxCat())}catch(e){}
  if(gb)try{L.push(...titCat())}catch(e){}
  return L}
-function serPrep(){if(window.SERPR)return;window.SERPR=1;Promise.all([MC||mcCargar(),srCargarK("real"),srCargarK("fiscal"),srCargarK("externo"),srCargarK("monet"),srCargarK("turismo"),srCargarK("trabajo"),fxCargar()]).catch(()=>{})}
+function serPrep(){if(window.SERPR&&Date.now()-window.SERPR<15000)return;window.SERPR=Date.now();Promise.all([MC||mcCargar(),srCargarK("real"),srCargarK("fiscal"),srCargarK("externo"),srCargarK("monet"),srCargarK("turismo"),srCargarK("trabajo"),fxCargar()]).catch(()=>{})}
 function serBuscar(q){q=sinAc(q).trim();if(q.length<2)return[];const w=q.split(/\s+/),L=serCat().filter(e=>w.every(t=>e.x.includes(t)));
  L.sort((a,b)=>{const sa=sinAc(a.n).startsWith(w[0])||/(general|^ingreso$|original)/i.test(a.n)?0:1,sb2=sinAc(b.n).startsWith(w[0])||/(general|^ingreso$|original)/i.test(b.n)?0:1;return sa-sb2});
 return L.slice(0,6).map(e=>({go:"ser-"+e.k,c:"SERIE",n:tr(e.n)+" · "+tr(e.g),t:"fn"}))}
@@ -2993,7 +2993,7 @@ if(document.documentElement.classList.contains("ses")){MED.m.forEach(r=>splPaso(
 const SB_URL="https://xuspbkdedaaymngynmxe.supabase.co",SB_KEY="sb_publishable_rH-wBH7A3whEBeVzKCplgA_oxn5mgzS";
 // los archivos de datos (boletín, divisas, macro, publicaciones) se piden siempre frescos: sin copia del navegador ni del CDN, como Ctrl+Shift+R
 const SB_FRESCO=/\/storage\/v1\/object\/(authenticated\/)?ambar-data\/(data\.json|fx\.json\.gz|macro\.json\.gz|bcpub\.json\.gz|data\.json\.gz|sreal\.json\.gz|fiscal\.json\.gz|externo\.json\.gz|monetario\.json\.gz|turismo\.json\.gz|trabajo\.json\.gz|archivos_idx\.json\.gz)(\?|$)/;
-const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o={})=>fetch(u,SB_FRESCO.test(String(u&&u.url||u))?{...o,cache:"no-cache"}:o)}});
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{fetch:(u,o={})=>fetch(u,SB_FRESCO.test(String(u&&u.url||u))?{...o,cache:window.SB_RECARGA?"reload":"no-cache"}:o)}});
 let MODE="in",STARTED=false;
 const MODES={in:["Bienvenido","Inicia sesión para entrar a la terminal.","Entrar"],up:["Crear cuenta","Necesitas un código de invitación del desarrollador.","Crear cuenta"],
  fg:["Recuperar contraseña","Te enviaremos un enlace a tu correo.","Enviar enlace"],rc:["Nueva contraseña","Escribe tu nueva contraseña.","Guardar contraseña"]};
