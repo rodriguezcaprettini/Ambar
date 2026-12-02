@@ -345,4 +345,4 @@ i7 | Ingreso corriente mensual de los hogares sin alquiler imputado por zona de 
 i8 | Ingreso corriente mensual de los hogares sin alquiler imputado por regiones según fuente d | 18 filas · 8 columnas | Gran Santo Domingo · Absoluto / Gran Santo Domingo · Participación (%) / Región Norte o Cibao · Absoluto
 i9 | Coeficiente de Gini de la distribución del ingreso corriente por hogar y personas según de | 14 filas · 4 columnas | Coeficiente / Error estándar1/1/ / Intervalo de confianza al nivel del 95% · Límite inferior
 i10 | Relación del gasto de consumo e ingreso disponible por quintil de ingreso per cápita | 6 filas · 11 columnas | Hogares / Promedio personas por hogar / Personas · Total
-engih.json 58 KB · comprimido 15 KB
+engih.json 59 KB · comprimido 17 KB
