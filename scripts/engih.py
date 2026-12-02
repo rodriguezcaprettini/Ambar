@@ -60,6 +60,9 @@ def cuadro(df, nombre):
             if f[j] and (not p or p[-1] != f[j]): p.append(f[j])
         heads.append(" · ".join(p) or f"Columna {j}")
     pct = [bool(re.search(r"distribuci|participaci|\(%\)|porcentaje|%", sin(h))) for h in heads]
+    for k, j in enumerate(cols):   # columnas que son proporciones (0 a 1) aunque el encabezado no lo diga
+        V = [num(R[i][j]) for i in datos if j < len(R[i]) and num(R[i][j]) is not None]
+        if V and sum(1 for v in V if 0 <= abs(v) <= 1.0001) >= 0.6 * len(V): pct[k] = True
     filas = []
     for i in datos:
         r = R[i]
