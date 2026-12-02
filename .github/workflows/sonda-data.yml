@@ -1,5 +1,6 @@
 name: sonda-data
 on: { push: { branches: [sonda-data] } }
+permissions: { contents: write }
 jobs:
   s:
     runs-on: ubuntu-latest
@@ -10,5 +11,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: cd scripts && python -c "import supa;print(supa.bajar_archivo('data.json.gz','../d.json.gz'))"
-      - uses: actions/upload-artifact@v4
-        with: { name: d, path: d.json.gz, retention-days: 1 }
+      - run: |
+          cd scripts && for f in fx.json.gz macro.json.gz; do python -c "import supa,sys;supa.bajar_archivo(sys.argv[1],'../'+sys.argv[1])" $f || true; done; cd ..
+          git config user.name x; git config user.email x@x; git add -f *.json.gz; git commit -m d; git push origin HEAD:sonda-data2 -f
