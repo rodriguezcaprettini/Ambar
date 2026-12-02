@@ -118,6 +118,16 @@ if tb:
     s = ((G.get("tasas") or {}).get("series") or [None])[0]
     if s and s.get("p"): poner(BC, "tr_encft", "Mercado de trabajo (ENCFT): desempleo, participación y ocupados", f"T{(int(s['p'][-1][5:7]) - 1) // 3 + 1} {s['p'][-1][:4]}", "macro:trabajo")
 
+pg = leer("pagos.json")
+if pg:
+    G = {g["id"]: g for g in pg.get("grupos", [])}
+    def upg(gid):
+        s = (G.get(gid) or {}).get("series") or []
+        return max((x["p"][-1] for x in s if x.get("p")), default=None)
+    mes = lambda p: p and f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(p[5:7])-1]}-{p[:4]}"
+    poner(BC, "pg_lbtr", "Sistema de pagos: LBTR y pagos al instante", mes(upg("lbtr_prom")), "macro:pagos")
+    poner(BC, "pg_tarj", "Pagos con tarjetas, cajeros y puntos de venta", mes(upg("pos_ops")), "macro:pagos")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,

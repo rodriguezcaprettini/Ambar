@@ -40,6 +40,12 @@ jobs:
       - name: Mercado de trabajo (ENCFT)
         continue-on-error: true
         run: python scripts/trabajo.py
+      - name: Sistemas de pago (SIPARD)
+        continue-on-error: true
+        run: python scripts/pagos.py
+      - name: Encuesta de gastos e ingresos (ENGIH 2018)
+        continue-on-error: true
+        run: python scripts/engih.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py
