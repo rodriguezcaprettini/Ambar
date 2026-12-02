@@ -28,6 +28,9 @@ jobs:
       - name: Sector fiscal (Gobierno Central y SPNF)
         continue-on-error: true
         run: python scripts/fiscal.py
+      - name: Sector externo (balanza de pagos, remesas, reservas, deuda)
+        continue-on-error: true
+        run: python scripts/externo.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py

@@ -77,6 +77,18 @@ if fs:
     p = ult("gcp", "gcp_1")
     poner(BC, "fs_anual", "Operaciones fiscales anuales y en % del PIB", f"Año {p[:4]}" if p else None, "macro:fiscal")
 
+ex = leer("externo.json")
+if ex:
+    G = {g["id"]: g for g in ex.get("grupos", [])}
+    def ul(gid):
+        s = (G.get(gid) or {}).get("series") or []
+        return s[0]["p"][-1] if s and s[0].get("p") else None
+    mes = lambda p: p and f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(p[5:7])-1]}-{p[:4]}"
+    tri = lambda p: p and f"T{(int(p[5:7]) - 1) // 3 + 1} {p[:4]}"
+    poner(BC, "ex_bop", "Balanza de pagos (trimestral)", tri(ul("bop")), "macro:externo")
+    poner(BC, "ex_rem", "Remesas familiares recibidas", mes(ul("rem")), "macro:externo")
+    poner(BC, "ex_res", "Reservas internacionales", mes(ul("res")), "macro:externo")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,
