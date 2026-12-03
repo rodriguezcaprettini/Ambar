@@ -239,7 +239,7 @@ def cartera(S, libros):
                             if isinstance(c, str) and c.strip() and 2 <= j < jt and not sin(c).startswith("total"):
                                 vf = num(r[j]) if j < len(r) else None
                                 if vf:
-                                    fk = (sector, emisor, limpio(c).strip().title().replace("Jmmb Bdi", "JMMB-BDI").replace("Cci", "CCI"))
+                                    fk = (sector, emisor, limpio(c).strip().title().replace("Jmmb Bdi", "JMMB-BDI").replace("Cci", "CCI").replace(" De ", " de ").replace("Fondo Banco", "Fondo Banco"))
                                     emi_fon.setdefault(fk, {}); emi_fon[fk][p] = emi_fon[fk].get(p, 0) + vf
                     else:
                         ik = (sector, emisor, canon_emi(n)); NOMBRE_EMI[ik[2]] = (p, n.strip())
