@@ -1,5 +1,5 @@
 import sys,gzip,json,collections,random;sys.path.insert(0,"scripts");import supa
-supa.bajar_archivo("pen.json.gz","/tmp/p.gz")
+supa.bajar_archivo("sipen.json.gz","/tmp/p.gz")
 D=json.loads(gzip.decompress(open("/tmp/p.gz","rb").read()))
 A=[a for a in D["archivos"] if a["g"].startswith("Estados financieros")]
 print(collections.Counter(a["g"] for a in A))
