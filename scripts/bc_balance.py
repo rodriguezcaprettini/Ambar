@@ -25,7 +25,16 @@ def canon(n):
     t = re.sub(r"[-–(]\s*neto\)?|\bneto\b|\bsubsidiaria\b|\(neto\)", " ", t)
     t = re.sub(r"\bestados unidos\b", "eua", t).replace("fondo en administracion", "fondos en administracion")
     t = t.replace("cuenta por recibir", "cuentas por recibir").replace("propiedad, planta y equipos", "propiedad, mobiliario y equipos")
-    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+    t = re.sub(r"[^a-z0-9]+", " ", t).strip()
+    # el BCRD cambió algunos nombres con los años: una sola serie por concepto
+    for pat, k in ((r"^billetes y monedas.*circulacion$", "billetes y monedas en circulacion"),
+                   (r"^aportes en (oro o )?divisas en instituciones internacionales$", "aportes en divisas en instituciones internacionales"),
+                   (r"^resultado .*(anterior|anteriores|contable \d{4})$", "resultado del ejercicio ano anterior"),
+                   (r"^resultado (operacional )?del (ejercicio|periodo actual)$|^resultado del periodo actual$", "resultado del ejercicio"),
+                   (r"^cuentas de orden( y contingentes)?$", "cuentas de orden y contingentes"),
+                   (r"^depositos a la vista y para encaje legal en moneda nacion", "depositos a la vista y para encaje legal en moneda nacional")):
+        if re.search(pat, t): return k
+    return t
 
 
 def valor(tok):
@@ -49,6 +58,8 @@ def leer_pdf(data, anio):
             ms = [m for m in s.split() if m in MESES]
             if len(ms) >= 1 and s.split()[0] in MESES: meses = [MESES.index(m) + 1 for m in ms]
             continue
+        # números partidos por un espacio en el PDF («2 7,000.00» es 27,000.00)
+        ln = re.sub(r"(?<![.\d])(\d) (\d[\d,]*\.\d\d)\b", r"\1\2", ln)
         tok = ln.split()
         k = 0
         while k < len(tok) and k < len(meses) and (NUM.match(tok[-1 - k]) or tok[-1 - k] in ("-", "–")): k += 1
