@@ -1,15 +1,20 @@
-import requests,re,json
+import requests,re,json,html,collections
 H={"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-B="https://sipen.gob.do/estadisticas/"
-out={}
-for u in ["estadisticas-previsional/estadistica-previsional-en-excel-y-pdf","estadisticas-de-patrimonio-y-fondos-de-pensiones/fondos-de-pensiones","estadisticas-de-patrimonio-y-fondos-de-pensiones/estados-financieros-fondos-de-pensiones","estadisticas-e-informaciones-de-las-afp/estados-financieros-afp","resumenes-estadisticos","../publicaciones/boletines-trimestrales"]:
-  x=requests.get(B+u,headers=H,timeout=60)
-  L=sorted(set(re.findall(r'href="([^"#]+)"',x.text)))
-  F=[l for l in L if re.search(r'descarga|\.(xlsx?|csv|pdf|zip)',l,re.I)]
-  print("##",u,x.status_code,len(x.text),"archivos",len(F));print("  ",F[:25],F[-5:])
-  # texto de los enlaces
-  T=[(m.group(1),re.sub(r'<[^>]+>|\s+',' ',m.group(2)).strip()[:80]) for m in re.finditer(r'<a[^>]+href="([^"]*descarga[^"]*)"[^>]*>(.*?)</a>',x.text,re.S)]
-  print("  T:",T[:12])
-  out[u]=T
-  open("sonda/sp_"+u.split("/")[-1]+".html","w").write(x.text)
-json.dump(out,open("sonda/sipen.json","w"),indent=1,ensure_ascii=False)
+S=requests.Session();S.headers.update(H)
+cola=collections.deque([("https://sipen.gob.do/estadisticas",0)]);vistos=set();docs=[]
+while cola and len(vistos)<120:
+  u,d=cola.popleft()
+  if u in vistos:continue
+  vistos.add(u)
+  try:t=S.get(u,timeout=60).text
+  except Exception as e:print("ERR",u,e);continue
+  m=re.search(r'<main.*?</main>',t,re.S);t=m.group(0) if m else t
+  for a in re.finditer(r'<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>',t,re.S):
+    h=html.unescape(a.group(1));tx=re.sub(r'<[^>]+>|\s+',' ',a.group(2)).strip()
+    if "/descarga/" in h:docs.append((u.split("/estadisticas/")[-1],h,tx[:120]))
+    elif h.startswith("https://sipen.gob.do/estadisticas/") and d<4 and h not in vistos and "?" not in h:cola.append((h,d+1))
+print("paginas",len(vistos),"docs",len(docs))
+from collections import Counter
+print(Counter(d[0] for d in docs).most_common(40))
+for d in docs[:5]+[x for x in docs if re.search(r'\.xlsx?',x[1])][:40]:print(d)
+json.dump(docs,open("sonda/sipen_docs.json","w"),ensure_ascii=False,indent=0)
