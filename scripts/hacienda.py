@@ -21,7 +21,7 @@ import datetime, gzip, hashlib, html, io, json, os, re, sys, unicodedata
 import requests, openpyxl
 
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 1
+VER = 2
 MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -100,8 +100,27 @@ def fin(s):
     return f"{y + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
 
 
+def recorta(S):
+    """Los Excel de la DIGEPRES traen los meses que faltan del año en cero: se cortan en el último mes con datos."""
+    if not S: return S
+    ref = S[0]
+    y, m = map(int, ref["p0"].split("-")); P = []
+    for _ in ref["v"]:
+        P.append(f"{y}-{m:02d}"); m += 1
+        if m > 12: m = 1; y += 1
+    ult = max((p for p, v in zip(P, ref["v"]) if v), default=None)
+    if not ult: return S
+    for s in S:
+        y, m = map(int, s["p0"].split("-"))
+        k = (int(ult[:4]) - y) * 12 + int(ult[5:7]) - m + 1
+        s["v"] = s["v"][:max(0, k)]
+        while s["v"] and s["v"][-1] is None: s["v"].pop()
+    return S
+
+
 def grupo(gid, n, S, df=None):
-    S = [s for s in S if s and s["v"]]
+    S = recorta([s for s in S if s and s["v"]])
+    S = [s for s in S if s["v"]]
     ult = max((fin(s) for s in S), default="")
     for s in S:
         f = fin(s)
@@ -240,7 +259,8 @@ def main():
         import supa
         if "--forzar" not in sys.argv and supa.bajar_archivo("estado/hacienda_ult.txt", "data/hac_ult.txt"):
             u = open("data/hac_ult.txt").read().strip()
-            if (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)).total_seconds() < 6 * 3600:
+            u, _, v = u.partition("|")
+            if v == str(VER) and (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)).total_seconds() < 6 * 3600:
                 print("Hacienda revisada hace menos de 6 horas."); return
     S = requests.Session(); S.headers.update(UA)
     def pagina(u):
@@ -279,9 +299,9 @@ def main():
         c = [h for h, _ in L.get(pg, []) if re.search(pat, h, re.I)]
         if c: elegidos[gid] = sorted(c)[-1]  # la carpeta de WordPress (año/mes) ordena: el último es el más nuevo
         else: print("No encontré el archivo de", gid)
-    huella = hashlib.sha1(json.dumps([elegidos, sorted(vistos)]).encode()).hexdigest()
+    huella = hashlib.sha1(json.dumps([VER, elegidos, sorted(vistos)]).encode()).hexdigest()  # VER nueva = se rehace
     if subir:
-        open("data/hac_ult.txt", "w").write(datetime.datetime.now(datetime.timezone.utc).isoformat())
+        open("data/hac_ult.txt", "w").write(datetime.datetime.now(datetime.timezone.utc).isoformat() + f"|{VER}")
         supa.subir_archivo("data/hac_ult.txt", "estado/hacienda_ult.txt")
         ant = open("data/hac_lista.txt").read().strip() if supa.bajar_archivo("estado/hacienda_lista.txt", "data/hac_lista.txt") else None
         if ant == huella and "--forzar" not in sys.argv:
