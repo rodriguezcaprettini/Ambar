@@ -22,4 +22,6 @@ for hh,t in [x for x in L if re.search(r"Composici|Tasa de Inter",x[1])]:
         print(" sector:",last)
         hdr=[x for x in R if any(isinstance(c,str) and "total" in sipen.sin(c) for c in x[1:])][:1]
         print(" enc:",[c for c in (hdr[0] if hdr else []) if c not in (None,"")][:20])
-        print(" fila:",[c for c in r if c not in (None,"","-")])
+        if ws.title in ("Septiembre","Octubre"):
+          for k in range(0,8): print(" R",k,[(j,c) for j,c in enumerate(R[k]) if c not in (None,"")][:40])
+          print(" fila:",[(j,c) for j,c in enumerate(r) if c not in (None,"","-")])
