@@ -550,8 +550,9 @@ def boletines(F, L):
     import dgii_cuadros as dc
     D, meta = {}, {}
     ed = lambda h: int((re.findall(r"(?:19|20)\d\d", urllib.parse.unquote(h)) or [datetime.date.today().year - 1])[-1])
-    PUBS = [("veh", r"Informes Parque Vehicular/ParqueVehicular\d{4}\.zip$", 99), ("bol", r"Bolet[ií]n\s*Estad[ií]stico\d{4}\.zip$", 2),
-            ("mip", r"Recaudo-mipymes-segun-provincia-\d{4}\.zip$", 1), ("rst", r"Anexos-Informe-RST\.zip$", 1)]
+    # por ahora solo el boletín de parque vehicular (por marca, provincia, persona, año de fabricación, color…);
+    # el boletín estadístico, MIPYMES y RST necesitan una lectura más fina antes de publicarse
+    PUBS = [("veh", r"Informes Parque Vehicular/ParqueVehicular\d{4}\.zip$", 99)]
     for pub, pat, n in PUBS:
         hs = sorted({h for h, _ in L if re.search(pat, urllib.parse.unquote(h), re.I)}, key=ed)[-n:]
         for h in hs:

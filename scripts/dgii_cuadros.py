@@ -54,6 +54,7 @@ def canon_tit(t):
     t = sin(t)
     t = re.sub(r"(19|20)\d\d\s*(-|vs\.?|y|al)\s*(19|20)\d\d", " ", t)
     t = re.sub(r"\bal \d+ de \w+ de (19|20)\d\d|\b(enero|ene)\s*-\s*\w+\s+(19|20)\d\d|\b(19|20)\d\d\b|\*|\d/", " ", t)
+    t = re.sub(r"\bcantidad de\b|\bsegun origen y marca\b|\bde la republica dominicana\b|\bboletin\b", " ", t)
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 
@@ -161,6 +162,11 @@ def leer_libro(wb, edicion, pub, D, meta):
             if not tits: tits = [ws.title.strip()]
             tit = next((t for t in tits if not re.match(r"(?i)^(años?|al \d|en |según|segun|\(|enero)", t) and len(t) > 12), tits[0])
             sub = " · ".join(t for t in tits if t != tit)[:140]
+            # títulos genéricos («Parque vehicular de la República Dominicana», «2.2.1»): el subtítulo dice qué es
+            if re.match(r"^[\d.]+$", tit) or canon_tit(tit) in ("parque vehicular", ""):
+                otros_t = [t for t in tits if t != tit and not re.match(r"(?i)^(años?|al \d|en |\(|enero)", t)]
+                if otros_t: tit = "Parque vehicular " + otros_t[0][:1].lower() + otros_t[0][1:] if pub == "veh" else otros_t[0]
+                sub = " · ".join(t for t in tits if t != tit and t not in otros_t[:1])[:140]
             todo = " ".join(tits)
             if re.search(r"(?i)porcentaje|proporci[oó]n|participaci[oó]n porcentual", todo) and not re.search(r"(?i)tasa", todo): continue
             kinds = {c[1] for c in q["cols"]}
@@ -170,7 +176,7 @@ def leer_libro(wb, edicion, pub, D, meta):
             if re.search(r"(?i)a[nñ]o de fabricaci", todo) and "c" in kinds:  # marcas: solo la columna Total
                 tot = [c for c in q["cols"] if c[1] == "c" and sin(c[2]).startswith("total")]
                 if tot: q["cols"] = tot
-            ct = canon_tit(tit) + ("|" + canon_tit(sub)[:40] if "c" in kinds and not ("a" in kinds or "m" in kinds) else "")
+            ct = canon_tit(tit)
             gid = "dc_" + hashlib.md5((pub + "|" + ct).encode()).hexdigest()[:8]
             f = "m" if ("m" in kinds and "a" not in kinds) or ("a" in kinds and sum(1 for l, *_ in q["filas"] if mes(l)) >= 6) else "a"
             m = meta.setdefault(gid, {"n": tit, "u": u, "f": f, "pub": pub, "sub": sub, "ed": 0, "orden": [], "lv": {}})
@@ -199,13 +205,17 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
     for gid, m in meta.items():
         S = []
         for i, nom in enumerate(m["orden"]):
-            Dk = D.get((gid, nom), {})
+            Dk = {p: v for p, v in D.get((gid, nom), {}).items() if v is not None}
             if not Dk: continue
-            s = serie(f"{gid}_{i}", nom, m["u"], m["lv"].get(nom, 1), Dk, 1, 2)
-            if s: S.append(s)
+            if m["f"] == "a":  # un valor por año: periodos explícitos (diciembre de cada año)
+                P = sorted(Dk)
+                S.append({"id": f"{gid}_{i}"[:64], "n": nom, "u": m["u"], "lv": m["lv"].get(nom, 1), "p": P, "v": [round(Dk[p], 2) for p in P]})
+            else:
+                s = serie(f"{gid}_{i}", nom, m["u"], m["lv"].get(nom, 1), Dk, 1, 2)
+                if s: S.append(s)
         if not S: continue
         g = grupo(gid, m["n"] + (f" ({m['u']})" if m["u"] != "unidades" else " (unidades)"), S, f=m["f"])
         if not g["series"]: continue
         g["sec"], g["d"] = sec_de(m), m["sub"]
-        G.append(anual(g) if m["f"] == "a" else g)
+        G.append(g)
     return G
