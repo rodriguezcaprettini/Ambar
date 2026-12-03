@@ -242,17 +242,39 @@ def _iso(t):
     return f"{m.group(3)}-{MESES.get(m.group(2), 1):02d}-{int(m.group(1)):02d}" if m else ""
 
 
+def ult_h(supa):
+    """Huella de la lista de documentos de la corrida que sí procesó los Excel."""
+    if supa.bajar_archivo("estado/aduanas_lista.txt", "data/adu_lista.txt"):
+        return open("data/adu_lista.txt").read().strip()
+    return None
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     local = sys.argv[sys.argv.index("--local") + 1] if "--local" in sys.argv else None
     if subir:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import supa
+    # El robot MACRO corre cada 15 minutos: Aduanas publica una vez al mes, así que se revisa como
+    # mucho cada 3 horas y solo se bajan los Excel si cambió la lista de documentos.
+    if subir and not local and "--forzar" not in sys.argv:
+        ult = None
+        if supa.bajar_archivo("estado/aduanas_ult.txt", "data/adu_ult.txt"):
+            ult = open("data/adu_ult.txt").read().strip()
+        ahora_ = datetime.datetime.now(datetime.timezone.utc)
+        if ult and (ahora_ - datetime.datetime.fromisoformat(ult.split("|")[0])).total_seconds() < 3 * 3600:
+            print("Aduanas revisado hace menos de 3 horas."); return
     if local:
         D = json.load(open(os.path.join(local, "adu.json")))
         series_docs, info_docs = D["doc3442"], D["doc3443"]
     else:
         series_docs, info_docs = api(3442), api(3443)
+    huella = hashlib.sha1(json.dumps([[d["documentFile"], d.get("documentDateTime")] for c in series_docs + info_docs for d in c["documents"]]).encode()).hexdigest()
+    if subir and not local:
+        open("data/adu_ult.txt", "w").write(datetime.datetime.now(datetime.timezone.utc).isoformat() + "|" + huella)
+        supa.subir_archivo("data/adu_ult.txt", "estado/aduanas_ult.txt")
+        if "--forzar" not in sys.argv and ult_h(supa) == huella:
+            print("La lista de documentos de Aduanas no cambió."); return
     docs = {}
     for c in series_docs:
         for d in c["documents"]:
@@ -361,6 +383,9 @@ def main():
         supa.subir_archivo("data/adu_hash.txt", f"estado/{nombre}.hash")
         subidos.append(nombre)
     print("Subidos:", subidos or "nada")
+    if subir and not local:
+        open("data/adu_lista.txt", "w").write(huella)
+        supa.subir_archivo("data/adu_lista.txt", "estado/aduanas_lista.txt")
 
 
 def _fin(s):
