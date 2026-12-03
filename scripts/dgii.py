@@ -43,6 +43,17 @@ MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6
 MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 
 
+
+def periodo_de(nombre):
+    """Periodo que cubre un archivo según su nombre: («ENE-2019», «2019-01») o («2019», «2019»)."""
+    t = sin(urllib.parse.unquote(nombre))
+    ys = re.findall(r"(?:19|20)\d\d", t)
+    if not ys: return "", ""
+    y = ys[-1]
+    ms = [MESES[w] for w in re.findall("|".join(sorted(MESES, key=len, reverse=True)), t)]
+    if ms: return f"{MM[ms[-1] - 1]}-{y}", f"{y}-{ms[-1]:02d}"
+    return y, y
+
 def sin(s):
     s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"\s+", " ", s).strip()
@@ -164,6 +175,13 @@ class Fuente:
         r = requests.get(B + ruta, headers=UA, timeout=90); r.raise_for_status()
         return r.text
 
+    def bytes(self, ruta):
+        if self.local:
+            p = os.path.join(self.local, re.sub(r"[^A-Za-z0-9.-]", "_", ruta.split("/estadisticas/")[1]))
+            return open(p, "rb").read()
+        r = requests.get(B + urllib.parse.quote(ruta), headers=UA, timeout=180); r.raise_for_status()
+        return r.content
+
     def zip_xlsx(self, ruta):
         """Baja un ZIP de la DGII y devuelve los libros de Excel que trae."""
         if self.local:
@@ -194,8 +212,120 @@ def enlaces(txt):
 
 
 # ---------------------------------------------------------------------------------- bloques
-def recaudacion(F, L):
-    """Recaudación mensual por impuesto: cierre de diciembre de cada año + el informe más reciente."""
+# ---------------------------------------------------------------------------------- recaudación por impuesto
+LV0 = [(r"^total", "total"), (r"ingresos no tributarios|^otros ingresos", "oing"), (r"contraprestacion", "cpre"),
+       (r"ecologic", "eco"), (r"comercio exterior|comercio y las transacciones", "cext"), (r"^otros impuestos", "oimp"),
+       (r"mercancias y servicios", "mys"), (r"propiedad", "prop"), (r"ingresos", "ing")]
+PARA = {"de", "del", "la", "las", "los", "el", "y", "e", "a", "al", "en", "por", "s", "sobre", "ley", "otras", "o", "p",
+        "impuesto", "impuestos", "imp", "ingresos", "ingreso"}
+
+
+def canon(n):
+    """Nombre normalizado para reconocer el mismo concepto en años distintos."""
+    t = re.sub(r"\(.*?\)|\d+[-/]\d+|\b\d+\b|/\d+", " ", sin(n))
+    t = t.replace("fisicas", "").replace("transf.", "transferencias").replace("transf ", "transferencias ")
+    w = [x for x in re.findall(r"[a-z]+", t) if x not in PARA and len(x) > 1]
+    return "_".join(w)[:48]
+
+
+def lv0_de(n):
+    t = sin(n)
+    if re.search(r"[a-z]", n) and t != "total": return None  # el primer nivel viene en MAYÚSCULAS
+    if t in ("itbis",): return None
+    return next((k for pat, k in LV0 if re.search(pat, t)), None)
+
+
+def filas_a_claves(F):
+    """[(nombre_crudo, valores...)] → [(clave, nombre, nivel, valores...)] con la jerarquía de la DGII:
+    MAYÚSCULAS = nivel 0 (grupo), sin guion = nivel 1, con guion = nivel 2."""
+    out, g0, g1 = [], None, None
+    for crudo, *vals in F:
+        n = limpio(crudo)
+        if not n: continue
+        k0 = lv0_de(n)
+        if k0:
+            g0, g1 = k0, None
+            out.append(("rec_" + k0, n, 0, *vals)); continue
+        dash = bool(re.match(r"^\s*[-–]", str(crudo)))
+        c = canon(n) or slug(n)
+        if not dash:
+            g1 = c
+            out.append((f"rec_{g0 or 'x'}_g_{c}", n, 1, *vals))
+        else:
+            extra = f"{(g1 or '')[:12]}_" if c in ("otros", "otras", "otros_impuestos") else ""
+            out.append((f"rec_{g0 or 'x'}_{extra}{c}", n, 2, *vals))
+    return out
+
+
+PEND = [0]
+NUM = re.compile(r"^\(?-?[\d.,]+\)?%?$|^-$")
+
+
+def _n(t):
+    if t in ("-", ""): return 0.0
+    neg = t.startswith("(") or t.startswith("-")
+    t = t.strip("()%-").replace(",", "")
+    try: v = float(t)
+    except ValueError: return None
+    return -v if neg else v
+
+
+def fila_pdf(linea):
+    """Separa «Concepto  a  b  abs  rel%» aunque el PDF parta los números con espacios («1 ,508.1»).
+    Se prueban todas las formas de unir los pedazos y se queda la que cumple b − a = abs (y abs/a = rel)."""
+    T = re.sub(r"\(\s+", "(", linea.replace(" ,", ",")).replace(" )", ")").split()
+    i = len(T)
+    while i > 0 and NUM.match(T[i - 1]): i -= 1
+    for corte in range(i, min(len(T), i + 4)):  # algunos pedazos del principio pueden ser parte del nombre
+        nombre, P = " ".join(T[:corte]), T[corte:]
+        if not P or not P[-1].endswith("%") and P[-1] != "-": continue
+        n = len(P)
+        if n < 4 or n > 10: continue
+        mejor = None
+        import itertools
+        for cortes in itertools.combinations(range(1, n), 3):
+            g = [P[a:b] for a, b in zip((0,) + cortes, cortes + (n,))]
+            if not g[3][-1].endswith("%") and g[3] != ["-"]: continue
+            def junta(x):
+                if x == ["-"]: return 0.0
+                if "-" in x and len(x) > 1: return None
+                return _n("".join(x))
+            a, b, c, r = (junta(x) for x in g)
+            if None in (a, b, c): continue
+            if abs((b - a) - c) > max(0.11, 0.0005 * abs(b)): continue
+            ok_r = r is None or a == 0 or abs(c / a * 100 - r) <= max(0.6, abs(r) * 0.01)
+            pen = sum(len(x) - 1 for x in g) + (0 if ok_r else 5)
+            if mejor is None or pen < mejor[0]: mejor = (pen, a, b)
+        if mejor: return nombre, mejor[1], mejor[2]
+    return None
+
+
+def pdf_anexo(data):
+    """Del informe mensual en PDF saca el cuadro «Comparativo recaudación efectiva mensual»:
+    devuelve (año, mes, [(concepto, año anterior, año actual)]) o None."""
+    import pdfplumber
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        n = len(pdf.pages)
+        for i in range(n - 1, max(-1, n - 16), -1):
+            t = pdf.pages[i].extract_text() or ""
+            if not re.search(r"EFECTIVA\s+MENSUAL", t, re.I): continue
+            m = re.search(r"([A-Za-zé]+)\s+((?:19|20)\d\d)\s+vs\.?\s+((?:19|20)\d\d)", t)
+            if not m or sin(m.group(1)) not in MESES: continue
+            mes, y = MESES[sin(m.group(1))], int(m.group(2))
+            filas, ok = [], 0
+            for li in t.split("\n"):
+                if re.match(r"^\s*(\*|/\d|Pág|Informe|COMPARATIVO|\(En|Conceptos|[A-Za-z]+ \d{4} vs)", li): continue
+                f = fila_pdf(li)
+                if f: filas.append(f); ok += 1
+            if ok >= 10: return y, mes, filas
+    return None
+
+
+def recaudacion(F, L, cache):
+    """Recaudación mensual por impuesto.
+    · 2020 en adelante: Excel del cierre de cada año + el informe más reciente.
+    · Antes de 2020: el anexo «Comparativo recaudación efectiva mensual» de cada informe mensual en PDF
+      (cada PDF se lee una sola vez y se guarda en el estado del robot)."""
     zips = [h for h, _ in L if h.lower().endswith(".zip") and "/informeRecaudacionMensual/" in h]
     por_anio = {}
     for h in zips:
@@ -205,31 +335,64 @@ def recaudacion(F, L):
         n = sin(urllib.parse.unquote(h.rsplit("/", 1)[-1]))
         mes = max([MESES[w] for w in re.findall(r"[a-z]+", n) if w in MESES] or [0])
         if mes and (y not in por_anio or mes > por_anio[y][0]): por_anio[y] = (mes, h)
-    D, nom, lv, orden, padre = {}, {}, {}, [], {}
+    D, nom, lv, orden = {}, {}, {}, []
+    def pon(k, n, l, p, x, pisa=True):
+        if k not in D: D[k] = {}; orden.append(k); nom[k] = n; lv[k] = l
+        if x is not None and (pisa or p not in D[k]): D[k][p] = x
     for y in sorted(por_anio):
         for wb in F.zip_xlsx(por_anio[y][1]):
             ws = next((w for w in wb.worksheets if re.search(r"recaud.*mensual", sin(w.title))), None)
             if not ws: continue
-            p0 = None
-            for cl, v, txt, crudo in hoja_meses(ws):
-                n = limpio(cl[-1])
-                if not n: continue
-                l = nivel(cl[-1])
-                if l == 0: p0 = n
-                if sin(n) == "total": l, p0 = 0, None
-                sid = "rec_" + (slug(n) if l == 0 or sin(n) == "total" else slug(p0 or "")[:10] + "_" + slug(n))
-                if sid not in D: D[sid] = {}; orden.append(sid); nom[sid] = n; lv[sid] = l
+            F2 = [(cl[-1], v) for cl, v, txt, crudo in hoja_meses(ws) if cl]
+            for k, n, l, v in filas_a_claves(F2):
+                nom[k] = n
                 for p, x in v.items():
-                    if x is not None and p.startswith(str(y)): D[sid][p] = x
+                    if x is not None and p.startswith(str(y)): pon(k, n, l, p, x / 1e6)
+    # PDF anteriores a 2020
+    pdfs = [h for h, _ in L if h.lower().endswith(".pdf") and "/informeRecaudacionMensual/Documents/" in h
+            and (re.search(r"/Documents/(\d{4})/", h) and int(re.search(r"/Documents/(\d{4})/", h).group(1)) < 2020)]
+    nuevos = 0
+    for h in sorted(pdfs):
+        if h not in cache:
+            if nuevos >= int(os.environ.get("DGII_PDF_MAX", "80")): continue
+            try:
+                r = F.bytes(h)
+                res = pdf_anexo(r)
+                cache[h] = {"y": res[0], "m": res[1], "f": res[2]} if res else {"nada": 1}
+            except Exception as e:
+                print("PDF no leído", h, e); cache[h] = {"nada": 1, "err": str(e)[:80]}
+            nuevos += 1
+    PEND[0] = sum(1 for h in pdfs if h not in cache)
+    print("Informes PDF leídos ahora:", nuevos, "· pendientes:", PEND[0], "· en caché:", len(cache), "· sin cuadro:", sum(1 for v in cache.values() if v.get("nada")))
+    # primero el valor del año actual de cada informe; el del año anterior solo llena huecos (p. ej. 2005)
+    for paso in ("act", "ant"):
+        for h, v in sorted(cache.items()):
+            if v.get("nada"): continue
+            y, m = v["y"] - (1 if paso == "ant" else 0), v["m"]
+            if y >= 2020: continue
+            p = f"{y}-{m:02d}"
+            for k, n, l, a, b in filas_a_claves([(f[0], f[1], f[2]) for f in v["f"]]):
+                pon(k, n, l, p, b if paso == "act" else a, pisa=(paso == "act"))
     if not D: return None
     vacios = {p for p, x in D.get("rec_total", {}).items() if not x}
     for k in D: D[k] = {p: x for p, x in D[k].items() if p not in vacios}
-    S = [serie(s, nom[s] if nom[s] != "TOTAL" else "Total recaudado por la DGII", "MM DOP", lv[s], D[s], 1e6, 2) for s in orden]
-    tot = [s for s in S if s and s["id"] == "rec_total"]
-    S = tot + [s for s in S if s and s["id"] != "rec_total"]
-    for s in S:
-        if s["n"] == s["n"].upper() and len(s["n"]) > 4: s["n"] = s["n"][:1] + s["n"][1:].lower()
+    S = []
+    for k in orden:
+        s = serie(k, nom[k] if sin(nom[k]) != "total" else "Total recaudado por la DGII", "MM DOP", lv[k], D[k], 1, 2)
+        if not s: continue
+        if s["n"] == s["n"].upper() and len(s["n"]) > 5: s["n"] = s["n"][:1] + s["n"][1:].lower()
+        fin = _fin(s)
+        if fin < "2020-01": s["n"] += f" (hasta {fin[:4]})"
+        S.append(s)
+    tot = [s for s in S if s["id"] == "rec_total"]
+    S = tot + [s for s in S if s["id"] != "rec_total"]
     return grupo("rec", "Recaudación de la DGII por impuesto (MM DOP)", S, ["rec_total"])
+
+
+def _fin(s):
+    y, m = map(int, s["p0"].split("-")); m += len(s["v"]) - 1
+    return f"{y + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
+
 
 
 def itbis(F, L):
@@ -336,7 +499,9 @@ def vehiculos(F, L):
         if not Dd: continue
         S = [serie(f"{gid}_total", "Total", "unidades", 0, Dd.get("Total", {}), 1, 0)] + \
             [serie(f"{gid}_{slug(n)[:30]}", n, "unidades", 1, Dd[n], 1, 0) for n in sorted(Dd, key=sin) if n != "Total"]
-        G.append(grupo(gid, nom, S, [f"{gid}_total"]))
+        g = grupo(gid, nom, S, [f"{gid}_total"])
+        if gid == "veh_par": g["meds"] = ["niv", "yoy", "pop"]
+        G.append(g)
     return G
 
 
@@ -350,7 +515,9 @@ def tcs(F, L):
                 p = r[0].strftime("%Y-%m"); D[p] = D.get(p, 0) + r[2]; C[p] = C.get(p, 0) + 1
     if not D: return None
     M = {p: D[p] / C[p] for p in D}
-    return grupo("tcs", "Tasa del dólar para la contribución de salida (DOP por USD, promedio del mes)", [serie("tcs_usd", "Tasa del dólar (contribución de salida)", "DOP por USD", 0, M, 1, 2)])
+    g = grupo("tcs", "Tasa del dólar para la contribución de salida (DOP por USD, promedio del mes)", [serie("tcs_usd", "Tasa del dólar (contribución de salida)", "DOP por USD", 0, M, 1, 2)])
+    g["meds"] = ["niv", "yoy", "pop"]
+    return g
 
 
 def tet(F, L):
@@ -389,6 +556,7 @@ def anual(G):
 
 
 def main():
+    if os.environ.get("DGII_FORZAR"): sys.argv.append("--forzar")
     subir = "--no-subir" not in sys.argv
     local = sys.argv[sys.argv.index("--local") + 1] if "--local" in sys.argv else None
     if subir:
@@ -396,7 +564,8 @@ def main():
         import supa
         if "--forzar" not in sys.argv and supa.bajar_archivo("estado/dgii_ult.txt", "data/dgii_ult.txt"):
             u = open("data/dgii_ult.txt").read().strip().split("|")[0]
-            if (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)).total_seconds() < 6 * 3600:
+            pend = open("data/dgii_lista.txt").read().endswith("|pendientes") if supa.bajar_archivo("estado/dgii_lista.txt", "data/dgii_lista.txt") else False
+            if not pend and (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)).total_seconds() < 6 * 3600:
                 print("DGII revisada hace menos de 6 horas."); return
     F = Fuente(local)
     A, L = [], []
@@ -411,7 +580,15 @@ def main():
             ys = re.findall(r"(?:19|20)\d\d", nombre)
             fm = re.search(r"Modificado:\s*(\d{1,2})/(\d{1,2})/(\d{4})", t)
             t = re.split(r"\s+Modificado:", t)[0].strip()
-            A.append({"_k": f"{fm.group(3)}-{int(fm.group(2)):02d}-{int(fm.group(1)):02d}" if fm else (ys[-1] if ys else ""), "g": sec, "t": (t if len(t) > 3 and not re.match(r"^(descargar|ver|pdf|zip|excel)$", sin(t)) else re.sub(r"[_-]+", " ", nombre.rsplit(".", 1)[0])).strip(),
+            t = re.split(r"\s+A[nñ]o:", t)[0].strip()
+            if "/1Dlar/" in h: t = "Dólar · " + t
+            elif "/2Euro/" in h: t = "Euro · " + t
+            partes = [urllib.parse.unquote(x) for x in h.split("/")]
+            sub = partes[3] if len(partes) > 4 and not re.match(r"^(Documents|Paginas|\d{4})$", partes[3]) else ""
+            if "/alcoholesTabacos/Documents/" in h: sub = "Cantidades declaradas"
+            sub = re.sub(r"^\d+\s*", "", sub).replace("Estadsticas", "Estadísticas").replace("Dlar", "Dólar").strip()
+            yy, yk = periodo_de(nombre)
+            A.append({"y": yy, "yk": yk, "_k": f"{fm.group(3)}-{int(fm.group(2)):02d}-{int(fm.group(1)):02d}" if fm else (ys[-1] if ys else ""), "g": sec + (" · " + sub[:1].upper() + sub[1:] if sub else ""), "t": (t if len(t) > 3 and not re.match(r"^(descargar|ver|pdf|zip|excel)$", sin(t)) else re.sub(r"[_-]+", " ", nombre.rsplit(".", 1)[0])).strip(),
                       "p": f"{int(fm.group(1)):02d}-{MM[int(fm.group(2)) - 1]}-{fm.group(3)}" if fm else (ys[-1] if ys else ""), "u": B + urllib.parse.quote(h), "x": ext})
     print("Enlaces encontrados:", len(L))
     huella = hashlib.sha1(json.dumps(sorted(L)).encode()).hexdigest()
@@ -421,8 +598,22 @@ def main():
         ant = open("data/dgii_lista.txt").read().strip() if supa.bajar_archivo("estado/dgii_lista.txt", "data/dgii_lista.txt") else None
         if ant == huella and "--forzar" not in sys.argv:
             print("La lista de archivos de la DGII no cambió."); return
+    cache = {}
+    if subir and supa.bajar_archivo("estado/dgii_pdf.json.gz", "data/dgii_pdf.json.gz"):
+        cache = json.loads(gzip.decompress(open("data/dgii_pdf.json.gz", "rb").read()))
+    elif local and os.path.exists(os.path.join(local, "dgii_pdf.json")):
+        cache = json.load(open(os.path.join(local, "dgii_pdf.json")))
+    n0 = len(cache)
     G = []
-    for f in (recaudacion, itbis, alcoholes, hidrocarburos, vehiculos, tcs, tet):
+    try:
+        g = recaudacion(F, L, cache)
+        if g: G.append(g)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print("Falló recaudacion", e)
+    os.makedirs("data", exist_ok=True)
+    open("data/dgii_pdf.json.gz", "wb").write(gzip.compress(json.dumps(cache, ensure_ascii=False).encode(), 9))
+    if subir and len(cache) != n0: supa.subir_archivo("data/dgii_pdf.json.gz", "estado/dgii_pdf.json.gz")
+    for f in (itbis, alcoholes, hidrocarburos, vehiculos, tcs, tet):
         try:
             r = f(F, L)
             for g in (r if isinstance(r, list) else [r]):
@@ -456,7 +647,7 @@ def main():
         open("data/dgii_hash.txt", "w").write(M["hash"]); supa.subir_archivo("data/dgii_hash.txt", "estado/dgii_hash.txt")
         print("Subido dgii.json (datos nuevos).")
     else: print("Sin cambios en DGII.")
-    open("data/dgii_lista.txt", "w").write(huella); supa.subir_archivo("data/dgii_lista.txt", "estado/dgii_lista.txt")
+    open("data/dgii_lista.txt", "w").write(huella + ("|pendientes" if PEND[0] else "")); supa.subir_archivo("data/dgii_lista.txt", "estado/dgii_lista.txt")
 
 
 if __name__ == "__main__":
