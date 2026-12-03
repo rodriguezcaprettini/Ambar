@@ -116,6 +116,42 @@ def visitar(S, ent, web, max_pag=12):
     return A, f"{len(A)} archivos" if A else "no se encontraron estados financieros en el sitio"
 
 
+SB = "https://sb.gob.do/supervisados/entidades-de-intermediacion-financiera/"
+SB_ENT = {"alaver": "ALAVER", "asociacion-cibao": "CIBAO", "asociacion-la-nacional": "LA NACIONAL", "asociacion-popular": "APAP",
+          "banco-ademi": "ADEMI", "banco-adopem": "ADOPEM", "banco-agricola": "AGRICOLA", "banco-bdi": "BDI", "banco-bhd": "BHD",
+          "banco-caribe": "CARIBE", "banco-lafise": "LAFISE", "banco-lopez-de-haro": "BLH", "banco-popular": "POPULAR",
+          "banco-promerica": "PROMERICA", "banco-santa-cruz": "SANTA CRUZ", "banco-vimenca": "VIMENCA", "bandex": "BANDEX",
+          "banesco": "BANESCO", "banfondesa": "BANFONDESA", "banreservas": "BANRESERVAS", "citibank": "CITIBANK",
+          "motor-credito": "MOTOR CREDITO", "qik-banco-digital": "QIK BANCO DIGITAL", "scotiabank": "SCOTIABANK"}
+
+
+def superintendencia(S):
+    """Estados financieros auditados y memorias anuales que la SB publica en la ficha de cada entidad."""
+    try: r = S.get(SB, timeout=60)
+    except Exception as e: return [], {}
+    slugs = sorted(set(re.findall(r"entidades-de-intermediacion-financiera/([a-z0-9-]+)/", r.text)))
+    A, est = [], {}
+    for sl in slugs:
+        ent = SB_ENT.get(sl, sl.replace("-", " ").upper())
+        try: x = S.get(SB + sl + "/", timeout=60)
+        except Exception: est[ent] = "SB: sin respuesta"; continue
+        if x.status_code >= 400 or bloqueado(x): est[ent] = f"SB: error {x.status_code}"; continue
+        cont = [(m.start(), m.group(1)) for m in re.finditer(r'id=["\'](\w+?)_tile_cards_container', x.text)]
+        n, vistos = 0, set()
+        for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']*/media/[^"\']+\.(pdf|xlsx?))["\'][^>]*>(.*?)</a>', x.text, re.I | re.S):
+            c = [k for p0, k in cont if p0 < m.start()]
+            txt = html.unescape(re.sub(r"<[^>]+>|\s+", " ", m.group(3))).strip()
+            yy, yk = periodo(txt + " " + m.group(1))
+            # La ficha muestra primero la pestaña de estados financieros y luego la de memorias anuales, con los mismos cortes
+            t = "Memoria / informe anual" if (c and c[-1].startswith("annual")) or (not c and yk in vistos) else "Estados financieros auditados"
+            vistos.add(yk)
+            A.append({"g": ent, "t": t, "p": yy, "y": yy, "yk": yk, "u": urllib.parse.urljoin(SB, m.group(1)), "x": m.group(2).lower(),
+                      "d": f"{t} · {txt.replace('.pdf', '')} · publicado por la Superintendencia de Bancos"[:120]})
+            n += 1
+        est[ent] = f"SB: {n} archivos"
+    return A, est
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     solo = sys.argv[sys.argv.index("--solo") + 1] if "--solo" in sys.argv else None
@@ -128,10 +164,17 @@ def main():
                 print("Estados financieros de los bancos revisados hace menos de 20 horas."); return
     S = requests.Session(); S.headers.update(UA)
     A, sit = [], {}
+    if not solo:
+        A, sbe = superintendencia(S)
+        for ent, e in sbe.items(): print(f"{ent:18} {e}")
     for ent, web in SITIOS.items():
         if solo and ent != solo: continue
         docs, est = visitar(S, ent, web)
         A += docs; sit[ent] = {"web": web, "estado": est, "n": len(docs)}
+    for ent, e in (sbe.items() if not solo else []):
+        k = int(re.sub(r"\D", "", e) or 0)
+        d = sit.setdefault(ent, {"web": SB, "estado": "", "n": 0})
+        d["estado"] = (d["estado"] + " · " if d["estado"] else "") + e; d["n"] += k
         print(f"{ent:18} {est}")
     A.sort(key=lambda a: (a["g"], a["yk"]), reverse=True)
     M = {"grupos": [], "archivos": A, "sitios": sit, "actualizado": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")}
