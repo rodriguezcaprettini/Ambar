@@ -17,12 +17,18 @@ import requests, openpyxl
 
 B = "https://sipen.gob.do"
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 1
+VER = 2
 MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
 PREV = "/estadisticas/estadisticas-previsional/estadistica-previsional-en-excel-y-pdf/estadistica-previsional-nueva-metodologia"
 FONDOS = "/estadisticas/estadisticas-de-patrimonio-y-fondos-de-pensiones/fondos-de-pensiones"
+EEFF = ["/estadisticas/estadisticas-e-informaciones-de-las-afp/estados-financieros-afp",
+        "/estadisticas/estadisticas-de-patrimonio-y-fondos-de-pensiones/estados-financieros-fondos-de-pensiones"]
+ENTIDADES = [("aps", "AFP APS"), ("atlantico", "AFP Atlántico"), ("crecer", "AFP Crecer"), ("jmmb", "AFP JMMB-BDI"),
+             ("popular", "AFP Popular"), ("romana", "AFP Romana"), ("siembra", "AFP Siembra"),
+             ("solidaridad", "Fondo de Solidaridad Social"), ("banco central", "Fondo de reparto Banco Central"),
+             ("reparto", "Fondo de reparto Banco de Reservas"), ("inabima", "INABIMA"), ("reservas", "AFP Reservas")]
 BIBLIO = ["/publicaciones/boletines-trimestrales", "/estadisticas/resumenes-estadisticos",
           "/estadisticas/estadisticas-previsional/estadistica-previsional-en-excel-y-pdf/estadisticas-del-boletin"]
 
@@ -169,9 +175,10 @@ def elegir(R, hi, cols):
 def cartera(S, libros):
     """libros: [(año, título, url)]. Suma las AFP para tener el total del sistema."""
     inst, tasa, cal, plazo, dur = {}, {}, {}, {}, {}
+    emi, emi_n, afp = {}, {}, {}
     for y, tit, h in sorted(libros):
         t = sin(tit)
-        if not re.search(r"tasa de interes|calificacion|plazo|duracion", t): continue
+        if not re.search(r"tasa de interes|calificacion|plazo|duracion|composicion mensual de cartera de inversiones", t): continue
         try: wb = openpyxl.load_workbook(io.BytesIO(S.get(h, timeout=120).content), read_only=True, data_only=True)
         except Exception as e: print("No se pudo leer", tit, y, e); continue
         if "duracion" in t:
@@ -191,6 +198,32 @@ def cartera(S, libros):
             p = mes_de(ws.title, y)
             if not p: continue
             R = [list(r) for r in ws.iter_rows(values_only=True)]
+            if "composicion" in t:
+                hi = next((i for i, r in enumerate(R[:12]) if any(sin(c) == "total general" for c in r)), None)
+                if hi is None: continue
+                jt = next(j for j, c in enumerate(R[hi]) if sin(c) == "total general")
+                for j, c in enumerate(R[hi]):  # total de cada AFP / fondo
+                    if isinstance(c, str) and c.strip() and j >= 2: pass
+                sector = None
+                for r in R[hi + 2:]:
+                    raw = r[0]
+                    if not isinstance(raw, str) or not raw.strip(): continue
+                    n = re.sub(r"\s+\d$", "", limpio(raw)); ind = len(raw) - len(raw.lstrip(" "))
+                    if sin(n) in ("total", "sub total", "subtotal"):
+                        if sin(n) == "total":
+                            for j, c in enumerate(R[hi]):
+                                if isinstance(c, str) and c.strip() and j >= 2:
+                                    v = num(r[j]) if j < len(r) else None
+                                    if v: afp.setdefault(limpio(c) if not limpio(c).isupper() else limpio(c).capitalize(), {})[p] = v
+                        continue
+                    if sin(n).startswith(("saldo cuenta", "nota", "1.", "fuente")): continue
+                    v = num(r[jt]) if jt < len(r) else None
+                    if v is None: continue
+                    if ind == 0: sector = n; k = ("s", n)
+                    elif ind <= 2: k = ("e", sector, n)
+                    else: continue
+                    emi.setdefault(k, {}); emi[k][p] = emi[k].get(p, 0) + v
+                continue
             if "tasa de interes" in t:
                 hi = next((i for i, r in enumerate(R) if sum(1 for c in r if sin(c) == "tipp") >= 2), None)
                 if hi is None: continue
@@ -240,6 +273,16 @@ def cartera(S, libros):
     if plazo:
         Ss = [serie("car_plazo_" + slug(n)[:20], n, "MM DOP", 1, D, 1e-6, 1) for n, D in plazo.items() if max(D.values()) > 1000]
         G.append(grupo("car_plazo", "Cartera de los fondos de pensiones por plazo al vencimiento (MM DOP)", Ss))
+    if emi:
+        Ss, orden = [], [k for k in emi if k[0] == "s"]
+        for ks in sorted(orden, key=lambda k: -max(emi[k].values())):
+            Ss.append(serie("car_emi_" + slug(ks[1])[:28], ks[1], "MM DOP", 0, emi[ks], 1e-6, 1))
+            for ke in sorted([k for k in emi if k[0] == "e" and k[1] == ks[1]], key=lambda k: -max(emi[k].values())):
+                Ss.append(serie("car_emi_" + slug(ks[1])[:8] + "_" + slug(ke[2])[:26] + "_" + hashlib.md5(ke[2].encode()).hexdigest()[:5], ke[2], "MM DOP", 1, emi[ke], 1e-6, 1))
+        G.append(grupo("car_emi", "Cartera de los fondos de pensiones por sector y emisor (MM DOP)", Ss))
+    if afp:
+        G.append(grupo("car_afp", "Cartera invertida por AFP y fondo (MM DOP)",
+                       [serie("car_afp_" + slug(n)[:34], n, "MM DOP", 0 if n.lower().startswith("total") else 1, D, 1e-6, 1) for n, D in sorted(afp.items(), key=lambda x: (not x[0].lower().startswith("total general"), x[0].lower()))]))
     if dur:
         G.append(grupo("car_dur", "Duración del portafolio de los fondos de pensiones (años)",
                        [serie("car_dur_" + slug(n)[:30], n, "años", 0 if "cuentas" in sin(n) else 1, D, 1, 2) for n, D in dur.items()], ["niv"]))
@@ -291,6 +334,28 @@ def main():
     for r in BIBLIO:
         try: biblio(r)
         except Exception as e: print("Biblioteca:", r, e)
+    # Estados financieros: un estante por entidad (cada AFP y cada fondo), con un botón por periodo
+    def eeff(ruta, prof=0):
+        try: L_ = pag(ruta)
+        except Exception as e: print("EEFF:", ruta, e); return
+        for h, t in L_:
+            if "/descarga/" in h and h not in vistos:
+                vistos.add(h)
+                m = re.match(r"(\d\d)/(\d\d)/(\d{4})\s+(.+?)\s+(PDF|XLSX|XLS|ZIP)", t)
+                tit = m.group(4) if m else t
+                ent = next((e for k, e in ENTIDADES if k in sin(tit)), "Otras entidades")
+                clase = "auditados" if "auditad" in ruta else "mensuales"
+                quien = "de la AFP" if "estados-financieros-afp" in ruta else "del fondo"
+                mm = re.search(r"/(?:\d+-)?(" + "|".join(MESES) + r")-(\d{4})$", ruta.rstrip("/"))
+                if mm: yy, yk = f"{MM[MESES[mm.group(1)] - 1]}-{mm.group(2)}", f"{mm.group(2)}-{MESES[mm.group(1)]:02d}"
+                else:
+                    ya = re.findall(r"(20\d\d)", ruta)
+                    yy = yk = ya[-1] if ya else (m.group(3) if m else "")
+                A.append({"g": f"Estados financieros · {ent}", "t": f"Estados financieros {clase} {quien}" + (f" · {tit}" if ent == "Otras entidades" else ""),
+                          "p": yy, "y": yy, "yk": yk, "u": h, "x": h.rsplit(".", 1)[-1].lower()[:4]})
+            elif prof < 4 and h.startswith(B + ruta + "/") and h not in vistos and "?" not in h:
+                vistos.add(h); eeff(h.replace(B, ""), prof + 1)
+    for r in EEFF: eeff(r)
     for h, t in Lprev:
         m = re.match(r"(\d\d)/(\d\d)/(\d{4})\s+(.+?)\s+(PDF|XLSX)", t)
         if m: A.append({"g": "Estadística previsional", "t": m.group(4), "p": f"{MM[int(m.group(2)) - 1]}-{m.group(3)}", "y": f"{MM[int(m.group(2)) - 1]}-{m.group(3)}", "yk": f"{m.group(3)}-{m.group(2)}", "u": h, "x": "xlsx"})
