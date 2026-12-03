@@ -24,9 +24,21 @@ import requests, openpyxl
 B = "https://www.aduanas.gob.do"
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
 VER = 1
+MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
 
+
+
+def periodo_de(nombre):
+    """Periodo que cubre un archivo según su nombre: («ENE-2019», «2019-01») o («2019», «2019»)."""
+    t = sin(urllib.parse.unquote(nombre))
+    ys = re.findall(r"(?:19|20)\d\d", t)
+    if not ys: return "", ""
+    y = ys[-1]
+    ms = [MESES[w] for w in re.findall("|".join(sorted(MESES, key=len, reverse=True)), t)]
+    if ms: return f"{MM[ms[-1] - 1]}-{y}", f"{y}-{ms[-1]:02d}"
+    return y, y
 
 def sin(s):
     s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
@@ -343,12 +355,12 @@ def main():
     A = []
     for c in series_docs:
         for d in c["documents"]:
-            A.append({"g": "Series de tiempo · " + c["categoryName"], "t": d["documentName"], "p": fecha_doc(d), "u": B + d["documentFile"], "x": "xlsx"})
+            A.append({"g": "Series de tiempo · " + c["categoryName"], "t": d["documentName"], "p": fecha_doc(d), "u": B + d["documentFile"], "x": "xlsx", **dict(zip(("y", "yk"), periodo_de(d["documentName"])))})
     for c in info_docs:
         for d in c["documents"]:
             f = d.get("documentFile") or (d.get("documentExternalLink") if (d.get("documentExternalLink") or "#") != "#" else None)
             if not f: continue
-            A.append({"g": c["categoryName"], "t": d["documentName"], "p": fecha_doc(d), "u": f if f.startswith("http") else B + f, "x": (f.rsplit(".", 1)[-1] or "pdf").lower()[:4]})
+            A.append({"g": c["categoryName"], "t": d["documentName"], "p": fecha_doc(d), "u": f if f.startswith("http") else B + f, **dict(zip(("y", "yk"), periodo_de(d["documentName"]))), "x": (f.rsplit(".", 1)[-1] or "pdf").lower()[:4]})
     try:
         for e in estudios(local): A.append(e)
     except Exception as e:
