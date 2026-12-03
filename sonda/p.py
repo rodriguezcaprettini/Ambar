@@ -1,15 +1,8 @@
-import requests,re,json
+import requests,json,os
 H={"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-B="https://www.aduanas.gob.do"
-out={}
-for pid in (3442,3443):
-  c=requests.get(B+"/umbraco/api/searcher/getcategories",params={"id":pid},headers=H,timeout=40).json();out[f"cat{pid}"]=c
-  d=requests.get(B+"/umbraco/api/searcher/getpageofdocuments",params={"id":pid,"year":"","month":"","category":"","name":""},headers=H,timeout=60).json();out[f"doc{pid}"]=d
-  for x in c[:20]:
-    cid=x.get("id") if isinstance(x,dict) else x
-    try:out[f"doc{pid}_{cid}"]=requests.get(B+"/umbraco/api/searcher/getpageofdocuments",params={"id":pid,"year":"","month":"","category":cid,"name":""},headers=H,timeout=60).json()
-    except Exception as e:out[f"doc{pid}_{cid}"]=str(e)
-s=open("sonda/estudios.html").read()
-out["estudios"]=sorted(set(re.findall(r'href="([^"]+\.(?:pdf|xlsx?|csv|zip)[^"]*)"',s,re.I)))
-out["est_links"]=sorted(set(re.findall(r'href="(/estadisticas/[^"]+)"',s)))
-json.dump(out,open("sonda/adu.json","w"),ensure_ascii=False,indent=1)
+B="https://www.aduanas.gob.do";d=json.load(open("sonda/adu.json"));os.makedirs("sonda/x",exist_ok=True)
+for c in d["doc3442"]:
+  docs=c["documents"]
+  if c["categoryName"].startswith("Recaud"):docs=docs[:1]
+  for i,x in enumerate(docs):
+    r=requests.get(B+x["documentFile"],headers=H,timeout=120);open(f"sonda/x/{c['categoryName'][:3]}{i}.xlsx","wb").write(r.content);print(x["documentName"],r.status_code,len(r.content))
