@@ -1,8 +1,12 @@
-import requests,re
-H={"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-B="https://sb.gob.do"
-x=requests.get(B+"/supervisados/entidades-de-intermediacion-financiera/",headers=H,timeout=60)
-t=x.text;m=re.search(r"<main.*?</main>",t,re.S);t=m.group(0) if m else t
-print(len(t));print(re.sub(r'<(?!a )[^>]+>',' ',re.sub(r'\s+',' ',t))[:3000])
-print(sorted(set(re.findall(r'(?:href|src|data-[a-z]+)="([^"]+)"',t)))[:60])
-print(re.findall(r'https?://[^"\' ]*(?:api|json)[^"\' ]*',x.text)[:20])
+import requests,os,json
+S=requests.Session();S.headers.update({"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)","Ocp-Apim-Subscription-Key":os.environ.get("SB_API_KEY","")})
+A="https://apis.sb.gob.do/estadisticas/v2/"
+for r in ["entidades","entidades/eif","eif","entidades/listado","catalogos/entidades","entidades/eif?tipoEntidad=BM"]:
+  try:
+    x=S.get(A+r,params={"registros":5},timeout=60);print("##",r,x.status_code,x.text[:600])
+  except Exception as e:print(r,e)
+for r in ["https://apis.sb.gob.do/estadisticas/v2/swagger.json","https://apis.sb.gob.do/estadisticas/swagger/v2/swagger.json"]:
+  x=S.get(r,timeout=60);print("##",r,x.status_code,len(x.text));
+  if x.status_code==200:
+    try:print([p for p in x.json().get("paths",{})])
+    except Exception:print(x.text[:300])
