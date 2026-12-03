@@ -4,4 +4,4 @@ r=subprocess.run([sys.executable,"scripts/dgii.py","--forzar"],capture_output=Tr
 print("\n".join(l for l in r.stdout.splitlines() if "Subido" in l),r.stderr[-400:])
 D=json.loads(gzip.decompress(open("data/out/dgii.json.gz","rb").read()))
 for g in D["grupos"]:
-  if g["id"].startswith("dc_") and "autom" in g["n"].lower():print(g["n"],[(x["lv"],x["n"]) for x in g["series"]][:25])
+  if g["id"].startswith("dc_"):print(g["n"],[(x["lv"],x["n"]) for x in g["series"]][:14])
