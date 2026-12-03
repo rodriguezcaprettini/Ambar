@@ -438,6 +438,10 @@ def main():
         return "ext"
     solo = set((os.environ.get("BANCA_FAM") or ",".join(FAM)).split(","))  # para pruebas: limitar familias
     tramos = [((a, b), {f}) for (a, b), fs in tramos for f in FAM if f in fs and f in solo]
+    # Prioridad: primero base y ext (recientes e historia), al final "sub" (subagentes), que es la consulta
+    # más lenta de la API: si va primero se come la corrida entera y la historia de ext nunca avanza.
+    PRI = {"base": 0, "ext": 1, "sub": 2}
+    tramos.sort(key=lambda t: (PRI.get(next(iter(t[1])), 9), t[0] != reciente, [-int(c) for c in t[0][0].replace("-", "")[:6]]))
     reciente_ok = set()
     for (a, b), fams in tramos:
         if time.time() > LIM:
