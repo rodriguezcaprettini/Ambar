@@ -1,7 +1,15 @@
+Enlaces encontrados: 518
+rec 74 series 2020-01 82
+itbis_rec 48 series 2007-01 238
+itbis_tot 49 series 2007-01 237
+itbis_grav 51 series 2007-01 237
+alc_lit 7 series 2008-01 111
+alc_op 7 series 2008-01 111
+hid 15 series 2011-01 190
+veh_nue 12 series 2019-01 94
+veh_par 18 series 2019-01 94
+tcs 1 series 2019-01 95
+tet 47 series 2015-12 8
+dgii.json 462 KB · 143 KB comprimido · biblioteca: 518
 
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/scripts/dgii.py", line 23, in <module>
-    import requests, openpyxl
-ModuleNotFoundError: No module named 'openpyxl'
 
-[Errno 2] No such file or directory: 'data/out/dgii.json'
