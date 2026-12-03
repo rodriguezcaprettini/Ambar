@@ -56,6 +56,10 @@ jobs:
       - name: Pensiones (SIPEN)
         continue-on-error: true
         run: python scripts/sipen.py
+      - name: Estados financieros publicados por cada entidad financiera (una vez al día)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/bancos_eeff.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py
