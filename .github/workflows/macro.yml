@@ -49,6 +49,9 @@ jobs:
       - name: Aduanas (importaciones, exportaciones, recaudación, informes y estudios)
         continue-on-error: true
         run: python scripts/aduanas.py
+      - name: Impuestos Internos (recaudación, ITBIS, alcoholes, hidrocarburos, vehículos)
+        continue-on-error: true
+        run: python scripts/dgii.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py

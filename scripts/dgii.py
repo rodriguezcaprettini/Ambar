@@ -67,7 +67,7 @@ def limpio(s):
 
 def anio(c):
     if isinstance(c, (int, float)) and 1990 < c < 2100: return int(c)
-    m = re.search(r"\b((?:19|20)\d\d)\b", str(c or ""))
+    m = re.match(r"^\s*(?:a[nñ]o\s*)?((?:19|20)\d\d)(?!\d{2})", str(c or ""), re.I)
     return int(m.group(1)) if m and len(str(c)) < 20 else None
 
 
@@ -222,6 +222,8 @@ def recaudacion(F, L):
                 for p, x in v.items():
                     if x is not None and p.startswith(str(y)): D[sid][p] = x
     if not D: return None
+    vacios = {p for p, x in D.get("rec_total", {}).items() if not x}
+    for k in D: D[k] = {p: x for p, x in D[k].items() if p not in vacios}
     S = [serie(s, nom[s] if nom[s] != "TOTAL" else "Total recaudado por la DGII", "MM DOP", lv[s], D[s], 1e6, 2) for s in orden]
     tot = [s for s in S if s and s["id"] == "rec_total"]
     S = tot + [s for s in S if s and s["id"] != "rec_total"]
@@ -270,6 +272,8 @@ def alcoholes(F, L):
             for wb in F.zip_xlsx(h):
                 D = hoja_anios(wb.worksheets[0])
                 if not D: continue
+                cab = " ".join(sin(c) for r in list(wb.worksheets[0].iter_rows(max_row=20, values_only=True)) for c in r if isinstance(c, str))
+                if clave == "alc_op": div = 1e3 if "miles de rd" in cab else 1e6
                 if clave == "alc_lit":
                     uu, dv, n = ("miles de unidades", 1e3, prod) if prod == "Cigarrillos" else ("miles de litros", 1e3, prod + " (litros de alcohol absoluto)")
                 else: uu, dv, n = u, div, prod
@@ -332,7 +336,9 @@ def vehiculos(F, L):
         if not Dd: continue
         S = [serie(f"{gid}_total", "Total", "unidades", 0, Dd.get("Total", {}), 1, 0)] + \
             [serie(f"{gid}_{slug(n)[:30]}", n, "unidades", 1, Dd[n], 1, 0) for n in sorted(Dd, key=sin) if n != "Total"]
-        G.append(grupo(gid, nom, S, [f"{gid}_total"]))
+        g = grupo(gid, nom, S, [f"{gid}_total"])
+        if gid == "veh_par": g["meds"] = ["niv", "yoy", "pop"]
+        G.append(g)
     return G
 
 
@@ -346,7 +352,9 @@ def tcs(F, L):
                 p = r[0].strftime("%Y-%m"); D[p] = D.get(p, 0) + r[2]; C[p] = C.get(p, 0) + 1
     if not D: return None
     M = {p: D[p] / C[p] for p in D}
-    return grupo("tcs", "Tasa del dólar para la contribución de salida (DOP por USD, promedio del mes)", [serie("tcs_usd", "Tasa del dólar (contribución de salida)", "DOP por USD", 0, M, 1, 2)])
+    g = grupo("tcs", "Tasa del dólar para la contribución de salida (DOP por USD, promedio del mes)", [serie("tcs_usd", "Tasa del dólar (contribución de salida)", "DOP por USD", 0, M, 1, 2)])
+    g["meds"] = ["niv", "yoy", "pop"]
+    return g
 
 
 def tet(F, L):
@@ -405,8 +413,13 @@ def main():
             nombre = urllib.parse.unquote(h.rsplit("/", 1)[-1])
             ext = nombre.rsplit(".", 1)[-1].lower()
             ys = re.findall(r"(?:19|20)\d\d", nombre)
-            A.append({"g": sec, "t": (t if len(t) > 3 and not re.match(r"^(descargar|ver|pdf|zip|excel)$", sin(t)) else re.sub(r"[_-]+", " ", nombre.rsplit(".", 1)[0])).strip(),
-                      "p": ys[-1] if ys else "", "u": B + urllib.parse.quote(h), "x": ext})
+            fm = re.search(r"Modificado:\s*(\d{1,2})/(\d{1,2})/(\d{4})", t)
+            t = re.split(r"\s+Modificado:", t)[0].strip()
+            t = re.split(r"\s+A[nñ]o:", t)[0].strip()
+            if "/1Dlar/" in h: t = "Dólar · " + t
+            elif "/2Euro/" in h: t = "Euro · " + t
+            A.append({"_k": f"{fm.group(3)}-{int(fm.group(2)):02d}-{int(fm.group(1)):02d}" if fm else (ys[-1] if ys else ""), "g": sec, "t": (t if len(t) > 3 and not re.match(r"^(descargar|ver|pdf|zip|excel)$", sin(t)) else re.sub(r"[_-]+", " ", nombre.rsplit(".", 1)[0])).strip(),
+                      "p": f"{int(fm.group(1)):02d}-{MM[int(fm.group(2)) - 1]}-{fm.group(3)}" if fm else (ys[-1] if ys else ""), "u": B + urllib.parse.quote(h), "x": ext})
     print("Enlaces encontrados:", len(L))
     huella = hashlib.sha1(json.dumps(sorted(L)).encode()).hexdigest()
     if subir:
@@ -432,7 +445,8 @@ def main():
         y, m = map(int, s["p0"].split("-")); m += len(s["v"]) - 1
         return f"{y + (m - 1) // 12}-{(m - 1) % 12 + 1:02d}"
     ult = max(fin(s) for g in G if g["id"] == "rec" for s in g["series"][:1]) if any(g["id"] == "rec" for g in G) else None
-    A.sort(key=lambda a: (a["g"], a["p"], a["t"]), reverse=True)
+    A.sort(key=lambda a: (a["g"], a["_k"], a["t"]), reverse=True)
+    for a in A: a.pop("_k", None)
     M = {"fuente": "Dirección General de Impuestos Internos (DGII) · Estadísticas", "titulo": "DGII", "ver": VER, "compacto": 1,
          "grupos": G, "archivos": A, "ultimo": ult}
     M["hash"] = hashlib.sha1(json.dumps({"g": G, "a": A}, sort_keys=True).encode()).hexdigest()

@@ -141,6 +141,12 @@ if ad and ad.get("ultimo"):
     poner("Dirección General de Aduanas", "ad_est", "Aduanas: importaciones, exportaciones y recaudación (DGA)",
           f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "adu")
 
+dg = leer("dgii.json")
+if dg and dg.get("ultimo"):
+    u = dg["ultimo"]
+    poner("Dirección General de Impuestos Internos", "dg_est", "Impuestos Internos: recaudación, ITBIS, hidrocarburos y vehículos (DGII)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "dgii")
+
 bk = leer("banca.json")
 if bk and bk.get("ultimo"):
     u = bk["ultimo"]
