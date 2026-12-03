@@ -8,23 +8,24 @@ on:
     inputs:
       minutos:
         description: "Minutos máximos de descarga en esta corrida"
-        default: "100"
+        default: "60"
 concurrency: { group: banca, cancel-in-progress: false }
 jobs:
   banca:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       SB_API_KEY: ${{ secrets.SB_API_KEY }}
-      BANCA_MIN: ${{ github.event.inputs.minutos || '100' }}
+      BANCA_MIN: ${{ github.event.inputs.minutos || '60' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests beautifulsoup4
       - name: Sistema financiero (Superintendencia de Bancos)
+        timeout-minutes: 80
         run: python -u scripts/banca.py
       - name: Publicaciones recientes
         if: always()

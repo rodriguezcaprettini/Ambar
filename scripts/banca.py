@@ -36,6 +36,7 @@ IND = [("roe", "ROE (Rentabilidad del Patrimonio)", "ROE (rentabilidad del patri
 S = requests.Session()
 S.headers.update({"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"})
 LLAMADAS = [0]
+TOPE = [float("inf")]  # hora límite absoluta: ninguna consulta empieza después de esto
 
 
 def sin(s):
@@ -47,9 +48,10 @@ def bajar(ruta, **q):
     q = {k: v for k, v in q.items() if v}
     out, pag = [], 1
     while True:
+        if time.time() > TOPE[0]: raise TimeoutError("se pasó del tiempo máximo de la corrida")
         for intento in range(4):
             try:
-                r = S.get(API + ruta, params={**q, "registros": 5000, "paginas": pag}, timeout=180)
+                r = S.get(API + ruta, params={**q, "registros": 5000, "paginas": pag}, timeout=(20, 120))
                 LLAMADAS[0] += 1
                 if r.status_code == 429: time.sleep(20 * (intento + 1)); continue
                 if r.status_code >= 500: time.sleep(5 * (intento + 1)); continue
@@ -107,6 +109,7 @@ def main():
     tramos = [(f"{a}-01", min(f"{a}-12", ult)) for a in sorted(faltan, reverse=True)]
     if C.get("ult") != ult: tramos = [reciente] + tramos
     LIM = time.time() + 60 * float(os.environ.get("BANCA_MIN", "12"))
+    TOPE[0] = LIM + 8 * 60
     ENT = C.get("ent", {})
     H = C["A"]
 
@@ -203,7 +206,9 @@ def main():
         if time.time() > LIM:
             print("Banca: se acabó el tiempo de esta corrida; sigue en la próxima."); break
         t0 = time.time()
-        A = tramo(a, b)
+        try: A = tramo(a, b)
+        except Exception as e:
+            print(f"Banca: el tramo {a}..{b} no terminó ({e}); se guarda lo avanzado y sigue en la próxima.", flush=True); break
         for k in [k for k in H if not k.startswith("sis|")]:
             for p in [p for p in H[k] if a <= p <= b]: del H[k][p]
         for k, d in A.items():
