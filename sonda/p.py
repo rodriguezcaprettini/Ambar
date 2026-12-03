@@ -1,5 +1,5 @@
 import subprocess,sys,requests,os
-subprocess.run([sys.executable,"-m","pip","install","-q","pdfplumber"])
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pdfplumber"]);import site,importlib;sys.path.append(site.getusersitepackages());importlib.invalidate_caches()
 import pdfplumber,io
 H={"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
 B="https://dgii.gov.do/estadisticas/informeRecaudacionMensual/Documents/"
