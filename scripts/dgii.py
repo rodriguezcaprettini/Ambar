@@ -584,7 +584,8 @@ def main():
             if "/1Dlar/" in h: t = "Dólar · " + t
             elif "/2Euro/" in h: t = "Euro · " + t
             partes = [urllib.parse.unquote(x) for x in h.split("/")]
-            sub = partes[3] if len(partes) > 5 and not re.match(r"^(Documents|Paginas|\d{4})$", partes[3]) else ""
+            sub = partes[3] if len(partes) > 4 and not re.match(r"^(Documents|Paginas|\d{4})$", partes[3]) else ""
+            if "/alcoholesTabacos/Documents/" in h: sub = "Cantidades declaradas"
             sub = re.sub(r"^\d+\s*", "", sub).replace("Estadsticas", "Estadísticas").replace("Dlar", "Dólar").strip()
             yy, yk = periodo_de(nombre)
             A.append({"y": yy, "yk": yk, "_k": f"{fm.group(3)}-{int(fm.group(2)):02d}-{int(fm.group(1)):02d}" if fm else (ys[-1] if ys else ""), "g": sec + (" · " + sub[:1].upper() + sub[1:] if sub else ""), "t": (t if len(t) > 3 and not re.match(r"^(descargar|ver|pdf|zip|excel)$", sin(t)) else re.sub(r"[_-]+", " ", nombre.rsplit(".", 1)[0])).strip(),
