@@ -1,9 +1,7 @@
 # Robot MACRO: precios e inflación (IPC), sector real (PIB, IMAE) y publicaciones del Banco Central.
 # Cada 15 minutos, todos los días. Solo se sube si cambió algo.
 name: Macro (Banco Central)
-on:
-  schedule:
-    - cron: "52 */3 * * *"   # respaldo: el horario principal (cada 15 min) lo lanza Supabase (pg_cron)
+on:   # el horario lo lanza Supabase (pg_cron); aquí solo queda el botón para correrlo a mano
   workflow_dispatch: {}
 permissions:
   contents: read

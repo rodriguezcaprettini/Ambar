@@ -2,9 +2,7 @@
 # termina sin descargar ni subir nada a Supabase.
 # GitHub puede retrasar unos minutos las corridas programadas cuando sus servidores están cargados.
 name: Noticias cada 5 minutos
-on:
-  schedule:
-    - cron: "44 */2 * * *"   # respaldo: el horario principal (cada 5 min) lo lanza Supabase (pg_cron) a la hora exacta
+on:   # el horario lo lanza Supabase (pg_cron); aquí solo queda el botón para correrlo a mano
   workflow_dispatch: {}
 permissions:
   contents: read
