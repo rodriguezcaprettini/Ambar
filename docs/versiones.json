@@ -198,5 +198,13 @@
   "rama": "respaldo-2026-12-03-3",
   "fecha": "2026-12-02",
   "resumen": "Sección nueva PEN · Pensiones (SIPEN) con estados financieros por AFP; fichas por entidad en BCO y estados financieros auditados y memorias de 26 entidades (SB y sitios propios); colores de indicadores corregidos; la historia de BCO vuelve a avanzar."
+ },
+ {
+  "version": "26",
+  "nombre": "v2026.12.03-4",
+  "commit": "621e3d9",
+  "rama": "respaldo-2026-12-03-4",
+  "fecha": "2026-12-02",
+  "resumen": "Bibliotecas de estados financieros por entidad iguales en BCO y PEN con filtro por escritura y estantes por tipo; nombre completo de la serie en la cajita y leyendas; encabezados alineados; PEN con cartera por emisor, instrumento y fondo; intereses en rojo en HAC."
  }
 ]
