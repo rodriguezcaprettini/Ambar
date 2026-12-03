@@ -354,7 +354,7 @@ def recaudacion(F, L, cache):
     nuevos = 0
     for h in sorted(pdfs):
         if h not in cache:
-            if nuevos >= int(os.environ.get("DGII_PDF_MAX", "30")): continue
+            if nuevos >= int(os.environ.get("DGII_PDF_MAX", "80")): continue
             try:
                 r = F.bytes(h)
                 res = pdf_anexo(r)
