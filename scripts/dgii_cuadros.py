@@ -15,7 +15,7 @@ import hashlib, re, unicodedata
 
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
-FUERA = re.compile(r"^(variaci|absoluta|relativa|particip|%|proporci|tasa de crec|crecimiento|var\.?)", re.I)
+FUERA = re.compile(r"^(variaci|absoluta|relativa|particip|part\.|%|proporci|tasa de crec|crecimiento|var\.?)", re.I)
 
 
 def sin(s):
@@ -140,7 +140,8 @@ def cuadros(ws):
                 if anio(lab) and cab == "c": lab = str(anio(lab))
                 ind = len(str(lab)) - len(str(lab).lstrip(" \t"))
                 lb = limpio(lab)
-                lv = 0 if (lb.isupper() or sin(lb).startswith("total") or ind == 0 and k == fin_datos) else (2 if ind >= 4 else 1)
+                lb = re.sub(r"(?<=[a-záéíóúñ])\d$|(?<=CO2)\d$", "", lb)  # llamadas de nota pegadas al nombre
+                lv = 0 if (lb.isupper() or sin(lb).startswith("total")) else (2 if ind >= 4 else 1)
                 filas.append((lb, lv, vals))
             # niveles: si casi todas las filas vienen en mayúsculas (marcas como SAAB, BMW…), las mayúsculas no indican jerarquía;
             # entonces solo «Total»/«Subtotal» son nivel 0 y lo demás cuelga de ellos
@@ -178,7 +179,7 @@ def leer_libro(wb, edicion, pub, D, meta):
             vals = [v for _, _, vv in q["filas"] for v in vv.values()]
             u, mult = unidad(todo, vals)
             ytit = max([int(y) for y in re.findall(r"(?:19|20)\d\d", todo)] or [edicion])
-            if re.search(r"(?i)a[nñ]o de fabricaci", todo) and "c" in kinds:  # marcas: solo la columna Total
+            if re.search(r"(?i)a[nñ]o de fabricaci", todo) and re.search(r"(?i)marca", todo) and "c" in kinds:  # marcas: solo la columna Total
                 tot = [c for c in q["cols"] if c[1] == "c" and sin(c[2]).startswith("total")]
                 if tot:
                     q["cols"] = tot
