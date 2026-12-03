@@ -9,7 +9,7 @@ L=[(hh,t) for hh,t in pag(an[0]) if "/descarga/" in hh and hh.endswith(".xlsx")]
 for hh,t in L: print("LIBRO",t[:80])
 for hh,t in L:
   if not re.search(r"octubre|10",t.lower()) and len(L)>1: pass
-for hh,t in L[-2:]:
+for hh,t in [x for x in L if re.search(r"Composici|Tasa de Inter",x[1])]:
   wb=openpyxl.load_workbook(io.BytesIO(S.get(hh,timeout=120).content),read_only=True,data_only=True)
   print("==",t)
   for ws in wb.worksheets:
