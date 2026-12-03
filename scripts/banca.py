@@ -405,7 +405,9 @@ def main():
     y, m = map(int, ult.split("-")); m -= 3
     while m < 1: m += 12; y -= 1
     reciente = (max(INICIO, f"{y}-{m:02d}"), ult)
-    tramos = [] if C.get("ult") == ult else [(reciente, set(FAM))]
+    rec = C.get("rec") if (C.get("rec") or {}).get("ult") == ult else {"ult": ult, "fams": []}
+    tramos = [] if C.get("ult") == ult else [(reciente, set(FAM) - set(rec["fams"]))]
+    tramos = [t for t in tramos if t[1]]
     for a in sorted(TODOS_A, reverse=True):
         fams = {f for f in FAM if a not in anos[f] and (f != "sub" or a in SUBY)}
         if fams: tramos.append(((f"{a}-01", min(f"{a}-12", ult)), fams))
@@ -452,12 +454,13 @@ def main():
         if a.endswith("-01") and a[:4] == b[:4] and (b.endswith("-12") or b == ult):
             for f in fams:
                 if a[:4] not in anos[f]: anos[f].append(a[:4])
-        if (a, b) == reciente: reciente_ok |= fams
+        if (a, b) == reciente:
+            reciente_ok |= fams; rec["fams"] = sorted(set(rec["fams"]) | fams); C["rec"] = rec
         print(f"Banca: tramo {a}..{b} {sorted(fams)} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
         guardar()
     pend = {f: [y for y in (SUBY if f == "sub" else TODOS_A) if y not in anos[f]] for f in FAM}
     completo = not any(pend.values())
-    hecho_reciente = reciente_ok >= set(FAM)
+    hecho_reciente = set(rec["fams"]) >= set(FAM)
     if completo and (hecho_reciente or C.get("ult") == ult): C["ult"] = ult
     guardar()
     if not completo: print("Banca: pendientes de la historia:", {f: v for f, v in pend.items() if v})
