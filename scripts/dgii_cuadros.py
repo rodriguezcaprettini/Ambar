@@ -50,6 +50,18 @@ def mes(c):
     return MESES.get(sin(c).rstrip(".*")) if isinstance(c, str) else None
 
 
+# nombres que la DGII cambió entre ediciones (clave ya sin tildes ni plural)
+ALIAS = {"americano (subtotal)": "estadounidense (subtotal)", "totale": "total"}
+# origen de las marcas que ya no salen en el boletín más reciente (para colgarlas de su grupo actual)
+ORIGEN = {"mitsubishi": "Japoneses", "daihatsu": "Japoneses", "subaru": "Japoneses", "acura": "Japoneses", "lexus": "Japoneses",
+          "isuzu": "Japoneses", "infiniti": "Japoneses", "hino": "Japoneses", "dodge": "Estadounidenses", "chrysler": "Estadounidenses",
+          "jeep": "Estadounidenses", "gmc": "Estadounidenses", "cadillac": "Estadounidenses", "lincoln": "Estadounidenses",
+          "international": "Estadounidenses", "freightliner": "Estadounidenses", "mack": "Estadounidenses", "skoda": "Otros Europeos",
+          "seat": "Otros Europeos", "jaguar": "Ingleses", "land rover": "Ingleses", "rover": "Ingleses", "daewoo": "Coreanos",
+          "ssangyong": "Coreanos", "scania": "Suecos", "iveco": "Italianos", "man": "Alemanes", "jac": "Chinos", "chery": "Chinos",
+          "great wall": "Chinos", "foton": "Chinos", "geely": "Chinos", "jmc": "Chinos", "changan": "Chinos", "dongfeng": "Chinos"}
+
+
 def canon_tit(t):
     t = sin(t)
     t = re.sub(r"(19|20)\d\d\s*(-|vs\.?|y|al)\s*(19|20)\d\d", " ", t)
@@ -176,6 +188,8 @@ def leer_libro(wb, edicion, pub, D, meta):
             todo = " ".join(tits)
             if re.search(r"(?i)porcentaje|proporci[oó]n|participaci[oó]n porcentual", todo) and not re.search(r"(?i)tasa", todo): continue
             kinds = {c[1] for c in q["cols"]}
+            # parque por año de fabricación (filas = años modelo): cada edición cambia los cortes, no forma series
+            if kinds == {"c"} and sum(1 for l, *_ in q["filas"] if anio(l)) >= len(q["filas"]) / 2: continue
             vals = [v for _, _, vv in q["filas"] for v in vv.values()]
             u, mult = unidad(todo, vals)
             ytit = max([int(y) for y in re.findall(r"(?:19|20)\d\d", todo)] or [edicion])
@@ -204,6 +218,7 @@ def leer_libro(wb, edicion, pub, D, meta):
                         p = f"{edicion}-12"
                     # «Jeep»/«Jeeps», mayúsculas o tildes distintas entre ediciones: una sola serie
                     cn = re.sub(r"(?<=[a-z])s\b", "", sin(nom))
+                    cn = ALIAS.get(cn, cn)
                     nom = m.setdefault("alias", {}).setdefault(cn, nom)
                     k = (gid, nom)
                     vistos.append(nom)
@@ -221,9 +236,24 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
         # el orden (y por tanto qué marca cuelga de qué subtotal) es el de la edición más reciente del cuadro
         uo = {n: i for i, n in enumerate(dict.fromkeys(m.get("ord_ult", [])))}
         m["orden"] = sorted(m["orden"], key=lambda n: (uo.get(n, 10 ** 6), m["orden"].index(n)))
-        if uo:  # lo que ya no sale en la última edición va al final sin colgar de ningún subtotal
-            for n in m["orden"]:
-                if n not in uo: m["lv"][n] = 0
+        if uo:
+            # lo que ya no sale en la última edición: las marcas van dentro de su grupo de origen actual;
+            # los subtotales viejos que ya no existen («Europeos») se quitan
+            falta = [n for n in m["orden"] if n not in uo]
+            nuevo, grupo_act = [], None
+            def vaciar(g):
+                for n in list(falta):
+                    if g and ORIGEN.get(sin(n)) and sin(ORIGEN[sin(n)]) in sin(g):
+                        nuevo.append(n); m["lv"][n] = 1; falta.remove(n)
+            for n in [x for x in m["orden"] if x in uo]:
+                if m["lv"].get(n) == 0 and grupo_act: vaciar(grupo_act)
+                if m["lv"].get(n) == 0: grupo_act = n
+                nuevo.append(n)
+            vaciar(grupo_act)
+            for n in falta:
+                if "(subtotal)" in n: continue
+                nuevo.append(n); m["lv"][n] = 0
+            m["orden"] = nuevo
         S = []
         for i, nom in enumerate(m["orden"]):
             Dk = {p: v for p, v in D.get((gid, nom), {}).items() if v is not None}
