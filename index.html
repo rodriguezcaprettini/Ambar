@@ -1804,7 +1804,6 @@ function backtest(P,rf){const bp=segVal("bp");const st=bp=="common"?Math.max(...
  charts.push(new Chart($("ddc"),{type:"line",data:{labels:days.map(i=>fdy(D.fechas[i])),datasets:[{label:"Caída desde el máximo (%)",data:dd,borderColor:"#c8463a",backgroundColor:"#c8463a22",fill:true,pointRadius:0,borderWidth:1}]},options:{scales:{x:{display:false},y:{max:0,title:{display:true,text:"%"}}}}}));
  $("btn").innerHTML=out.length?`Fuera del backtest por no tener precio antes del ${fdy(D.fechas[st])}: ${out.join(", ")}. Incluidos: ${inc.length} de ${P.length} bonos.`:`Incluidos los ${inc.length} bonos del portafolio.`}
 
-init();
 
 // ================= PERFIL DE USUARIO Y CHAT (IB) =================
 const ME={id:null,email:"",p:null},PF={},AV={};let CONVS=[],CMEM={},CMSG={},CHV={open:false,view:"list",conv:null,q:""};
@@ -3233,7 +3232,8 @@ function fxMini(){if(typeof MKTB!="undefined"&&MKTB&&MKTB.$fxp){Object.assign(FX
 fxCargar();
 document.addEventListener("click",e=>{if(e.target.closest(".lang button"))setTimeout(()=>{if(LANG=="en")trTitulares($("main"));else document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=el.dataset.t})},200)});
 perfilInit().catch(e=>{console.error(e);ambErr(e)});
-
+// init al final: si corre antes, las variables declaradas más abajo (MC, FXMR, BPI…) todavía no existen
+init();
 </script>
 <script>window.ambErr=function(e){try{const m=(e&&(e.stack||e.message))||String(e);if(/ResizeObserver loop|Script error\.?$/.test(m))return;let b=document.getElementById("amberr");if(!b){b=document.createElement("div");b.id="amberr";b.style.cssText="position:fixed;left:8px;bottom:34px;z-index:9999;max-width:60vw;background:#7a1010;color:#fff;font:12px monospace;padding:8px 26px 8px 10px;border-radius:4px;white-space:pre-wrap;max-height:30vh;overflow:auto";b.innerHTML="<a style='position:absolute;right:6px;top:2px;cursor:pointer' onclick='this.parentNode.remove()'>✕</a><div></div>";document.body.appendChild(b)}b.lastChild.textContent+=(document.documentElement.lang=="en"?"Error: ":"Error: ")+m.slice(0,600)+"\n"}catch(_){}};addEventListener("error",e=>ambErr(e.error||e.message));addEventListener("unhandledrejection",e=>ambErr(e.reason));</script>
 <script>
