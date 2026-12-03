@@ -145,7 +145,7 @@ def cuadros(ws):
                 filas.append((lb, lv, vals))
             # niveles: si casi todas las filas vienen en mayúsculas (marcas como SAAB, BMW…), las mayúsculas no indican jerarquía;
             # entonces solo «Total»/«Subtotal» son nivel 0 y lo demás cuelga de ellos
-            if filas and sum(1 for f in filas if f[0].isupper() or f[1] == 0) > len(filas) / 3:
+            if filas and (sum(1 for f in filas if f[0].isupper() or f[1] == 0) > len(filas) / 3 or any(re.match(r"(?i)^subtotal", f[0]) for f in filas)):
                 filas = [(l, 0 if re.match(r"(?i)^(sub)?total", l) else 1, v) for l, _, v in filas]
             filas = [(re.sub(r"(?i)^subtotal\s+(.*)$", r"\1 (subtotal)", l), 0 if re.match(r"(?i)^(sub)?total", l) else lv, v) for l, lv, v in filas]
             if cols and filas:
