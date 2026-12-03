@@ -17,7 +17,7 @@ import requests, openpyxl
 
 B = "https://sipen.gob.do"
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 3
+VER = 4
 MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -174,6 +174,14 @@ def elegir(R, hi, cols):
     return tot[-1:] if tot else [j for j in cols if not nombre[j].startswith("total")]
 
 
+NOMBRE_EMI = {}
+
+
+def canon_emi(n):
+    t = sin(n).replace("inverson", "inversion").replace("energeticas", "energeticas")
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
 def cartera(S, libros):
     """libros: [(año, título, url)]. Suma las AFP para tener el total del sistema."""
     inst, tasa, cal, plazo, dur = {}, {}, {}, {}, {}
@@ -221,9 +229,12 @@ def cartera(S, libros):
                     if sin(n).startswith(("saldo cuenta", "nota", "1.", "fuente")): continue
                     v = num(r[jt]) if jt < len(r) else None
                     if v is None: continue
-                    if ind == 0: sector = n; k = ("s", n)
-                    elif ind <= 2: k = ("e", sector, n)
+                    # el mismo emisor viene escrito de varias formas (Inversión/Inversion/Inversón): una sola serie por nombre canónico
+                    if ind == 0: sector = canon_emi(n); k = ("s", sector)
+                    elif ind <= 2: k = ("e", sector, canon_emi(n))
                     else: continue
+                    if os.environ.get("SIPEN_DEBUG") and "bonao" in sin(n): print("DEBUG", p, raw, r[jt], [c for c in r[1:jt] if c not in (None, "")][:12])
+                    NOMBRE_EMI[k[-1]] = (p, n) if k[-1] not in NOMBRE_EMI or p >= NOMBRE_EMI[k[-1]][0] else NOMBRE_EMI[k[-1]]
                     emi.setdefault(k, {}); emi[k][p] = emi[k].get(p, 0) + v
                 continue
             if "tasa de interes" in t:
@@ -278,9 +289,9 @@ def cartera(S, libros):
     if emi:
         Ss, orden = [], [k for k in emi if k[0] == "s"]
         for ks in sorted(orden, key=lambda k: -max(emi[k].values())):
-            Ss.append(serie("car_emi_" + slug(ks[1])[:28], ks[1], "MM DOP", 0, emi[ks], 1e-6, 1))
+            Ss.append(serie("car_emi_" + slug(ks[1])[:28], NOMBRE_EMI.get(ks[1], ("", ks[1]))[1], "MM DOP", 0, emi[ks], 1e-6, 1))
             for ke in sorted([k for k in emi if k[0] == "e" and k[1] == ks[1]], key=lambda k: -max(emi[k].values())):
-                Ss.append(serie("car_emi_" + slug(ks[1])[:8] + "_" + slug(ke[2])[:26] + "_" + hashlib.md5(ke[2].encode()).hexdigest()[:5], ke[2], "MM DOP", 1, emi[ke], 1e-6, 1))
+                Ss.append(serie("car_emi_" + slug(ks[1])[:8] + "_" + slug(ke[2])[:26] + "_" + hashlib.md5(ke[2].encode()).hexdigest()[:5], NOMBRE_EMI.get(ke[2], ("", ke[2]))[1], "MM DOP", 1, emi[ke], 1e-6, 1))
         G.append(grupo("car_emi", "Cartera de los fondos de pensiones por sector y emisor (MM DOP)", Ss))
     if afp:
         G.append(grupo("car_afp", "Cartera invertida por AFP y fondo (MM DOP)",

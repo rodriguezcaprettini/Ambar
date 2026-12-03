@@ -1,7 +1,7 @@
-import sys,gzip,json;sys.path.insert(0,"scripts");import supa
-supa.bajar_archivo("sipen.json.gz","/tmp/p.gz");D=json.loads(gzip.decompress(open("/tmp/p.gz","rb").read()))
-for g in D["grupos"]:
-  for s in g["series"]:
-    if "bonao" in s["n"].lower():
-      p=[s["p0"]] if "p0" in s else s.get("p",[]);print(g["id"],g["n"],s["n"],s.get("p0"),s.get("p",[])[-6:],s["v"][-8:],len(s["v"]))
-  if g["id"].startswith("car_emi"):print(g["id"],g["n"],[x["n"] for x in g["series"]][:40])
+import subprocess,gzip,json,sys,os;os.makedirs("data",exist_ok=True)
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl"])
+r=subprocess.run([sys.executable,"scripts/sipen.py","--no-subir"],capture_output=True,text=True,timeout=1700,env={**os.environ,"SIPEN_DEBUG":"1"})
+print("\n".join(l for l in r.stdout.splitlines() if "DEBUG" in l and "2026" in l)[-3000:]);print(r.stderr[-600:])
+D=json.loads(gzip.decompress(open("data/out/sipen.json.gz","rb").read())) if os.path.exists("data/out/sipen.json.gz") else {}
+for g in D.get("grupos",[]):
+  if g["id"]=="car_emi":print(len(g["series"]),[x["n"] for x in g["series"] if "Fondo" in x["n"]][:30])
