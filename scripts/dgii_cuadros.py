@@ -56,8 +56,8 @@ ALIAS = {"americano (subtotal)": "estadounidense (subtotal)", "totale": "total"}
 ORIGEN = {"mitsubishi": "Japoneses", "daihatsu": "Japoneses", "subaru": "Japoneses", "acura": "Japoneses", "lexus": "Japoneses",
           "isuzu": "Japoneses", "infiniti": "Japoneses", "hino": "Japoneses", "dodge": "Estadounidenses", "chrysler": "Estadounidenses",
           "jeep": "Estadounidenses", "gmc": "Estadounidenses", "cadillac": "Estadounidenses", "lincoln": "Estadounidenses",
-          "international": "Estadounidenses", "freightliner": "Estadounidenses", "mack": "Estadounidenses", "skoda": "Otros Europeos",
-          "seat": "Otros Europeos", "jaguar": "Ingleses", "land rover": "Ingleses", "rover": "Ingleses", "daewoo": "Coreanos",
+          "international": "Estadounidenses", "freightliner": "Estadounidenses", "mack": "Estadounidenses", "skoda": "Alemanes",
+          "seat": "Alemanes", "jaguar": "Ingleses", "land rover": "Ingleses", "rover": "Ingleses", "daewoo": "Coreanos",
           "ssangyong": "Coreanos", "scania": "Suecos", "iveco": "Italianos", "man": "Alemanes", "jac": "Chinos", "chery": "Chinos",
           "great wall": "Chinos", "foton": "Chinos", "geely": "Chinos", "jmc": "Chinos", "changan": "Chinos", "dongfeng": "Chinos"}
 
@@ -243,7 +243,7 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
             nuevo, grupo_act = [], None
             def vaciar(g):
                 for n in list(falta):
-                    if g and ORIGEN.get(sin(n)) and sin(ORIGEN[sin(n)]) in sin(g):
+                    if g and ORIGEN.get(sin(n)) and sin(ORIGEN[sin(n)]) in sin(g).replace("americanos", "estadounidenses"):
                         nuevo.append(n); m["lv"][n] = 1; falta.remove(n)
             for n in [x for x in m["orden"] if x in uo]:
                 if m["lv"].get(n) == 0 and grupo_act: vaciar(grupo_act)
@@ -254,13 +254,16 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
                 if "(subtotal)" in n: continue
                 nuevo.append(n); m["lv"][n] = 0
             m["orden"] = nuevo
+        # nombre actual de lo que la DGII renombró
+        REN = {"Americanos (subtotal)": "Estadounidenses (subtotal)", "Totales": "Total"}
         S = []
         for i, nom in enumerate(m["orden"]):
             Dk = {p: v for p, v in D.get((gid, nom), {}).items() if v is not None}
             if not Dk: continue
+            nom_v = REN.get(nom, nom) if uo else nom
             if m["f"] == "a":  # un valor por año: periodos explícitos (diciembre de cada año)
                 P = sorted(Dk)
-                S.append({"id": f"{gid}_{i}"[:64], "n": nom, "u": m["u"], "lv": m["lv"].get(nom, 1), "p": P, "v": [round(Dk[p], 2) for p in P]})
+                S.append({"id": f"{gid}_{i}"[:64], "n": nom_v, "u": m["u"], "lv": m["lv"].get(nom, 1), "p": P, "v": [round(Dk[p], 2) for p in P]})
             else:
                 s = serie(f"{gid}_{i}", nom, m["u"], m["lv"].get(nom, 1), Dk, 1, 2)
                 if s: S.append(s)
