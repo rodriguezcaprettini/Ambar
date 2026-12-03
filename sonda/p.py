@@ -1,5 +1,6 @@
 import subprocess,sys,re,io
 subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl"])
+import site;sys.path.append(site.getusersitepackages())
 sys.path.insert(0,"scripts");import sipen,requests,openpyxl
 S=requests.Session();S.headers.update(sipen.UA);B=sipen.B
 pag=lambda r: sipen.enlaces(S.get(B+r if r.startswith("/") else r,timeout=90).text)
