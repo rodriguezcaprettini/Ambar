@@ -24,4 +24,4 @@ for hh,t in [x for x in L if re.search(r"Composici|Tasa de Inter",x[1])]:
         print(" enc:",[c for c in (hdr[0] if hdr else []) if c not in (None,"")][:20])
         if ws.title in ("Septiembre","Octubre"):
           for k in range(0,8): print(" R",k,[(j,c) for j,c in enumerate(R[k]) if c not in (None,"")][:40])
-          print(" fila:",[(j,c) for j,c in enumerate(r) if c not in (None,"","-")])
+          for k in range(i-2,i+5): print(" F",k,repr(R[k][0]),[(j,c) for j,c in enumerate(R[k]) if j in (1,10,42,46) and c not in (None,"")])
