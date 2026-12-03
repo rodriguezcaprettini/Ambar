@@ -24,7 +24,8 @@ def sin(s):
 
 def limpio(s):
     t = " ".join(str(s).replace("\xa0", " ").split()).strip(" :")
-    t = re.sub(r"(\s*\d/|\*+)$", "", t).strip()
+    t = re.sub(r"[\u00b9\u00b2\u00b3\u2070-\u209f\u1d43-\u1dbf\u2044]+", "", t)
+    t = re.sub(r"(\s*[a-z\d]\s*/|\*+)$", "", t).strip()
     return t
 
 
@@ -81,7 +82,8 @@ def cuadros(ws):
         ys = [j for j, c in enumerate(r) if anio(c)]
         ms = [j for j, c in enumerate(r) if mes(c)]
         cab = None
-        if len(ys) >= 2 or len(ms) >= 3: cab = "t"
+        otros = sum(1 for c in r if num(c) is not None and not anio(c))
+        if (len(ys) >= 2 or len(ms) >= 3) and otros == 0: cab = "t"
         elif sum(1 for c in r if txt(c)) >= 2 and i + 1 < len(R):
             nxt = [R[k] for k in range(i + 1, min(i + 4, len(R)))]
             if any(txt(x[j0]) and sum(1 for c in x if num(c) is not None) >= 2 for x in nxt for j0 in range(min(3, W))):
@@ -109,9 +111,9 @@ def cuadros(ws):
                 if a and not (dos and txt(h2[j]) and FUERA.match(sin(h2[j]))): cols.append((j, "a", a))
                 elif mm: cols.append((j, "m", mm))
                 elif h and not FUERA.match(sin(h)) and not anio(h): cols.append((j, "c", h))
-            # título: filas de texto arriba del bloque, en su columna (hasta 6 filas)
+            # título: las filas de texto entre «Cuadro X.Y» y el encabezado (sin los párrafos de análisis)
             tits = []
-            for k in range(i - 1, max(-1, i - 7), -1):
+            for k in range(i - 1, max(-1, i - 8), -1):
                 c = next((R[k][x] for x in range(j0, min(j1, j0 + 3)) if txt(R[k][x])), None)
                 if c is None:
                     if tits: break
@@ -119,6 +121,7 @@ def cuadros(ws):
                 if re.match(r"(?i)^cuadro\b|^gr[aá]fica\b|^mapa\b", c.strip()):
                     break
                 if sum(1 for x in R[k] if num(x) is not None) > 1: break
+                if len(c) > 110 or re.search(r"\d+(\.\d+)?%", c): break
                 tits.insert(0, limpio(c))
             filas, vacias = [], 0
             for k in range(fin_datos, len(R)):
@@ -164,6 +167,9 @@ def leer_libro(wb, edicion, pub, D, meta):
             vals = [v for _, _, vv in q["filas"] for v in vv.values()]
             u, mult = unidad(todo, vals)
             ytit = max([int(y) for y in re.findall(r"(?:19|20)\d\d", todo)] or [edicion])
+            if re.search(r"(?i)a[nñ]o de fabricaci", todo) and "c" in kinds:  # marcas: solo la columna Total
+                tot = [c for c in q["cols"] if c[1] == "c" and sin(c[2]).startswith("total")]
+                if tot: q["cols"] = tot
             ct = canon_tit(tit) + ("|" + canon_tit(sub)[:40] if "c" in kinds and not ("a" in kinds or "m" in kinds) else "")
             gid = "dc_" + hashlib.md5((pub + "|" + ct).encode()).hexdigest()[:8]
             f = "m" if ("m" in kinds and "a" not in kinds) or ("a" in kinds and sum(1 for l, *_ in q["filas"] if mes(l)) >= 6) else "a"
