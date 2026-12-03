@@ -1,19 +1,21 @@
 """
 Robot BANCA de Ámbar: lee la API de Estadísticas del Sistema Financiero v2 de la Superintendencia de
-Bancos (https://desarrollador.sb.gob.do, plan «Analista», clave en el secreto SB_API_KEY) y arma
-data/out/banca.json con series mensuales desde 2012:
+Bancos (https://desarrollador.sb.gob.do, plan «Analista», clave en el secreto SB_API_KEY) y arma cuatro
+archivos de series mensuales desde 2012, para que el navegador baje solo lo que se abre:
 
-  · Indicadores principales del sistema (activos, cartera, solvencia, morosidad, ROA, tasas, margen)
-  · Balance agregado (activos, cartera, inversiones, depósitos, patrimonio…) y utilidades
-  · Cartera de créditos por tipo, moneda, sector económico y tipo de entidad; tasa y morosidad por tipo
-  · Captaciones por instrumento y por moneda; tasa promedio ponderada en pesos
-  · Por entidad: activos, cartera, depósitos, patrimonio, utilidad, ROE, ROA, morosidad, solvencia,
-    eficiencia y liquidez
+  banca.json.gz      indicadores del sistema, balance, estado de resultados completo, cartera y captaciones
+  banca_ent.json.gz  balance y resultados por entidad, sucursales de subagentes por entidad
+  banca_ind.json.gz  los indicadores financieros que publica la SB, por entidad
+  banca_det.json.gz  cartera por riesgo, provincia, región, género y facilidad; captaciones por provincia,
+                     persona y sector del depositante; inversiones; morosidad estresada; provisiones;
+                     solvencia por componentes; operaciones de subagentes bancarios
 
-Se usan solo las consultas ya agregadas por entidad (no las de microdatos por préstamo, que pasan de
-100 mil filas por mes). La primera corrida baja toda la historia; después solo los últimos 3 meses.
-El cortafuegos de la SB rechaza el agente genérico de python-requests, así que las llamadas se
-identifican abiertamente como Ámbar.
+Se usan solo consultas ya agregadas por entidad (no los microdatos por préstamo). La historia se baja por
+años y por «familias» de consultas, guardando el avance después de cada tramo; si una corrida se queda sin
+tiempo, la siguiente sigue donde quedó. Antes de bajar nada se compara el último mes publicado con un
+archivo diminuto de estado (estado/banca_ult.txt), así que una corrida sin mes nuevo cuesta 1 consulta y
+casi nada de egress. El cortafuegos de la SB rechaza el agente genérico de python-requests: las llamadas
+se identifican abiertamente como Ámbar.
 
 Uso: python scripts/banca.py [--no-subir] [--forzar] [--completo]
 """
@@ -21,37 +23,59 @@ import datetime, gzip, hashlib, json, os, re, sys, time, unicodedata
 from collections import defaultdict
 import requests
 
-OUT = "data/out/banca.json"
 API = "https://apis.sb.gob.do/estadisticas/v2/"
 INICIO = "2012-01"
+SUB_INICIO = "2024-01"  # subagentes: más de 400 mil filas por mes; se guarda desde 2024
+VER = 2
 TIPOS = {"BM": "Bancos múltiples", "BAyC": "Bancos de ahorro y crédito", "AAyP": "Asociaciones de ahorros y préstamos",
          "CC": "Corporaciones de crédito"}
 CORTO = {"BM": "BM", "BAyC": "BAC", "AAyP": "AAyP", "CC": "CC"}
-IND = [("roe", "ROE (Rentabilidad del Patrimonio)", "ROE (rentabilidad del patrimonio)"),
-       ("roa", "ROA (Rentabilidad de los Activos)", "ROA (rentabilidad de los activos)"),
-       ("mor", "Índice de Morosidad", "Índice de morosidad"),
-       ("sol", "Índice de Solvencia", "Índice de solvencia"),
-       ("efi", "Indicador de Eficiencia", "Indicador de eficiencia"),
-       ("liq", "Disponibilidades / Depósitos del Público", "Liquidez: disponibilidades / depósitos del público")]
+FAM = ["base", "ext", "sub"]
 S = requests.Session()
 S.headers.update({"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"})
 LLAMADAS = [0]
-TOPE = [float("inf")]  # hora límite absoluta: ninguna consulta empieza después de esto
+TOPE = [float("inf")]
 
 
 def sin(s):
     return unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower().strip()
 
 
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "_", sin(s)).strip("_")[:40]
+
+
+def num(v):
+    try: return float(v)
+    except (TypeError, ValueError): return None
+
+
+def cap1(s):
+    s = re.sub(r"^[a-z]\)\s*", "", str(s or "").strip())
+    return s[:1].upper() + s[1:].lower() if s.isupper() else s
+
+
+PROV = {"san pedro de macoris": "San Pedro de Macorís", "samana": "Samaná", "maria trinidad sanchez": "María Trinidad Sánchez", "sanchez ramirez": "Sánchez Ramírez",
+        "monsenor nouel": "Monseñor Nouel", "san jose de ocoa": "San José de Ocoa", "elias pina": "Elías Piña", "bahoruco": "Bahoruco", "dajabon": "Dajabón",
+        "barahona": "Barahona", "san cristobal": "San Cristóbal", "monte plata": "Monte Plata", "independencia": "Independencia", "santiago rodriguez": "Santiago Rodríguez"}
+
+
+def prov(s):
+    s = str(s or "").strip()
+    if not s: return "Sin provincia"
+    k = sin(s)
+    if k in PROV: return PROV[k]
+    return " ".join(w if w in ("de", "del", "la", "el") and i else w.capitalize() for i, w in enumerate(s.lower().split()))
+
+
 def bajar(ruta, **q):
-    """Todas las páginas de una consulta (5000 filas por página)."""
     q = {k: v for k, v in q.items() if v}
     out, pag = [], 1
     while True:
         if time.time() > TOPE[0]: raise TimeoutError("se pasó del tiempo máximo de la corrida")
         for intento in range(4):
             try:
-                r = S.get(API + ruta, params={**q, "registros": 5000, "paginas": pag}, timeout=(20, 120))
+                r = S.get(API + ruta, params={**q, "registros": 5000, "paginas": pag}, timeout=(20, 150))
                 LLAMADAS[0] += 1
                 if r.status_code == 429: time.sleep(20 * (intento + 1)); continue
                 if r.status_code >= 500: time.sleep(5 * (intento + 1)); continue
@@ -60,23 +84,295 @@ def bajar(ruta, **q):
                 time.sleep(5 * (intento + 1))
         else:
             raise RuntimeError(f"{ruta}: sin respuesta")
+        if r.status_code == 404: return out
         try: d = r.json()
         except ValueError: raise RuntimeError(f"{ruta}: respuesta no válida ({r.status_code})")
         if isinstance(d, dict):
-            if "tipo de entidad incorrecto" in str(d.get("Message", "")): return out
-            raise RuntimeError(f"{ruta}: {d.get('Message')}")
+            m = str(d.get("Message", ""))
+            if "tipo de entidad incorrecto" in m or "No se ha encontrado" in m: return out
+            raise RuntimeError(f"{ruta}: {m}")
         out += d
         info = json.loads(r.headers.get("x-pagination") or "{}")
         if not info.get("HasNext") or not d: return out
-        if info.get("CurrentPage") == pag - 1:  # el parámetro de página no avanzó: evitar bucle
-            raise RuntimeError(f"{ruta}: la paginación no avanza")
         pag += 1
         time.sleep(0.6)  # 120 llamadas/minuto en el plan Analista
 
 
-def num(v):
-    try: return float(v)
-    except (TypeError, ValueError): return None
+def tramo(desde, hasta, fams, ENT):
+    """Baja un tramo de meses para las familias pedidas y devuelve A[clave][periodo] = valor."""
+    A = defaultdict(dict)
+    W = defaultdict(lambda: defaultdict(float))
+    U = {}  # valores únicos por (entidad, clave, periodo) para no sumar dos veces filas repetidas
+
+    def suma(k, p, v):
+        if v is not None: A[k][p] = A[k].get(p, 0) + v
+
+    def pon(k, p, v):
+        if v is not None: A[k][p] = v
+
+    def unico(e, k, p, v):
+        if v is None or (e, k, p) in U: return
+        U[(e, k, p)] = 1; suma(k, p, v)
+
+    q = dict(periodoInicial=desde, periodoFinal=hasta)
+    for t in TIPOS:
+        def ent(e):
+            if e and e != "TODOS": ENT[e] = t
+            return e
+        if "base" in fams:
+            for x in bajar("estados/situacion/eif", tipoEntidad=t, **q):
+                e, p, v = ent(x.get("entidad")), x["periodo"], num(x.get("valor"))
+                if e == "TODOS" or v is None: continue
+                c1, c2, c3 = x.get("conceptoNivel1"), x.get("conceptoNivel2"), x.get("conceptoNivel3")
+                if c3 != "TODOS" or c1 in ("Cuentas de orden", "Cuentas contingentes"): continue
+                v /= 1e6
+                suma("bal|" + (c1 if c2 == "TODOS" else c1 + " · " + c2), p, v)
+                if c2 == "TODOS" and c1 in ("Activos", "Patrimonio", "Pasivos"): suma("e_" + c1[:3].lower() + "|" + e, p, v)
+                if c1 == "Pasivos" and c2 == "Depósitos del público": suma("e_dep|" + e, p, v)
+            for x in bajar("carteras/creditos/tipo", tipoEntidad=t, **q):
+                e, p = ent(x.get("entidad")), x["periodo"]
+                if e == "TODOS": continue
+                d = num(x.get("deuda")) or 0
+                tc = {"Créditos Hipotecarios": "Créditos hipotecarios", "Tarjetas de créditos": "Tarjetas de crédito"}.get(x.get("tipoCartera"), x.get("tipoCartera") or "Otros")
+                for s in (tc, "Total"):
+                    suma("car_tipo|" + s, p, d / 1e6)
+                    W["tas|" + s][p] += num(x.get("tasaPorDeuda")) or 0
+                    W["dt|" + s][p] += d
+                    W["ven|" + s][p] += num(x.get("deudaVencida")) or 0
+                suma("car_ent|" + TIPOS[t], p, d / 1e6)
+                suma("e_car|" + e, p, d / 1e6)
+            for x in bajar("carteras/creditos/moneda", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                suma("car_mon|" + (x.get("tipoMoneda") or "Otra"), x["periodo"], (num(x.get("deuda")) or 0) / 1e6)
+            for x in bajar("carteras/creditos/sectores-economicos", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                s = re.sub(r"^[A-Z0-9]{1,2}\s*-\s*", "", x.get("sectorEconomico") or "").strip()
+                s = "No aplica / sin sector" if not s or sin(s) == "no aplica" else s[:1] + s[1:].lower()
+                suma("car_sec|" + s, x["periodo"], (num(x.get("deuda")) or 0) / 1e6)
+            for x in bajar("captaciones/moneda", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                p, b = x["periodo"], num(x.get("balance")) or 0
+                ins = (x.get("instrumentoCaptacion") or "Otros").capitalize()
+                dv = {"PESO DOMINICANO": "Pesos dominicanos", "DÓLAR ESTADOUNIDENSE": "Dólares estadounidenses", "EURO": "Euros"}.get(x.get("divisa"), cap1(x.get("divisa") or "Otra"))
+                suma("cap|" + ins, p, b / 1e6); suma("cap|Total", p, b / 1e6); suma("cap_mon|" + dv, p, b / 1e6)
+                if dv == "Pesos dominicanos":
+                    W["ctas|" + ins][p] += num(x.get("tasaPrimedioPonderadoPorBalance")) or 0
+                    W["cbal|" + ins][p] += b
+        if "ext" in fams:
+            for x in bajar("estados/resultados/eif", tipoEntidad=t, **q):  # acumulado en el año
+                e, p, v = ent(x.get("entidad")), x["periodo"], num(x.get("valor"))
+                if e == "TODOS" or v is None: continue
+                lv = [x.get(f"conceptoNivel{i}") for i in range(1, 8)]
+                while lv and lv[-1] == "TODOS": lv.pop()
+                ruta = []
+                for n in lv:
+                    if not ruta or ruta[-1] != n: ruta.append(n)
+                if not ruta or ruta[0] != "Resultado del ejercicio": continue
+                v /= 1e6
+                unico(e, "res|" + " > ".join(ruta), p, v)
+                k = {"Resultado del ejercicio": "e_uti", "Margen financiero bruto": "e_mfb", "Margen financiero neto": "e_mfn",
+                     "Gastos operativos": "e_gop", "Comisiones por servicios": "e_com", "Provisiones para cartera de créditos": "e_pro",
+                     "Ingresos financieros": "e_ifi", "Resultado antes del impuesto": "e_rai"}.get(ruta[-1])
+                if k: unico(e, k + "|" + e, p, v)
+            for x in bajar("indicadores/financieros", tipoEntidad=t, **q):
+                e = ent(x.get("entidad"))
+                if e == "TODOS" or x.get("tipoIndicador") == "Volumen": continue
+                pon(f"ind|{x.get('tipoIndicador')}|{x.get('indicador')}|{x.get('unidad') or ''}|{e}", x["periodo"], num(x.get("valor")))
+            for x in bajar("carteras/creditos/clasificacion-riesgo", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                suma("car_rie|" + (x.get("clasificacionRiesgo") or "Sin clasificar"), x["periodo"], (num(x.get("deuda")) or 0) / 1e6)
+            for x in bajar("carteras/creditos/genero", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                g = {"Género femenino": "Mujeres", "Género masculino": "Hombres", "No aplica": "Empresas (no aplica)"}.get(x.get("genero"), x.get("genero") or "Otro")
+                p, d = x["periodo"], num(x.get("deuda")) or 0
+                suma("car_gen|" + g, p, d / 1e6); W["gt|" + g][p] += num(x.get("tasaPorDeuda")) or 0; W["gd|" + g][p] += d
+            for x in bajar("carteras/creditos/facilidad", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                suma("car_fac|" + cap1(x.get("facilidad") or "Otra"), x["periodo"], (num(x.get("deuda")) or 0) / 1e6)
+            for x in bajar("carteras/creditos/localidad", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                p, d = x["periodo"], (num(x.get("deuda")) or 0) / 1e6
+                suma("car_prov|" + prov(x.get("provincia")), p, d)
+                suma("car_reg|" + ((x.get("region") or "").replace("Región ", "") or "Sin región"), p, d)
+            for x in bajar("captaciones/localidad", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                p, b = x["periodo"], (num(x.get("balance")) or 0) / 1e6
+                suma("cap_prov|" + prov(x.get("provincia")), p, b)
+                suma("cap_reg|" + ((x.get("region") or "").replace("Región ", "") or "Sin región"), p, b)
+                suma("cap_per|" + {"Persona física": "Personas físicas", "Persona jurídica": "Personas jurídicas"}.get(x.get("persona"), x.get("persona") or "Otra"), p, b)
+            for x in bajar("captaciones/sector-depositante", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS": continue
+                p, b = x["periodo"], (num(x.get("balance")) or 0) / 1e6
+                for c in ("publicoPrivado", "residenteNoResidente", "financieroNoFinanciero"):
+                    suma("cap_dep|" + cap1(x.get(c) or "Sin clasificar"), p, b)
+            for x in bajar("carteras/creditos/inversiones", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS" or x.get("clasificacionCuentas") == "TODOS": continue
+                p, v = x["periodo"], (num(x.get("valor")) or 0) / 1e6
+                suma("inv_con|" + (x.get("contraparte") or "Sin clasificar").replace(" R. D.", ""), p, v)
+                suma("inv_ins|" + (x.get("instrumentoMedio") or "Sin clasificar"), p, v)
+                suma("inv_mon|" + cap1(x.get("moneda") or "Sin clasificar"), p, v)
+            for x in bajar("indicadores/morosidad-estresada", tipoEntidad=t, **q):
+                if x.get("entidad") != "TODOS": continue
+                p = x["periodo"]
+                for c, n in (("vencido", "Cartera vencida"), ("cobranza", "En cobranza judicial"), ("reestructuradoRea", "Reestructurada (REA)"),
+                             ("reestructuradoTemporal", "Reestructurada temporal"), ("castigos", "Castigos"), ("adjudicado", "Bienes adjudicados"),
+                             ("carteraTotal", "Cartera total")):
+                    suma("mor_est|" + n, p, (num(x.get(c)) or 0) / 1e6)
+            for x in bajar("indicadores/riesgo-credito", tipoEntidad=t, **q):
+                if x.get("entidad") != "TODOS": continue
+                p = x["periodo"]
+                tc = {"Créditos Hipotecarios": "Créditos hipotecarios", "Tarjetas de créditos": "Tarjetas de crédito"}.get(x.get("tipoCartera"), x.get("tipoCartera") or "Otros")
+                for s in (tc, "Total"):
+                    suma("prov_req|" + s, p, (num(x.get("provisionesRequerida")) or 0) / 1e6)
+                    W["pv|" + s][p] += num(x.get("deudaVencida")) or 0
+                    W["pp|" + s][p] += num(x.get("provisionesRequerida")) or 0
+            for x in bajar("solvencia/componentes", tipoEntidad=t, **q):
+                if x.get("entidad") == "TODOS" or x.get("unidad") == "%": continue
+                suma("solv|" + (x.get("componente") or "Otro"), x["periodo"], num(x.get("valor")))
+            for x in bajar("subagentes/actividad-economica", tipoEntidad=t, **q):
+                e = ent(x.get("entidad"))
+                if e == "TODOS" or x.get("provincia") != "TODOS" or x.get("actividadEconomica") != "TODOS": continue
+                v = num(x.get("cantidadSucursales"))
+                unico(e, "e_suc|" + e, x["periodo"], v); unico(e, "sub_suc|Total", x["periodo"], v)
+        if "sub" in fams and hasta >= SUB_INICIO:
+            filas = bajar("subagentes/operaciones", tipoEntidad=t, periodoInicial=max(desde, SUB_INICIO), periodoFinal=hasta)
+            hay_todos = {x["periodo"] for x in filas if x.get("actividadEconomica") == "TODOS"}
+            for x in filas:  # si la SB trae filas «TODOS» por actividad, se usan solo esas (evita doble conteo)
+                p = x["periodo"]
+                if x.get("entidad") == "TODOS" or x.get("productoServicio") not in ("TODOS", None): continue
+                if (x.get("actividadEconomica") == "TODOS") != (p in hay_todos): continue
+                tt = x.get("tipoTransaccion") or "Otras"
+                if tt == "TODOS": continue
+                v, c = num(x.get("valorTransado")) or 0, num(x.get("cantidadTransacciones")) or 0
+                suma("sub_val|" + tt, p, v / 1e6); suma("sub_can|" + tt, p, c / 1e3)
+                if x.get("provincia") in ("TODOS", None, ""):
+                    suma("sub_reg|" + (x.get("region") or "Sin región").capitalize(), p, v / 1e6)
+    for s in {k.split("|", 1)[1] for k in W if k.startswith("dt|")}:
+        for p, d in W["dt|" + s].items():
+            if d: pon("car_tasa|" + s, p, W["tas|" + s][p] / d); pon("car_mora|" + s, p, 100 * W["ven|" + s][p] / d)
+    for s in {k.split("|", 1)[1] for k in W if k.startswith("cbal|")}:
+        for p, b in W["cbal|" + s].items():
+            if b > 0: pon("cap_tasa|" + s, p, W["ctas|" + s][p] / b)
+    for s in {k.split("|", 1)[1] for k in W if k.startswith("gd|")}:
+        for p, d in W["gd|" + s].items():
+            if d: pon("car_gen_tasa|" + s, p, W["gt|" + s][p] / d)
+    for s in {k.split("|", 1)[1] for k in W if k.startswith("pv|")}:
+        for p, v in W["pv|" + s].items():
+            if v: pon("cobert|" + s, p, 100 * W["pp|" + s][p] / v)
+    return A
+
+
+def construir(H, ENT):
+    """Arma los cuatro archivos para la terminal. Series compactas: p0 (primer mes) + v (mes a mes, null si falta)."""
+    P = sorted({p for d in H.values() for p in d})
+    def serie(k, n, u, lv=0, sid=None):
+        d = H.get(k, {})
+        ps = [p for p in P if d.get(p) is not None]
+        if not ps: return None
+        i0, i1 = P.index(ps[0]), P.index(ps[-1])
+        return {"id": (sid or (k.split("|", 1)[0] + "_" + slug(k.split("|", 1)[1])))[:60], "n": n, "u": u, "lv": lv,
+                "p0": P[i0], "v": [round(d[p], 4) if d.get(p) is not None else None for p in P[i0:i1 + 1]]}
+    def claves(pre): return sorted(k[len(pre) + 1:] for k in H if k.startswith(pre + "|"))
+    def ult_v(k):
+        d = H.get(k, {}); return d[max(d)] if d else 0
+    def orden(pre, ks, fijo=()):
+        return sorted(ks, key=lambda s: (s not in fijo, fijo.index(s) if s in fijo else 0, -(ult_v(pre + "|" + s) or 0)))
+    OUT = {"banca": [], "banca_ent": [], "banca_ind": [], "banca_det": []}
+    def grupo(arch, gid, n, S0, meds, dflt=None, sub=None):
+        S0 = [s for s in S0 if s]
+        if not S0: return
+        g = {"id": gid, "n": n, "f": "m", "series": S0, "meds": meds, "dm": "niv", "def": dflt or [S0[0]["id"]]}
+        if sub: g["sub"] = sub
+        OUT[arch].append(g)
+    STK, PCT, FLU = ["niv", "yoy", "pop"], ["niv", "dif"], ["niv", "yoy"]
+    def simple(arch, pre, n, u, meds, total=None, lv_resto=0, fijo=()):
+        ks = orden(pre, claves(pre), fijo)
+        S0 = ([serie(pre + "|" + total, total, u)] if total and total in ks else []) + [serie(pre + "|" + s, s, u, lv_resto if total else 0) for s in ks if s != total]
+        grupo(arch, pre, n, S0, meds)
+    # ---- principal ----
+    for k, n, u in [("activos", "Activos totales", "MM DOP"), ("cartera", "Cartera de créditos", "MM DOP"), ("solvencia", "Índice de solvencia", "%"),
+                    ("morosidad", "Índice de morosidad", "%"), ("roa", "ROA (rentabilidad de los activos)", "%"), ("tasaActiva", "Tasa activa promedio ponderada", "%"),
+                    ("tasaPasiva", "Tasa pasiva promedio ponderada", "%"), ("margen", "Margen de intermediación (activa − pasiva)", "p.p.")]:
+        grupo("banca", "sis_" + k, n + " · sistema financiero", [serie("sis|" + k, n, u, sid="sis_" + slug(k))], STK if u == "MM DOP" else PCT)
+    bal = claves("bal")
+    grupo("banca", "bal", "Balance del sistema financiero (MM DOP)",
+          [serie("bal|" + s, s.split(" · ")[-1], "MM DOP", 0 if " · " not in s else 1) for s in
+           sorted(bal, key=lambda s: ({"Activos": 0, "Pasivos": 1, "Patrimonio": 2}.get(s.split(" · ")[0], 3), s.split(" · ")[0], " · " in s, -ult_v("bal|" + s)))], STK)
+    res = set(claves("res"))
+    if res:
+        def dfs(pref):
+            hijos = sorted([r for r in res if r.startswith(pref + " > ") and r.count(" > ") == pref.count(" > ") + 1], key=lambda r: -abs(ult_v("res|" + r) or 0))
+            out = [pref]
+            for h in hijos: out += dfs(h)
+            return out
+        arbol = dfs("Resultado del ejercicio") if "Resultado del ejercicio" in res else sorted(res)
+        grupo("banca", "res", "Estado de resultados del sistema financiero (acumulado en el año, MM DOP)",
+              [serie("res|" + r, ("Utilidad neta (resultado del ejercicio)" if r == "Resultado del ejercicio" else r.split(" > ")[-1]), "MM DOP",
+                     min(r.count(" > "), 4), sid="res_" + hashlib.md5(r.encode()).hexdigest()[:8]) for r in arbol], FLU)
+    simple("banca", "car_tipo", "Cartera de créditos por tipo (MM DOP)", "MM DOP", STK, "Total", 1)
+    simple("banca", "car_tasa", "Tasa promedio ponderada de la cartera por tipo (%)", "%", PCT, "Total", 1)
+    simple("banca", "car_mora", "Cartera vencida / cartera total, por tipo (%)", "%", PCT, "Total", 1)
+    simple("banca", "car_mon", "Cartera de créditos por moneda (MM DOP)", "MM DOP", STK)
+    simple("banca", "car_sec", "Cartera de créditos por sector económico (MM DOP)", "MM DOP", STK)
+    simple("banca", "car_ent", "Cartera de créditos por tipo de entidad (MM DOP)", "MM DOP", STK)
+    simple("banca", "cap", "Captaciones por instrumento (MM DOP)", "MM DOP", STK, "Total", 1)
+    simple("banca", "cap_mon", "Captaciones por moneda (MM DOP equivalentes)", "MM DOP", STK)
+    grupo("banca", "cap_tasa", "Tasa promedio ponderada de las captaciones en pesos por instrumento (%)",
+          [serie("cap_tasa|" + s, s, "%") for s in sorted(claves("cap_tasa"), key=lambda s: -(ult_v("cap|" + s) or 0))], PCT)
+    # ---- por entidad ----
+    vivas = {e for e in ENT if H.get("e_act|" + e) and P and max(H["e_act|" + e]) >= P[-1][:4] + "-01"}
+    def por_ent(arch, pre, n, u, meds, sub=None, gid=None):
+        ks = sorted(claves(pre), key=lambda e: (e.split("|")[-1] not in vivas, -(ult_v("e_act|" + e.split("|")[-1]) or 0)))
+        gid = gid or pre.replace("e_", "ent_")
+        S0 = [serie(pre + "|" + e, f"{e.split('|')[-1]} ({CORTO.get(ENT.get(e.split('|')[-1]), '')})".replace(" ()", ""), u,
+                    sid=gid + "_" + slug(e.split("|")[-1])) for e in ks]
+        S0 = [s for s in S0 if s]
+        if S0: grupo(arch, gid, n, S0, meds, dflt=[s["id"] for s in S0[:5]], sub=sub)
+    for pre, n, meds in [("e_act", "Activos por entidad (MM DOP)", STK), ("e_car", "Cartera de créditos por entidad (MM DOP)", STK),
+                         ("e_dep", "Depósitos del público por entidad (MM DOP)", STK), ("e_pat", "Patrimonio por entidad (MM DOP)", STK),
+                         ("e_uti", "Utilidad neta por entidad (acumulada en el año, MM DOP)", FLU), ("e_rai", "Utilidad antes de impuesto por entidad (acumulada, MM DOP)", FLU),
+                         ("e_ifi", "Ingresos financieros por entidad (acumulados, MM DOP)", FLU), ("e_mfb", "Margen financiero bruto por entidad (acumulado, MM DOP)", FLU),
+                         ("e_mfn", "Margen financiero neto por entidad (acumulado, MM DOP)", FLU), ("e_com", "Comisiones por servicios por entidad (acumuladas, MM DOP)", FLU),
+                         ("e_gop", "Gastos operativos por entidad (acumulados, MM DOP)", FLU), ("e_pro", "Provisiones para cartera por entidad (acumuladas, MM DOP)", FLU)]:
+        por_ent("banca_ent", pre, n, "MM DOP", meds)
+    por_ent("banca_ent", "e_suc", "Sucursales de subagentes bancarios por entidad", "unidades", STK)
+    inds = {}
+    for k in H:
+        if k.startswith("ind|"):
+            _, tipo, nom, uni, e = k.split("|", 4); inds[(tipo, nom, uni)] = 1
+    for (tipo, nom, uni) in sorted(inds):
+        u = "%" if uni == "%" else ("veces" if sin(uni) == "veces" else "MM DOP" if "MM" in uni else uni)
+        por_ent("banca_ind", f"ind|{tipo}|{nom}|{uni}", f"{nom} ({uni})" if uni and uni != "%" else nom, u, PCT if u in ("%", "veces") else STK,
+                sub=tipo, gid="ind_" + slug(nom)[:44])
+    # ---- detalle ----
+    tot = H.get("car_tipo|Total", {})
+    for s in claves("car_rie"):
+        for p, v in H["car_rie|" + s].items():
+            if tot.get(p): H.setdefault("car_riep|" + s, {})[p] = 100 * v / tot[p]
+    R6 = ("A", "B", "C", "D1", "D2", "E")
+    simple("banca_det", "car_rie", "Cartera de créditos por clasificación de riesgo (MM DOP)", "MM DOP", STK, fijo=R6)
+    simple("banca_det", "car_riep", "Cartera por clasificación de riesgo (% de la cartera)", "%", PCT, fijo=R6)
+    simple("banca_det", "car_prov", "Cartera de créditos por provincia (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "car_reg", "Cartera de créditos por región (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "car_gen", "Cartera de créditos por género del deudor (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "car_gen_tasa", "Tasa promedio ponderada por género del deudor (%)", "%", PCT)
+    simple("banca_det", "car_fac", "Cartera de créditos por tipo de facilidad (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "cap_prov", "Captaciones por provincia (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "cap_reg", "Captaciones por región (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "cap_per", "Captaciones por tipo de persona (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "cap_dep", "Captaciones por sector del depositante (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "inv_con", "Cartera de inversiones por contraparte (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "inv_ins", "Cartera de inversiones por instrumento (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "inv_mon", "Cartera de inversiones por moneda (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "mor_est", "Morosidad estresada: componentes (MM DOP)", "MM DOP", STK, "Cartera total", 1)
+    simple("banca_det", "prov_req", "Provisiones requeridas por tipo de cartera (MM DOP)", "MM DOP", STK, "Total", 1)
+    simple("banca_det", "cobert", "Cobertura: provisiones requeridas / cartera vencida (%)", "%", PCT, "Total", 1)
+    simple("banca_det", "solv", "Solvencia: componentes del capital (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "sub_val", "Subagentes bancarios: valor de las operaciones por tipo (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "sub_can", "Subagentes bancarios: cantidad de operaciones por tipo (miles)", "miles", STK)
+    simple("banca_det", "sub_reg", "Subagentes bancarios: valor de las operaciones por región (MM DOP)", "MM DOP", STK)
+    simple("banca_det", "sub_suc", "Subagentes bancarios: sucursales", "unidades", STK)
+    return OUT
 
 
 def main():
@@ -84,36 +380,39 @@ def main():
     if not K: raise SystemExit("Falta SB_API_KEY.")
     S.headers["Ocp-Apim-Subscription-Key"] = K
     subir = "--no-subir" not in sys.argv
-    if subir:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import supa
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if subir: import supa
     os.makedirs("data/out", exist_ok=True)
-
-    # 1) ¿hay mes nuevo? (una sola llamada, sin tipo de entidad)
     pr = bajar("indicadores/principales", periodoInicial=INICIO)
     ult = max(x["periodo"] for x in pr)
+    marca = f"{ult}|v{VER}"
+    # 1) estado diminuto: si el último mes y la versión coinciden, no se baja nada más (casi cero egress)
+    if subir and "--forzar" not in sys.argv and "--completo" not in sys.argv and supa.bajar_archivo("estado/banca_ult.txt", "data/banca_ult.txt"):
+        if open("data/banca_ult.txt").read().strip() == marca:
+            print("Banca: sin mes nuevo en la Superintendencia (último", ult + ")."); return
     C = None
     if subir and "--completo" not in sys.argv and supa.bajar_archivo("estado/banca_cache.json.gz", "data/banca_cache.json.gz"):
         try: C = json.loads(gzip.decompress(open("data/banca_cache.json.gz", "rb").read()))
         except Exception: C = None
-    if not C: C = {"A": {}, "ent": {}, "ult": None, "anos": []}
-    C.setdefault("anos", [])
-    anos = [str(y) for y in range(int(INICIO[:4]), int(ult[:4]) + 1)]
-    faltan = [y for y in anos if y not in C["anos"]]
-    if C.get("ult") == ult and not faltan and "--forzar" not in sys.argv:
-        print("Banca: sin mes nuevo en la Superintendencia (último", ult + ")."); return
-    # tramos: los años que faltan de la historia y, si ya está completa, los últimos 3 meses
+    C = C or {}
+    H, ENT = C.get("A", {}), C.get("ent", {})
+    anos = C.get("anos", {})
+    if isinstance(anos, list): anos = {"base": anos}  # caché de la versión 1: lo bajado sirve para la familia base
+    for f in FAM: anos.setdefault(f, [])
+    if C.get("v") != VER: C["ult"] = None  # versión nueva: rehacer los meses recientes con todas las consultas
+    TODOS_A = [str(y) for y in range(int(INICIO[:4]), int(ult[:4]) + 1)]
+    SUBY = [y for y in TODOS_A if y >= SUB_INICIO[:4]]
     y, m = map(int, ult.split("-")); m -= 3
     while m < 1: m += 12; y -= 1
     reciente = (max(INICIO, f"{y}-{m:02d}"), ult)
-    tramos = [(f"{a}-01", min(f"{a}-12", ult)) for a in sorted(faltan, reverse=True)]
-    if C.get("ult") != ult: tramos = [reciente] + tramos
+    tramos = [] if C.get("ult") == ult else [(reciente, set(FAM))]
+    for a in sorted(TODOS_A, reverse=True):
+        fams = {f for f in FAM if a not in anos[f] and (f != "sub" or a in SUBY)}
+        if fams: tramos.append(((f"{a}-01", min(f"{a}-12", ult)), fams))
     LIM = time.time() + 60 * float(os.environ.get("BANCA_MIN", "12"))
     TOPE[0] = LIM + 8 * 60
-    ENT = C.get("ent", {})
-    H = C["A"]
 
-    for x in pr:  # indicadores principales: siempre la serie completa (una sola llamada)
+    for x in pr:  # indicadores principales: la serie completa en una sola llamada
         p = x["periodo"]
         if num(x.get("activos")): H.setdefault("sis|activos", {})[p] = round(num(x["activos"]) / 1e6, 4)
         if num(x.get("montoCarteraCredito")) is not None: H.setdefault("sis|cartera", {})[p] = round(num(x["montoCarteraCredito"]), 4)
@@ -121,181 +420,78 @@ def main():
             v = num(x.get(k))
             if v: H.setdefault("sis|" + k, {})[p] = round(v, 4)  # la SB publica 0 cuando aún no tiene el dato
             else: H.get("sis|" + k, {}).pop(p, None)
-
-    def tramo(desde, hasta):
-        A = defaultdict(dict)
-        def suma(g, s, p, v):
-            if v is None: return
-            d = A[g + "|" + s]; d[p] = d.get(p, 0) + v
-        def pon(g, s, p, v):
-            if v is not None: A[g + "|" + s][p] = v
-        W = defaultdict(lambda: defaultdict(float))
-        q = dict(periodoInicial=desde, periodoFinal=hasta)
-        for t in TIPOS:
-            def ent(e):
-                if e and e != "TODOS": ENT[e] = t
-                return e
-            for x in bajar("estados/situacion/eif", tipoEntidad=t, **q):
-                e, p, v = ent(x.get("entidad")), x["periodo"], num(x.get("valor"))
-                if e == "TODOS" or v is None: continue
-                c1, c2, c3 = x.get("conceptoNivel1"), x.get("conceptoNivel2"), x.get("conceptoNivel3")
-                if c3 != "TODOS" or c1 in ("Cuentas de orden", "Cuentas contingentes"): continue
-                v /= 1e6
-                suma("bal", c1 if c2 == "TODOS" else c1 + " · " + c2, p, v)
-                if c2 == "TODOS" and c1 in ("Activos", "Patrimonio", "Pasivos"): suma("e_" + c1[:3].lower(), e, p, v)
-                if c1 == "Pasivos" and c2 == "Depósitos del público": suma("e_dep", e, p, v)
-            for x in bajar("estados/resultados/eif", tipoEntidad=t, **q):
-                e, p, v = ent(x.get("entidad")), x["periodo"], num(x.get("valor"))
-                if e == "TODOS" or v is None or x.get("conceptoNivel1") != "Resultado del ejercicio": continue
-                niv = [x.get(f"conceptoNivel{i}") for i in range(2, 8)]
-                if any(n != "TODOS" for n in niv[1:]): continue
-                v /= 1e6
-                if niv[0] == "TODOS": suma("res", "Utilidad neta", p, v); suma("e_uti", e, p, v)
-                elif niv[0] == "Resultado antes del impuesto": suma("res", "Utilidad antes de impuesto", p, v)
-                elif niv[0] == "Impuesto sobre la renta": suma("res", "Impuesto sobre la renta", p, v)
-            for x in bajar("carteras/creditos/tipo", tipoEntidad=t, **q):
-                e, p = ent(x.get("entidad")), x["periodo"]
-                d = num(x.get("deuda")) or 0
-                if e == "TODOS": continue
-                tc = x.get("tipoCartera") or "Otros"
-                tc = {"Créditos Hipotecarios": "Créditos hipotecarios", "Tarjetas de créditos": "Tarjetas de crédito"}.get(tc, tc)
-                for s in (tc, "Total"):
-                    suma("car_tipo", s, p, d / 1e6)
-                    W["tas|" + s][p] += num(x.get("tasaPorDeuda")) or 0
-                    W["dt|" + s][p] += d
-                    W["ven|" + s][p] += num(x.get("deudaVencida")) or 0
-                suma("car_ent", TIPOS[t], p, d / 1e6)
-                suma("e_car", e, p, d / 1e6)
-            for x in bajar("carteras/creditos/moneda", tipoEntidad=t, **q):
-                if x.get("entidad") == "TODOS": continue
-                suma("car_mon", x.get("tipoMoneda") or "Otra", x["periodo"], (num(x.get("deuda")) or 0) / 1e6)
-            for x in bajar("carteras/creditos/sectores-economicos", tipoEntidad=t, **q):
-                if x.get("entidad") == "TODOS": continue
-                s = re.sub(r"^[A-Z0-9]{1,2}\s*-\s*", "", x.get("sectorEconomico") or "").strip()
-                s = "No aplica / sin sector" if not s or sin(s) == "no aplica" else s[:1] + s[1:].lower()
-                suma("car_sec", s, x["periodo"], (num(x.get("deuda")) or 0) / 1e6)
-            for x in bajar("captaciones/moneda", tipoEntidad=t, **q):
-                if x.get("entidad") == "TODOS": continue
-                p, b = x["periodo"], num(x.get("balance")) or 0
-                ins = (x.get("instrumentoCaptacion") or "Otros").capitalize()
-                dv = {"PESO DOMINICANO": "Pesos dominicanos", "DÓLAR ESTADOUNIDENSE": "Dólares estadounidenses", "EURO": "Euros"}.get(x.get("divisa"), (x.get("divisa") or "Otra").capitalize())
-                suma("cap", ins, p, b / 1e6); suma("cap", "Total", p, b / 1e6); suma("cap_mon", dv, p, b / 1e6)
-                if dv == "Pesos dominicanos":
-                    W["ctas|" + ins][p] += num(x.get("tasaPrimedioPonderadoPorBalance")) or 0
-                    W["cbal|" + ins][p] += b
-            noms = {nom: k for k, nom, _ in IND}
-            for x in bajar("indicadores/financieros", tipoEntidad=t, **q):
-                e = ent(x.get("entidad"))
-                if e == "TODOS" or x.get("indicador") not in noms: continue
-                pon("e_" + noms[x["indicador"]], e, x["periodo"], num(x.get("valor")))
-        for s in {k.split("|", 1)[1] for k in W if k.startswith("dt|")}:
-            for p, d in W["dt|" + s].items():
-                if d: pon("car_tasa", s, p, W["tas|" + s][p] / d); pon("car_mora", s, p, 100 * W["ven|" + s][p] / d)
-        for s in {k.split("|", 1)[1] for k in W if k.startswith("cbal|")}:
-            for p, b in W["cbal|" + s].items():
-                if b > 0: pon("cap_tasa", s, p, W["ctas|" + s][p] / b)
-        return A
+    for k in [k for k in H if k.startswith(("e_roe|", "e_roa|", "e_mor|", "e_sol|", "e_efi|", "e_liq|", "res|Utilidad"))]:
+        del H[k]  # claves de la versión 1 que ahora vienen en los indicadores y el estado de resultados completos
 
     def guardar():
-        C.update({"A": H, "ent": ENT})
+        C.update({"A": H, "ent": ENT, "anos": anos, "v": VER})
         open("data/banca_cache.json.gz", "wb").write(gzip.compress(json.dumps(C, separators=(",", ":")).encode(), 9))
         if subir: supa.subir_archivo("data/banca_cache.json.gz", "estado/banca_cache.json.gz")
 
-    hecho_reciente = False
-    for a, b in tramos:
+    BASE = ("bal|", "car_tipo|", "car_mon|", "car_sec|", "car_ent|", "car_tasa|", "car_mora|", "cap|", "cap_mon|", "cap_tasa|", "e_act|", "e_pas|", "e_pat|", "e_dep|", "e_car|")
+    def familia(k):
+        if k.startswith("sis|"): return None
+        if k.startswith(BASE): return "base"
+        if k.startswith(("sub_val|", "sub_can|", "sub_reg|")): return "sub"
+        return "ext"
+    solo = set((os.environ.get("BANCA_FAM") or ",".join(FAM)).split(","))  # para pruebas: limitar familias
+    tramos = [((a, b), {f}) for (a, b), fs in tramos for f in FAM if f in fs and f in solo]
+    reciente_ok = set()
+    for (a, b), fams in tramos:
         if time.time() > LIM:
-            print("Banca: se acabó el tiempo de esta corrida; sigue en la próxima."); break
+            print("Banca: se acabó el tiempo de esta corrida; sigue en la próxima.", flush=True); break
         t0 = time.time()
-        try: A = tramo(a, b)
+        try: A = tramo(a, b, fams, ENT)
         except Exception as e:
-            print(f"Banca: el tramo {a}..{b} no terminó ({e}); se guarda lo avanzado y sigue en la próxima.", flush=True); break
-        for k in [k for k in H if not k.startswith("sis|")]:
-            for p in [p for p in H[k] if a <= p <= b]: del H[k][p]
+            print(f"Banca: el tramo {a}..{b} {sorted(fams)} no terminó ({e}); se guarda lo avanzado.", flush=True); break
+        for k in list(H):
+            if familia(k) in fams:
+                for p in [p for p in H[k] if a <= p <= b]: del H[k][p]
         for k, d in A.items():
-            H.setdefault(k, {}).update({p: round(v, 4) for p, v in d.items()})
-        if a[:4] == b[:4] and a.endswith("-01") and (b.endswith("-12") or b == ult) and a[:4] not in C["anos"]:
-            C["anos"].append(a[:4])
-        if (a, b) == reciente: hecho_reciente = True
-        print(f"Banca: tramo {a}..{b} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
+            H.setdefault(k, {}).update({p: round(v, 4) for p, v in d.items() if v is not None})
+        if a.endswith("-01") and a[:4] == b[:4] and (b.endswith("-12") or b == ult):
+            for f in fams:
+                if a[:4] not in anos[f]: anos[f].append(a[:4])
+        if (a, b) == reciente: reciente_ok |= fams
+        print(f"Banca: tramo {a}..{b} {sorted(fams)} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
         guardar()
-    if hecho_reciente and all(y in C["anos"] for y in anos): C["ult"] = ult
-    faltan = [y for y in anos if y not in C["anos"]]
+    pend = {f: [y for y in (SUBY if f == "sub" else TODOS_A) if y not in anos[f]] for f in FAM}
+    completo = not any(pend.values())
+    hecho_reciente = reciente_ok >= set(FAM)
+    if completo and (hecho_reciente or C.get("ult") == ult): C["ult"] = ult
     guardar()
-    if faltan: print("Banca: años pendientes de la historia:", ", ".join(faltan))
+    if not completo: print("Banca: pendientes de la historia:", {f: v for f, v in pend.items() if v})
 
-    # 3) Grupos para la terminal
-    P = sorted({p for d in H.values() for p in d})
-    def serie(gid, s, n, u, lv=0):
-        d = H.get(gid + "|" + s, {})
-        ps = [p for p in P if p in d]
-        return {"id": f"{gid}_" + re.sub(r"[^a-z0-9]+", "_", sin(s)).strip("_")[:40], "n": n, "u": u, "lv": lv, "p": ps, "v": [d[p] for p in ps]} if ps else None
-    def claves(gid): return sorted(k.split("|", 1)[1] for k in H if k.startswith(gid + "|"))
-    def ultimo(gid, s):
-        d = H.get(gid + "|" + s, {}); return d[max(d)] if d else 0
-    G = []
-    def grupo(gid, n, S0, meds, dm="niv", dflt=None):
-        S0 = [s for s in S0 if s]
-        if not S0: return
-        G.append({"id": gid, "n": n, "f": "m", "series": S0, "meds": meds, "dm": dm, "def": dflt or [S0[0]["id"]]})
-    STK, PCT = ["niv", "yoy", "pop"], ["niv", "dif"]
-    sis = [("activos", "Activos totales", "MM DOP"), ("cartera", "Cartera de créditos", "MM DOP"), ("solvencia", "Índice de solvencia", "%"),
-           ("morosidad", "Índice de morosidad", "%"), ("roa", "ROA (rentabilidad de los activos)", "%"), ("tasaActiva", "Tasa activa promedio ponderada", "%"),
-           ("tasaPasiva", "Tasa pasiva promedio ponderada", "%"), ("margen", "Margen de intermediación (activa − pasiva)", "p.p.")]
-    for k, n, u in sis:
-        grupo("sis_" + k, n + " · sistema financiero", [serie("sis", k, n, u)], STK if u == "MM DOP" else PCT)
-    orden = lambda gid, ks: sorted(ks, key=lambda s: (s == "Total", -ultimo(gid, s)))
-    bal = claves("bal")
-    grupo("bal", "Balance del sistema financiero (MM DOP)",
-          [serie("bal", s, s.replace("Activos · ", "").replace("Pasivos · ", "").replace("Patrimonio · ", ""), "MM DOP",
-                 0 if " · " not in s else 1) for s in sorted(bal, key=lambda s: ({"Activos": 0, "Pasivos": 1, "Patrimonio": 2}.get(s.split(" · ")[0], 3), " · " in s, -ultimo("bal", s)))], STK)
-    grupo("res", "Utilidades del sistema financiero (acumuladas en el año, MM DOP)",
-          [serie("res", s, s, "MM DOP") for s in ("Utilidad neta", "Utilidad antes de impuesto", "Impuesto sobre la renta")], ["niv", "yoy"])
-    grupo("car_tipo", "Cartera de créditos por tipo (MM DOP)",
-          [serie("car_tipo", "Total", "Total", "MM DOP")] + [serie("car_tipo", s, s, "MM DOP", 1) for s in orden("car_tipo", claves("car_tipo")) if s != "Total"], STK)
-    grupo("car_tasa", "Tasa promedio ponderada de la cartera por tipo (%)",
-          [serie("car_tasa", "Total", "Total", "%")] + [serie("car_tasa", s, s, "%", 1) for s in claves("car_tasa") if s != "Total"], PCT)
-    grupo("car_mora", "Cartera vencida / cartera total, por tipo (%)",
-          [serie("car_mora", "Total", "Total", "%")] + [serie("car_mora", s, s, "%", 1) for s in claves("car_mora") if s != "Total"], PCT)
-    grupo("car_mon", "Cartera de créditos por moneda (MM DOP)", [serie("car_mon", s, s, "MM DOP") for s in orden("car_mon", claves("car_mon"))], STK)
-    grupo("car_sec", "Cartera de créditos por sector económico (MM DOP)", [serie("car_sec", s, s, "MM DOP") for s in orden("car_sec", claves("car_sec"))], STK)
-    grupo("car_ent", "Cartera de créditos por tipo de entidad (MM DOP)", [serie("car_ent", s, s, "MM DOP") for s in orden("car_ent", claves("car_ent"))], STK)
-    grupo("cap", "Captaciones por instrumento (MM DOP)",
-          [serie("cap", "Total", "Total", "MM DOP")] + [serie("cap", s, s, "MM DOP", 1) for s in orden("cap", claves("cap")) if s != "Total"], STK)
-    grupo("cap_mon", "Captaciones por moneda (MM DOP equivalentes)", [serie("cap_mon", s, s, "MM DOP") for s in orden("cap_mon", claves("cap_mon"))], STK)
-    grupo("cap_tasa", "Tasa promedio ponderada de las captaciones en pesos por instrumento (%)",
-          [serie("cap_tasa", s, s, "%") for s in sorted(claves("cap_tasa"), key=lambda s: -ultimo("cap", s))], PCT)
-    EN = [("act", "Activos por entidad (MM DOP)", "MM DOP", STK), ("car", "Cartera de créditos por entidad (MM DOP)", "MM DOP", STK),
-          ("dep", "Depósitos del público por entidad (MM DOP)", "MM DOP", STK), ("pat", "Patrimonio por entidad (MM DOP)", "MM DOP", STK),
-          ("uti", "Utilidad neta por entidad (acumulada en el año, MM DOP)", "MM DOP", ["niv", "yoy"])] + \
-         [(k, nom2 + " por entidad (%)", "%", PCT) for k, _, nom2 in IND]
-    vivas = {e for e in ENT if H.get("e_act|" + e) and max(H["e_act|" + e]) >= P[-1][:4] + "-01"} if P else set()
-    for k, n, u, meds in EN:
-        ks = [e for e in claves("e_" + k)]
-        ks.sort(key=lambda e: (e not in vivas, -(ultimo("e_act", e) or 0)))
-        grupo("ent_" + k, n, [serie("e_" + k, e, f"{e} ({CORTO.get(ENT.get(e), '')})".replace(" ()", ""), u) for e in ks], meds,
-              dflt=None)
-        if G and G[-1]["id"] == "ent_" + k: G[-1]["def"] = [s["id"] for s in G[-1]["series"][:5]]
-    for g in G:
-        s0 = g["series"][0]
-        print(f"{g['id']:10} {len(g['series']):3} series · {s0['p'][0]}→{s0['p'][-1]} · {s0['n'][:40]} = {s0['v'][-1]:,.2f}")
-    M = {"fuente": "Superintendencia de Bancos de la República Dominicana · API de Estadísticas del Sistema Financiero v2",
-         "titulo": "Sistema financiero", "grupos": G, "ultimo": ult, "pendientes": faltan,
-         "tipos": TIPOS, "entidades": {e: TIPOS[t] for e, t in sorted(ENT.items())},
-         "archivos": [{"g": "Superintendencia de Bancos", "t": "Portal de APIs (documentación y registro)", "p": "", "u": "https://desarrollador.sb.gob.do/", "x": "web"},
-                      {"g": "Superintendencia de Bancos", "t": "SIMBAD · estadísticas del sistema financiero", "p": "", "u": "https://simbad.sb.gob.do/", "x": "web"}]}
-    M["hash"] = hashlib.sha1(json.dumps(G, sort_keys=True).encode()).hexdigest()
-    M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
-    crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
-    open(OUT, "wb").write(crudo)
-    open(OUT + ".gz", "wb").write(gzip.compress(crudo, 9))
-    print("banca.json", len(crudo) // 1024, "KB · comprimido", os.path.getsize(OUT + ".gz") // 1024, "KB · llamadas", LLAMADAS[0])
+    OUT = construir(H, ENT)
+    hechos = []
+    for arch, G in OUT.items():
+        print(f"  {arch}: {len(G)} grupos, {sum(len(g['series']) for g in G)} series")
+        M = {"fuente": "Superintendencia de Bancos de la República Dominicana · API de Estadísticas del Sistema Financiero v2",
+             "titulo": "Sistema financiero", "grupos": G, "ultimo": ult, "pendientes": {f: v for f, v in pend.items() if v},
+             "tipos": TIPOS, "compacto": 1}
+        if arch == "banca":
+            M["entidades"] = {e: TIPOS[t] for e, t in sorted(ENT.items())}
+            M["archivos"] = [{"g": "Superintendencia de Bancos", "t": "Portal de APIs (documentación y registro)", "p": "", "u": "https://desarrollador.sb.gob.do/", "x": "web"},
+                             {"g": "Superintendencia de Bancos", "t": "SIMBAD · estadísticas del sistema financiero", "p": "", "u": "https://simbad.sb.gob.do/", "x": "web"}]
+        M["hash"] = hashlib.sha1(json.dumps(G, sort_keys=True).encode()).hexdigest()
+        M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
+        crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
+        out = f"data/out/{arch}.json"
+        open(out, "wb").write(crudo); open(out + ".gz", "wb").write(gzip.compress(crudo, 9))
+        print(f"  {arch}.json {len(crudo) // 1024} KB · comprimido {os.path.getsize(out + '.gz') // 1024} KB")
+        hechos.append((arch, M["hash"]))
+    print("Llamadas a la API:", LLAMADAS[0])
     if not subir: return
-    anterior = None
-    if supa.bajar_archivo("estado/banca_hash.txt", "data/banca_hash.txt"): anterior = open("data/banca_hash.txt").read().strip()
-    if anterior == M["hash"] and "--forzar" not in sys.argv: print("Sin cambios en Banca."); return
-    supa.subir_archivo(OUT + ".gz", "banca.json.gz")
-    open("data/banca_hash.txt", "w").write(M["hash"]); supa.subir_archivo("data/banca_hash.txt", "estado/banca_hash.txt")
-    print("Subido banca.json.")
+    prev = {}
+    if supa.bajar_archivo("estado/banca_hash.json", "data/banca_hash.json"):
+        try: prev = json.load(open("data/banca_hash.json"))
+        except Exception: prev = {}
+    for arch, h in hechos:
+        if prev.get(arch) != h or "--forzar" in sys.argv:
+            supa.subir_archivo(f"data/out/{arch}.json.gz", f"{arch}.json.gz"); prev[arch] = h; print("Subido", arch)
+    json.dump(prev, open("data/banca_hash.json", "w")); supa.subir_archivo("data/banca_hash.json", "estado/banca_hash.json")
+    if C.get("ult") == ult:
+        open("data/banca_ult.txt", "w").write(marca); supa.subir_archivo("data/banca_ult.txt", "estado/banca_ult.txt")
 
 
 if __name__ == "__main__":

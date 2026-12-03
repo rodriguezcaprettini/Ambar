@@ -1,31 +1,32 @@
 name: banca
 # Sistema financiero: API de estadísticas de la Superintendencia de Bancos (mensual).
-# Corre una vez al día; si no hay mes nuevo termina en segundos (una sola consulta).
+# Corre cada hora: mientras falte historia, descarga hasta ~45 min; cuando está completa y no hay mes
+# nuevo, termina en segundos (una consulta a la SB y un archivo de estado de pocos bytes).
 on:
   schedule:
-    - cron: "23 11 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       minutos:
         description: "Minutos máximos de descarga en esta corrida"
-        default: "60"
+        default: "45"
 concurrency: { group: banca, cancel-in-progress: false }
 jobs:
   banca:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 75
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       SB_API_KEY: ${{ secrets.SB_API_KEY }}
-      BANCA_MIN: ${{ github.event.inputs.minutos || '60' }}
+      BANCA_MIN: ${{ github.event.inputs.minutos || '45' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests beautifulsoup4
       - name: Sistema financiero (Superintendencia de Bancos)
-        timeout-minutes: 80
+        timeout-minutes: 65
         run: python -u scripts/banca.py
       - name: Publicaciones recientes
         if: always()
