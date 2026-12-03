@@ -146,7 +146,7 @@ def cuadros(ws):
             # entonces solo «Total»/«Subtotal» son nivel 0 y lo demás cuelga de ellos
             if filas and sum(1 for f in filas if f[0].isupper() or f[1] == 0) > len(filas) / 3:
                 filas = [(l, 0 if re.match(r"(?i)^(sub)?total", l) else 1, v) for l, _, v in filas]
-            filas = [(re.sub(r"(?i)^subtotal\s+(.*)$", r"\1 (subtotal)", l), lv, v) for l, lv, v in filas]
+            filas = [(re.sub(r"(?i)^subtotal\s+(.*)$", r"\1 (subtotal)", l), 0 if re.match(r"(?i)^(sub)?total", l) else lv, v) for l, lv, v in filas]
             if cols and filas:
                 bloques.append({"tits": tits, "cols": cols, "filas": filas})
         out += bloques
@@ -180,7 +180,9 @@ def leer_libro(wb, edicion, pub, D, meta):
             ytit = max([int(y) for y in re.findall(r"(?:19|20)\d\d", todo)] or [edicion])
             if re.search(r"(?i)a[nñ]o de fabricaci", todo) and "c" in kinds:  # marcas: solo la columna Total
                 tot = [c for c in q["cols"] if c[1] == "c" and sin(c[2]).startswith("total")]
-                if tot: q["cols"] = tot
+                if tot:
+                    q["cols"] = tot
+                    tit = re.sub(r"(?i)\s*por año de fabricaci[oó]n,?\s*(seg[uú]n origen y marca)?", " por origen y marca", tit).strip()
             ct = canon_tit(tit)
             gid = "dc_" + hashlib.md5((pub + "|" + ct).encode()).hexdigest()[:8]
             f = "m" if ("m" in kinds and "a" not in kinds) or ("a" in kinds and sum(1 for l, *_ in q["filas"] if mes(l)) >= 6) else "a"
