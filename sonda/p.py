@@ -1,10 +1,8 @@
-import sys,site,subprocess,io;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pdfplumber"]);sys.path.append(site.getusersitepackages())
-import requests,pdfplumber
-for y in ["2025","2018","2010","2003",""]:
-  u=f"https://cdn.bancentral.gov.do/documents/institucional/documents/balance_general{y}.pdf"
-  if y and int(y)<2019 and y!="": u=u.replace("institucional","Institucional")
-  r=requests.get(u,headers={"User-Agent":"Mozilla/5.0"},timeout=90)
-  with pdfplumber.open(io.BytesIO(r.content)) as P:
-    print("#####",y,len(P.pages))
-    for pg in P.pages[:2]:
-      t=pg.extract_text() or "";print("\n".join(l[:150] for l in t.splitlines()) if y in("2025","") else "\n".join(l[:110] for l in t.splitlines()[:25]))
+import sys,site,subprocess,os,gzip,json;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pdfplumber","pandas","openpyxl","xlrd","bs4"]);sys.path.append(site.getusersitepackages())
+os.makedirs("data",exist_ok=True)
+r=subprocess.run([sys.executable,"scripts/monetario.py","--no-subir"],capture_output=True,text=True,timeout=1500,env={**os.environ,"PYTHONPATH":site.getusersitepackages()})
+print("\n".join(l for l in r.stdout.splitlines() if "Balance" in l or "bcbal" in l or "monetario.json" in l)[-4000:]);print(r.stderr[-1500:])
+D=json.load(open("data/out/monetario.json"))
+g=[g for g in D["grupos"] if g["id"]=="bcbal"]
+if g:
+  for s in g[0]["series"]:print(s["lv"],s["n"][:60],s["p"][0],s["p"][-1],len(s["v"]),s["v"][-1])
