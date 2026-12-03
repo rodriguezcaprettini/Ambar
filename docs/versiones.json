@@ -190,5 +190,13 @@
   "rama": "respaldo-2026-12-03-2",
   "fecha": "2026-12-02",
   "resumen": "Sección nueva HAC · Finanzas públicas (Hacienda y DIGEPRES): estado de operaciones desde 2000, balance, ingresos y gastos por clasificación, biblioteca; series en CREAR, buscador y tableros."
+ },
+ {
+  "version": "25",
+  "nombre": "v2026.12.03-3",
+  "commit": "34013e3",
+  "rama": "respaldo-2026-12-03-3",
+  "fecha": "2026-12-02",
+  "resumen": "Sección nueva PEN · Pensiones (SIPEN) con estados financieros por AFP; fichas por entidad en BCO y estados financieros auditados y memorias de 26 entidades (SB y sitios propios); colores de indicadores corregidos; la historia de BCO vuelve a avanzar."
  }
 ]
