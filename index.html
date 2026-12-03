@@ -3260,6 +3260,8 @@ function fxMini(){if(typeof MKTB!="undefined"&&MKTB&&MKTB.$fxp){Object.assign(FX
  // en la sesión más reciente la gráfica termina en el último tipo de cambio publicado (puede ser más nuevo que la sesión de bolsa);
  // si se eligió una sesión anterior, termina en esa fecha. Un rango elegido que terminaba en el último dato sigue al dato nuevo.
  const ult=(FX.ref.filter(r=>r[2]!=null).at(-1)||FX.ref.at(-1)||[D.fecha])[0],fin=KSEL>=0?(FX.ref.filter(r=>r[0]<=d&&r[2]!=null).at(-1)||[ult])[0]:ult;
+ // rango guardado en el tablero: si terminaba a pocos días del último dato, se corre (misma longitud) para terminar en el último tipo de cambio
+ if(FXMR.d1&&!FXMR.mx&&FXMR.d2<ult&&(Date.parse(ult)-Date.parse(FXMR.d2))<=7*diaMs){const L=Date.parse(FXMR.d2)-Date.parse(FXMR.d1);FXMR.d2=ult;FXMR.d1=isoD(Date.parse(ult+"T12:00:00")-L)}
  if(FXMR.d1&&FXMR.mx&&FXMR.d2>=FXMR.mx&&ult>FXMR.mx)FXMR.d2=ult;FXMR.mx=ult;
  const def=[isoD(Date.parse(fin+"T12:00:00")-30*diaMs),fin],rg=FXMR.d1?[FXMR.d1,FXMR.d2]:def;
  const mn=FX.ref[0]?.[0]||"",mx=FX.ref.at(-1)?.[0]||"",t=$("fxmt");
