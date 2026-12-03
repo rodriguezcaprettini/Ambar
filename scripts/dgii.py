@@ -545,6 +545,31 @@ def tet(F, L):
     return grupo("tet", "Tasa efectiva de tributación por actividad económica (%, anual)", S, f="a") if S else None
 
 
+def boletines(F, L):
+    """Todos los cuadros de los boletines en Excel (parque vehicular por marca, provincia…; boletín estadístico; MIPYMES; RST)."""
+    import dgii_cuadros as dc
+    D, meta = {}, {}
+    ed = lambda h: int((re.findall(r"(?:19|20)\d\d", urllib.parse.unquote(h)) or [datetime.date.today().year - 1])[-1])
+    PUBS = [("veh", r"Informes Parque Vehicular/ParqueVehicular\d{4}\.zip$", 99), ("bol", r"Bolet[ií]n\s*Estad[ií]stico\d{4}\.zip$", 2),
+            ("mip", r"Recaudo-mipymes-segun-provincia-\d{4}\.zip$", 1), ("rst", r"Anexos-Informe-RST\.zip$", 1)]
+    for pub, pat, n in PUBS:
+        hs = sorted({h for h, _ in L if re.search(pat, urllib.parse.unquote(h), re.I)}, key=ed)[-n:]
+        for h in hs:
+            try:
+                for wb in F.zip_xlsx(h): dc.leer_libro(wb, ed(h), pub, D, meta)
+                print("Boletín leído:", urllib.parse.unquote(h).rsplit("/", 1)[-1])
+            except Exception as e: print("Boletín ilegible", h, e)
+    def sec_de(m):
+        if m["pub"] == "veh": return "Parque vehicular (boletín)"
+        if m["pub"] == "mip": return "MIPYMES"
+        if m["pub"] == "rst": return "RST"
+        t = sin(m["n"] + " " + m["sub"])
+        if "administracion" in t or "gerencia de grandes" in t or "colecturia" in t: return "Administraciones locales"
+        if "segun meses" in t: return "Histórico por impuesto"
+        return "Boletín estadístico"
+    return dc.grupos(D, meta, serie, grupo, anual, sec_de)
+
+
 def anual(G):
     """Los grupos anuales guardan un valor por año: el lector de la terminal los expande con p0 mes a mes,
     así que aquí se pasan a la lista completa de periodos."""
@@ -620,6 +645,10 @@ def main():
                 if g and g["series"]: G.append(anual(g) if g["f"] == "a" else g)
         except Exception as e:
             import traceback; traceback.print_exc(); print("Falló", f.__name__, e)
+    try:
+        G += boletines(F, L)
+    except Exception as e:
+        import traceback; traceback.print_exc(); print("Falló boletines", e)
     for g in G:
         s = g["series"][0]
         print(g["id"], len(g["series"]), "series", s.get("p0") or s["p"][0], len(s["v"]))
