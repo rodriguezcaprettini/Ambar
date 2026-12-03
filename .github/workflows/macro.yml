@@ -53,6 +53,9 @@ jobs:
       - name: Finanzas públicas (Hacienda y DIGEPRES)
         continue-on-error: true
         run: python scripts/hacienda.py
+      - name: Pensiones (SIPEN)
+        continue-on-error: true
+        run: python scripts/sipen.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py

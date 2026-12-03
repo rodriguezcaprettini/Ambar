@@ -141,6 +141,12 @@ if ad and ad.get("ultimo"):
     poner("Dirección General de Aduanas", "ad_est", "Aduanas: importaciones, exportaciones y recaudación (DGA)",
           f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "adu")
 
+pn = leer("sipen.json")
+if pn and pn.get("ultimo"):
+    u = pn["ultimo"]
+    poner("Superintendencia de Pensiones", "pn_est", "Pensiones: afiliados, patrimonio y cartera de los fondos (SIPEN)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "pen")
+
 hc = leer("hacienda.json")
 if hc and hc.get("ultimo"):
     u = hc["ultimo"]
