@@ -150,5 +150,13 @@
   "rama": "respaldo-2026-12-02-7",
   "fecha": "2026-12-02",
   "resumen": "Nueva función VIV · Viviendas y edificaciones con las estadísticas institucionales del MIVHED (soluciones habitacionales, familias y personas por programa, trimestral desde 2022; 57 archivos), disponible en CREAR, buscadores, Editar paneles, comando VIV y publicaciones recientes. Reporte de errores ignora el aviso benigno de ResizeObserver."
+ },
+ {
+  "version": "20",
+  "nombre": "v2026.12.02-8",
+  "commit": "8ecace5",
+  "rama": "respaldo-2026-12-02-8",
+  "fecha": "2026-12-02",
+  "resumen": "Nueva función BCO · Banca con la API de la Superintendencia de Bancos (indicadores del sistema, balance, utilidades, cartera, captaciones y 11 indicadores por entidad, mensual desde 2012), disponible en CREAR, buscadores, Editar paneles y comando BCO, con robot propio. Compartir: arreglado el envío que fallaba al cerrar la ventana."
  }
 ]
