@@ -408,8 +408,16 @@ def main():
     rec = C.get("rec") if (C.get("rec") or {}).get("ult") == ult else {"ult": ult, "fams": []}
     tramos = [] if C.get("ult") == ult else [(reciente, set(FAM) - set(rec["fams"]))]
     tramos = [t for t in tramos if t[1]]
+    trim = C.setdefault("trim", [])  # trimestres de la historia de "ext" ya bajados (p. ej. "2025-07")
     for a in sorted(TODOS_A, reverse=True):
         fams = {f for f in FAM if a not in anos[f] and (f != "sub" or a in SUBY)}
+        if "ext" in fams:
+            # la historia de "ext" va por trimestres: un año entero de consultas por localidad no responde a tiempo
+            fams.discard("ext")
+            for q in (10, 7, 4, 1):
+                d = f"{a}-{q:02d}"
+                if d > ult or d in trim: continue
+                tramos.append(((d, min(f"{a}-{q + 2:02d}", ult)), {"ext"}))
         if fams: tramos.append(((f"{a}-01", min(f"{a}-12", ult)), fams))
     LIM = time.time() + 60 * float(os.environ.get("BANCA_MIN", "12"))
     TOPE[0] = LIM + 8 * 60
@@ -448,8 +456,10 @@ def main():
             print("Banca: se acabó el tiempo de esta corrida; sigue en la próxima.", flush=True); break
         t0 = time.time()
         try: A = tramo(a, b, fams, ENT)
-        except Exception as e:
+        except TimeoutError as e:
             print(f"Banca: el tramo {a}..{b} {sorted(fams)} no terminó ({e}); se guarda lo avanzado.", flush=True); break
+        except Exception as e:
+            print(f"Banca: el tramo {a}..{b} {sorted(fams)} falló ({e}); se reintenta en la próxima corrida.", flush=True); continue
         for k in list(H):
             if familia(k) in fams:
                 for p in [p for p in H[k] if a <= p <= b]: del H[k][p]
@@ -458,6 +468,10 @@ def main():
         if a.endswith("-01") and a[:4] == b[:4] and (b.endswith("-12") or b == ult):
             for f in fams:
                 if a[:4] not in anos[f]: anos[f].append(a[:4])
+        if fams == {"ext"} and (a, b) != reciente and a[5:7] in ("01", "04", "07", "10"):
+            if a not in trim: trim.append(a)
+            y = a[:4]
+            if all(f"{y}-{q:02d}" in trim or f"{y}-{q:02d}" > ult for q in (1, 4, 7, 10)) and y not in anos["ext"]: anos["ext"].append(y)
         if (a, b) == reciente:
             reciente_ok |= fams; rec["fams"] = sorted(set(rec["fams"]) | fams); C["rec"] = rec
         print(f"Banca: tramo {a}..{b} {sorted(fams)} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
