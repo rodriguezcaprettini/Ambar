@@ -1,0 +1,11 @@
+name: sonda-adu
+on: { push: { branches: [sonda-adu] } }
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python sonda/p.py > sonda/probe.txt 2>&1 || true
+      - run: git config user.name s && git config user.email s@x && git add -f sonda && git commit -qm out && git push -q
