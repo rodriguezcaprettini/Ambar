@@ -344,10 +344,13 @@ def recaudacion(F, L, cache):
             ws = next((w for w in wb.worksheets if re.search(r"recaud.*mensual", sin(w.title))), None)
             if not ws: continue
             F2 = [(cl[-1], v) for cl, v, txt, crudo in hoja_meses(ws) if cl]
+            # unos cierres anuales vienen en pesos y otros ya en millones: la escala se decide por libro
+            mx = max((abs(x) for _, v in F2 for p, x in v.items() if x is not None and p.startswith(str(y))), default=0)
+            div = 1e6 if mx > 1e7 else 1
             for k, n, l, v in filas_a_claves(F2):
                 nom[k] = n
                 for p, x in v.items():
-                    if x is not None and p.startswith(str(y)): pon(k, n, l, p, x / 1e6)
+                    if x is not None and p.startswith(str(y)): pon(k, n, l, p, x / div)
     # PDF anteriores a 2020
     pdfs = [h for h, _ in L if h.lower().endswith(".pdf") and "/informeRecaudacionMensual/Documents/" in h
             and (re.search(r"/Documents/(\d{4})/", h) and int(re.search(r"/Documents/(\d{4})/", h).group(1)) < 2020)]
@@ -375,6 +378,14 @@ def recaudacion(F, L, cache):
                 pon(k, n, l, p, b if paso == "act" else a, pisa=(paso == "act"))
     if not D: return None
     vacios = {p for p, x in D.get("rec_total", {}).items() if not x}
+    # meses mal leídos de un PDF (p. ej. un total anual tomado como mes): el total del mes no puede ser
+    # más de 3 veces la mediana de los 12 meses que lo rodean
+    T = D.get("rec_total", {})
+    PP = sorted(p for p, x in T.items() if x)
+    for i, p in enumerate(PP):
+        vec = sorted(T[q] for q in PP[max(0, i - 6):i + 7] if q != p)
+        if vec and T[p] > 3 * vec[len(vec) // 2]:
+            print("Recaudación: se descarta", p, "por atípica:", T[p], "vs. mediana", vec[len(vec) // 2]); vacios.add(p)
     for k in D: D[k] = {p: x for p, x in D[k].items() if p not in vacios}
     S = []
     for k in orden:
