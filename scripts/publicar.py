@@ -135,6 +135,12 @@ if vv:
         poner("MIVHED", "vv_est", "Viviendas: soluciones habitacionales, familias y personas (MIVHED)",
               f"T{(int(s['p'][-1][5:7]) - 1) // 3 + 1} {s['p'][-1][:4]}", "viv")
 
+bk = leer("banca.json")
+if bk and bk.get("ultimo"):
+    u = bk["ultimo"]
+    poner("Superintendencia de Bancos", "sb_est", "Sistema financiero: cartera, depósitos, morosidad y solvencia (SB)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "banca")
+
 if not EV:
     print("Nada que registrar."); sys.exit(0)
 r = supa.rest("POST", "publicaciones?on_conflict=conjunto,periodo", json=EV,
