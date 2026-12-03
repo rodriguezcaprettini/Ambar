@@ -511,7 +511,8 @@ def main():
         if prev.get(arch) != h or "--forzar" in sys.argv:
             supa.subir_archivo(f"data/out/{arch}.json.gz", f"{arch}.json.gz"); prev[arch] = h; print("Subido", arch)
     json.dump(prev, open("data/banca_hash.json", "w")); supa.subir_archivo("data/banca_hash.json", "estado/banca_hash.json")
-    if C.get("ult") == ult:
+    # la marca "sin mes nuevo" solo se escribe con la historia completa; si no, la próxima corrida seguiría parada
+    if C.get("ult") == ult and completo:
         open("data/banca_ult.txt", "w").write(marca); supa.subir_archivo("data/banca_ult.txt", "estado/banca_ult.txt")
 
 
