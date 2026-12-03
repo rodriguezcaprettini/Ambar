@@ -198,8 +198,12 @@ def leer_libro(wb, edicion, pub, D, meta):
                     elif tipo == "m": p, nom = f"{ytit}-{clave:02d}", lab
                     else:
                         cols_c = [c for c in q["cols"] if c[1] == "c"]
-                        nom = lab if len(cols_c) == 1 else f"{lab} · {clave}"
+                        if anio(lab): nom = f"{clave} · modelo {anio(lab)}"  # filas = año de fabricación
+                        else: nom = lab if len(cols_c) == 1 else f"{lab} · {clave}"
                         p = f"{edicion}-12"
+                    # «Jeep»/«Jeeps», mayúsculas o tildes distintas entre ediciones: una sola serie
+                    cn = re.sub(r"(?<=[a-z])s\b", "", sin(nom))
+                    nom = m.setdefault("alias", {}).setdefault(cn, nom)
                     k = (gid, nom)
                     if k not in D:
                         D[k] = {}; m["orden"].append(nom); m["lv"][nom] = lv if tipo != "c" or len([c for c in q["cols"] if c[1] == "c"]) == 1 else (lv if lv else 1)
