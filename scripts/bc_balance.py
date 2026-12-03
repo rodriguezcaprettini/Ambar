@@ -45,6 +45,7 @@ def leer_pdf(data, anio):
     for ln in txt.splitlines():
         s = sin(ln)
         if meses is None:
+            if os.environ.get("BCB_DEBUG") and anio in ("2003", "2018") : print("ENC", anio, ln[:140])
             ms = [m for m in s.split() if m in MESES]
             if len(ms) >= 1 and s.split()[0] in MESES: meses = [MESES.index(m) + 1 for m in ms]
             continue
@@ -52,6 +53,7 @@ def leer_pdf(data, anio):
         k = 0
         while k < len(tok) and k < len(meses) and (NUM.match(tok[-1 - k]) or tok[-1 - k] in ("-", "–")): k += 1
         if k < len(meses):
+            if os.environ.get("BCB_DEBUG") and re.search(r"\d,\d\d\d", ln): print("SALTA", anio, k, len(meses), ln[:140])
             h = s.rstrip(":").strip()
             if ln.strip().endswith(":") and ln.strip()[:-1].isupper() and h in SUBT: top = h
             continue
@@ -120,7 +122,8 @@ def balance(cache_path=None, subir=False):
             D.setdefault(k, {}).update(v); nom[k] = n; niv[k] = lv
             if k not in orden: orden.append(k)
     pos = {k: i for i, (k, *_r) in enumerate(C[ult])}
-    orden.sort(key=lambda k: (pos.get(k, 10 ** 6), orden.index(k)))
+    o0 = {k: i for i, k in enumerate(orden)}
+    orden.sort(key=lambda k: (pos.get(k, 10 ** 6), o0[k]))
     S = []
     for j, k in enumerate(orden):
         P = sorted(D[k])
