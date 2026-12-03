@@ -59,13 +59,19 @@ def periodo(t):
     return y, y
 
 
-def tipo(t):
-    t = sin(t)
-    if "auditad" in t or "audited" in t: return "Estados financieros auditados"
-    if re.search(r"trimestr|quarter|\bq[1-4]\b|\bt[1-4]\b", t): return "Estados financieros trimestrales"
-    if "memoria" in t or "informe anual" in t or "annual report" in t: return "Memoria / informe anual"
-    if re.search(r"mensual|marzo|junio|septiembre|diciembre", t): return "Estados financieros"
-    return "Estados financieros"
+def tipo(t, yk=""):
+    """Tipo de documento, para que cada uno vaya a su estante: auditados, trimestrales, mensuales, memorias u otros."""
+    t = sin(urllib.parse.unquote(t))
+    con = " consolidados" if re.search(r"(?<!no )consolidad|consolidated", t) else ""
+    if re.search(r"memoria|informe anual|annual report", t): return "Memoria anual"
+    if re.search(r"monitor|boletin|presentaci|calificaci|rating|prospecto|hecho relevante|indicadores", t): return "Otros informes financieros"
+    if "auditad" in t or "audited" in t: return "Estados financieros auditados" + con
+    if re.search(r"trimestr|quarter|\bq[1-4]\b|\bt[1-4]\b", t): return "Estados financieros trimestrales" + con
+    m = yk[5:7] if len(yk) == 7 else ""
+    if m in ("03", "06", "09"): return "Estados financieros trimestrales" + con
+    if m == "12" or (not m and yk): return "Estados financieros anuales" + con
+    if m: return "Estados financieros mensuales" + con
+    return "Estados financieros" + con
 
 
 def enlaces(base, txt):
@@ -111,7 +117,7 @@ def visitar(S, ent, web, max_pag=12):
         nombre = urllib.parse.unquote(h.rsplit("/", 1)[-1].split("?")[0])
         ref = f"{t} {nombre}"
         yy, yk = periodo(ref)
-        A.append({"g": ent, "t": tipo(ref), "p": yy, "y": yy, "yk": yk, "u": h, "x": nombre.rsplit(".", 1)[-1].lower()[:4] if "." in nombre else "pdf",
+        A.append({"g": ent, "t": tipo(ref, yk) + " — sitio de la entidad", "p": yy, "y": yy, "yk": yk, "u": h, "x": nombre.rsplit(".", 1)[-1].lower()[:4] if "." in nombre else "pdf",
                   "d": (t if len(t) > 4 else nombre)[:120]})
     return A, f"{len(A)} archivos" if A else "no se encontraron estados financieros en el sitio"
 
@@ -143,9 +149,9 @@ def superintendencia(S):
             txt = html.unescape(re.sub(r"<[^>]+>|\s+", " ", m.group(3))).strip()
             yy, yk = periodo(txt + " " + m.group(1))
             # La ficha muestra primero la pestaña de estados financieros y luego la de memorias anuales, con los mismos cortes
-            t = "Memoria / informe anual" if (c and c[-1].startswith("annual")) or (not c and yk in vistos) else "Estados financieros auditados"
+            t = "Memoria anual" if (c and c[-1].startswith("annual")) or (not c and yk in vistos) else "Estados financieros auditados"
             vistos.add(yk)
-            A.append({"g": ent, "t": t, "p": yy, "y": yy, "yk": yk, "u": urllib.parse.urljoin(SB, m.group(1)), "x": m.group(2).lower(),
+            A.append({"g": ent, "t": t + " — Superintendencia de Bancos", "p": yy, "y": yy, "yk": yk, "u": urllib.parse.urljoin(SB, m.group(1)), "x": m.group(2).lower(),
                       "d": f"{t} · {txt.replace('.pdf', '')} · publicado por la Superintendencia de Bancos"[:120]})
             n += 1
         est[ent] = f"SB: {n} archivos"

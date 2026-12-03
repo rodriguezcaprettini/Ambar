@@ -17,7 +17,7 @@ import requests, openpyxl
 
 B = "https://sipen.gob.do"
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 2
+VER = 3
 MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -28,7 +28,7 @@ EEFF = ["/estadisticas/estadisticas-e-informaciones-de-las-afp/estados-financier
 ENTIDADES = [("aps", "AFP APS"), ("atlantico", "AFP Atlántico"), ("crecer", "AFP Crecer"), ("jmmb", "AFP JMMB-BDI"),
              ("popular", "AFP Popular"), ("romana", "AFP Romana"), ("siembra", "AFP Siembra"),
              ("solidaridad", "Fondo de Solidaridad Social"), ("banco central", "Fondo de reparto Banco Central"),
-             ("reparto", "Fondo de reparto Banco de Reservas"), ("inabima", "INABIMA"), ("reservas", "AFP Reservas")]
+             ("reparto", "Fondo de reparto Banco de Reservas"), ("inabima", "INABIMA"), ("reservas", "AFP Reservas"), ("resevas", "AFP Reservas")]
 BIBLIO = ["/publicaciones/boletines-trimestrales", "/estadisticas/resumenes-estadisticos",
           "/estadisticas/estadisticas-previsional/estadistica-previsional-en-excel-y-pdf/estadisticas-del-boletin"]
 
@@ -79,6 +79,7 @@ def grupo(gid, n, S, meds=None):
 
 # ---------------------------------------------------------------------------------- estadística previsional
 UNIDAD = [  # (patrón del título del archivo, unidad, multiplicador, decimales, medidas)
+    (r"por (cotizante|afiliado)|per capita", "DOP", 1, 2, ["niv", "yoy", "pop"]),
     (r"patrimonio", "MM DOP", 1e-6, 2, ["niv", "yoy", "pop"]),
     (r"recaudaci", "MM DOP", 1e-6, 2, ["niv", "yoy", "pop", "ytd", "s12"]),
     (r"rentabilidad", "%", 100, 2, ["niv"]),
@@ -135,6 +136,7 @@ def previsional(S, L):
             if sin(ws.title).startswith("sheet") or "auto" in sin(ws.title): continue
             cols = hoja_fechas(ws)
             if not cols: continue
+            u, mult, dec, meds = next((a, b, c, d) for pat, a, b, c, d in UNIDAD if re.search(pat, sin(tit + " " + ws.title)))
             gid = f"{slug(tit)[:10]}_{slug(ws.title)[:14]}".strip("_")
             Ss = []
             for i, (n, D) in enumerate(cols):
@@ -343,7 +345,7 @@ def main():
                 vistos.add(h)
                 m = re.match(r"(\d\d)/(\d\d)/(\d{4})\s+(.+?)\s+(PDF|XLSX|XLS|ZIP)", t)
                 tit = m.group(4) if m else t
-                ent = next((e for k, e in ENTIDADES if k in sin(tit)), "Otras entidades")
+                ent = next((e for k, e in ENTIDADES if k in sin(tit + " " + h.rsplit("/", 1)[-1].replace("-", " "))), "Otras entidades")
                 clase = "auditados" if "auditad" in ruta else "mensuales"
                 quien = "de la AFP" if "estados-financieros-afp" in ruta else "del fondo"
                 mm = re.search(r"/(?:\d+-)?(" + "|".join(MESES) + r")-(\d{4})$", ruta.rstrip("/"))
