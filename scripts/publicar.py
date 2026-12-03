@@ -141,6 +141,12 @@ if ad and ad.get("ultimo"):
     poner("Dirección General de Aduanas", "ad_est", "Aduanas: importaciones, exportaciones y recaudación (DGA)",
           f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "adu")
 
+hc = leer("hacienda.json")
+if hc and hc.get("ultimo"):
+    u = hc["ultimo"]
+    poner("Ministerio de Hacienda y Economía", "hc_est", "Finanzas públicas: ingresos, gastos y resultado del Gobierno Central (Hacienda)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "hac")
+
 dg = leer("dgii.json")
 if dg and dg.get("ultimo"):
     u = dg["ultimo"]
