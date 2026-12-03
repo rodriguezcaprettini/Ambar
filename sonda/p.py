@@ -1,4 +1,4 @@
-import subprocess,gzip,json,collections,sys
+import subprocess,gzip,json,collections,sys,os;os.makedirs("data",exist_ok=True)
 subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","pdfplumber"])
 r=subprocess.run([sys.executable,"scripts/sipen.py","--forzar"],capture_output=True,text=True,timeout=1700);print(r.stdout[-1200:],r.stderr[-800:])
 sys.path.insert(0,"scripts");import supa
