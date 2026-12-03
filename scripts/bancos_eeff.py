@@ -171,11 +171,11 @@ def main():
         if solo and ent != solo: continue
         docs, est = visitar(S, ent, web)
         A += docs; sit[ent] = {"web": web, "estado": est, "n": len(docs)}
+        print(f"{ent:18} {est}")
     for ent, e in (sbe.items() if not solo else []):
         k = int(re.sub(r"\D", "", e) or 0)
         d = sit.setdefault(ent, {"web": SB, "estado": "", "n": 0})
         d["estado"] = (d["estado"] + " · " if d["estado"] else "") + e; d["n"] += k
-        print(f"{ent:18} {est}")
     A.sort(key=lambda a: (a["g"], a["yk"]), reverse=True)
     M = {"grupos": [], "archivos": A, "sitios": sit, "actualizado": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")}
     os.makedirs("data/out", exist_ok=True)

@@ -182,5 +182,13 @@
   "rama": "respaldo-2026-12-03-1",
   "fecha": "2026-12-02",
   "resumen": "Secciones nuevas DGA (Aduanas) y DGII (Impuestos Internos) con series en CREAR, buscador y tableros; recaudación de la DGII desde 2007 extraída de los informes en PDF; bibliotecas ordenadas por subcarpeta, tipo y periodo; fuentes correctas en Publicaciones recientes; último punto de las gráficas sin recorte; ícono de pestaña sin fondo; robots: guardián de pg_cron en lugar de los horarios duplicados y la historia de BCO por trimestres."
+ },
+ {
+  "version": "24",
+  "nombre": "v2026.12.03-2",
+  "commit": "305b93d",
+  "rama": "respaldo-2026-12-03-2",
+  "fecha": "2026-12-02",
+  "resumen": "Sección nueva HAC · Finanzas públicas (Hacienda y DIGEPRES): estado de operaciones desde 2000, balance, ingresos y gastos por clasificación, biblioteca; series en CREAR, buscador y tableros."
  }
 ]
