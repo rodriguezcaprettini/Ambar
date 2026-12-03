@@ -6,7 +6,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-      - env: { SB_API_KEY: "${{ secrets.SB_API_KEY }}", BANCA_MIN: "1" }
+      - env: { SB_API_KEY: "${{ secrets.SB_API_KEY }}", BANCA_MIN: "5", BANCA_FAM: "base,ext" }
         run: |
           pip install requests >/dev/null
           python -u scripts/banca.py --no-subir

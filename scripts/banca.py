@@ -421,7 +421,9 @@ def main():
         if k.startswith(BASE): return "base"
         if k.startswith(("sub_val|", "sub_can|", "sub_reg|")): return "sub"
         return "ext"
-    hecho_reciente = False
+    solo = set((os.environ.get("BANCA_FAM") or ",".join(FAM)).split(","))  # para pruebas: limitar familias
+    tramos = [((a, b), {f}) for (a, b), fs in tramos for f in FAM if f in fs and f in solo]
+    reciente_ok = set()
     for (a, b), fams in tramos:
         if time.time() > LIM:
             print("Banca: se acabó el tiempo de esta corrida; sigue en la próxima.", flush=True); break
@@ -437,11 +439,12 @@ def main():
         if a.endswith("-01") and a[:4] == b[:4] and (b.endswith("-12") or b == ult):
             for f in fams:
                 if a[:4] not in anos[f]: anos[f].append(a[:4])
-        if (a, b) == reciente: hecho_reciente = True
+        if (a, b) == reciente: reciente_ok |= fams
         print(f"Banca: tramo {a}..{b} {sorted(fams)} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
         guardar()
     pend = {f: [y for y in (SUBY if f == "sub" else TODOS_A) if y not in anos[f]] for f in FAM}
     completo = not any(pend.values())
+    hecho_reciente = reciente_ok >= set(FAM)
     if completo and (hecho_reciente or C.get("ult") == ult): C["ult"] = ult
     guardar()
     if not completo: print("Banca: pendientes de la historia:", {f: v for f, v in pend.items() if v})
