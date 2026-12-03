@@ -1,0 +1,40 @@
+name: sonda-sb
+on: { push: { branches: [sonda-sb] } }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - env: { K: "${{ secrets.SB_API_KEY }}" }
+        run: |
+          cat > p.py <<'P'
+          import os,time,requests,json,collections
+          S=requests.Session();S.headers.update({"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)","Ocp-Apim-Subscription-Key":os.environ["K"]})
+          A="https://apis.sb.gob.do/estadisticas/v2/"
+          def g(r,t="BM",a="2026-09",b="2026-09",reg=5000):
+            t0=time.time();x=S.get(A+r,params={k:v for k,v in {"periodoInicial":a,"periodoFinal":b,"tipoEntidad":t,"registros":reg,"paginas":1}.items() if v},timeout=(20,200))
+            pg=json.loads(x.headers.get("x-pagination") or "{}")
+            try:d=x.json()
+            except Exception:d=[]
+            print(f"=== {r} [{t}] {a}..{b} -> {x.status_code} total={pg.get('TotalRecords')} {time.time()-t0:.1f}s",flush=True);return d
+          for r in ["carteras/creditos/clasificacion-riesgo","carteras/creditos/genero","carteras/creditos/localidad","carteras/creditos/facilidad","carteras/creditos/inversiones","captaciones/localidad","captaciones/sector-depositante","indicadores/morosidad-estresada","indicadores/riesgo-credito","solvencia/componentes","reclamaciones/eif","reclamaciones/prousuario","subagentes/actividad-economica","estados/situacion/eic","estados/resultados/eic"]:
+            for t in (["BM"] if "eic" not in r and "prousuario" not in r else ["", "AC", "EIC"]):
+              d=g(r,t)
+              if isinstance(d,dict): print("   MSG",d.get("Message"));continue
+              if not d: continue
+              print("   KEYS",list(d[0].keys()))
+              for k,v in d[0].items():
+                if isinstance(v,str): print(f"   {k}: {len(set(str(x.get(k)) for x in d))} distintos · ej {collections.Counter(x.get(k) for x in d).most_common(6)}"[:330])
+              break
+          d=g("estados/resultados/eif");paths=collections.Counter()
+          for x in d:
+            if x.get("entidad")!="BHD":continue
+            lv=[x[f"conceptoNivel{i}"] for i in range(1,8)];
+            while lv and lv[-1]=="TODOS": lv.pop()
+            paths[" > ".join(lv)]+=1
+          print("RESULTADOS rutas BHD:",len(paths))
+          for p in sorted(paths): print("   R",p[:200])
+          for y in ["2012","2016","2020"]:
+            for r in ["carteras/creditos/clasificacion-riesgo","carteras/creditos/localidad","reclamaciones/eif","subagentes/operaciones"]: g(r,"BM",y+"-01",y+"-01",1)
+          P
+          python -u p.py
