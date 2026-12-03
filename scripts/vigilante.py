@@ -44,10 +44,10 @@ def main():
     k = fecha.isoformat()
     print(f"Revisando el boletín del {k}")
 
-    r = supa.pedir("GET", f"object/authenticated/{supa.BUCKET}/estado/descargas.json")
-    if r.status_code != 200:
-        alerta("Vigilante: no pude leer descargas.json", f"Supabase respondió {r.status_code}.")
-    reg = json.loads(r.content).get(k)
+    # el estado se guarda comprimido (estado/descargas.json.gz); bajar_archivo lo descomprime
+    if not supa.bajar_archivo("estado/descargas.json", "data/descargas.json"):
+        alerta("Vigilante: no pude leer descargas.json", "Supabase no devolvió el archivo de estado.")
+    reg = json.load(open("data/descargas.json", encoding="utf-8")).get(k)
 
     if reg and reg.get("final"):
         print(f"OK: {k} definitivo (última descarga {reg.get('ultima')}, versión {reg.get('versiones')})")
