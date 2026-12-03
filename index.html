@@ -1719,7 +1719,7 @@ function noticias(){const m=$("main"),srcs=[...new Set([...FUENTES_N,...NEWS.map
   $("nmore").innerHTML=total>rows.length?`<button class=selb id=nmb>${tr("Mostrar más")} (${(total-rows.length).toLocaleString("en-US")})</button>`:"";if($("nmb"))$("nmb").onclick=()=>load(true)};
  const args=()=>({q:$("nq").value,s:$("nsrc").value,d1:$("nd1").value,d2:$("nd2").value});
  const load=async(mas=false)=>{const my=++tok;$("nall").textContent=tr("buscando…");
-  const {data,error,count}=await qNews({...args(),desde:mas?rows.length:0,cuenta:!mas});if(my!=tok)return;
+  const {data,error,count}=await qNews({...args(),desde:mas?rows.length:0,cuenta:!mas});if(my!=tok||!$("nall"))return;
   if(error){$("nall").textContent="";// sin tabla disponible: se usan los titulares recientes
    const q=sinAc(args().q).split(/\s+/).filter(Boolean),a=args();rows=NEWS.filter(n=>(!a.s||n.s==a.s)&&(!a.d1||n.d>=a.d1)&&(!a.d2||n.d<=a.d2)&&q.every(w=>sinAc(n.t).includes(w))).sort((x,y)=>nkey(y)<nkey(x)?-1:1);total=rows.length;paint();return}
   rows=mas?rows.concat(data):data;if(!mas)total=count??data.length;$("nall").textContent="";paint()};
