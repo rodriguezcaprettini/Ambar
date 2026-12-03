@@ -46,6 +46,9 @@ jobs:
       - name: Viviendas y edificaciones (MIVHED)
         continue-on-error: true
         run: python scripts/viviendas.py
+      - name: Aduanas (importaciones, exportaciones, recaudación, informes y estudios)
+        continue-on-error: true
+        run: python scripts/aduanas.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py

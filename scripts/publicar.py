@@ -135,6 +135,12 @@ if vv:
         poner("MIVHED", "vv_est", "Viviendas: soluciones habitacionales, familias y personas (MIVHED)",
               f"T{(int(s['p'][-1][5:7]) - 1) // 3 + 1} {s['p'][-1][:4]}", "viv")
 
+ad = leer("aduanas.json")
+if ad and ad.get("ultimo"):
+    u = ad["ultimo"]
+    poner("Dirección General de Aduanas", "ad_est", "Aduanas: importaciones, exportaciones y recaudación (DGA)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "adu")
+
 bk = leer("banca.json")
 if bk and bk.get("ultimo"):
     u = bk["ultimo"]
