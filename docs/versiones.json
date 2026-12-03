@@ -158,5 +158,13 @@
   "rama": "respaldo-2026-12-02-8",
   "fecha": "2026-12-02",
   "resumen": "Nueva función BCO · Banca con la API de la Superintendencia de Bancos (indicadores del sistema, balance, utilidades, cartera, captaciones y 11 indicadores por entidad, mensual desde 2012), disponible en CREAR, buscadores, Editar paneles y comando BCO, con robot propio. Compartir: arreglado el envío que fallaba al cerrar la ventana."
+ },
+ {
+  "version": "21",
+  "nombre": "v2026.12.02-9",
+  "commit": "7763e11",
+  "rama": "respaldo-2026-12-02-9",
+  "fecha": "2026-12-02",
+  "resumen": "BCO completo con todas las consultas útiles de la API de la SB (estado de resultados completo, 77 indicadores por entidad, cartera por riesgo/provincia/región/género/facilidad, captaciones por provincia/persona/depositante, inversiones, morosidad estresada, provisiones, solvencia, subagentes), en 4 archivos que se bajan por sección y menú por secciones; robot con revisión previa barata, avance por familia y corrida cada hora. Vigilante del boletín sin falsas alarmas; arreglos de carga de BCO/VIV."
  }
 ]
