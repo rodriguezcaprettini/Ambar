@@ -189,6 +189,7 @@ def leer_libro(wb, edicion, pub, D, meta):
             f = "m" if ("m" in kinds and "a" not in kinds) or ("a" in kinds and sum(1 for l, *_ in q["filas"] if mes(l)) >= 6) else "a"
             m = meta.setdefault(gid, {"n": tit, "u": u, "f": f, "pub": pub, "sub": sub, "ed": 0, "orden": [], "lv": {}})
             if edicion >= m["ed"]: m.update(n=tit, sub=sub, ed=edicion, u=u)
+            vistos = []
             for lab, lv, vv in q["filas"]:
                 for j, tipo, clave in q["cols"]:
                     if j not in vv: continue
@@ -205,16 +206,24 @@ def leer_libro(wb, edicion, pub, D, meta):
                     cn = re.sub(r"(?<=[a-z])s\b", "", sin(nom))
                     nom = m.setdefault("alias", {}).setdefault(cn, nom)
                     k = (gid, nom)
+                    vistos.append(nom)
                     if k not in D:
                         D[k] = {}; m["orden"].append(nom); m["lv"][nom] = lv if tipo != "c" or len([c for c in q["cols"] if c[1] == "c"]) == 1 else (lv if lv else 1)
                     if tipo == "a" and p in D[k] and edicion < m.get("eda", {}).get(nom, 0): continue
                     D[k][p] = x
                     if tipo == "a": m.setdefault("eda", {})[nom] = max(edicion, m.get("eda", {}).get(nom, 0))
+            if vistos and edicion >= m.get("ed_ord", 0): m["ord_ult"], m["ed_ord"] = vistos, edicion
 
 
 def grupos(D, meta, serie, grupo, anual, sec_de):
     G = []
     for gid, m in meta.items():
+        # el orden (y por tanto qué marca cuelga de qué subtotal) es el de la edición más reciente del cuadro
+        uo = {n: i for i, n in enumerate(dict.fromkeys(m.get("ord_ult", [])))}
+        m["orden"] = sorted(m["orden"], key=lambda n: (uo.get(n, 10 ** 6), m["orden"].index(n)))
+        if uo:  # lo que ya no sale en la última edición va al final sin colgar de ningún subtotal
+            for n in m["orden"]:
+                if n not in uo: m["lv"][n] = 0
         S = []
         for i, nom in enumerate(m["orden"]):
             Dk = {p: v for p, v in D.get((gid, nom), {}).items() if v is not None}
