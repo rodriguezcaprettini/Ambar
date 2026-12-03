@@ -17,7 +17,7 @@ import requests, openpyxl
 
 B = "https://sipen.gob.do"
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 4
+VER = 5
 MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -186,6 +186,7 @@ def cartera(S, libros):
     """libros: [(año, título, url)]. Suma las AFP para tener el total del sistema."""
     inst, tasa, cal, plazo, dur = {}, {}, {}, {}, {}
     emi, emi_n, afp = {}, {}, {}
+    emi_ins, emi_fon = {}, {}  # emisor × instrumento y emisor × fondo
     for y, tit, h in sorted(libros):
         t = sin(tit)
         if not re.search(r"tasa de interes|calificacion|plazo|duracion|composicion mensual de cartera de inversiones", t): continue
@@ -214,7 +215,7 @@ def cartera(S, libros):
                 jt = next(j for j, c in enumerate(R[hi]) if sin(c) == "total general")
                 for j, c in enumerate(R[hi]):  # total de cada AFP / fondo
                     if isinstance(c, str) and c.strip() and j >= 2: pass
-                sector = None
+                sector = emisor = None
                 for r in R[hi + 2:]:
                     raw = r[0]
                     if not isinstance(raw, str) or not raw.strip(): continue
@@ -231,8 +232,19 @@ def cartera(S, libros):
                     if v is None: continue
                     # el mismo emisor viene escrito de varias formas (Inversión/Inversion/Inversón): una sola serie por nombre canónico
                     if ind == 0: sector = canon_emi(n); k = ("s", sector)
-                    elif ind <= 2: k = ("e", sector, canon_emi(n))
-                    else: continue
+                    elif ind <= 2:
+                        k = ("e", sector, canon_emi(n)); emisor = k[2]
+                        # cuánto de cada emisor tiene cada fondo (columna «valor mercado» de cada AFP o fondo)
+                        for j, c in enumerate(R[hi]):
+                            if isinstance(c, str) and c.strip() and 2 <= j < jt and not sin(c).startswith("total"):
+                                vf = num(r[j]) if j < len(r) else None
+                                if vf:
+                                    fk = (sector, emisor, limpio(c).strip().title().replace("Jmmb Bdi", "JMMB-BDI").replace("Cci", "CCI"))
+                                    emi_fon.setdefault(fk, {}); emi_fon[fk][p] = emi_fon[fk].get(p, 0) + vf
+                    else:
+                        ik = (sector, emisor, canon_emi(n)); NOMBRE_EMI[ik[2]] = (p, n.strip())
+                        emi_ins.setdefault(ik, {}); emi_ins[ik][p] = emi_ins[ik].get(p, 0) + v
+                        continue
                     if os.environ.get("SIPEN_DEBUG") and "bonao" in sin(n): print("DEBUG", p, raw, r[jt], [c for c in r[1:jt] if c not in (None, "")][:12])
                     NOMBRE_EMI[k[-1]] = (p, n) if k[-1] not in NOMBRE_EMI or p >= NOMBRE_EMI[k[-1]][0] else NOMBRE_EMI[k[-1]]
                     emi.setdefault(k, {}); emi[k][p] = emi[k].get(p, 0) + v
@@ -293,6 +305,19 @@ def cartera(S, libros):
             for ke in sorted([k for k in emi if k[0] == "e" and k[1] == ks[1]], key=lambda k: -max(emi[k].values())):
                 Ss.append(serie("car_emi_" + slug(ks[1])[:8] + "_" + slug(ke[2])[:26] + "_" + hashlib.md5(ke[2].encode()).hexdigest()[:5], NOMBRE_EMI.get(ke[2], ("", ke[2]))[1], "MM DOP", 1, emi[ke], 1e-6, 1))
         G.append(grupo("car_emi", "Cartera de los fondos de pensiones por sector y emisor (MM DOP)", Ss))
+        nom = lambda k: NOMBRE_EMI.get(k, ("", k))[1]
+        orden_e = sorted([k for k in emi if k[0] == "e"], key=lambda k: -max(emi[k].values()))
+        for gid, gn, D in (("car_emins", "Cartera por emisor y tipo de instrumento (MM DOP)", emi_ins),
+                           ("car_emifon", "Cartera por emisor y fondo que la tiene (MM DOP)", emi_fon)):
+            Ss = []
+            for ke in orden_e:
+                hijos = sorted([k for k in D if k[0] == ke[1] and k[1] == ke[2]], key=lambda k: -max(D[k].values()))
+                if not hijos: continue
+                Ss.append(serie(gid + "_" + slug(ke[2])[:24] + "_" + hashlib.md5(ke[2].encode()).hexdigest()[:5], nom(ke[2]), "MM DOP", 0, emi[ke], 1e-6, 1))
+                for k in hijos:
+                    hn = nom(k[2]) if gid == "car_emins" else k[2]
+                    Ss.append(serie(gid + "_" + hashlib.md5("|".join(k).encode()).hexdigest()[:10], f"{nom(ke[2])} · {hn}", "MM DOP", 1, D[k], 1e-6, 1))
+            if Ss: G.append(grupo(gid, gn, [x for x in Ss if x]))
     if afp:
         G.append(grupo("car_afp", "Cartera invertida por AFP y fondo (MM DOP)",
                        [serie("car_afp_" + slug(n)[:34], n, "MM DOP", 0 if n.lower().startswith("total") else 1, D, 1e-6, 1) for n, D in sorted(afp.items(), key=lambda x: (not x[0].lower().startswith("total general"), x[0].lower()))]))
