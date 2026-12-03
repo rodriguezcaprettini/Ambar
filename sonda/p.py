@@ -1,12 +1,15 @@
-import requests,re,json
+import requests,os
 H={"User-Agent":"Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-out={}
-for u in ["https://www.hacienda.gob.do/estadisticas-fiscales/","https://www.digepres.gob.do/estadisticas/ingresos/","https://www.digepres.gob.do/estadisticas/gastos/","https://www.digepres.gob.do/estadisticas/balance/","https://www.digepres.gob.do/estadisticas/consolidado/","https://digepres.gob.do/ejecucion-presupuestaria-2026/","https://digepres.gob.do/ejecucion-presupuestaria-2015/","http://www.digepres.gob.do/estadisticas-ejecucion-presupuestaria/"]:
-  try:x=requests.get(u,headers=H,timeout=60)
-  except Exception as e:print("##",u,e);continue
-  L=sorted(set(re.findall(r'href="([^"#]+)"',x.text)))
-  F=[l for l in L if re.search(r'\.(xlsx?|csv|pdf|zip)',l,re.I)]
-  P=[l for l in L if re.search(r'estad|deuda|fiscal|ejecuc|boletin|informe',l,re.I) and not re.search(r'\.(xlsx?|csv|pdf|zip)',l,re.I)]
-  print("##",u,x.status_code,x.url,len(x.text),"archivos",len(F));print("  F:",F[:70]);print("  P:",P[:40])
-  out[u]=F
-json.dump(out,open("sonda/hac.json","w"),indent=1)
+U=["https://digepres.gob.do/wp-content/uploads/2026/11/Estadistica-Adm.-Central-Balance-Mensual-2004-2026-DIGEPRESRD-12.xlsx",
+"https://digepres.gob.do/wp-content/uploads/2026/11/ESTADISTICA-INGRESOS-AC-CLASIFICACION-ECONOMICA-MENSUAL-2009-2026-DIGEPRESRD_Octubre.xlsx",
+"https://digepres.gob.do/wp-content/uploads/2026/11/ESTADISTICA-INGRESOS-AC-RECAUDADORA-MENSUALl-2009-2026-DIGEPRESRD_Octubre.xlsx",
+"https://digepres.gob.do/wp-content/uploads/2026/11/Estadistica_Gasto_Adm__Central_-_Clasificacion_Economica_Mensual_2004-2026_Octubre.xlsx",
+"https://digepres.gob.do/wp-content/uploads/2026/11/Estadistica_Gasto_Adm_Central_-_Clasificacion_Funcional_Mensual_2004-2026_Octubre.xlsx",
+"https://digepres.gob.do/wp-content/uploads/2026/11/Estadistica-Gasto-Adm_-Central-Clasificacion-Institucional-Mensual-2004-2026_Octubre.xlsx",
+"https://www.hacienda.gob.do/wp-content/uploads/2025/08/Gobierno-central-presupuestario-estado-de-operaciones-mensual-RD-y-US-3.xlsx",
+"https://www.hacienda.gob.do/wp-content/uploads/2025/12/INGRESOS-FISCALES-POR-PRINCIPALES-PARTIDAS-ENERO-OCTUBRE-2026-ESTIMADO-2026.xlsx",
+"https://digepres.gob.do/wp-content/uploads/2026/12/Reporte-Semanal-27-11-2026.xlsx"]
+os.makedirs("sonda/h",exist_ok=True)
+for i,u in enumerate(U):
+  r=requests.get(u,headers=H,timeout=120);print(i,u[-70:],r.status_code,len(r.content))
+  open(f"sonda/h/{i}.xlsx","wb").write(r.content)
