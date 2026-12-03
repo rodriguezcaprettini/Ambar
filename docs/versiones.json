@@ -166,5 +166,13 @@
   "rama": "respaldo-2026-12-02-9",
   "fecha": "2026-12-02",
   "resumen": "BCO completo con todas las consultas útiles de la API de la SB (estado de resultados completo, 77 indicadores por entidad, cartera por riesgo/provincia/región/género/facilidad, captaciones por provincia/persona/depositante, inversiones, morosidad estresada, provisiones, solvencia, subagentes), en 4 archivos que se bajan por sección y menú por secciones; robot con revisión previa barata, avance por familia y corrida cada hora. Vigilante del boletín sin falsas alarmas; arreglos de carga de BCO/VIV."
+ },
+ {
+  "version": "22",
+  "nombre": "v2026.12.02-10",
+  "commit": "d6710c7",
+  "rama": "respaldo-2026-12-02-10",
+  "fecha": "2026-12-02",
+  "resumen": "Lote de mejoras de CREAR (Borrar todo, Alinear ejes, Contraer todo, series de BCO con entidad), arreglo del congelamiento del buscador, logo nuevo (A sin puente con tilde ámbar), «última vez» del chat reparado, onboarding que crea el primer tablero, página para material compartido con usuarios externos y fin del parpadeo del botón Excel."
  }
 ]
