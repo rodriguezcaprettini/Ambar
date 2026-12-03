@@ -213,7 +213,9 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
             else:
                 s = serie(f"{gid}_{i}", nom, m["u"], m["lv"].get(nom, 1), Dk, 1, 2)
                 if s: S.append(s)
-        if not S: continue
+        hoy = __import__("datetime").date.today().year
+        S = [x for x in S if all(1990 <= int((pp or "0")[:4]) <= hoy + 1 for pp in (x.get("p") or [x.get("p0")]))]
+        if not S or re.match(r"^[\d.]+\s*$", m["n"]): continue  # cuadros sin título legible o con años imposibles: fuera
         g = grupo(gid, m["n"] + (f" ({m['u']})" if m["u"] != "unidades" else " (unidades)"), S, f=m["f"])
         if not g["series"]: continue
         g["sec"], g["d"] = sec_de(m), m["sub"]
