@@ -1,34 +1,102 @@
-2024 ['Otros 1/', 87961, 48]
-2024 ['Otros 2/', 3680, 0]
-2024 ['Otros 3/', 18919, 102]
-2024 ['Otros 4/', 225, 2]
-2024 ['Otros 5/', 1593, 2]
-2024 ['Otros Europeos 6/', 13807, 0]
-2024 ['Otros 7/', 102, 5]
-2024 ['Otros', 13905, 438]
-2024 ['a/ Incluye únicamente automóviles con placa definitiva (primera placa).']
-2024 ['b/ Incluye automóviles con años de fabricación anteriores al 2020.']
-2024 ['1/ Incluye: Daihatsu, Lexus, Datsun, Hino, Isuzu, Subaru, Acura y Komatsu.']
-2024 ['2/ Incluye: Daewoo, Pony y SsangYong.']
-2024 ['3/ Incluye: Dodge, Chrysler, Cadillac, Jeep, Lincoln, Mercury, Pontiac y Scion.']
-2024 ['4/ Incluye: Lamborghini, Lancia.']
-2024 ['5/ Incluye: Jaguar, Austin Rover, Triumph, Bentley, Rolls Royce, Land Rover, Aston Martin, Lotus, Range Rove, entre otros.']
-2024 ['6/ Incluye: Skoda, Lada, Yugo.']
-2024 ['7/ Incluye: Geely, JAC, Changan, Dongfeng, Leapmotor y Skywell.Geely, JAC, Changan y Dongfeng.']
-2025 ['Otros 1/', 90278, 115]
-2025 ['Otros 2/', 3680, 0]
-2025 ['Otros 3/', 19022, 110]
-2025 ['Otros 4/', 226, 2]
-2025 ['Otros 5/', 1600, 3]
-2025 ['Otros Europeos 6/', 13811, 0]
-2025 ['Otros 7/', 102, 5]
-2025 ['Otros', 13993, 497]
-2025 ['a/ Incluye únicamente automóviles con placa definitiva (primera placa).']
-2025 ['b/ Incluye automóviles con años de fabricación anteriores al 2020.']
-2025 ['1/ Incluye: Daihatsu, Lexus, Datsun, Hino, Isuzu, Subaru, Acura y Komatsu.']
-2025 ['2/ Incluye: Daewoo, Pony y SsangYong.']
-2025 ['3/ Incluye: Dodge, Chrysler, Cadillac, Jeep, Lincoln, Mercury, Pontiac y Scion.']
-2025 ['4/ Incluye: Lamborghini, Lancia.']
-2025 ['5/ Incluye: Jaguar, Austin Rover, Triumph, Bentley, Rolls Royce, Land Rover, Aston Martin, Lotus, Range Rove, entre otros.']
-2025 ['6/ Incluye: Skoda, Lada, Yugo.']
-2025 ['7/ Incluye: Geely, JAC, Changan, Dongfeng, Leapmotor y Skywell.Geely, JAC, Changan y Dongfeng.']
+158
+
+#### -05-AL-11-12-2026-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA-1.pdf
+AVISO
+El Ministerio de Industria, Comercio y Mipymes (MICM), conforme a lo indicado en la Ley No. 37-
+17, que reorganiza el Ministerio de Industria, Comercio y Mipymes de fecha cuatro (4) de febrero
+de dos mil diecisiete (2017), modificada por la Ley No. 10-21, de fecha once (11) de febrero de dos
+mil veintiuno (2021) y el Artículo 34 de la Resolución No. 121-07, de fecha dieciséis (16) de agosto
+de 2007, dispone mediante el siguiente aviso los precios oficiales del Gas Natural (GN) que
+regirán a partir de las 00:00 horas del día cinco (05) al once (11) del mes de diciembre, del
+año dos mil veintiséis (2026):
+RD$ / Mmbtu GN
+PARTIDAS GNC GNL Gasoducto RD$ /M3 GN
+Tradicional
+Precio Paridad de Importación 504.97 504.97 504.97 18.71
+Ad-valorem 16% PPI 80.79 80.79 80.79 2.99
+GAL - Gastos Administrativos 21.72 21.72 21.72 0.80
+Ley 112
+Margen Operador SICOEX 9.78 9.78 9.78 0.36
+Margen del desarrollo del Gas 54.00 54.00 54.00 2.00
+Nat. Vehicular (MDGNV)
+Margen Procesamiento 76.14 85.08 85.08 2.82
+Mayorista
+Margen de distribución 82.43 82.43 82.43 3.05
+Margen de transporte 100.95 83.72 83.72 3.74
+Repago de Estaciones 151.08 159.37 159.37 5.60
+Margen del Detallista 105.30 105.30 105.30 3.90
+Precio de Venta al Público 1,187.16 1,187.16 1,187.16 43.97
+NOTAS:
+DADA en la ciudad de Santo Domingo de Guzmán, Distrito Nacional, capital de la República
+Dominicana, el viernes cuatro (04) del mes de diciembre, del año dos mil veintiséis (2026).
+TASA DE CAMBIO US$1.00 = RD$61.24
+
+#### GN-04-AL-10-01-2025-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA.pdf
+AVISO
+El Ministerio de Industria, Comercio y Mipymes (MICM), conforme a lo indicado en la Ley No. 37-
+17, que reorganiza el Ministerio de Industria, Comercio y Mipymes de fecha cuatro (4) de febrero
+de dos mil diecisiete (2017), modificada por la Ley No. 10-21, de fecha once (11) de febrero de dos
+mil veintiuno (2021) y el Artículo 34 de la Resolución No. 121-07, de fecha dieciséis (16) de agosto
+de 2007, dispone mediante el siguiente aviso los precios oficiales del Gas Natural (GN) que
+regirán a partir de las 00:00 horas del día cuatro (04) al diez (10) del mes de enero, del año
+dos mil veinticinco (2025):
+RD$ / Mmbtu GN
+Gasoducto
+PARTIDAS GNC GNL Tradicional RD$ /M3 GN
+Precio Paridad de Importación 504.97 504.97 504.97 18.71
+Ad-valorem 16% PPI 80.79 80.79 80.79 2.99
+GAL - Gastos Administrativos Ley 112 21.72 21.72 21.72 0.80
+Margen Operador SICOEX 9.78 9.78 9.78 0.36
+Margen del desarrollo del Gas Nat.
+Vehicular (MDGNV) 54.00 54.00 54.00 2.00
+Margen Procesamiento Mayorista 76.14 85.08 85.08 2.82
+Margen de distribución 82.43 82.43 82.43 3.05
+Margen de transporte 100.95 83.72 83.72 3.74
+Repago de Estaciones 151.08 159.37 159.37 5.60
+Margen del Detallista 105.30 105.30 105.30 3.90
+Precio de Venta al Público 1,187.16 1,187.16 1,187.16 43.97
+NOTAS:
+TASA DE CAMBIO US$1.00 = RD$61.21
+DADA en la ciudad de Santo Domingo de Guzmán, Distrito Nacional, capital de la República
+Dominicana, el día tres (03) del mes de enero, del año dos mil veinticinco (2025).
+Víctor O. Bisonó Haza
+Ministro.-
+23 ['ecios de Combustibles año 2023', 'ecios de Combustibles año 2022', 'ecios de Combustibles año 2021', 'ecios de Combustibles año 2020', 'ecios de Combustibles año 2019']
+51
+
+#### re/AVISO_DE_PRECIO_GAS_NATURAL_08_AL_14_DE_SEPT._DE_2018.pdf
+REPUBLICA DOMINICANA
+Ministerio de Industria, Comercio y Mipymes
+Santo Domingo, Distrito Nacional
+“Año del Fomento de las Exportaciones”
+AVISO
+El Ministerio de Industria, Comercio y Mipymes conforme a lo indicado en el Articulo 34 de la
+Resolución No. 121, de fecha 22 de julio del año 2007, dispone mediante el siguiente aviso los
+precios oficiales del GN que regirán a partir de las 00:00 horas del día sábado 08 de septiembre
+del año 2018:
+RD$ / Mmbtu GN
+Gasoducto
+PARTIDAS GNC GNL Tradicional RD$ /M3 GN
+Precio Paridad de Importacion 243.11 243.11 243.11 9.00
+Ad-valorem 16% PPI 38.90 38.90 38.90 1.44
+GAL - Gastos Administrativos
+Ley 112 21.72 21.72 21.72 0.80
+Margen Operador SICOEX 9.78 9.78 9.78 0.36
+Margen del desarrollo del Gas Nat.
+Vehicular (MDGNV) 54.00 54.00 54.00 2.00
+Margen Procesamiento
+Mayorista 76.14 85.08 85.08 2.82
+Margen de distribución 40.58 40.58 40.58 1.50
+Margen de transporte 100.95 83.72 83.72 3.74
+Repago de Estaciones 117.33 125.62 125.62 4.35
+Margen del Detallista 79.65 79.65 79.65 2.95
+Precio de Venta al Público 782.16 782.16 782.16 28.97
+NOTAS:
+TASA DE CAMBIO US$1.00 = RD$49.83
+DADO EN SANTO DOMINGO A LOS SIETE (07) DIAS DEL MES DE SEPTIEMBRE, DEL 2018
+Arq. Nelson Toca Simó
+Ministro
+NTS/RCP/fd/vv
+Av. México, Esq. Leopoldo Navarro, Edificio Oficinas Gubernamentales “Juan Pablo Duarte” , 7mo. Piso 1
+Teléfono (809) 685-5171 – Fax (809) 1973
+0
