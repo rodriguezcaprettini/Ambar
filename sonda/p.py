@@ -1,9 +1,12 @@
-import requests,re
-H={"User-Agent":"AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-u="https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/avisos-semanales-de-precios-de-combustibles-2024/"
-t=requests.get(u,headers=H,timeout=60).text
-print(re.findall(r'(e-page-[0-9a-f]+=\d+|page-numbers[^>]{0,120}|load[-_ ]more[^>]{0,120}|data-settings="[^"]{0,300}pagination[^"]{0,200})',t)[:10])
-print(re.findall(r'href="([^"]*(?:/page/\d+|e-page)[^"]*)"',t)[:10])
-for v in ["page/2/","?e-page-1=2"]:
-  r=requests.get(u+v,headers=H,timeout=60);L=sorted(set(re.findall(r'href="([^"]+\.pdf)"',r.text,re.I)));print(v,r.status_code,len(L),L[:2])
-i=t.find('AVISO-PRECIOS');print(t[i-1500:i+200])
+import subprocess,sys,site,json,os,collections
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","requests","pdfplumber"]);sys.path.append(site.getusersitepackages())
+os.environ["MICM_MIN"]="5"
+sys.argv=["micm.py","--no-subir"];sys.path.insert(0,"sonda")
+import micm;micm.main()
+M=json.load(open("data/out/micm.json"))
+AV=json.loads(__import__("gzip").decompress(open("data/micm_avisos.json.gz","rb").read()))
+print("ok",len(AV.get("_urls",[])),"fallo",len(AV.get("_fallo",[])));print("fallos ej",AV.get("_fallo",[])[:8])
+F=sorted(k for k in AV if not k.startswith("_"));print("semanas",len(F),F[:3],F[-3:])
+print(collections.Counter(a["g"] for a in M["archivos"]))
+g=[g for g in M["grupos"] if g["id"]=="cmb_des_gasolina_premium"][0];s=g["series"][0];print(s.get("w0"),len(s["v"]),s["v"][:5])
+print(os.path.getsize("data/out/micm.json.gz"))
