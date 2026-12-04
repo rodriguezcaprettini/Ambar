@@ -393,9 +393,9 @@ body,table,td,th,input,button,select,textarea{font-variant-numeric:tabular-nums}
 /* Noticias importantes (breaking): ** y parpadeo rojo */
 .nl1.brk .nt1::before,.nbr.brk .nbh::before{content:"** ";font-weight:700}
 .nl1.brk .nt1,.nbr.brk .nbh{font-weight:700}
-@keyframes nflash{0%,100%{color:#d50000;background:#fff3e0;border-color:#ff9800}50%{color:#ffb3b3;background:#ffe0b2;border-color:#ffc266}}
+.nl1.brkv:not(.leido) *,.nbr.brkv:has(.nbh:not(.leido)) *,.sernl a.brkv:not(.leido) *{color:inherit!important;background:transparent!important}@keyframes nflash{0%,100%{color:#d50000;background:#fff3e0;border-color:#ff9800}50%{color:#ffb3b3;background:#ffe0b2;border-color:#ffc266}}
 .nl1.brk:not(.leido) .nt1,.nbr.brk .nbh:not(.leido){color:#d50000;background:#fff3e0;border:1.5px solid #ff9800;border-radius:3px;padding:0 5px}
-.nl1.brkv:not(.leido) .nt1,.nbr.brkv .nbh:not(.leido){animation:nflash 1s steps(1,end) infinite}
+.nl1.brkv:not(.leido),.nbr.brkv:has(.nbh:not(.leido)),.sernl a.brkv:not(.leido){border:1px solid transparent;border-radius:3px;animation:nflash 1s steps(1,end) infinite}
 .nbr.brk .nbh:not(.leido){display:inline-block}
 .nl1.brk.leido .nt1,.nbr.brk .nbh.leido{color:#b98a8a}
 .nl1.nlh em{position:relative}.colrs.izq{right:auto;left:-4px}
