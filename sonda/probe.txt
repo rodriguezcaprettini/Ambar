@@ -1,104 +1,43 @@
-['/Scripts/jquery-3.6.0.min.js', '/Scripts/jquery-migrate-3.0.1.min.js', '/Scripts/bootstrap.js', 'https://kit.fontawesome.com/d0763b57a0.js', '/lib/bootstrap-tabcollapse/bootstrap-tabcollapse.js', '/Scripts/bcrdConfigurationElements.js', '/Scripts/mainScript.js', '/lib/pagination/jquery.twbsPagination.min.js', '/lib/viewport/ReView0.65b.js?v=1.1', 'https://www.googletagmanager.com/gtag/js?id=UA-121185163-1', '//script.crazyegg.com/pages/scripts/0075/2533.js', '//rum-static.pingdom.net/pa-5e5d25b011c0700008000553.js', '/Scripts/gtagInitializer.js', '/Scripts/scriptUtilsAndFixes.js', '/lib/jquery-loader/loadingoverlay.js', '/Scripts/pdfobject.min.js', '/lib/jssocial/jssocials.min.js', '/lib/rpage/responsive-paginate.js', '/lib/printthis/printThis.js', 'https://kit.fontawesome.com/d0763b57a0.js', '/lib/mini-ng/mini-ng.js?v=16.0', '/lib/mini-ng/AModule_Mini.js?v=16.0', '/Content/Article/Detail.js?v=16.0', '/Content/Article/AController.js?v=16.0', '/lib/jquery-lightbox/lightbox.js', 'https://cdn.bancentral.gov.do/documents/custom.js']
----- 
-    var includeShareButtons = true;
-    var servicePath = 'https://gdc-v1-as-prd-cc.azurewebsites.net/';
-    var articleIdToFetch = '2598-subasta';
-    var tkn = '';
-    var shareTitle = 'Subasta';
-        shareTitle = shareTitle.replace("&#243;", "ó").replace("&#225;", "á").replace("&#233;", "é").replace("&#237;", "í").replace("&#250;", "ú");
+[]
+api/article/getarticle?articleId=2598-subasta 403 <!DOCTYPE html>
+<html>
+<head>
+    <title>Web App - Unavailable</title>
+    <style type="text/css">
+        html {
+            height: 100%;
+            width: 100%;
+        }
 
+        #feature {
+            width: 960px;
+            margin: 95px auto 0 auto;
+            overflow: auto;
+api/Article/GetArticle/2598-subasta 403 <!DOCTYPE html>
+<html>
+<head>
+    <title>Web App - Unavailable</title>
+    <style type="text/css">
+        html {
+            height: 100%;
+            width: 100%;
+        }
 
+        #feature {
+            width: 960px;
+            margin: 95px auto 0 auto;
+            overflow: auto;
+api/articles/2598-subasta 403 <!DOCTYPE html>
+<html>
+<head>
+    <title>Web App - Unavailable</title>
+    <style type="text/css">
+        html {
+            height: 100%;
+            width: 100%;
+        }
 
-
-    function PrintElement() {
-        $("#ContentRenderArea").printThis({
-            debug: false,               // show the iframe for debugging
-            importCSS: false,            // import page CSS
-            importStyle: false,         // import style tags
-            printContainer: false,       // grab outer container as well as the contents of the selector
-            loadCSS: "/bc_wp_template/css/print.css",  // path to additional css file - use an array [] for multiple
-            //pageTitle: "",              // add title to print page
-            removeInline: true,        // remove all inline styles from print elements
-            printDelay: 333,            // variable print delay
-            header: "<center><img class='img-center' src='bc_wp_template/img/logo-bc-footer.png' /></center>",               // prefix to html
-            footer: null,               // postfix to html
-            base: false,               // preserve the BASE tag, or accept a string for the URL
-            formValues: true,           // preserve input/form values
-            canvas: false,              // cop
----- 
-        // Helpers accesibles desde window.top
-        window.openParentModal = function (opts) {
-            var o = opts || {};
-            var $m = $('#globalModal');
-
-            $m.find('.modal-title').html(o.title || '');
-
-            if (o.url) {
-                $m.find('.modal-body').load(o.url, function () {
-                    $m.modal('show');
-                });
-            } else if (o.html) {
-                $m.find('.modal-body').html(o.html);
-                $m.modal('show');
-            } else {
-                // Si no hay contenido, igual abre (útil para probar)
-                $m.find('.modal-body').html('<p>Sin contenido</p>');
-                $m.modal('show');
-            }
-        };
-
-        window.closeParentModal = function () {
-            $('#globalModal').modal('hide');
-        };
-    
-stomUrlInNewTab == null || child.openCustomUrlInNewTab == 'null') -->
-
-                                <!-- ngIf: child.hasCustomUrl == false && child.articleId == null -->
-
-
-                                <!-- ngIf: child -->   
-                            </li><!-- end ngRepeat: child in item.childMenuItems --><li "child in item.childMenuItems" ng-class="{'dropdown-submenu': child.childMenuItems.length &gt; 0}" class="ng-scope">
-                                <!-- ngIf: child.hasCustomUrl == false && child.articleId != null --><a "child.hasCustomUrl == false &amp;&amp; child.articleId != null" href="/a/d/2724-preguntas-frecuentes" class="ng-binding ng-scope">Preguntas Frecuentes&nbsp;<i class=""></i></a><!-- end ngIf: child.hasCustomUrl == false && child.articleId != null -->
-
-                                <!-- ngIf: child.hasCustomUrl == true && child.openCustomUrlInNewTab == true -->
-
-<!-- ngIf: child.hasCustomUrl == true && (child.openCustomUrlInNewTab == false || child.openCustomUrlInNewTab == null || child.openCustomUrlInNewTab == 'null') -->
-
-                                <!-- ngIf: child.hasCustomUrl == false && child.articleId == null -->
-
-
-                                <!-- ngIf: child -->   
-                            </li><!-- end ngRepeat: child in item.childMenuItems -->
-                        </ul><!-- end ngIf: item -->
-                    </li><!-- end ngRepeat: item in vm.topMenu --><li "item in vm.topMenu" class="ng-scope">
-                        <!-- ngIf: item.articleId != null --><a "item.articleId != null" target="_self" href="/a/d/2553-servicios-al-publico" class="ng-binding ng-scope">Servicios&nbsp;<i class=""></i>
-</a><!-- end ngIf: item.articleId != null -->
-                        <!-- ngIf: item.articleId == null -->
-                        <!-- ngIf: item -->
-                    </li><!-- end ngRepeat: item in vm.topMenu --><li "item in vm.topMenu" class="ng-scope">
-                        <!-- ngIf: item.articleId != null --><a "item.articleId != null" target="_self" href="/a/d/2574-inicio" class="ng-binding ng-scope">Transparencia&nbsp;<i class=""></i>
-</a><!-- end ngIf: item.articleId != null -->
-                        <!-- ngIf: item.articleId == null -->
-                        <!-- ngIf: item -->
-                    </li><!-- end ngRepeat: item in vm.topMenu -->
-                </ul>
-            </div>
-</div></div>
-<div class="clearfix">
-</div>
-
-<div class="container" ng-app="bcrdapp">
-    <row>
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item"><strong>Est&#225;s aqu&#237;:</strong>&nbsp;&nbsp;<a href="/">Portada</a></li>
-            <li class="breadcrumb-item">
-                    <a href="/a/d/2598">Informaciones y servicios</a>
-            </li>
-            <li class="breadcrumb-item">
-                    <a href="/a/d/2598">T&#237;tulos valores (Certificados)</a>
-            </li>
-            <li class="breadcrumb-item">
-                    <strong href="/a/d/2598">Subasta</strong>
-            </li>
-    </ol>
-<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 col-xl-3 3"><div class="panel-group custom-font-size-1 auxiliar-menu ng-scope" id="menuInstrumentosInv
+        #feature {
+            width: 960px;
+            margin: 95px auto 0 auto;
+            overflow: auto;
