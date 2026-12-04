@@ -1,16 +1,18 @@
-import subprocess,sys,site,os;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","xlrd","pdfplumber"]);sys.path.append(site.getusersitepackages())
-sys.path.insert(0,"scripts");os.makedirs("data/out",exist_ok=True)
-import dgii as M
-F=M.Fuente(None);L=[]
-for sec,ruta in M.PAGINAS:
+import requests,re,json
+H={"User-Agent":"AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
+def g(u):
+  r=requests.get(u,headers=H,timeout=40);print("==",u,r.status_code,len(r.content));return r
+r=g("https://micm.gob.do/")
+L=sorted(set(re.findall(r'href=["\']([^"\']+)',r.text)))
+print("\n".join(l for l in L if "micm.gob.do" in l or l.startswith("/"))[:9000])
+for u in ["https://datos.gob.do/api/3/action/package_search?q=MICM&rows=100","https://datos.gob.do/api/3/action/organization_list"]:
+  r=g(u)
   try:
-    for h,t in M.enlaces(F.pagina(ruta)):L.append((h,t))
-  except Exception as e:print("x",ruta,e)
-G=M.boletines(F,L)
-for g in G:
-  if "automoviles" in M.sin(g["n"]) and "marca" in M.sin(g["n"]):
-    print([(s["n"],s["lv"]) for s in g["series"]]);print(g.get("nota"))
-    for s in g["series"]:
-      if s["n"].startswith(("Europeos","Total","Alemanes")):print(s["n"],list(zip(s["p"],s["v"])))
-env=dict(os.environ,PYTHONPATH=site.getusersitepackages())
-r=subprocess.run([sys.executable,"scripts/dgii.py","--forzar"],capture_output=True,text=True,env=env);print(r.stdout[-300:])
+    d=r.json()["result"]
+    if isinstance(d,list): print(d)
+    else:
+      print("count",d["count"])
+      for p in d["results"]: print(" *",p["name"],"|",(p.get("organization") or {}).get("name"),"|",p.get("metadata_modified"),"|",[(x.get("format"),x.get("url")) for x in p["resources"]][:4])
+  except Exception as e: print(r.text[:500])
+r=g("https://preciosjustos.micm.gob.do/")
+print(re.findall(r'src=["\']([^"\']+\.js)',r.text)); print(r.text[:1500])
