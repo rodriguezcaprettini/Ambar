@@ -40,6 +40,23 @@ CFG = {
     "BBHD": ["https://www.bhd.com.do/"],
     "BPOPULAR": ["https://popularenlinea.com/"],
     "ACIBAO": ["https://www.cibao.com.do/"],
+    # administradoras de fondos (sus fondos y fideicomisos se asocian en la terminal por nombre)
+    "SAFI:popular": ["https://www.afipopular.com.do/"],
+    "SAFI:reservas": ["https://www.fondosreservas.com/", "https://www.afireservas.com/"],
+    "SAFI:bhd": ["https://www.bhdfondos.com/", "https://fondos.bhd.com.do/"],
+    "SAFI:excel": ["https://www.excel.com.do/"],
+    "SAFI:pioneer": ["https://www.pioneerfunds.do/", "https://pioneer.com.do/"],
+    "SAFI:jmmb": ["https://do.jmmb.com/fondos-de-inversion", "https://do.jmmb.com/"],
+    "SAFI:altio": ["https://altiosafi.com/", "https://www.altio.com.do/"],
+    "SAFI:advanced": ["https://www.advancedfunds.com.do/", "https://www.aam.com.do/"],
+    "SAFI:universal": ["https://www.afiuniversal.com.do/"],
+    "SAFI:interval": ["https://www.afiinterval.com/", "https://interval.com.do/"],
+    "SAFI:gam": ["https://www.gamcapital.com/", "https://gam.com.do/"],
+    "SAFI:latitude": ["https://latitude.com.do/"],
+    "SAFI:amergent": ["https://amergent.com.do/"],
+    "SAFI:fiduciaria_popular": ["https://www.fiduciariapopular.com.do/"],
+    "SAFI:fiduciaria_reservas": ["https://www.fiduciariareservas.com/"],
+    "SAFI:fiduciaria_universal": ["https://www.fiduciariauniversal.com.do/"],
     "ALNAP": ["https://alnap.com.do/", "https://www.lanacional.com.do/"],
 }
 # sitios de grupo: solo los documentos que nombran al emisor
