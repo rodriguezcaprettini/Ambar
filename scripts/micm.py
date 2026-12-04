@@ -7,8 +7,8 @@ publicados en https://datos.gob.do (organización ministerio-de-industria-comerc
   · Estaciones de expendio de combustibles registradas (por provincia, región y tipo).
   · Biblioteca: avisos semanales de precios (PDF) y estudios publicados en el portal.
 
-Los datos son semanales; la terminal trabaja con meses, así que cada serie mensual es el promedio de las
-semanas que empiezan en ese mes. La última semana publicada se guarda aparte («semana») para las tarjetas.
+Las series se guardan con su frecuencia original: semanal (p = fecha de inicio de la semana o del levantamiento).
+La última semana publicada se guarda también aparte («semana») para las tarjetas.
 
 Uso: python scripts/micm.py [--no-subir] [--forzar]
 """
@@ -16,7 +16,7 @@ import csv, datetime, gzip, hashlib, io, json, os, re, sys, unicodedata
 import requests, openpyxl
 
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 1
+VER = 2
 API = "https://datos.gob.do/api/3/action/package_search?fq=organization:ministerio-de-industria-comercio-y-mipymes&rows=100"
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -54,9 +54,16 @@ def mensual(sid, n, u, lv, W, dec=2):
     return {"id": sid[:64], "n": n, "u": u, "lv": lv, "p": P, "v": [round(sum(B[p]) / len(B[p]), dec) for p in P]}
 
 
-def grupo(gid, n, Ss, meds=None, nota=None):
+def semanal(sid, n, u, lv, W, dec=2):
+    """W: {fecha 'YYYY-MM-DD': valor} → serie semanal tal como se publica (p = fecha de inicio de la semana)."""
+    P = sorted(f for f, v in W.items() if v is not None)
+    if not P: return None
+    return {"id": sid[:64], "n": n, "u": u, "lv": lv, "p": P, "v": [round(W[f], dec) for f in P]}
+
+
+def grupo(gid, n, Ss, meds=None, nota=None, f="w"):
     Ss = [s for s in Ss if s and s["v"]]
-    g = {"id": gid, "n": n, "f": "m", "series": Ss, "dm": "niv", "meds": meds or ["niv", "yoy", "pop"], "def": [s["id"] for s in Ss[:3]]}
+    g = {"id": gid, "n": n, "f": f, "series": Ss, "dm": "niv", "meds": meds or ["niv", "yoy", "pop"], "def": [s["id"] for s in Ss[:3]]}
     if len(Ss) > 30: g["busca"] = 1
     if nota: g["nota"] = nota
     return g
@@ -122,7 +129,7 @@ def combustibles(R):
     for k in sorted(W, key=orden):
         base = NOMBRE.get(sin(k))
         n = base or nomvar(k)
-        s = mensual("cmb_" + slug(k), n, "DOP por galón", 0 if base else 1, W[k])
+        s = semanal("cmb_" + slug(k), n, "DOP por galón", 0 if base else 1, W[k])
         if s: Ss.append(s)
         ult = sorted(W[k].items())
         if ult and base and ult[-1][0] >= (datetime.date.today() - datetime.timedelta(days=120)).isoformat():
@@ -130,7 +137,7 @@ def combustibles(R):
                             "y": next((v for f_, v in reversed(ult) if f_ <= (datetime.date.fromisoformat(ult[-1][0]) - datetime.timedelta(days=364)).isoformat()), None)}
     ult = max(semanas)
     return grupo("cmb_precios", "Precios oficiales de los combustibles (DOP por galón)", Ss, ["niv", "yoy", "pop"],
-                 "Precio oficial al público fijado cada semana por el MICM. Mensual = promedio de las semanas del mes."), sem, ult.isoformat()
+                 "Precio oficial al público fijado cada semana por el MICM; cada dato es la semana que empieza en esa fecha."), sem, ult.isoformat()
 
 
 # ------------------------------------------------------------------------------------ precios de alimentos
@@ -151,9 +158,9 @@ def tabla_precios(filas, gid, titulo, fuente):
             v = num(r[j]) if j < len(r) else None
             if v and v > 0: W[f] = v
         n = prod + (f" ({uni.lower()})" if uni else "")
-        s = mensual(f"{gid}_{slug(prod)[:40]}_{slug(uni)[:12]}", n, "DOP", 1, W)
+        s = semanal(f"{gid}_{slug(prod)[:40]}_{slug(uni)[:12]}", n, "DOP por unidad", 1, W)
         if s: Ss.append(s)
-    return grupo(gid, titulo, Ss, ["niv", "yoy", "pop"], f"{fuente} Mensual = promedio de los levantamientos semanales del mes.")
+    return grupo(gid, titulo, Ss, ["niv", "yoy", "pop"], f"{fuente} Cada dato es la fecha del levantamiento.")
 
 
 def fecha(c):
