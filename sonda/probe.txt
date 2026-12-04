@@ -1,114 +1,69 @@
-### xt 6
-AVISO
-El Ministerio de Industria, Comercio y MiPymes (MICM) conforme a lo indicado en el Artículo 8 de
-la Ley de Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y
-derivados del petróleo y la Ley No. 37-17, que reorganiza el Ministerio de Industria, Comercio y
-MiPymes, de fecha cuatro (4) de febrero de dos mil diecisiete (2017), modificada por la Ley No.
-10-21, de fecha once (11) de febrero de dos mil veintiuno (2021), dispone mediante el presente
-aviso los precios oficiales de los combustibles que regirán a partir de la 00:00 hora del sábado
-veinticuatro (24) al día viernes treinta (30) de octubre de dos mil veintiséis (2026).
-DADA en la ciudad de Santo Domingo de Guzmán, Distrito Nacional, capital de la República
-Dominicana, el día veintitrés (23) del mes de octubre de dos mil veintiséis (2026).
-TIPO *PRECIO IMPUESTOS MARGENES DE COMERCIALIZACION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA COMISION
-COMBUSTIBLE IMPORTACION AD-VALOREM TRANSPORTE
-REFORMA FISCAL
-16%
-AVTUR 6.5%
-207.85 71.85 33.26 16.59 27.07 6.68 Gasolina Premium
-179.68 63.83 28.75 16.59 27.07 6.68 Gasolina Regular
-173.82 28.06 27.81 14.28 23.75 6.68 Gasoil Regular
-273.73 28.06 43.80 5.24 0.00 6.68 Gasoil Regular EGP-C ( Inter. y No Interconectado)
-273.73 28.06 43.80 5.24 0.00 0.00 Gasoil Regular EGP-T ( Inter. y No Interconectado)
-208.74 34.53 33.40 14.52 24.03 6.68 Gasoil Optimo
-310.00 6.30 20.15 15.53 0.00 6.68 Avtur
-307.60 17.99 49.22 9.10 17.01 6.68 Kerosene
-146.26 17.99 23.40 1.54 0.00 6.68 Fuel Oil
-144.23 17.99 23.08 1.35 0.00 6.68 Fuel Oil EGP-C ( Inter. y No Interconectado)
-144.23 17.99 23.08 1.35 0.00 0.00 Fuel Oil EGP-T ( Inter. y No Interconectado)
-177.96 17.99 28.47 1.54 0.00 6.68 Fuel Oil 1% Azufre (FO6, 1%S)
-175.92 17.99 28.15 1.35 0.00 6.68 Fuel Oil 1% Azufre (FO6, 1%S) EGP-C ( Inter. y No Interconectado)
-175.92 17.99 28.15 1.35 0.00 0.00 74.00 11.84 Fuel Oil 1% Azufre (FO6, 1%S) EGP-T ( Inter. y No Interconectado)
-TIPO *PRECIO IMPUESTOS M A R G E N E S COMISION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA TRANSPORTE COMBUSTIBLE IMPORTACION AD-VALOREM
-REFORMA FISCAL
-16%
-Gas Licuado de Petróleo (GLP) ** 84.58 0.00 13.53 11.71 17.90 6.68
-Precio de Venta del GLP al Público en las Envasadoras
-Cilindros de 100 Libras (25.00 Gls. Max.)***
-Cilindros de 50 Libras (12.50 Gls. Max.)
-Cilindros de 25 Libras (6.25 Gls. Max.)
-Cilindros de 15 Libras (3.75 Gls. Max.)
-Tasa de Cambio Promedio-Mercado Bancario, aplicada para todos los combustibles
-Factor de Conversión correspondiente (Gls / Ton. M etric.) = 502.94
-PRECIO
-OFICIAL
-(RD$/GL)
-363.30
-322.60
-274.40
-357.51
-350.83
-321.90
-358.66
-407.60
-195.87
-193.33
-186.65
-232.64
-230.09
-223.41
-PRECIO
-OFICIAL (RD$/GL)
-134.40
-AJUSTE
-POR
-RESOL NO.
-201-14
-(5.20)
-(5.10)
-(3.60)
-0.00
-0.00
-(3.80)
-0.00
-(4.90)
-0.00
-0.00
-0.00
-0.00
-0.00
-0.00
-AJUSTE
-POR RESOL NO.
-201-14
-0.00
-VARIACION
-AUM/ (DISM.)
-(RD$/GL.) PRECIO OFICIAL A PAGAR
-POR EL PUBLICO (RD$/GL)
-358.10 0.00
-317.50 0.00
-270.80 0.00
-357.51 (2.39)
-350.83 (2.39)
-318.10 0.00
-358.66 6.18
-402.70 6.90
-195.87 3.79
-193.33 3.80
-186.65 3.80
-232.64 3.74
-230.09 3.74
-223.41 3.74
-VARIACION
-AUM/ (DISM.) PRECIO OFICIAL BONOGAS (RD$/GL.) A PAGAR POR
-EL PUBLICO
-(RD$/GL)
-0.80 135.20 0.00
-3,380.07
-1,690.04
-845.02
-507.01
-RD$61.69
-[('8', 519, 171), ('(4)', 201, 210), ('(11)', 178, 224), ('(24)', 132, 250), ('(30)', 258, 250), ('(23)', 213, 546), ('207.85', 207, 314), ('71.85', 241, 314), ('33.26', 275, 314), ('16.59', 313, 314), ('27.07', 344, 314), ('6.68', 376, 314), ('179.68', 207, 321), ('63.83', 241, 321), ('28.75', 275, 321), ('16.59', 313, 321), ('27.07', 344, 321), ('6.68', 376, 321), ('173.82', 207, 328), ('28.06', 241, 328), ('27.81', 275, 328), ('14.28', 313, 328), ('23.75', 344, 328), ('6.68', 376, 328), ('273.73', 207, 335), ('28.06', 241, 335), ('43.80', 275, 335), ('5.24', 314, 335), ('0.00', 345, 335), ('6.68', 376, 335), ('273.73', 207, 342), ('28.06', 241, 342), ('43.80', 275, 342), ('5.24', 314, 342), ('0.00', 345, 342), ('0.00', 376, 342), ('208.74', 207, 349), ('34.53', 241, 349), ('33.40', 275, 349), ('14.52', 313, 349), ('24.03', 344, 349), ('6.68', 376, 349), ('310.00', 207, 356), ('6.30', 242, 356), ('20.15', 275, 356), ('15.53', 313, 356), ('0.00', 345, 356), ('6.68', 376, 356), ('307.60', 207, 363), ('17.99', 241, 363), ('49.22', 275, 363), ('9.10', 314, 363), ('17.01', 344, 363), ('6.68', 376, 363), ('146.26', 207, 370), ('17.99', 241, 370), ('23.40', 275, 370), ('1.54', 314, 370), ('0.00', 345, 370), ('6.68', 376, 370), ('144.23', 207, 376), ('17.99', 241, 376), ('23.08', 275, 376), ('1.35', 314, 376), ('0.00', 345, 376), ('6.68', 376, 376), ('144.23', 207, 383), ('17.99', 241, 383), ('23.08', 275, 383), ('1.35', 314, 383), ('0.00', 345, 383), ('0.00', 376, 383), ('177.96', 207, 390), ('17.99', 241, 390), ('28.47', 275, 390), ('1.54', 314, 390), ('0.00', 345, 390), ('6.68', 376, 390), ('175.92', 207, 397), ('17.99', 241, 397)]
+OK 2024 2024-10-19 14 60.2 S-COMBUSTIBLES-SEM.CORTE-19-25-DE-OCT-DE-2024-.pdf
+OK 2024 2024-08-17 14 59.79 -COMBUSTIBLES-SEM.CORTE-17-23-DE-AGO.-DE-2024-.pdf
+OK 2024 2024-08-31 14 59.84 STIBLES-SEM.CORTE-31-AGOST-06-DE-SEPT-DE-2024-.pdf
+OK 2026 2026-04-04 15 60.71 AVISO-PRE.-SEM.CORTE-04-10-de-abril.-DE-2026-v.pdf
+OK 2024 2024-03-30 14 None OMBUSTIBLES-SEM.CORTE-30-MAR-05-ABRL.-DE-2024-.pdf
+OK 2026 2026-07-11 14 59.36 2026/07/AVISO-PRE.-SEM.CORTE-11-17-JUL-DE-2026.pdf
+OK 2026 2026-10-17 14 None 2026/10/AVISO-PRE.-SEM.CORTE-17-23-OCT-DE-2026.pdf
+OK 2025 2025-01-18 15 61.56 S-COMBUSTIBLES-SEM.CORTE-18-24-DE-ENE-DE-2025-.pdf
+OK 2024 2024-01-13 15 58.7 IBLES-SEM.CORTE-13-19-ENE.-DE-2024-ESCENARIO-2.pdf
+OK 2024 2024-11-23 14 60.3 S-COMBUSTIBLES-SEM.CORTE-23-29-DE-NOV-DE-2024-.pdf
+OK 2025 2025-03-08 14 62.54 OMBUSTIBLES-SEM.CORTE-08-14-DE-MAR-DE-2025-1-1.pdf
+OK 2024 2024-04-20 14 59.3 COMBUSTIBLES-SEM.CORTE-20-26-DE-ABRL.-DE-2024-.pdf
+OK 2023 2023-03-25 14 54.84 S_COMBUSTIBLES_SEM.CORTE_25_-_31_MARZO_DE_2023.pdf
+OK 2023 2023-08-26 14 56.84 IOS-COMBUSTIBLES-SEM.CORTE-26-01-SEPT.-DE-2023.pdf
+OK 2023 2023-08-12 14 56.66 IOS-COMBUSTIBLES-SEM.CORTE-12-18-AGOST-DE-2023.pdf
+OK 2023 2023-09-09 14 56.91 BLES-SEM.CORTE-09-15-SEPT.-DE-2023-ESCANARIO-2.pdf
+OK 2022 2022-07-30 14 54.49 TIBLES_SEM.CORTE_30_JULIO_-_05_DE_AGOS_DE_2022.pdf
+OK 2022 2022-03-19 14 55.02 _COMBUSTIBLES_SEM.CORTE_19_-_25_DE_MAR_DE_2022.pdf
+OK 2022 2022-06-25 14 54.84 TIBLES_SEM.CORTE_25_JUN._-_01_DE_JULIO_DE_2022.pdf
+OK 2022 2022-09-10 14 53.2 COMBUSTIBLES_SEM.CORTE_10_-_16_DE_SEPT_DE_2022.pdf
+OK 2021 2021-05-08 14 57.03 MBUSTIBLES_SEMANA_CORTE_08-_14_DE_MAYO_DE_2021.pdf
+OK 2021 2021-11-27 14 56.72 TIBLES_SEM.CORTE_27_DE_NOV_-_03_DE_DIC_DE_2021.pdf
+OK 2021 2021-09-04 14 57.12 USTIBLES_SEMANA_CORTE_04_-_10_DE_SEPT._DE_2021.pdf
+OK 2021 2021-09-18 14 56.86 USTIBLES_SEMANA_CORTE_18_-_24_DE_SEPT._DE_2021.pdf
+OK 2020 2020-03-28 15 53.79 O_DE_PRECIOS_COMBUS._28_AL_03_DE_ABRIL_DE_2020.pdf
+OK 2020 2020-02-08 15 53.23 SO_DE_PRECIOS_COMBUS._08_AL_14_DE_FEB._DE_2020.pdf
+OK 2020 2020-11-21 14 58.45 AVISO_DE_PRECIOS_COMBUS._21_AL_27_NOV._DE_2020.pdf
+OK 2020 2020-06-13 15 57.52 O_DE_PRECIOS_COMBUS._13_AL_19_DE_JUNIO_DE_2020.pdf
+OK 2019 2019-02-02 16 50.44 SO_DE_PRECIOS_COMBUS._02_AL_08_DE_FEB._DE_2019.pdf
+OK 2019 2019-05-04 16 50.56 SO_DE_PRECIOS_COMBUS._04_AL_10_DE_MAYO_DE_2019.pdf
+OK 2019 2019-09-07 16 51.35 O_DE_PRECIOS_COMBUS._07_AL_13_DE_SEPT._DE_2019.pdf
+OK 2019 2019-09-21 16 51.53 O_DE_PRECIOS_COMBUS._21_AL_27_DE_SEPT._DE_2019.pdf
+OK 2018 2018-08-11 16 49.74 _DE_PRECIOS_COMBUS._11_AL_17_DE_AGOSTO_DE_2018.pdf
+OK 2018 2018-05-26 16 49.48 PRECIOS_COMBUS._26_MAY._AL_01_DE_JUNIO_DE_2018.pdf
+OK 2018 2018-07-21 16 49.65 O_DE_PRECIOS_COMBUS._21_AL_27_DE_JULIO_DE_2018.pdf
+OK 2017 2017-07-01 16 47.52 s_Combustibles_y_GLP__01_al_07_de_Jul._de_2017.pdf
+OK 2017 2017-05-27 16 47.46 bustibles_y_GLP__27_May._al_02_de_Jun._de_2017.pdf
+OK 2017 2017-10-07 16 47.79 Combustibles_y_GLP_07_al_13_de_Octubre_de_2017.pdf
+OK 2017 2017-10-14 16 47.84 s_Combustibles_y_GLP__14_al_20_de_Oct._de_2017.pdf
+OK 2016 2016-04-16 13 45.86 ISO-COMBUSTIBLES-del 16 al 22 de Abril de 2016.pdf
+OK 2016 2016-10-22 13 46.49 -COMBUSTIBLES-del  22 al 28 de Octubre de 2016.pdf
+OK 2016 2016-10-01 13 46.27 m_gob_do/Documents/Combustibles/2016/aviso 1-7.pdf
+OK 2016 2016-11-19 15 46.65 ombustibles 2016- 253 de 19 al 25 de noviembre.pdf
+OK 2015 2015-12-05 13 45.46 -COMBUSTIBLES-del 5 al 11 de Diciembre de 2015.pdf
+OK 2015 2015-10-10 13 45.29 O-COMBUSTIBLES-del 10 al 16 de Octubre de 2015.pdf
+OK 2015 2015-06-13 18 44.89 ISO-COMBUSTIBLES-del 13 al 19 de Junio de 2015.pdf
+OK 2015 2015-07-11 18 44.97 ISO-COMBUSTIBLES-del 11 al 17 de Julio de 2015.pdf
+[('2001', 4), ('2002', 4), ('2003', 4), ('2004', 4), ('2005', 4), ('2006', 4), ('2007', 4), ('2008', 4), ('2009', 4), ('2010', 4), ('2011', 4), ('2012', 4), ('2013', 4), ('2014', 4), ('2015', 4), ('2016', 4), ('2017', 4), ('2018', 4), ('2019', 4), ('2020', 4), ('2021', 4), ('2022', 4), ('2023', 4), ('2024', 7), ('2025', 2), ('2026', 3)]
+[('2015', 4), ('2016', 4), ('2017', 4), ('2018', 3), ('2019', 4), ('2020', 4), ('2021', 4), ('2022', 4), ('2023', 4), ('2024', 7), ('2025', 2), ('2026', 3)]
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2018/01-enero/Aviso_de_Precios_de_los_Combs._y_GLP__13_AL_19_DE_ENE._DE_2018.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/aviso_precios_combustibles__2014-131.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/Aviso de Precios Combustibles 2014-145.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/AVISO-COMBUSTIBLES-de 4 al 10 de Enero de 2014.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/AVISO-COMBUSTIBLES-de 28 de Diciembre de 2013 al 3 de Enero de 2014.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/aviso_precios_combustibles__2013-040.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/AVISO-COMBUSTIBLES-de 19 al 25 de Octubre de 2013.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/AVISO-COMBUSTIBLES-del 14 al 20 de Septiembre de 2013.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/Aviso precios combustibles  2013-081.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/aviso_precios_combustibles__2012-254.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/Aviso Precios Combustibles  2012-283.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/aviso_precios_combustibles_2012-75.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/aviso_precios_combustibles_2012-264.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-327.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-393.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-184.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-289.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2010/aviso_precios_combustibles_2010-177.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2010/aviso_precios_combustibles_2010-49.pdf
+sp:/personal/datos_micm_gob_do/Documents/Combustibles/2010/aviso_precios_combustibles_2010-173.pdf
