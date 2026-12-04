@@ -59,7 +59,12 @@ ORIGEN = {"mitsubishi": "Japoneses", "daihatsu": "Japoneses", "subaru": "Japones
           "international": "Estadounidenses", "freightliner": "Estadounidenses", "mack": "Estadounidenses", "skoda": "Alemanes",
           "seat": "Alemanes", "jaguar": "Ingleses", "land rover": "Ingleses", "rover": "Ingleses", "daewoo": "Coreanos",
           "ssangyong": "Coreanos", "scania": "Suecos", "iveco": "Italianos", "man": "Alemanes", "jac": "Chinos", "chery": "Chinos",
-          "great wall": "Chinos", "foton": "Chinos", "geely": "Chinos", "jmc": "Chinos", "changan": "Chinos", "dongfeng": "Chinos"}
+          "great wall": "Chinos", "foton": "Chinos", "geely": "Chinos", "jmc": "Chinos", "changan": "Chinos", "dongfeng": "Chinos",
+          "porsche": "Alemanes", "bmw": "Alemanes", "audi": "Alemanes", "opel": "Alemanes", "smart": "Alemanes", "mini": "Ingleses",
+          "bentley": "Ingleses", "rolls royce": "Ingleses", "volvo": "Suecos", "saab": "Suecos", "alfa romeo": "Italianos",
+          "ferrari": "Italianos", "maserati": "Italianos", "lamborghini": "Italianos", "citroen": "Franceses"}
+# los grupos europeos de ediciones viejas (alemanes, ingleses…) hoy van dentro de «Europeos»
+EUROPA = {"alemanes", "ingleses", "suecos", "italianos", "franceses"}
 
 
 def canon_tit(t):
@@ -187,6 +192,8 @@ def leer_libro(wb, edicion, pub, D, meta):
                 sub = " · ".join(t for t in tits if t != tit and t not in otros_t[:1])[:140]
             todo = " ".join(tits)
             if re.search(r"(?i)porcentaje|proporci[oó]n|participaci[oó]n porcentual", todo) and not re.search(r"(?i)tasa", todo): continue
+            tv = [v for l, _, vv in q["filas"] if re.match(r"(?i)^totale?s?$", l.strip()) for v in vv.values()]
+            if tv and all(99 <= v <= 101 for v in tv): continue
             kinds = {c[1] for c in q["cols"]}
             # parque por año de fabricación (filas = años modelo): cada edición cambia los cortes, no forma series
             if kinds == {"c"} and sum(1 for l, *_ in q["filas"] if anio(l)) >= len(q["filas"]) / 2: continue
@@ -243,7 +250,8 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
             nuevo, grupo_act = [], None
             def vaciar(g):
                 for n in list(falta):
-                    if g and ORIGEN.get(sin(n)) and sin(ORIGEN[sin(n)]) in sin(g).replace("americanos", "estadounidenses"):
+                    o = sin(ORIGEN.get(sin(n), "")); gg = sin(g or "").replace("americanos", "estadounidenses")
+                    if g and o and (o in gg or (o in EUROPA and "europe" in gg)):
                         nuevo.append(n); m["lv"][n] = 1; falta.remove(n)
             for n in [x for x in m["orden"] if x in uo]:
                 if m["lv"].get(n) == 0 and grupo_act: vaciar(grupo_act)
@@ -253,7 +261,8 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
             for n in falta:
                 if "(subtotal)" in n: continue
                 nuevo.append(n); m["lv"][n] = 0
-            m["orden"] = nuevo
+            tot = [n for n in nuevo if re.match(r"(?i)^totale?s?$", n.strip())]
+            m["orden"] = tot + [n for n in nuevo if n not in tot]
         # nombre actual de lo que la DGII renombró
         REN = {"Americanos (subtotal)": "Estadounidenses (subtotal)", "Totales": "Total"}
         S = []
