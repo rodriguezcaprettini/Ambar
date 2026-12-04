@@ -1481,7 +1481,7 @@ function buildCmd(){const bar=document.createElement("div");bar.id="cmdbar";
  inp.onfocus=render;inp.oninput=render;inp.onblur=()=>setTimeout(()=>list.hidden=true,120);
  inp.onkeydown=e=>{if(e.key=="ArrowDown"){cmdSel=Math.min(cmdSel+1,cmdItems.length-1);mark();e.preventDefault()}else if(e.key=="ArrowUp"){cmdSel=Math.max(cmdSel-1,0);mark();e.preventDefault()}
   else if(e.key=="Enter"){e.preventDefault();const q=inp.value.trim().toUpperCase();const ex=[...FN,...XCMD].find(([k,c])=>c==q);if(ex){inp.value="";list.hidden=true;inp.blur();go(ex[0])}else run(cmdSel)}else if(e.key=="Escape"){inp.value="";list.hidden=true;inp.blur()}};
- document.addEventListener("keydown",e=>{const t=e.target.tagName;if((e.key=="/"&&!/INPUT|TEXTAREA|SELECT/.test(t))||(e.key.toLowerCase()=="k"&&(e.ctrlKey||e.metaKey))){e.preventDefault();inp.focus()}
+ document.addEventListener("keydown",e=>{const t=e.target.tagName;if((e.key=="/"&&!/INPUT|TEXTAREA|SELECT/.test(t))||((e.key||"").toLowerCase()=="k"&&(e.ctrlKey||e.metaKey))){e.preventDefault();inp.focus()}
   if(e.altKey&&/^[1-7]$/.test(e.key)){e.preventDefault();go(FN[+e.key-1][0])}})}
 const backBtn=`<button class="bk" onclick="back()">← Volver</button>`;
 const SORT={};
