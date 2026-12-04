@@ -1,4 +1,13 @@
-import subprocess,sys,site,os,base64;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl"]);sys.path.append(site.getusersitepackages())
-os.makedirs("data",exist_ok=True)
-subprocess.run([sys.executable,"scripts/simv.py","--no-subir"],capture_output=True,text=True,timeout=900,env={**os.environ,"PYTHONPATH":site.getusersitepackages()})
-print(base64.b64encode(open("data/out/simv.json.gz","rb").read()).decode())
+import sys,re,requests;sys.path.insert(0,"scripts")
+from bcrd_archivos import lista
+for p in ["2598"]:
+  try:
+    A=lista(p);print(p,len(A));[print(" ",a.get("t"),"|",a.get("u")) for a in A[:80]]
+  except Exception as e:print("ERR",e)
+H={"User-Agent":"Mozilla/5.0 Ambar/1.0"}
+for u in ["https://www.creditopublico.gob.do/inicio","https://www.creditopublico.gob.do/","https://www.creditopublico.gob.do/estadisticas"]:
+  try:
+    r=requests.get(u,headers=H,timeout=40);print("##",u,r.status_code,len(r.text))
+    for m in sorted(set(re.findall(r'href="([^"]+)"',r.text))):
+      if re.search(r'(?i)bono|vencim|estad|xls|subasta|domest|valores',m):print("  ",m)
+  except Exception as e:print("ERR",u,e)
