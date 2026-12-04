@@ -1,5 +1,7 @@
-import subprocess,sys,site,os,gzip,json;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","pandas","xlrd"]);sys.path.append(site.getusersitepackages())
-os.makedirs("data",exist_ok=True)
-r=subprocess.run([sys.executable,"scripts/simv.py","--forzar"],capture_output=True,text=True,timeout=900,env={**os.environ,"PYTHONPATH":site.getusersitepackages()});print(r.stdout[-1800:],r.stderr[-800:])
-d=json.loads(gzip.decompress(open("data/out/simv.json.gz","rb").read()))
-for g in d["grupos"]:print(g["id"],g["n"],[x["id"] for x in g["series"][:4]])
+import requests,re
+H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"}
+for u in ["https://simv.gob.do/","https://simv.gob.do/hechos-relevantes/","https://www.feller-rate.com/w15/res/ACCESO.asp?pais=RD","https://www.feller-rate.com/do/","https://www.fitchratings.com/es/region/dominican-republic","https://ratingspcr.com/","https://www.ratingspcr.com/republica-dominicana","https://www.apap.com.do/","https://deepblue.simv.gob.do/api/reports/hechos-relevantes.xlsx"]:
+  try:
+    r=requests.get(u,headers=H,timeout=40);t=r.text;print("##",u,r.status_code,len(t),"CF" if "Just a moment" in t else "")
+    print("  ",sorted(set(re.findall(r'href="([^"]*(?:pdf|hecho|emisor|calificac|informe)[^"]*)"',t,re.I)))[:15])
+  except Exception as e:print("ERR",u,e)
