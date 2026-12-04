@@ -7,7 +7,7 @@ https://dgii.gov.do/estadisticas/Paginas/default.aspx , y arma data/out/dgii.jso
   · Alcoholes y tabaco: litros de alcohol absoluto y operaciones gravadas por producto (2008 en adelante)
   · Hidrocarburos: volumen gravado por tipo de combustible (2011 en adelante)
   · Parque vehicular: vehículos de nuevo ingreso y parque total por tipo (2019 en adelante)
-  · Tasa del dólar para la contribución de salida (semanal → promedio mensual) y tasa efectiva de tributación
+  · Tasa del dólar para la contribución de salida (semanal, se mantiene semanal) y tasa efectiva de tributación
   · Biblioteca con todos los PDF y archivos de la sección de estadísticas
 
 Las páginas de la DGII son SharePoint sin buscador: se leen los enlaces de cada página. Los Excel vienen
@@ -519,14 +519,15 @@ def vehiculos(F, L):
 def tcs(F, L):
     h = next((h for h, _ in L if "HistoricoTCS" in h), None)
     if not h: return None
-    D, C = {}, {}
+    W = {}  # se publica cada semana: se guarda semanal, con la fecha de inicio de cada semana
     for wb in F.zip_xlsx(h):
         for r in wb.worksheets[0].iter_rows(values_only=True):
             if isinstance(r[0], datetime.datetime) and num(r[2]) is not None:
-                p = r[0].strftime("%Y-%m"); D[p] = D.get(p, 0) + r[2]; C[p] = C.get(p, 0) + 1
-    if not D: return None
-    M = {p: D[p] / C[p] for p in D}
-    g = grupo("tcs", "Tasa del dólar para la contribución de salida (DOP por USD, promedio del mes)", [serie("tcs_usd", "Tasa del dólar (contribución de salida)", "DOP por USD", 0, M, 1, 2)])
+                W[r[0].strftime("%Y-%m-%d")] = num(r[2])
+    if not W: return None
+    P = sorted(W)
+    g = grupo("tcs", "Tasa del dólar para la contribución de salida (DOP por USD, semanal)",
+              [{"id": "tcs_usd", "n": "Tasa del dólar (contribución de salida)", "u": "DOP por USD", "lv": 0, "p": P, "v": [round(W[p], 4) for p in P]}], f="w")
     g["meds"] = ["niv", "yoy", "pop"]
     return g
 

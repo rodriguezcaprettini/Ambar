@@ -383,7 +383,13 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     if subir: import supa
     os.makedirs("data/out", exist_ok=True)
-    pr = bajar("indicadores/principales", periodoInicial=INICIO)
+    pr = None
+    for i in range(3):
+        try: pr = bajar("indicadores/principales", periodoInicial=INICIO); break
+        except RuntimeError as e:
+            print("Aviso: la API de la Superintendencia no respondió bien:", e, "· reintento", i + 1); time.sleep(60)
+    if not pr:
+        print("Banca: la API de la Superintendencia no está disponible ahora; se conserva la data anterior."); return
     ult = max(x["periodo"] for x in pr)
     marca = f"{ult}|v{VER}"
     # 1) estado diminuto: si el último mes y la versión coinciden, no se baja nada más (casi cero egress)
@@ -395,6 +401,13 @@ def main():
         try: C = json.loads(gzip.decompress(open("data/banca_cache.json.gz", "rb").read()))
         except Exception: C = None
     C = C or {}
+    # "sub" (subagentes bancarios) es la consulta más lenta de la API de la SB: si un tramo se pasa del tiempo
+    # 3 corridas seguidas, se deja de pedir (y se avisa) para no repetir la misma corrida de 55 minutos sin fin
+    # ni bajar el caché de 4 MB cada vez. Se reactiva con --completo o borrando "sin_sub" del caché.
+    SUBMES = bool(os.environ.get("BANCA_SUB_MES"))  # corrida manual: subagentes mes por mes
+    if C.get("sin_sub") and not SUBMES:
+        globals()["FAM"] = [f for f in FAM if f != "sub"]
+        print("Banca: subagentes desactivados (la API no responde a tiempo; ver estado/banca_cache).")
     H, ENT = C.get("A", {}), C.get("ent", {})
     anos = C.get("anos", {})
     if isinstance(anos, list): anos = {"base": anos}  # caché de la versión 1: lo bajado sirve para la familia base
@@ -408,8 +421,16 @@ def main():
     rec = C.get("rec") if (C.get("rec") or {}).get("ult") == ult else {"ult": ult, "fams": []}
     tramos = [] if C.get("ult") == ult else [(reciente, set(FAM) - set(rec["fams"]))]
     tramos = [t for t in tramos if t[1]]
+    trim = C.setdefault("trim", [])  # trimestres de la historia de "ext" ya bajados (p. ej. "2025-07")
     for a in sorted(TODOS_A, reverse=True):
         fams = {f for f in FAM if a not in anos[f] and (f != "sub" or a in SUBY)}
+        if "ext" in fams:
+            # la historia de "ext" va por trimestres: un año entero de consultas por localidad no responde a tiempo
+            fams.discard("ext")
+            for q in (10, 7, 4, 1):
+                d = f"{a}-{q:02d}"
+                if d > ult or d in trim: continue
+                tramos.append(((d, min(f"{a}-{q + 2:02d}", ult)), {"ext"}))
         if fams: tramos.append(((f"{a}-01", min(f"{a}-12", ult)), fams))
     LIM = time.time() + 60 * float(os.environ.get("BANCA_MIN", "12"))
     TOPE[0] = LIM + 8 * 60
@@ -438,14 +459,32 @@ def main():
         return "ext"
     solo = set((os.environ.get("BANCA_FAM") or ",".join(FAM)).split(","))  # para pruebas: limitar familias
     tramos = [((a, b), {f}) for (a, b), fs in tramos for f in FAM if f in fs and f in solo]
+    # Prioridad: primero base y ext (recientes e historia), al final "sub" (subagentes), que es la consulta
+    # más lenta de la API: si va primero se come la corrida entera y la historia de ext nunca avanza.
+    PRI = {"base": 0, "ext": 1, "sub": 2}
+    tramos.sort(key=lambda t: (PRI.get(next(iter(t[1])), 9), t[0] != reciente, [-int(c) for c in t[0][0].replace("-", "")[:6]]))
+    if SUBMES:
+        # cada mes es una consulta aparte: más llamadas, pero cada una responde dentro del tiempo
+        hechos_m = set(C.setdefault("sub_mes", []))
+        tramos = [((p, p), {"sub"}) for y in sorted(SUBY, reverse=True) if y not in anos["sub"]
+                  for p in [f"{y}-{m:02d}" for m in range(12, 0, -1)] if SUB_INICIO <= p <= ult and p not in hechos_m]
+        print("Banca: subagentes mes por mes, pendientes", len(tramos), flush=True)
     reciente_ok = set()
     for (a, b), fams in tramos:
         if time.time() > LIM:
             print("Banca: se acabó el tiempo de esta corrida; sigue en la próxima.", flush=True); break
         t0 = time.time()
         try: A = tramo(a, b, fams, ENT)
+        except TimeoutError as e:
+            print(f"Banca: el tramo {a}..{b} {sorted(fams)} no terminó ({e}); se guarda lo avanzado.", flush=True)
+            if "sub" in fams:
+                F = C.setdefault("fallos_sub", 0) + 1; C["fallos_sub"] = F
+                if F >= 3:
+                    C["sin_sub"] = True; globals()["FAM"] = [f for f in FAM if f != "sub"]
+                    print("Banca: subagentes no responden a tiempo en 3 corridas; se dejan de pedir.", flush=True)
+            break
         except Exception as e:
-            print(f"Banca: el tramo {a}..{b} {sorted(fams)} no terminó ({e}); se guarda lo avanzado.", flush=True); break
+            print(f"Banca: el tramo {a}..{b} {sorted(fams)} falló ({e}); se reintenta en la próxima corrida.", flush=True); continue
         for k in list(H):
             if familia(k) in fams:
                 for p in [p for p in H[k] if a <= p <= b]: del H[k][p]
@@ -454,6 +493,16 @@ def main():
         if a.endswith("-01") and a[:4] == b[:4] and (b.endswith("-12") or b == ult):
             for f in fams:
                 if a[:4] not in anos[f]: anos[f].append(a[:4])
+        if fams == {"ext"} and (a, b) != reciente and a[5:7] in ("01", "04", "07", "10"):
+            if a not in trim: trim.append(a)
+            y = a[:4]
+            if all(f"{y}-{q:02d}" in trim or f"{y}-{q:02d}" > ult for q in (1, 4, 7, 10)) and y not in anos["ext"]: anos["ext"].append(y)
+        if SUBMES and fams == {"sub"} and a == b:
+            C["sub_mes"] = sorted(set(C.get("sub_mes", [])) | {a}); C["fallos_sub"] = 0; C.pop("sin_sub", None)
+            y = a[:4]
+            if all(f"{y}-{m:02d}" in C["sub_mes"] or f"{y}-{m:02d}" > ult for m in range(1, 13)) and y not in anos["sub"]: anos["sub"].append(y)
+            if all(p in C["sub_mes"] for p in [reciente[0], reciente[1]]):
+                rec["fams"] = sorted(set(rec["fams"]) | {"sub"}); C["rec"] = rec
         if (a, b) == reciente:
             reciente_ok |= fams; rec["fams"] = sorted(set(rec["fams"]) | fams); C["rec"] = rec
         print(f"Banca: tramo {a}..{b} {sorted(fams)} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
@@ -493,7 +542,8 @@ def main():
         if prev.get(arch) != h or "--forzar" in sys.argv:
             supa.subir_archivo(f"data/out/{arch}.json.gz", f"{arch}.json.gz"); prev[arch] = h; print("Subido", arch)
     json.dump(prev, open("data/banca_hash.json", "w")); supa.subir_archivo("data/banca_hash.json", "estado/banca_hash.json")
-    if C.get("ult") == ult:
+    # la marca "sin mes nuevo" solo se escribe con la historia completa; si no, la próxima corrida seguiría parada
+    if C.get("ult") == ult and completo:
         open("data/banca_ult.txt", "w").write(marca); supa.subir_archivo("data/banca_ult.txt", "estado/banca_ult.txt")
 
 

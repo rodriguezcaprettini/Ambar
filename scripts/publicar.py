@@ -135,6 +135,30 @@ if vv:
         poner("MIVHED", "vv_est", "Viviendas: soluciones habitacionales, familias y personas (MIVHED)",
               f"T{(int(s['p'][-1][5:7]) - 1) // 3 + 1} {s['p'][-1][:4]}", "viv")
 
+ad = leer("aduanas.json")
+if ad and ad.get("ultimo"):
+    u = ad["ultimo"]
+    poner("Dirección General de Aduanas", "ad_est", "Aduanas: importaciones, exportaciones y recaudación (DGA)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "adu")
+
+pn = leer("sipen.json")
+if pn and pn.get("ultimo"):
+    u = pn["ultimo"]
+    poner("Superintendencia de Pensiones", "pn_est", "Pensiones: afiliados, patrimonio y cartera de los fondos (SIPEN)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "pen")
+
+hc = leer("hacienda.json")
+if hc and hc.get("ultimo"):
+    u = hc["ultimo"]
+    poner("Ministerio de Hacienda y Economía", "hc_est", "Finanzas públicas: ingresos, gastos y resultado del Gobierno Central (Hacienda)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "hac")
+
+dg = leer("dgii.json")
+if dg and dg.get("ultimo"):
+    u = dg["ultimo"]
+    poner("Dirección General de Impuestos Internos", "dg_est", "Impuestos Internos: recaudación, ITBIS, hidrocarburos y vehículos (DGII)",
+          f"{['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'][int(u[5:7])-1]}-{u[:4]}", "dgii")
+
 bk = leer("banca.json")
 if bk and bk.get("ultimo"):
     u = bk["ultimo"]

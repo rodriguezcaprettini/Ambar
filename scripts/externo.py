@@ -206,7 +206,7 @@ def main():
     def pct(F):
         # la hoja de % del PIB viene como fracción (0.57 = 57 %): se pasa a porcentaje
         mx = max((abs(x) for _, _, v in F for x in v.values() if x is not None), default=0)
-        return [(n, l, {p: (x * 100 if x is not None else None) for p, x in v.items()}) for n, l, v in F] if 0 < mx <= 1.5 else F
+        return [(n, l, {p: (round(x * 100, 4) if x is not None else None) for p, x in v.items()}) for n, l, v in F] if 0 < mx <= 1.5 else F
     def deu():
         return [grupo("deuda", "Deuda pública consolidada (trimestral, MM USD)", "q", "MM USD", deuda(hoja("deuda", 0)), ["niv", "yoy"], "niv"),
                 grupo("deudap", "Deuda pública consolidada (trimestral, % del PIB)", "q", "% PIB", pct(deuda(hoja("deuda", 1))), ["niv"], "niv")]
