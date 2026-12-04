@@ -1,4 +1,141 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 6, in <module>
-    import pandas as pd
-ModuleNotFoundError: No module named 'pandas'
+
+== https://micm.gob.do/transparencias/datos-abiertos/precios-de-combustibles/precios-de-combustibles-2010-2026.csv 200 text/csv 84870
+(882, 4)
+['DIA DESDE;DIA HASTA;MES;AÑO;GASOLINA PREMIUM;GASOLINA REGULAR;GASOIL REGULAR;GASOIL REGULAR EGP-C (NO INTERC);GASOIL REGULAR EGP-T (NO INTERC);GASOIL REGULAR EGP-C (INTERC);GASOIL REGULAR EGP-T (INTERC);GASOIL PREMIUM;GASOIL PREMIUM EGP-C;GASOIL PREMIUM EGP-T;GASOIL OPTIMO ;AVTUR ;KEROSENE;FUEL OIL ;FUEL OIL EGP-C (NO INTERC);FUEL OIL EGP-T (NO INTERC);FUEL OIL  EGP-C (INTERC);FUEL OIL EGP-T (INTERC);FUEL OIL 1% AZUFRE (FO6', ' 1%S);FUEL OIL  1% AZUFRE (FO6', ' 1%S) (EGP-C (INTERC);FUEL OIL  1% AZUFRE (FO6', ' 1%S) (EGP-T (INTERC);GLP ']
+  DIA DESDE;DIA HASTA;MES;AÑO;GASOLINA PREMIUM;GASOLINA REGULAR;GASOIL REGULAR;GASOIL REGULAR EGP-C (NO INTERC);GASOIL REGULAR EGP-T (NO INTERC);GASOIL REGULAR EGP-C (INTERC);GASOIL REGULAR EGP-T (INTERC);GASOIL PREMIUM;GASOIL PREMIUM EGP-C;GASOIL PREMIUM EGP-T;GASOIL OPTIMO ;AVTUR ;KEROSENE;FUEL OIL ;FUEL OIL EGP-C (NO INTERC);FUEL OIL EGP-T (NO INTERC);FUEL OIL  EGP-C (INTERC);FUEL OIL EGP-T (INTERC);FUEL OIL 1% AZUFRE (FO6   1%S);FUEL OIL  1% AZUFRE (FO6   1%S) (EGP-C (INTERC);FUEL OIL  1% AZUFRE (FO6   1%S) (EGP-T (INTERC);GLP 
+0                                                                                                                                                                                                                                                                                                                                                      2;8;Enero;2010;160;151;132;107;104;88;85;140;124;121;0;105;122;96;82;79;72;69;0;0;0;80                             NaN                                             NaN                         NaN
+1                                                                                                                                                                                                                                                                                                                                                    9;15;Enero;2010;164;155;132;107;104;88;85;137;124;121;0;109;126;100;87;84;75;72;0;0
+    DIA DESDE;DIA HASTA;MES;AÑO;GASOLINA PREMIUM;GASOLINA REGULAR;GASOIL REGULAR;GASOIL REGULAR EGP-C (NO INTERC);GASOIL REGULAR EGP-T (NO INTERC);GASOIL REGULAR EGP-C (INTERC);GASOIL REGULAR EGP-T (INTERC);GASOIL PREMIUM;GASOIL PREMIUM EGP-C;GASOIL PREMIUM EGP-T;GASOIL OPTIMO ;AVTUR ;KEROSENE;FUEL OIL ;FUEL OIL EGP-C (NO INTERC);FUEL OIL EGP-T (NO INTERC);FUEL OIL  EGP-C (INTERC);FUEL OIL EGP-T (INTERC);FUEL OIL 1% AZUFRE (FO6   1%S);FUEL OIL  1% AZUFRE (FO6   1%S) (EGP-C (INTERC);FUEL OIL  1% AZUFRE (FO6   1%S) (EGP-T (INTERC);GLP 
+880                                                                                                                                                                                                                                                                                                                                                24;30;Octubre;2026;358;317;270;357;350;0;0;0;0;0;318;344;402;195;193;186;0;0;232;230;223;135                             NaN                                             NaN                         NaN
+881                                                                                                                     
+
+== https://micm.gob.do/transparencias/datos-abiertos/precios_colmados/Monitoreo de precios de Colmados.csv 200 text/csv 31783
+parse Expected 169 fields in line 3, saw 171 b'Orden;Presentaci\xf3n y/o Unidad de medida ;"Presentaci\xf3n y/o \nunidad de medida";07-Aug-23;14-Aug-23;21-Aug-23;28-Aug-23;04-Sep-23;11-Sep-23;18-Sep-23;25-Sep-23;02-Oct-23;09-Oct-23;16-Oct-23;23-Oct-23;30-Oct-23;08-Nov-23;13-Nov-23;20-Nov-23;27-Nov-23;04-Dec-23;12-Dec-23;18-Dec-23;26-Dec-23;02-Jan-24;08'
+
+== https://micm.gob.do/transparencias/datos-abiertos/precios-mercados/monitoreo-precios-promedios-globales-de-los-productos-alimenticios-en-mercados-populares.xlsx 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet 96007
+(97, 171)
+['Orden', 'Descripcion del producto', 'Presentación y/o \nunidad de medida', datetime.datetime(2023, 8, 8, 0, 0), datetime.datetime(2023, 8, 14, 0, 0), datetime.datetime(2023, 8, 22, 0, 0), datetime.datetime(2023, 8, 28, 0, 0), datetime.datetime(2023, 9, 4, 0, 0), datetime.datetime(2023, 9, 12, 0, 0), datetime.datetime(2023, 9, 19, 0, 0), datetime.datetime(2023, 9, 26, 0, 0), datetime.datetime(2023, 10, 2, 0, 0), datetime.datetime(2023, 10, 10, 0, 0), datetime.datetime(2023, 10, 17, 0, 0), datetime.datetime(2023, 10, 24, 0, 0), datetime.datetime(2023, 10, 31, 0, 0), datetime.datetime(2023, 11, 7, 0, 0), datetime.datetime(2023, 11, 14, 0, 0), datetime.datetime(2023, 11, 21, 0, 0), datetime.datetime(2023, 11, 28, 0, 0), datetime.datetime(2023, 12, 4, 0, 0), datetime.datetime(2023, 12, 12, 0, 0), datetime.datetime(2023, 12, 20, 0, 0), datetime.datetime(2023, 12, 26, 0, 0), datetime.datetime(2024, 1, 4, 0, 0), datetime.datetime(2024, 1, 9, 0, 0), datetime.datetime(2024, 1, 16, 0, 0), datetime.datetime(2024, 1, 22, 0, 0), datetime.datetime(2024, 1, 30, 0, 0), datetime.datetime(2024, 2, 6, 0, 0), datetime.datetime(2024, 2, 13, 0, 0), datetime.datetime(2024, 2, 20, 0, 0), datetime.datetime(2024, 2, 28, 0, 0), datetime.datetime(2024, 3, 6, 0, 0), datetime.datetime(2024, 3, 12, 0, 0), datetime.datetime(2024, 3, 19, 0, 0), datetime.datetime(2024, 3, 27, 0, 0), datetime.datetime(2024, 4, 1, 0, 0), datetime.datetime(2024, 4, 9, 0, 0), datetime.datetime(2024, 4, 16, 0, 0)]
+   Orden Descripcion del producto Presentación y/o \nunidad de medida  2023-08-08 00:00:00  2023-08-14 00:00:00  2023-08-22 00:00:00  2023-08-28 00:00:00  2023-09-04 00:00:00  2023-09-12 00:00:00  2023-09-19 00:00:00  2023-09-26 00:00:00  2023-10-02 00:00:00  2023-10-10 00:00:00  2023-10-17 00:00:00  2023-10-24 00:00:00  2023-10-31 00:00:00  2023-11-07 00:00:00  2023-11-14 00:00:00  2023-11-21 00:00:00  2023-11-28 00:00:00  2023-12-04 00:00:00  2023-12-12 00:00:00  2023-12-20 00:00:00  2023-12-26 00:00:00  2024-01-04 00:00:00  2024-01-09 00:00:00  2024-01-16 00:00:00  2024-01-22 00:00:00  2024-01-30 00:00:00  2024-02-06 00:00:00  2024-02-13 00:00:00  2024-02-20 00:00:00  2024-02-28 00:00:00  2024-03-06 00:00:00  2024-03-12 00:00:00  2024-03-19 00:00:00  2024-03-27 00:00:00  2024-04-01 00:00:00  2024-04-09 00:00:00  2024-04-16 00:00:00  2024-04-24 00:00:00  2024-05-01 00:00:00  2024-05-09 00:00:00  2024-05-15 00:00:00  2024-05-23 00:00:00  2024-05-29 00:00:00  2024-06-05 00:00:00  2024-06-10 00:00:00  2024-06-17 00:00:00  2024-06-24 00:00:00  2024-07-01 00:00:00  2024-07-08 00:00:00  2024-07-17 00:00:00  2024-07-24 00:00:00  2024-07-30 00:00:00  2024-07-30 00:00:00.1  2024-08-07 00:00:00  2024-08-13 00:00:00  2024-08-19 00:00:00  2024-08-26 00:00:00  2024-09-02 00:00:00  2024-09-09 00:00:00  2024-09-16 00:00:00  2024-09-23 00:00:00  2024-09-30 00:00:00  2024-10-07 00:00:00  2024-10-14 00:00:00  2024-10-21 00:00:00  2024-10-28 00:00:00  2024-11-05 00:00:00  2024-11-12 00:00:00 
+    Orden Descripcion del producto Presentación y/o \nunidad de medida  2023-08-08 00:00:00  2023-08-14 00:00:00  2023-08-22 00:00:00  2023-08-28 00:00:00  2023-09-04 00:00:00  2023-09-12 00:00:00  2023-09-19 00:00:00  2023-09-26 00:00:00  2023-10-02 00:00:00  2023-10-10 00:00:00  2023-10-17 00:00:00  2023-10-24 00:00:00  2023-10-31 00:00:00  2023-11-07 00:00:00  2023-11-14 00:00:00  2023-11-21 00:00:00  2023-11-28 00:00:00  2023-12-04 00:00:00  2023-12-12 00:00:00  2023-12-20 00:00:00  2023-12-26 00:00:00  2024-01-04 00:00:00  2024-01-09 00:00:00  2024-01-16 00:00:00  2024-01-22 00:00:00  2024-01-30 00:00:00  2024-02-06 00:00:00  2024-02-13 00:00:00  2024-02-20 00:00:00  2024-02-28 00:00:00  2024-03-06 00:00:00  2024-03-12 00:00:00  2024-03-19 00:00:00  2024-03-27 00:00:00  2024-04-01 00:00:00  2024-04-09 00:00:00  2024-04-16 00:00:00  2024-04-24 00:00:00  2024-05-01 00:00:00  2024-05-09 00:00:00  2024-05-15 00:00:00  2024-05-23 00:00:00  2024-05-29 00:00:00  2024-06-05 00:00:00  2024-06-10 00:00:00  2024-06-17 00:00:00  2024-06-24 00:00:00  2024-07-01 00:00:00  2024-07-08 00:00:00  2024-07-17 00:00:00  2024-07-24 00:00:00  2024-07-30 00:00:00  2024-07-30 00:00:00.1  2024-08-07 00
+
+== https://www.micm.gob.do/transparencias/datos-abiertos/MIPYMES_Cert/Mipymes certificadas, MICM, 2019 - 2026.csv 200 text/csv 17051429
+(100552, 21)
+['RNC', 'Empresa', 'Fecha Emisión', 'Fecha de Vencimiento', 'Clasificación ', 'Actividad', 'Unnamed: 6', 'Unnamed: 7', 'Unnamed: 8', 'Unnamed: 9', 'Unnamed: 10', 'Unnamed: 11', 'Unnamed: 12', 'Unnamed: 13', 'Unnamed: 14', 'Unnamed: 15', 'Unnamed: 16', 'Unnamed: 17', 'Unnamed: 18', 'Unnamed: 19', 'Unnamed: 20']
+         RNC                      Empresa Fecha Emisión Fecha de Vencimiento Clasificación                                                                                                                            Actividad  Unnamed: 6  Unnamed: 7  Unnamed: 8  Unnamed: 9  Unnamed: 10  Unnamed: 11  Unnamed: 12  Unnamed: 13  Unnamed: 14  Unnamed: 15  Unnamed: 16  Unnamed: 17  Unnamed: 18  Unnamed: 19  Unnamed: 20
+0  132278283   ELJEROLT MULTISERVICES SRL     5/10/2026            5/10/2027        PEQUEÑA           VENTA AL POR MAYOR DE PRODUCTOS EN GENERAL EN ALMACENES Y SUPERMERCADOS MAYORISTAS, CON PREDOMINIO DE ALIMENTOS Y BEBIDAS         NaN         NaN         NaN         NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN
+1  130244804  DISTRIBUIDORA SIGLO XVI SRL     7/10/2026            7/10/2027        PEQUEÑA  VENTA AL POR MAYOR DE PRODUCTOS FARMACÉUTICOS Y  VETERINARIOS (INCL. VENTA DE MEDICAMENTOS Y KITS DE DIAGNÓSTICO COMO TEST DE EMBA         NaN         NaN         NaN         NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN
+2  131145787    CS CARIBBEAN SERVICES SRL     5/10/2026            5/10/2027        PEQUEÑA                                                                                             VENTA AL POR MAYOR DE MERCANCÍAS N.C.P.         NaN         NaN        
+              RNC                          Empresa Fecha Emisión Fecha de Vencimiento Clasificación         Actividad  Unnamed: 6  Unnamed: 7  Unnamed: 8  Unnamed: 9  Unnamed: 10  Unnamed: 11  Unnamed: 12  Unnamed: 13  Unnamed: 14  Unnamed: 15  Unnamed: 16  Unnamed: 17  Unnamed: 18  Unnamed: 19  Unnamed: 20
+100550  130000842  LINK GERENCIAL CONSULTORES CX A     15/1/2008            14/2/2008          MICRO  SIN IDENTIFICAR         NaN         NaN         NaN         NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN
+100551  101580062                        JODEL SRL      9/1/2008             8/2/2008          MICRO  SIN IDENTIFICAR         NaN         NaN         NaN         NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN          NaN
+
+== https://micm.gob.do/transparencias/datos-abiertos/estaciones-registradas/Estaciones de Expendios Registradas MICM 2026.csv 200 text/csv 175033
+(1995, 8)
+['item', 'Nombre del establecimiento', 'Tipo de combustible', 'Municipio', 'Provincia', 'Región', 'Mes', 'Año']
+   item               Nombre del establecimiento Tipo de combustible  Municipio       Provincia         Región    Mes     Año
+0   1.0                 Envasadora Guananico Gas                 GLP  Guananico    Puerto Plata  Norte o Cibao   Mayo  2026.0
+1   2.0  ESTACION DE SERVICIOS TEXACO LOS MANGOS            Líquidos      Bonao  Monseñor Nouel  Norte o Cibao  Marzo  2026.0
+2   3.0           Dis-Pro Company Clavellina Gas                 GLP   Los Ríos        Bahoruco            Sur  Enero  2026.0
+        item     Nombre del establecimiento Tipo de combustible Municipio      Provincia Región   Mes     Año
+1993  1994.0  Estación de Servicios Nesvice            Líquidos    Higüey  La Altagracia   Este  Mayo  2017.0
+1994     NaN                            NaN                 NaN       NaN            NaN    NaN   NaN     NaN
+
+== http://datacomex.micm.gob.do 200 text/html; charset=UTF-8 61802
+TITLE ['Panel Interactivo de Datos de Comercio Exterior.'] 
+#content
+//www.googletagmanager.com
+https://datacomex.micm.gob.do
+https://datacomex.micm.gob.do/
+https://datacomex.micm.gob.do/dashboard/
+https://datacomex.micm.gob.do/preguntas-frecuentes/
+https://datacomex.micm.gob.do/wp-content/plugins/rate-my-post/public/css/fonts/ratemypost.ttf
+https://datacomex.micm.gob.do/xmlrpc.php?rsd
+https://fonts.googleapis.com/css?family=Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=swap
+https://fonts.googleapis.com/css?family=Roboto+Slab:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=swap
+https://fonts.googleapis.com/css?family=Roboto:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=swap
+https://forms.office.com/Pages/ResponsePage.aspx?id=0cKI4WHkDUSUiZLVQkqfojN6Mvnl16FNlxSksgQCwk9UOVZXQTkyRU9DQ1RJOVAzQ0o2V1JaNjdTQi4u
+https://gmpg.org/xfn/11
+https://www.micm.gob.do/politicas-de-privacidad
+https://www.micm.gob.do/preguntas-frecuentes
+https://www.micm.gob.do/terminos-de-uso
+
+== http://combustibles.micm.gob.do/ 200 text/html; charset=UTF-8 100478
+TITLE ['Combustibles &#8211; Conoce como el gobiern dominicano combate las alzas internacionales de los combustibles'] 
+#
+#content
+/noticias/
+https://combustibles.micm.gob.do/
+https://combustibles.micm.gob.do/?page_id=2
+https://combustibles.micm.gob.do/?page_id=235
+https://combustibles.micm.gob.do/index.php?rest_route=%2Foembed%2F1.0%2Fembed&#038;url=https%3A%2F%2Fcombustibles.micm.gob.do%2F
+https://combustibles.micm.gob.do/index.php?rest_route=%2Foembed%2F1.0%2Fembed&#038;url=https%3A%2F%2Fcombustibles.micm.gob.do%2F&#038;format=xml
+https://combustibles.micm.gob.do/index.php?rest_route=/
+https://combustibles.micm.gob.do/index.php?rest_route=/wp/v2/pages/6
+https://combustibles.micm.gob.do/xmlrpc.php?rsd
+https://fonts.googleapis.com/css?family=Roboto%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRoboto+Slab%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&#038;display=auto&#038;ver=6.6.12
+https://fonts.gstatic.com/
+https://gmpg.org/xfn/11
+https://wpastra.com/
+
+== https://micm.gob.do/direcciones/analisis-economico/ 200 text/html; charset=UTF-8 713386
+TITLE ['MICM | Análisis Económico'] 
+#
+#content
+#image0_143_36
+#image0_143_48
+#image0_143_60
+//www.googletagmanager.com
+/politica-de-privacidad/
+/preguntas-frecuentes/
+data:image/png;base64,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
+
+== https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/ 200 text/html; charset=UTF-8 770273
+TITLE ['MICM | Avisos Semanales de Precios de Combustibles'] 
+#
+#content
+#image0_143_36
+#image0_143_48
+#image0_143_60
+//www.googletagmanager.com
+/politica-de-privacidad/
+/preguntas-frecuentes/
+data:image/png;base64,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
+
+== http://industriasrd.micm.gob.do 200 text/html; charset=UTF-8 335802
+TITLE ['Industrias RD'] 
+#
+#content
+//www.googletagmanager.com
+/centro-de-capacitacion-e-investigacion-del-plastico/
+/estadisticas/
+/iniciativas-vdi/
+/iniciativas/certificacion-de-revision-de-planos-de-locales-industriales-cno/
+/iniciativas/directorio-manufacturero-local-dml/
+/iniciativas/parques-recreativos-de-la-industria-a-la-comunidad/
+/iniciativas/programa-de-capacitacion-en-seguridad-industrial/
+/iniciativas/programa-de-capacitacion-especializada-para-el-sector-industrial-dominicano-micm-eoi/
+/iniciativas/sello-hecho-en-republica-dominicana/
+/servicios/
+https://gmpg.org/xfn/11
+https://industriasmipymes.micm.gob.do/
+https://industriasrd.micm.gob.do
+https://industriasrd.micm.gob.do/
+https://industriasrd.micm.gob.do/directorio-de-proveedores-digitales/
+https://industriasrd.micm.gob.do/estadisticas/
+https://industriasrd.micm.gob.do/iniciativas-vdi/
+https://industriasrd.micm.gob.do/iniciativas/certificacion-de-revision-de-planos-de-locales-industriales-cno/
+https://industriasrd.micm.gob.do/iniciativas/mujeres-que-lideran-cuarta-edicion-del-programa-ejecutivo-liderazgo-femenino/
+https://industriasrd.micm.gob.do/iniciativas/programa-nacional-de-capacitacion-para-la-industria-de-manufactura-local-2025/
+https://industriasrd.micm.gob.do/iniciativas/segunda-edicion-del-programa-ejecutivo-en-transformacion-digital-micm-eoi/
+https://industriasrd.micm.gob.do/iniciativas/sello-hecho-en-republica-dominicana/
+https://industriasrd.micm.gob.do/publicacionesind/estudios-e-informes/
+https://industriasrd.micm.gob.do/servicios/
+https://industriasrd.micm.gob.do/wp-content/uploads/2024/09/Informe-de-las-Principales-Acciones-Desarrolladas-del-VDI.pdf
+https://industriasrd.micm.gob.do/wp-content/uploads/2026/07/PLAN-CARACTERIZACION-MEMBRESIA-BLUE-COMPASS.pdf
+https://industriasrd.micm.gob.do/wp-content/uploads/2026/10/PPT-de-coyuntura-agosto-2026.pdf
+https://industriasrd.micm.gob.do/wp-content/uploads/2026/11/Perfil-economico-Industrias-basicas-Hierro-y-Acero.pdf
+https://industriasrd.micm.gob.do/wp-content/uploads/2026/12/Perfil-Economico-de-la-Industria-de-Elaboracion-de-Bebidas.pdf
+https://industriasrd.micm.gob.do/xmlrpc.php?rsd
+
+== https://preciosjustos.micm.gob.do/js/app_2022_v4.js 200 application/javascript 24812
+['/api/productos', 'api/contact', 'api/productos/marquee']
