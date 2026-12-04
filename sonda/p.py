@@ -1,8 +1,4 @@
-import requests,re
+import requests
 H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"}
-s=requests.Session();s.headers.update(H)
-t=s.get("https://www.feller-rate.com/clasificacion-reporte/20560_banco-multiple-ademi-sa",timeout=40).text
-print(re.sub(r'\s+',' ',t)[:3000])
-for p in [2,3,8]:
-  t=s.post("https://www.feller-rate.com/clasificacion-area/DO/16/",data={"paginaclas":str(p),"areas":"16"},timeout=40).text
-  L=re.findall(r'/clasificacion-riesgo/(\d+)/([^"]+)',t);print(p,len(L),L[:3],L[-2:])
+for u in ["https://www.feller-rate.com/do/informes/bademi2609ra.pdf","https://www.feller-rate.com/do/informes/bademi2509ra.pdf","https://www.feller-rate.com/comunicado-pdf/10172/20561/banco-multiple-ademi-sa","https://www.feller-rate.com/comunicado-pdf/10172/19108/banco-multiple-ademi-sa"]:
+  r=requests.get(u,headers=H,timeout=40);print(u,r.status_code,r.headers.get("content-type"),len(r.content),r.content[:5])
