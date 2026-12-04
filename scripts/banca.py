@@ -395,6 +395,12 @@ def main():
         try: C = json.loads(gzip.decompress(open("data/banca_cache.json.gz", "rb").read()))
         except Exception: C = None
     C = C or {}
+    # "sub" (subagentes bancarios) es la consulta más lenta de la API de la SB: si un tramo se pasa del tiempo
+    # 3 corridas seguidas, se deja de pedir (y se avisa) para no repetir la misma corrida de 55 minutos sin fin
+    # ni bajar el caché de 4 MB cada vez. Se reactiva con --completo o borrando "sin_sub" del caché.
+    if C.get("sin_sub"):
+        globals()["FAM"] = [f for f in FAM if f != "sub"]
+        print("Banca: subagentes desactivados (la API no responde a tiempo; ver estado/banca_cache).")
     H, ENT = C.get("A", {}), C.get("ent", {})
     anos = C.get("anos", {})
     if isinstance(anos, list): anos = {"base": anos}  # caché de la versión 1: lo bajado sirve para la familia base
@@ -457,7 +463,13 @@ def main():
         t0 = time.time()
         try: A = tramo(a, b, fams, ENT)
         except TimeoutError as e:
-            print(f"Banca: el tramo {a}..{b} {sorted(fams)} no terminó ({e}); se guarda lo avanzado.", flush=True); break
+            print(f"Banca: el tramo {a}..{b} {sorted(fams)} no terminó ({e}); se guarda lo avanzado.", flush=True)
+            if "sub" in fams:
+                F = C.setdefault("fallos_sub", 0) + 1; C["fallos_sub"] = F
+                if F >= 3:
+                    C["sin_sub"] = True; globals()["FAM"] = [f for f in FAM if f != "sub"]
+                    print("Banca: subagentes no responden a tiempo en 3 corridas; se dejan de pedir.", flush=True)
+            break
         except Exception as e:
             print(f"Banca: el tramo {a}..{b} {sorted(fams)} falló ({e}); se reintenta en la próxima corrida.", flush=True); continue
         for k in list(H):
