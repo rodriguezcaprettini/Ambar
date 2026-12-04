@@ -56,6 +56,10 @@ jobs:
       - name: Pensiones (SIPEN)
         continue-on-error: true
         run: python scripts/sipen.py
+      - name: Industria y comercio (MICM) · combustibles y precios de alimentos
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/micm.py
       - name: Mercado de valores (SIMV) · colocaciones y custodia por emisor
         continue-on-error: true
         run: python scripts/simv.py
