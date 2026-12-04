@@ -1,37 +1,52 @@
-Letra 6 [(0, 'SUBASTA PUBLICA COMPETITIVA')]
-Letra 7 [(0, 'LETRAS DEL BANCO CENTRAL')]
-Letra 8 [(0, datetime.datetime(2026, 12, 2, 0, 0))]
-Letra 9 [(2, 1000000)]
-Letra 10 [(1, 'Días al Vencimiento'), (2, 'Monto de Subasta     (Millones RD$)')]
-Letra 11 [(1, 126), (2, 250)]
-Letra 12 [(1, 189), (2, 250)]
-Letra 13 [(1, 273), (2, 250)]
-Letra 14 [(1, 364), (2, 250)]
-Letra 15 [(1, 'Totales'), (2, 1000)]
-Letra 17 [(1, 'Ofertas Recibidas'), (6, 'Ofertas Adjudicadas'), (11, 'Ofertas Rechazadas')]
-Letra 18 [(1, 'ISIN'), (2, 'Fecha de Vencimiento'), (3, 'Días al Vencimiento'), (4, 'Valor Nominal  (Millones RD$)'), (5, 'Precio de la Oferta'), (6, 'Valor Nominal  (Millones RD$)'), (7, 'Precio de Corte'), (8, 'Precio Promedio Ponderado'), (9, 'Rendimiento de Corte'), (10, 'Rendimiento Promedio Ponderado'), (11, 'Precio Promedio Ponderado'), (12, 'Rendimiento Promedio Ponderado')]
-Letra 19 [(1, 'DO1002261928'), (2, datetime.datetime(2027, 4, 9, 0, 0)), (3, '126'), (4, 100), (5, 0.9716973707), (6, 100), (7, 0.9716973707), (8, 0.9716973707), (9, 0.08322), (10, 0.08322), (12, ' ')]
-Letra 20 [(1, 'DO1002262124'), (2, datetime.datetime(2027, 6, 11, 0, 0)), (3, '189'), (4, 2.5), (5, 0.957021658274), (6, 'Declarada Desierta'), (11, 0.957021658274), (12, 0.08553986979231307)]
-Letra 21 [(1, 'DO1002262223'), (2, datetime.datetime(2027, 9, 3, 0, 0)), (3, '273'), (6, 'Declarada Desierta')]
-Letra 22 [(1, 'DO1002262421'), (2, datetime.datetime(2027, 12, 3, 0, 0)), (3, '364'), (4, 500), (5, 0.9102632178000001), (6, 500), (7, 0.9102632178000001), (8, 0.9102632178000001), (9, 0.0975), (10, 0.0975), (12, ' ')]
-Letra 23 [(1, 'TOTALES'), (4, 602.5), (6, 600), (8, 0.9205022432833334), (10, 0.09498763269276013), (12, 0.08553986979231307)]
-notas 1 [(8, 'E1')]
-notas 7 [(0, 'ESCENARIO 1')]
-notas 8 [(0, 'SUBASTA PUBLICA COMPETITIVA')]
-notas 9 [(0, 'NOTAS DEL BANCO CENTRAL')]
-notas 10 [(0, datetime.datetime(2026, 12, 2, 0, 0))]
-notas 11 [(1, 'Días al Vencimiento'), (2, 'Monto de Subasta           (Millones RD$)')]
-notas 12 [(1, '483'), (2, 2500)]
-notas 13 [(1, '721'), (2, 2500)]
-notas 14 [(1, '1,155'), (2, 2500)]
-notas 15 [(1, '1,771'), (2, 2500)]
-notas 16 [(1, 'Total'), (2, 10000)]
-notas 18 [(1, 'Ofertas Recibidas'), (8, 'Ofertas Adjudicadas'), (13, 'Ofertas Rechazadas')]
-notas 19 [(1, 'ISIN'), (2, 'Fecha de Vencimiento'), (3, 'Días al Vencimiento'), (4, 'Valor Nominal  (Millones RD$)'), (5, 'Precio de la Oferta'), (6, 'Rendimiento de la Oferta'), (8, 'Valor Nominal (Millones RD$)'), (9, 'Precio de Corte'), (10, 'Precio Promedio Ponderado'), (11, 'Rendimiento '), (13, 'Precio Promedio Ponderado')]
-notas 20 [(6, 'Promedio Ponderado'), (7, 'Mediana'), (11, 'Promedio Ponderado'), (12, 'Mediana')]
-notas 21 [(1, 'DO1002230824'), (2, '31/03/2028'), (3, '483'), (4, 1048.02), (5, 0.9937266544320842), (6, 0.10495820159957069), (7, 0.0999), (8, 353.17), (9, 0.999841878), (10, 0.9998797380799981), (11, 0.09986877292706423), (12, 0.0999), (13, 0.9905992390878607)]
-notas 22 [(1, 'DO1002261324'), (2, '24/11/2028'), (3, '721'), (4, 59.04), (5, 0.9875642693952236), (6, 0.09956622125752214), (7, 0.09949999999999999), (8, 59.04), (9, 0.9869844147000001), (10, 0.9875642693952236), (11, 0.09956622125752214), (12, 0.09949999999999999)]
-notas 23 [(1, 'DO1002261621'), (2, '01/02/2030'), (3, '1,155'), (4, 78.5), (5, 0.9793822886923567), (6, 0.10270574563370756), (7, 0.10375), (8, 'Declarada Desierta')]
-notas 24 [(1, 'DO1002262322'), (2, '10/10/2031'), (3, '1,771'), (4, 34303.99), (5, 0.9408429729706613), (6, 0.11877322532020455), (7, 0.1134), (8, 1911.26), (9, 0.9720967087), (10, 0.9725071141308551), (11, 0.1098858030570191), (12, 0.11), (13, 0.9389747017124552)]
-notas 25 [(1, 'TOTALES'), (4, 35489.549999999996), (8, 2323.4700000000003), (10, 0.9770503895107511), (11, 0.10806258191563205), (12, 0.11)]
-notas 29 [(9, '#DIV/0!'), (10, 0), (11, 0)]
+Subasta Letras 2026-12-02 4 emisiones
+Subasta Notas 2026-12-02 4 emisiones
+Subasta Compra de valores 2024-08-01 4 emisiones
+Letras 2026-12-02 [[126, 250.0], [189, 250.0], [273, 250.0], [364, 250.0]] {'rec': 602.5, 'adj': 600.0, 'rp': 9.498763269276013}
+    {'isin': 'DO1002261928', 'venc': '2027-04-09', 'dias': 126, 'rec': 100.0, 'adj': 100.0, 'pc': 0.9716973707, 'rp': 8.322000000000001, 'rc': 8.322000000000001, 'ro': None, 'des': False}
+    {'isin': 'DO1002262124', 'venc': '2027-06-11', 'dias': 189, 'rec': 2.5, 'adj': 0, 'pc': None, 'rp': None, 'rc': None, 'ro': None, 'des': True}
+    {'isin': 'DO1002262223', 'venc': '2027-09-03', 'dias': 273, 'rec': 0, 'adj': 0, 'pc': None, 'rp': None, 'rc': None, 'ro': None, 'des': True}
+    {'isin': 'DO1002262421', 'venc': '2027-12-03', 'dias': 364, 'rec': 500.0, 'adj': 500.0, 'pc': 0.9102632178000001, 'rp': 9.75, 'rc': 9.75, 'ro': None, 'des': False}
+Notas 2026-12-02 [[483, 2500.0], [721, 2500.0], [1155, 2500.0], [1771, 2500.0]] {'rec': 35489.549999999996, 'adj': 2323.4700000000003, 'rp': 10.806258191563204}
+    {'isin': 'DO1002230824', 'venc': '31/03/2028', 'dias': 483, 'rec': 1048.02, 'adj': 353.17, 'pc': 0.999841878, 'rp': 9.986877292706422, 'rc': None, 'ro': 10.495820159957068, 'des': False}
+    {'isin': 'DO1002261324', 'venc': '24/11/2028', 'dias': 721, 'rec': 59.04, 'adj': 59.04, 'pc': 0.9869844147000001, 'rp': 9.956622125752213, 'rc': None, 'ro': 9.956622125752213, 'des': False}
+    {'isin': 'DO1002261621', 'venc': '01/02/2030', 'dias': 1155, 'rec': 78.5, 'adj': 0, 'pc': None, 'rp': None, 'rc': None, 'ro': 10.270574563370756, 'des': True}
+    {'isin': 'DO1002262322', 'venc': '10/10/2031', 'dias': 1771, 'rec': 34303.99, 'adj': 1911.26, 'pc': 0.9720967087, 'rp': 10.98858030570191, 'rc': None, 'ro': 11.877322532020456, 'des': False}
+Compra de valores 2024-08-01 [[64, 3000.0], [71, 4000.0], [120, 3000.0], [169, 5000.0]] {'rec': 36808.93, 'adj': 2780.37, 'rp': None}
+    {'isin': 'DO1002217425', 'venc': '2024-10-04', 'dias': 60, 'rec': 7354.64, 'adj': 617.31, 'pc': 0.9978546851, 'rp': None, 'rc': None, 'ro': None, 'des': False}
+    {'isin': 'DO1002220528', 'venc': '2024-10-11', 'dias': 67, 'rec': 10701.96, 'adj': 386.33, 'pc': 0.9983566404, 'rp': None, 'rc': None, 'ro': None, 'des': False}
+    {'isin': 'DO1002223423', 'venc': '2024-11-29', 'dias': 116, 'rec': 2867.79, 'adj': 407.79, 'pc': 0.9883273778, 'rp': None, 'rc': None, 'ro': None, 'des': False}
+    {'isin': 'DO1002218621', 'venc': '2025-01-17', 'dias': 165, 'rec': 15884.54, 'adj': 1368.94, 'pc': 1.0029426784, 'rp': None, 'rc': None, 'ro': None, 'des': False}
+## sub_let_m Subastas de letras del Banco Central: montos (MM DOP)
+    Monto adjudicado ['2026-12-02'] [600.0]
+    Monto convocado ['2026-12-02'] [1000.0]
+    Ofertas recibidas ['2026-12-02'] [602.5]
+    Adjudicado · 12 meses ['2026-12-02'] [500.0]
+    Adjudicado · 4 meses ['2026-12-02'] [100.0]
+    Adjudicado · 6 meses ['2026-12-02'] [0]
+    Adjudicado · 9 meses ['2026-12-02'] [0]
+## sub_let_r Subastas de letras del Banco Central: rendimientos (%)
+    Promedio ponderado de la subasta ['2026-12-02'] [9.512]
+    Rendimiento de corte · 12 meses ['2026-12-02'] [9.75]
+    Rendimiento de corte · 4 meses ['2026-12-02'] [8.322]
+    Rendimiento promedio ponderado · 12 meses ['2026-12-02'] [9.75]
+    Rendimiento promedio ponderado · 4 meses ['2026-12-02'] [8.322]
+## sub_not_m Subastas de notas del Banco Central: montos (MM DOP)
+    Monto adjudicado ['2026-12-02'] [2323.47]
+    Monto convocado ['2026-12-02'] [10000.0]
+    Ofertas recibidas ['2026-12-02'] [35489.55]
+    Adjudicado · 1 año ['2026-12-02'] [353.17]
+    Adjudicado · 2 años ['2026-12-02'] [59.04]
+    Adjudicado · 3 años ['2026-12-02'] [0]
+    Adjudicado · 5 años ['2026-12-02'] [1911.26]
+## sub_not_r Subastas de notas del Banco Central: rendimientos (%)
+    Promedio ponderado de la subasta ['2026-12-02'] [10.81]
+    Rendimiento promedio ponderado · 1 año ['2026-12-02'] [9.987]
+    Rendimiento promedio ponderado · 2 años ['2026-12-02'] [9.957]
+    Rendimiento promedio ponderado · 5 años ['2026-12-02'] [10.989]
+## sub_com_m Subastas de compra de valores del Banco Central: montos (MM DOP)
+    Monto adjudicado ['2024-08-01'] [2780.37]
+    Monto convocado ['2024-08-01'] [15000.0]
+    Ofertas recibidas ['2024-08-01'] [36808.93]
+    Adjudicado · 2 meses ['2024-08-01'] [1003.64]
+    Adjudicado · 4 meses ['2024-08-01'] [407.79]
+    Adjudicado · 5 meses ['2024-08-01'] [1368.94]
