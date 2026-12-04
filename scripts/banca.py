@@ -128,7 +128,8 @@ def tramo(desde, hasta, fams, ENT):
                 v /= 1e6
                 suma("bal|" + (c1 if c2 == "TODOS" else c1 + " · " + c2), p, v)
                 if c2 == "TODOS" and c1 in ("Activos", "Patrimonio", "Pasivos"): suma("e_" + c1[:3].lower() + "|" + e, p, v)
-                if c1 == "Pasivos" and c2 == "Depósitos del público": suma("e_dep|" + e, p, v)
+                # «Depósitos del público» (manual de contabilidad 2022) se llamaba «Obligaciones con el público» hasta dic-2021
+                if c1 == "Pasivos" and c2 in ("Depósitos del público", "Obligaciones con el público"): suma("e_dep|" + e, p, v)
             for x in bajar("carteras/creditos/tipo", tipoEntidad=t, **q):
                 e, p = ent(x.get("entidad")), x["periodo"]
                 if e == "TODOS": continue
@@ -278,11 +279,12 @@ def construir(H, ENT):
     def orden(pre, ks, fijo=()):
         return sorted(ks, key=lambda s: (s not in fijo, fijo.index(s) if s in fijo else 0, -(ult_v(pre + "|" + s) or 0)))
     OUT = {"banca": [], "banca_ent": [], "banca_ind": [], "banca_det": []}
-    def grupo(arch, gid, n, S0, meds, dflt=None, sub=None):
+    def grupo(arch, gid, n, S0, meds, dflt=None, sub=None, nota=None):
         S0 = [s for s in S0 if s]
         if not S0: return
         g = {"id": gid, "n": n, "f": "m", "series": S0, "meds": meds, "dm": "niv", "def": dflt or [S0[0]["id"]]}
         if sub: g["sub"] = sub
+        if nota: g["nota"] = nota
         OUT[arch].append(g)
     STK, PCT, FLU = ["niv", "yoy", "pop"], ["niv", "dif"], ["niv", "yoy"]
     def simple(arch, pre, n, u, meds, total=None, lv_resto=0, fijo=()):
@@ -294,10 +296,27 @@ def construir(H, ENT):
                     ("morosidad", "Índice de morosidad", "%"), ("roa", "ROA (rentabilidad de los activos)", "%"), ("tasaActiva", "Tasa activa promedio ponderada", "%"),
                     ("tasaPasiva", "Tasa pasiva promedio ponderada", "%"), ("margen", "Margen de intermediación (activa − pasiva)", "p.p.")]:
         grupo("banca", "sis_" + k, n + " · sistema financiero", [serie("sis|" + k, n, u, sid="sis_" + slug(k))], STK if u == "MM DOP" else PCT)
+    # Manual de contabilidad 2022 de la SB: las cuentas cambiaron de nombre en ene-2022. Se une cada cuenta vieja con
+    # su equivalente nueva para tener una sola serie desde 2012 (los periodos no se solapan).
+    REN = {"Pasivos · Obligaciones con el público": "Pasivos · Depósitos del público",
+           "Pasivos · Depósitos de instituciones financieras del paìs y del exterior": "Pasivos · Depósitos de entidades financieras del país y del exterior",
+           "Pasivos · Obigaciones subordinadas": "Pasivos · Obligaciones asimilables de capital",
+           "Pasivos · Valores en Circulación": "Pasivos · Valores en circulación",
+           "Activos · Fondos disponibles": "Activos · Efectivo y equivalentes de efectivo",
+           "Activos · Propiedad, muebles y equipos": "Activos · Propiedades, muebles y equipos, neto",
+           "Activos · Inversiones en acciones": "Activos · Participaciones en otras sociedades",
+           "Activos · Bienes recibidos en recuperaciòn de créditos": "Activos · Bienes recibidos en recuperación de crédito, neto",
+           "Pasivos · Fondos Interbancarios": "Pasivos · Fondos interbancarios"}
+    for viejo, nuevo in REN.items():
+        a_, b_ = H.get("bal|" + viejo), H.get("bal|" + nuevo)
+        if a_ is None: continue
+        m_ = dict(a_); m_.update({p: v for p, v in (b_ or {}).items() if v is not None})
+        H["bal|" + nuevo] = m_; del H["bal|" + viejo]
     bal = claves("bal")
     grupo("banca", "bal", "Balance del sistema financiero (MM DOP)",
           [serie("bal|" + s, s.split(" · ")[-1], "MM DOP", 0 if " · " not in s else 1) for s in
-           sorted(bal, key=lambda s: ({"Activos": 0, "Pasivos": 1, "Patrimonio": 2}.get(s.split(" · ")[0], 3), s.split(" · ")[0], " · " in s, -ult_v("bal|" + s)))], STK)
+           sorted(bal, key=lambda s: ({"Activos": 0, "Pasivos": 1, "Patrimonio": 2}.get(s.split(" · ")[0], 3), s.split(" · ")[0], " · " in s, -ult_v("bal|" + s)))], STK,
+          nota="En enero de 2022 entró en vigor el nuevo manual de contabilidad de la SB: varias cuentas cambiaron de nombre y Ámbar las une en una sola serie (p. ej. «Obligaciones con el público» → «Depósitos del público»). El manual también reclasificó parte de los valores en circulación (certificados) como depósitos del público, por eso esas dos series saltan en ene-2022. Para comparar sin ese salto, usa «Captaciones» (total).")
     res = set(claves("res"))
     if res:
         def dfs(pref):
@@ -327,7 +346,8 @@ def construir(H, ENT):
         S0 = [serie(pre + "|" + e, f"{e.split('|')[-1]} ({CORTO.get(ENT.get(e.split('|')[-1]), '')})".replace(" ()", ""), u,
                     sid=gid + "_" + slug(e.split("|")[-1])) for e in ks]
         S0 = [s for s in S0 if s]
-        if S0: grupo(arch, gid, n, S0, meds, dflt=[s["id"] for s in S0[:5]], sub=sub)
+        if S0: grupo(arch, gid, n, S0, meds, dflt=[s["id"] for s in S0[:5]], sub=sub,
+                     nota="Hasta dic-2021 la cuenta se llamaba «Obligaciones con el público»; desde ene-2022 (nuevo manual de contabilidad) incluye además certificados que antes iban en valores en circulación, por eso la serie salta ese mes." if pre == "e_dep" else None)
     for pre, n, meds in [("e_act", "Activos por entidad (MM DOP)", STK), ("e_car", "Cartera de créditos por entidad (MM DOP)", STK),
                          ("e_dep", "Depósitos del público por entidad (MM DOP)", STK), ("e_pat", "Patrimonio por entidad (MM DOP)", STK),
                          ("e_uti", "Utilidad neta por entidad (acumulada en el año, MM DOP)", FLU), ("e_rai", "Utilidad antes de impuesto por entidad (acumulada, MM DOP)", FLU),
@@ -414,6 +434,8 @@ def main():
     for f in FAM: anos.setdefault(f, [])
     if C.get("v") != VER: C["ult"] = None  # versión nueva: rehacer los meses recientes con todas las consultas
     TODOS_A = [str(y) for y in range(int(INICIO[:4]), int(ult[:4]) + 1)]
+    if not C.get("rehacer_dep"):  # depósitos por entidad antes de 2022 (nombre viejo de la cuenta): rebajar la familia base 2012–2021
+        anos["base"] = [a for a in anos.get("base", []) if a >= "2022"]; C["rehacer_dep"] = 1
     SUBY = [y for y in TODOS_A if y >= SUB_INICIO[:4]]
     y, m = map(int, ult.split("-")); m -= 3
     while m < 1: m += 12; y -= 1
