@@ -79,17 +79,18 @@ def inversionistas():
     D, orden = {}, []
     for k in ("vcih", "vci"):
         for _, R in filas(k):
-            hi = next((i for i, r in enumerate(R) if r and sin(r[0]).startswith("tipo de inversionista")), None)
+            hi = next((i for i, r in enumerate(R) if r and any(sin(c).startswith("tipo de inversionista") for c in r if isinstance(c, str))), None)
             if hi is None: continue
+            jn = next(j for j, c in enumerate(R[hi]) if isinstance(c, str) and sin(c).startswith("tipo de inversionista"))
             anios, meses = R[hi], R[hi + 1]
             cols, y = [], None
-            for j in range(1, len(anios)):
+            for j in range(jn + 1, len(anios)):
                 a = num(anios[j]) if j < len(anios) else None
                 if a and 1990 < a < 2100: y = int(a)
                 m = MESN.get(sin(meses[j] if j < len(meses) else "").strip())
                 if y and m: cols.append((j, f"{y}-{m:02d}"))
             for r in R[hi + 2:]:
-                n = re.sub(r"\s+", " ", str(r[0] or "")).strip()
+                n = re.sub(r"\s+", " ", str((r[jn] if jn < len(r) else "") or "")).strip()
                 if not n or n.startswith(("*", "Notas", "Nota")) or re.match(r"^\d\)|^\d/", n): continue
                 n = re.sub(r"\s*\d/\s*$|\*+$", "", n).strip()
                 tot = sin(n).startswith("total")
@@ -177,7 +178,7 @@ def vencimientos():
         for r in R[hi + 1:]:
             f = r[jd] if jd < len(r) else None
             if isinstance(f, (int, float)) and f > 30000: f = datetime.datetime(1899, 12, 30) + datetime.timedelta(days=f)
-            if not isinstance(f, datetime.datetime): continue
+            if not isinstance(f, datetime.datetime) or f.year > datetime.date.today().year + 40: continue  # el archivo trae alguna fecha imposible (año 3031)
             p = f.date().isoformat()
             for j, n in cols:
                 v = num(r[j]) if j < len(r) else None
