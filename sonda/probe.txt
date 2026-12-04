@@ -1,49 +1,11 @@
-Conjuntos del MICM en datos.gob.do: estaciones-registradas, micro-pequenas-y-medianas-empresas-certificadas, precios-de-los-combustibles, precios-justos
-cmb_precios 22 series · 2010-01 → 2026-10
-pal_mercados 97 series · 2023-08 → 2026-10
-pal_colmados 46 series · 2023-08 → 2026-10
-micm.json 165 KB · 26 KB comprimido · biblioteca: 9
-{"f": "2026-10-25", "s": {"cmb_gasolina_premium": {"n": "Gasolina premium", "v": 353.0, "f": "2026-10-25", "a": 358.0, "y": 290.0}, "cmb_gasolina_regular": {"n": "Gasolina regular", "v": 317.0, "f": "2026-10-25", "a": 317.0, "y": 272.0}, "cmb_gasoil_optimo": {"n": "Gasoil óptimo", "v": 306.0, "f": "2026-10-25", "a": 318.0, "y": 242.0}, "cmb_gasoil_regular": {"n": "Gasoil regular", "v": 270.0, "f": "2026-10-25", "a": 270.0, "y": 224.0}, "cmb_glp": {"n": "Gas licuado de petróleo (GLP)", "v": 135.0, "f": "2026-10-25", "a": 135.0, "y": 137.0}, "cmb_avtur": {"n": "Avtur (combustible de aviación)", "v": 336.0, "f": "2026-10-25", "a": 344.0, "y": 196.0}, "cmb_fuel_oil": {"n": "Fuel oil", "v": 176.0, "f": "2026-10-25", "a": 195.0, "y": 151.0}, "cmb_gasoil_premium": {"n": "Gasoil premium", "v": 150.0, "f": "2015-09-26", "a": 150.0, "y": 215.0}, "cmb_kerosene": {"n": "Kerosene", "v": 383.0, "f": "2026-10-25", "a": 402.0, "y": 227.0}}}
+Enlaces encontrados: 518
 
-## cmb_precios Precios oficiales de los combustibles (DOP por galón) 22
-   cmb_gasolina_premium | Gasolina premium | DOP por galón 0 2010-01 2026-10 [340.25, 343.25, 355.0]
-   cmb_gasolina_regular | Gasolina regular | DOP por galón 0 2010-01 2026-10 [305.75, 311.25, 317.0]
-   cmb_gasoil_optimo | Gasoil óptimo | DOP por galón 0 2012-11 2026-10 [292.25, 295.25, 310.8]
-   cmb_gasoil_regular | Gasoil regular | DOP por galón 0 2010-01 2026-10 [257.75, 263.25, 270.0]
-   cmb_glp | Gas licuado de petróleo (GLP) | DOP por galón 0 2010-01 2026-10 [135.0, 135.0, 135.0]
-   cmb_avtur | Avtur (combustible de aviación) | DOP por galón 0 2010-01 2026-10 [289.0, 314.0, 338.0]
-   cmb_fuel_oil | Fuel oil | DOP por galón 0 2010-01 2026-10 [162.75, 170.75, 182.8]
-   cmb_fuel_oil_1_azufre_fo6_1_s | Fuel Oil 1% Azufre (Fo6, 1%S) | DOP por galón 1 2020-02 2026-10 [193.5, 202.25, 217.0]
-   cmb_fuel_oil_1_azufre_fo6_1_s_egp_c_interc | Fuel Oil 1% Azufre (Fo6, 1%S) (Egp-C · interconectadas | DOP por galón 1 2020-02 2026-10 [191.25, 199.5, 214.8]
-   cmb_fuel_oil_1_azufre_fo6_1_s_egp_t_interc | Fuel Oil 1% Azufre (Fo6, 1%S) (Egp-T · interconectadas | DOP por galón 1 2020-02 2026-10 [184.25, 193.25, 208.0]
-   cmb_fuel_oil_egp_c_interc | Fuel Oil Egp-C · interconectadas | DOP por galón 1 2010-01 2025-01 [154.4, 154.6, 161.5]
-   cmb_fuel_oil_egp_c_no_interc | Fuel Oil Egp-C · no interconectadas | DOP por galón 1 2010-01 2026-10 [160.25, 168.25, 180.6]
+Traceback (most recent call last):
+  File "/home/runner/work/Ambar/Ambar/scripts/dgii.py", line 696, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Ambar/Ambar/scripts/dgii.py", line 634, in main
+    open("data/dgii_ult.txt", "w").write(datetime.datetime.now(datetime.timezone.utc).isoformat())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/dgii_ult.txt'
 
-## pal_mercados Precios de alimentos en mercados populares (DOP) 97
-   pal_mercados_aceite_de_soya_crisol_galon_128_oz | Aceite de soya Crisol (galón 128 oz) | DOP 1 2023-08 2026-10 [640.0, 640.83, 654.17]
-   pal_mercados_aceite_de_soya_la_joya_galon_128_oz | Aceite de soya La Joya (galón 128 oz) | DOP 1 2023-08 2026-10 [609.17, 609.58, 626.04]
-   pal_mercados_aceite_el_gallo_galon_128_oz | Aceite el Gallo (galón 128 oz) | DOP 1 2023-08 2026-10 [612.8, 608.67, 622.0]
-   pal_mercados_aceite_de_soya_crisol_1_2_galon_64 | Aceite de soya Crisol (1/2 galón 64 oz) | DOP 1 2023-08 2026-10 [321.0, 323.54, 332.83]
-   pal_mercados_aceite_de_soya_la_joya_galon_64_oz | Aceite de Soya La Joya (galón 64 oz) | DOP 1 2023-08 2026-10 [308.13, 312.08, 320.96]
-   pal_mercados_aceite_el_gallo_galon_64_oz | Aceite el Gallo (galón 64 oz) | DOP 1 2023-08 2026-10 [293.6, 303.04, 305.69]
-   pal_mercados_aceite_de_soya_crisol_botella_16_o | Aceite de soya Crisol (botella 16 oz) | DOP 1 2023-08 2026-10 [95.83, 96.25, 97.29]
-   pal_mercados_aceite_de_soya_la_joya_botella_16_o | Aceite de soya La Joya (botella 16 oz) | DOP 1 2023-08 2026-10 [96.03, 95.62, 97.83]
-   pal_mercados_aceite_el_gallo_botella_16_o | Aceite el Gallo (botella 16 oz) | DOP 1 2023-08 2026-10 [97.0, 96.17, 99.5]
-   pal_mercados_arroz_selecto_bisono_10_libra | Arroz selecto Bisonó (10 libra) | DOP 1 2023-08 2026-10 [410.0, 403.75, 419.5]
-   pal_mercados_arroz_selecto_campo_10_libras | Arroz selecto Campo (10 libras) | DOP 1 2023-08 2026-10 [466.0, 469.79, 477.17]
-   pal_mercados_arroz_selecto_pimco_10_libra | Arroz selecto Pimco (10 libra) | DOP 1 2023-08 2026-10 [420.93, 417.81, 430.83]
-
-## pal_colmados Precios de alimentos en colmados (DOP) 46
-   pal_colmados_aceite_de_soya_crisol_8_oz | Aceite de soya Crisol (8 oz) | DOP 1 2023-08 2026-10 [57.99, 57.41, 57.58]
-   pal_colmados_aceite_de_soya_crisol_16_oz | Aceite de soya Crisol (16 oz) | DOP 1 2023-08 2026-10 [110.25, 108.93, 111.43]
-   pal_colmados_arroz_campo_libra | Arroz Campo (libra) | DOP 1 2023-08 2026-10 [56.83, 55.67, 56.75]
-   pal_colmados_arroz_selecto_libra | Arroz selecto (libra) | DOP 1 2023-08 2026-10 [42.73, 41.82, 42.8]
-   pal_colmados_habichuelas_rojas_libra | Habichuelas Rojas (libra) | DOP 1 2023-08 2026-10 [85.88, 81.4, 83.95]
-   pal_colmados_habichuelas_gira_libra | Habichuelas Gira (libra) | DOP 1 2023-08 2026-10 [70.21, 69.92, 69.83]
-   pal_colmados_habichuelas_negra_libra | Habichuelas Negra (libra) | DOP 1 2023-08 2026-10 [68.29, 70.3, 66.88]
-   pal_colmados_huevos_economico_sin_marca_unidad | Huevos Economico sin Marca (unidad) | DOP 1 2023-08 2026-10 [8.56, 8.44, 8.71]
-   pal_colmados_espaguetis_milano_libra | Espaguetis Milano (libra) | DOP 1 2023-08 2026-10 [49.23, 49.16, 49.67]
-   pal_colmados_pollo_procesado_fresco_libra | Pollo procesado fresco (libra) | DOP 1 2023-08 2026-10 [88.34, 87.05, 88.28]
-   pal_colmados_chuleta_ahumada_libra | Chuleta Ahumada (libra) | DOP 1 2023-08 2026-10 [155.26, 152.34, 156.64]
-   pal_colmados_salami_mallita_induveca_libra | Salami mallita Induveca (libra) | DOP 1 2023-08 2026-10 [162.17, 157.87, 163.46]
-9 [{'g': 'Estudios de la industria', 't': 'Perfil Economico de la Industria de Elaboracion de Bebidas', 'p': 'DIC-2026', 'y': '2026', 'yk': '2026-12', 'u': 'https://industriasrd.micm.gob.do/wp-content/uploads/2026/12/Perfil-Economico-de-la-Industria-de-Elaboracion-de-Bebidas.pdf', 'x': 'pdf'}, {'g': 'Estudios de la industria', 't': 'Perfil economico Industrias basicas Hierro y Acero', 'p': 'NOV-2026', 'y': '2026', 'yk': '2026-11', 'u': 'https://industriasrd.micm.gob.do/wp-content/uploads/2026/11/Perfil-economico-Industrias-basicas-Hierro-y-Acero.pdf', 'x': 'pdf'}, {'g': 'Estudios de la industria', 't': 'PPT de coyuntura agosto 2026', 'p': 'OCT-2026', 'y': '2026', 'yk': '2026-10', 'u': 'https://industriasrd.micm.gob.do/wp-content/uploads/2026/10/PPT-de-coyuntura-agosto-2026.pdf', 'x': 'pdf'}]
