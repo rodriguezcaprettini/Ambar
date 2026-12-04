@@ -1,52 +1,12 @@
-Subasta Letras 2026-12-02 4 emisiones
-Subasta Notas 2026-12-02 4 emisiones
-Subasta Compra de valores 2024-08-01 4 emisiones
-Letras 2026-12-02 [[126, 250.0], [189, 250.0], [273, 250.0], [364, 250.0]] {'rec': 602.5, 'adj': 600.0, 'rp': 9.498763269276013}
-    {'isin': 'DO1002261928', 'venc': '2027-04-09', 'dias': 126, 'rec': 100.0, 'adj': 100.0, 'pc': 0.9716973707, 'rp': 8.322000000000001, 'rc': 8.322000000000001, 'ro': None, 'des': False}
-    {'isin': 'DO1002262124', 'venc': '2027-06-11', 'dias': 189, 'rec': 2.5, 'adj': 0, 'pc': None, 'rp': None, 'rc': None, 'ro': None, 'des': True}
-    {'isin': 'DO1002262223', 'venc': '2027-09-03', 'dias': 273, 'rec': 0, 'adj': 0, 'pc': None, 'rp': None, 'rc': None, 'ro': None, 'des': True}
-    {'isin': 'DO1002262421', 'venc': '2027-12-03', 'dias': 364, 'rec': 500.0, 'adj': 500.0, 'pc': 0.9102632178000001, 'rp': 9.75, 'rc': 9.75, 'ro': None, 'des': False}
-Notas 2026-12-02 [[483, 2500.0], [721, 2500.0], [1155, 2500.0], [1771, 2500.0]] {'rec': 35489.549999999996, 'adj': 2323.4700000000003, 'rp': 10.806258191563204}
-    {'isin': 'DO1002230824', 'venc': '31/03/2028', 'dias': 483, 'rec': 1048.02, 'adj': 353.17, 'pc': 0.999841878, 'rp': 9.986877292706422, 'rc': None, 'ro': 10.495820159957068, 'des': False}
-    {'isin': 'DO1002261324', 'venc': '24/11/2028', 'dias': 721, 'rec': 59.04, 'adj': 59.04, 'pc': 0.9869844147000001, 'rp': 9.956622125752213, 'rc': None, 'ro': 9.956622125752213, 'des': False}
-    {'isin': 'DO1002261621', 'venc': '01/02/2030', 'dias': 1155, 'rec': 78.5, 'adj': 0, 'pc': None, 'rp': None, 'rc': None, 'ro': 10.270574563370756, 'des': True}
-    {'isin': 'DO1002262322', 'venc': '10/10/2031', 'dias': 1771, 'rec': 34303.99, 'adj': 1911.26, 'pc': 0.9720967087, 'rp': 10.98858030570191, 'rc': None, 'ro': 11.877322532020456, 'des': False}
-Compra de valores 2024-08-01 [[64, 3000.0], [71, 4000.0], [120, 3000.0], [169, 5000.0]] {'rec': 36808.93, 'adj': 2780.37, 'rp': None}
-    {'isin': 'DO1002217425', 'venc': '2024-10-04', 'dias': 60, 'rec': 7354.64, 'adj': 617.31, 'pc': 0.9978546851, 'rp': None, 'rc': None, 'ro': None, 'des': False}
-    {'isin': 'DO1002220528', 'venc': '2024-10-11', 'dias': 67, 'rec': 10701.96, 'adj': 386.33, 'pc': 0.9983566404, 'rp': None, 'rc': None, 'ro': None, 'des': False}
-    {'isin': 'DO1002223423', 'venc': '2024-11-29', 'dias': 116, 'rec': 2867.79, 'adj': 407.79, 'pc': 0.9883273778, 'rp': None, 'rc': None, 'ro': None, 'des': False}
-    {'isin': 'DO1002218621', 'venc': '2025-01-17', 'dias': 165, 'rec': 15884.54, 'adj': 1368.94, 'pc': 1.0029426784, 'rp': None, 'rc': None, 'ro': None, 'des': False}
-## sub_let_m Subastas de letras del Banco Central: montos (MM DOP)
-    Monto adjudicado ['2026-12-02'] [600.0]
-    Monto convocado ['2026-12-02'] [1000.0]
-    Ofertas recibidas ['2026-12-02'] [602.5]
-    Adjudicado · 12 meses ['2026-12-02'] [500.0]
-    Adjudicado · 4 meses ['2026-12-02'] [100.0]
-    Adjudicado · 6 meses ['2026-12-02'] [0]
-    Adjudicado · 9 meses ['2026-12-02'] [0]
-## sub_let_r Subastas de letras del Banco Central: rendimientos (%)
-    Promedio ponderado de la subasta ['2026-12-02'] [9.512]
-    Rendimiento de corte · 12 meses ['2026-12-02'] [9.75]
-    Rendimiento de corte · 4 meses ['2026-12-02'] [8.322]
-    Rendimiento promedio ponderado · 12 meses ['2026-12-02'] [9.75]
-    Rendimiento promedio ponderado · 4 meses ['2026-12-02'] [8.322]
-## sub_not_m Subastas de notas del Banco Central: montos (MM DOP)
-    Monto adjudicado ['2026-12-02'] [2323.47]
-    Monto convocado ['2026-12-02'] [10000.0]
-    Ofertas recibidas ['2026-12-02'] [35489.55]
-    Adjudicado · 1 año ['2026-12-02'] [353.17]
-    Adjudicado · 2 años ['2026-12-02'] [59.04]
-    Adjudicado · 3 años ['2026-12-02'] [0]
-    Adjudicado · 5 años ['2026-12-02'] [1911.26]
-## sub_not_r Subastas de notas del Banco Central: rendimientos (%)
-    Promedio ponderado de la subasta ['2026-12-02'] [10.81]
-    Rendimiento promedio ponderado · 1 año ['2026-12-02'] [9.987]
-    Rendimiento promedio ponderado · 2 años ['2026-12-02'] [9.957]
-    Rendimiento promedio ponderado · 5 años ['2026-12-02'] [10.989]
-## sub_com_m Subastas de compra de valores del Banco Central: montos (MM DOP)
-    Monto adjudicado ['2024-08-01'] [2780.37]
-    Monto convocado ['2024-08-01'] [15000.0]
-    Ofertas recibidas ['2024-08-01'] [36808.93]
-    Adjudicado · 2 meses ['2024-08-01'] [1003.64]
-    Adjudicado · 4 meses ['2024-08-01'] [407.79]
-    Adjudicado · 5 meses ['2024-08-01'] [1368.94]
+Letras_bc_resultados.xlsx 200 0 [] … []
+Letras_bc_resultados.pdf 200 1 ['20260114064445'] … ['20260114064445']
+notas_resultados.xlsx 200 0 [] … []
+notas_resultados.pdf 200 0 [] … []
+certificados_especial_resultado.pdf 200 0 [] … []
+Compra_de_titulos_resultados.xlsx 200 0 [] … []
+letras_bc_convocatoria.pdf 200 1 ['20260114061519'] … ['20260114061519']
+notas_convocatoria.pdf 200 0 [] … []
+503 <html><head><meta charset="UTF-8"><title>Internet Archive: Temporarily Offline</title><style>p{font-size:24px;}img{margin-bottom:2rem;}</style></head>
+<body style="padding:30px 0;">
+<div style="float:left;width:260px;text-align:center;">
+<img xsrc="logo_ia.jpg" src="data:image/jpeg;base64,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
