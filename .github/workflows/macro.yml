@@ -56,6 +56,9 @@ jobs:
       - name: Pensiones (SIPEN)
         continue-on-error: true
         run: python scripts/sipen.py
+      - name: Mercado de valores (SIMV) · colocaciones y custodia por emisor
+        continue-on-error: true
+        run: python scripts/simv.py
       - name: Estados financieros publicados por cada entidad financiera (una vez al día)
         continue-on-error: true
         timeout-minutes: 8
