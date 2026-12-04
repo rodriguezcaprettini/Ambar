@@ -47,9 +47,10 @@ def ficha(s, i, sl):
     inf = [{"d": fecha(d), "t": limpio(x).title()} for x, d in re.findall(r'href="/clasificacion-reporte/[^"]*"\s*>(.*?)<br><span class="descripcion">([^<]+)</span>', t, re.S)]
     cal = per = ""
     if com:
-        q = re.findall(r"[“\"]([^”\"]+)[”\"]", com[0]["t"])
-        if q: cal = q[0]
-        m = re.search(r"perspectivas?\s+(?:son|es|se)\s+[“\"]?([^”\".]+)", com[0]["t"], re.I)
+        tx = com[0]["t"].replace('"', "“")
+        q = re.findall(r"“\s*((?:AAA|AA|A|BBB|BB|B|CCC|C|D|Categor[ií]a|M\d|E\d)[^“”]{0,22}?)\s*[”“]", tx)
+        if q: cal = q[0].split("/")[0].strip()
+        m = re.search(r"perspectivas?[^“]{0,25}“\s*([^”“]+)", tx, re.I)
         if m: per = m.group(1).strip()
     return {"id": i, "n": n, "u": u, "cal": cal, "per": per, "com": com, "inf": inf}
 
