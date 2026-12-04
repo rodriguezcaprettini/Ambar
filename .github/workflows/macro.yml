@@ -63,6 +63,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/feller.py
+      - name: Documentos publicados por cada emisor en su sitio (semanal)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/emisores_docs.py
       - name: Estados financieros publicados por cada entidad financiera (una vez al día)
         continue-on-error: true
         timeout-minutes: 8
