@@ -222,5 +222,13 @@
   "rama": "respaldo-2026-12-03-5",
   "fecha": "2026-12-02",
   "resumen": "Balance general del Banco Central en MACRO; DGII con boletín de parque vehicular por marca y origen y recaudación 2020-2024 corregida; error de arranque corregido; tablas sin duplicados, con rango propio y títulos fijos; FX más ágil y al último dato en MKT; selección rápida de series (todas, principales) hasta 12."
+ },
+ {
+  "version": "28",
+  "nombre": "v2026.12.03-6",
+  "commit": "c2775f5",
+  "rama": "respaldo-2026-12-03-6",
+  "fecha": "2026-12-02",
+  "resumen": "Reloj de RD de vuelta en la barra de abajo; gráfica de divisas en MKT se corre al último dato aunque el rango venga guardado; paneles de inflación y tasa de cambio vuelven a dibujarse; deuda pública en % del PIB como porcentaje."
  }
 ]
