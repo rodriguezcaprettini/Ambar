@@ -24,8 +24,8 @@ CFG = {
     "GULF": ["https://gulfstreampetroleum.com.do/", "https://www.gulfstream.com.do/"],
     "HIT": ["https://www.hit.com.do/"],
     "CMD": ["https://consorciominerodominicano.com/", "https://www.cmd.com.do/"],
-    "ACEST": ["https://aceroestrella.com/", "https://www.aceroestrella.com.do/"],
-    "INGEST": ["https://ingenieriaestrella.com/", "https://www.ingenieriaestrella.com.do/"],
+    "ACEST": ["https://www.aceroestrella.com.do/", "https://estrella.com.do/"],
+    "INGEST": ["https://estrella.com.do/", "https://www.ingenieriaestrella.com.do/"],
     "PARVA": ["https://www.parval.com.do/"],
     "ALPHA": ["https://www.alpha.com.do/"],
     "CCI": ["https://cci.com.do/", "https://www.ccipuestodebolsa.com/"],
@@ -42,12 +42,15 @@ CFG = {
     "ACIBAO": ["https://www.cibao.com.do/"],
     "ALNAP": ["https://alnap.com.do/", "https://www.lanacional.com.do/"],
 }
+# sitios de grupo: solo los documentos que nombran al emisor
+FILTRO = {"ACEST": r"acero", "INGEST": r"ingenier"}
 CLAVE = re.compile(r"inversionista|investor|relacion|financier|transparencia|hecho|gobierno.?corp|estados|informe|memoria|emision|bono|prospecto|calificaci|regulator|normativ|publicaci|document|reporte", re.I)
 DOC = re.compile(r"\.(pdf|xlsx?|docx?)(\?|$)", re.I)
 CAT = [("cal", r"calificaci|rating|feller|fitch|\bpcr\b|moody|clasificaci"),
        ("rep", r"representante|masa de|obligacionista|tenedores"),
        ("pro", r"prospecto|aviso de (oferta|colocaci)|suplemento|programa de emisi|colocaci[oó]n primaria|adenda"),
-       ("fin", r"estados? financier|\beeff\b|auditad|interin|financial statement|balance general|estado de (resultado|situaci)|trimestr|informe financiero|resumen de informes financ"),
+       ("anu", r"informe (gri|eh)|sostenibilidad|hoja de datos|memoria"),
+       ("fin", r"\bef\b|\befs\b|ifrs|niif|\b[1-4]q ?20\d\d|\bq[1-4]\b|\bfy ?\d\d|informes? (trimestral|semestral)|informe .{0,40}sivem|estados? financier|\beeff\b|auditad|interin|financial statement|balance general|estado de (resultado|situaci)|trimestr|informe financiero|resumen de informes financ"),
        ("hr", r"hecho.? relevante|notificaci|comunicado|aviso"),
        ("anu", r"memoria|informe anual|gobierno corporativo|annual report|sostenibilidad|informe de gesti")]
 MES = {m: i + 1 for i, m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
@@ -113,7 +116,10 @@ def emisor(c):
     for d in docs.values():
         t = re.sub(r"\.(pdf|xlsx?|docx?)$", "", d["t"], flags=re.I).strip()
         if len(t) < 4 or re.fullmatch(r"(descargar|ver|leer( mas)?|aqu[ií]|click|pdf|download)", sin(t)): t = U.unquote(d["u"].rsplit("/", 1)[-1]).rsplit(".", 1)[0].replace("-", " ").replace("_", " ")
-        L.append({"c": categoria(t, d["u"]), "t": t[:160], "u": d["u"], "d": fecha(t, d["u"])})
+        k = categoria(t, d["u"])
+        if c in FILTRO and not re.search(FILTRO[c], sin(t + " " + U.unquote(d["u"]))): continue
+        if k == "otr" and not CLAVE.search(sin(t + " " + U.unquote(d["u"]))): continue
+        L.append({"c": k, "t": t[:160], "u": d["u"], "d": fecha(t, d["u"])})
     L.sort(key=lambda z: z["d"], reverse=True)
     return c, {"web": ini[0], "pags": len(vistos), "docs": L, "err": est[:6]}
 
