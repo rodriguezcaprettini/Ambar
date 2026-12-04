@@ -1,45 +1,79 @@
-<span class="elementor-icon-list-icon">
-							<sv https://mindustriard-my.sharepoint.com/:f:/g/personal/datos_micm_gob_do/EqeO3bzDitRGpEOO881O5LkBLaEkJDjXwEwbFvOH-CXLsA?e=JqWq6B
-200 https://mindustriard-my.sharepoint.com/personal/datos_micm_gob_do/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fdatos_micm_gob_do%2FDocuments%2FCombustibles%2F2023 ['FedAuth', 'ScaleCompatibilityDeviceId']
-folder /personal/datos_micm_gob_do/Documents/Combustibles/2023
-200 {"value":[]}
-200 {"value":[{"Name":"Combustible 2023","ServerRelativeUrl":"/personal/datos_micm_gob_do/Documents/Combustibles/2023/Combustible 2023"},{"Name":"GN 2023","ServerRelativeUrl":"/personal/datos_micm_gob_do/Documents/Combustibles/2023/GN 2023"}]}
-RLDAS 200 { "Row" : 
-[{
-"ID": "16760",
-"PermMask": "0x3008031021",
-"FSObjType": "1",
-"HTML_x0020_File_x0020_Type": "",
-"UniqueId": "{93812A6E-4D73-491E-AD1A-9213B24D5E1A}",
-"ProgId": "",
-"NoExecute": "0",
-"NoExecute.value": "0",
-"File_x0020_Type": "",
-"HTML_x0020_File_x0020_Type.File_x0020_Type.mapall": "icgen.gif|||",
-"HTML_x0020_File_x0020_Type.File_x0020_Type.mapcon": "",
-"HTML_x0020_File_x0020_Type.File_x0020_Type.mapico": "",
-"serverurl.progid": "",
-"serverurl.progid.encoded": "",
-"ServerRedirectedEmbedUrl": "",
-"File_x0020_Type.progid": "FALSE",
-"File_x0020_Type.url": "",
-"_FileArchiveStatus": "",
-"_FileArchiveTimeLastModified": "",
-"_FileArchiveTimeLastModified.": "",
-"FileRef": "\u002fpersonal\u002fdatos_micm_gob_do\u002fDocuments\u002fCombustibles\u002f2023\u002fGN 2023",
-"FileRef.urlencode": "%2Fpersonal%2Fdatos%5Fmicm%5Fgob%5Fdo%2FDocuments%2FCombustibles%2F2023%2FGN%202023",
-"FileRef.urlencodeasurl": "\u002fpersonal\u002fdatos_micm_gob_do\u002fDocuments\u002fCombustibles\u002f2023\u002fGN%202023",
-"FileRef.urlencoding": "\u002fpersonal\u002fdatos_micm_gob_do\u002fDocuments\u002fCombustibles\u002f2023\u002fGN%202023",
-"FileRef.scriptencodeasurl": "\\u002fpersonal\\u002fdatos_micm_gob_do\\u002fDocuments\\u002fCombustibles\\u002f2023\\u002fGN 2023",
-"FileLeafRef": "GN 2023",
-"FileLeafRef.Name": "GN 2023",
-"FileLeafRef.Suffix": "",
-"CheckoutUser": "",
-"CheckoutUser.id": "",
-"CheckoutUser.title": "",
-"CheckoutUser.span": "<div class=\"ms-peopleux-
-['<a href="https://datacomex.micm.gob.do">DATACOMEX RD</a>', 'DATACOMEX RD', 'Panel Interactivo de Datos de Comercio Exterior', 'IMPORTACIóN', 'INTERCAMBIO COMERCIAL', 'EXPORTACIóN', 'DATACOMEX RD', 'DATACOMEX']
-PJ 520 <!DOCTYPE html>
-<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
-<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
-<!--[if IE 8]>    <html class="no-
+23 23 23
+/personal/datos_micm_gob_do/Documents/Combustibles/2015 95
+/personal/datos_micm_gob_do/Documents/Combustibles/2017 109
+/personal/datos_micm_gob_do/Documents/Combustibles/2019 105
+/personal/datos_micm_gob_do/Documents/Combustibles/2009 53
+/personal/datos_micm_gob_do/Documents/Combustibles/2010 55
+/personal/datos_micm_gob_do/Documents/Combustibles/2013 91
+/personal/datos_micm_gob_do/Documents/Combustibles/2008 52
+/personal/datos_micm_gob_do/Documents/Combustibles/2005 66
+/personal/datos_micm_gob_do/Documents/Combustibles/2002 96
+/personal/datos_micm_gob_do/Documents/Combustibles/2003 89
+/personal/datos_micm_gob_do/Documents/Combustibles/2007 49
+/personal/datos_micm_gob_do/Documents/Combustibles/2004 91
+/personal/datos_micm_gob_do/Documents/Combustibles/2021 105
+/personal/datos_micm_gob_do/Documents/Combustibles/2001 79
+/personal/datos_micm_gob_do/Documents/Combustibles/2016 99
+/personal/datos_micm_gob_do/Documents/Combustibles/2020 105
+/personal/datos_micm_gob_do/Documents/Combustibles/2023 66
+/personal/datos_micm_gob_do/Documents/Combustibles/2014 110
+/personal/datos_micm_gob_do/Documents/Combustibles/2018 104
+/personal/datos_micm_gob_do/Documents/Combustibles/2022 106
+/personal/datos_micm_gob_do/Documents/Combustibles/2011 52
+/personal/datos_micm_gob_do/Documents/Combustibles/2006 39
+/personal/datos_micm_gob_do/Documents/Combustibles/2012 102
+Counter({'pdf': 1912, 'html': 6})
+['/personal/datos_micm_gob_do/Documents/Combustibles/2015/Aviso_Semanal_Precio_Gas_Natural_2015-204.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/AVISO-COMBUSTIBLES_2017-002__07_de_Ene._al_13_de_Ene._de_2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/junio/Aviso_de_Precios_del_Gas_Natural_semana_del_24_al_30_de_Junio_de_2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/diciembre/Aviso_de_Precios_de_los_Gas_Natural_16__al_22_de_DIC._de_2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/julio/Aviso_de_Precios_de_los_Combustibles_y_GLP__29_Julio_al_04_de_Ago._de_2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/febrero/Aviso-de-precios-del-Gas-Natural-2017-026-11-al-17-Febrero-de-2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/marzo/Aviso-de-Precios-del-Gas-Natural-2017-046-del-04-al-10-de-Marzo-de-2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/septiembre/Aviso_de_Precios_de_los_Combustibles_y_GLP__02_al_08_de_SEPT._de_2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/noviembre/Aviso_de_precio_del_Gas_Natural_de_la_sem._18_al_24_de_Nov._2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/mayo/Aviso-de-precios-Gas-Natural-Semana-2017-102-del-20-al-26-de-mayo-de-2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/agosto/Aviso_de_Precios_de_los_Combustibles_y_GLP__05_al_11_de_Ago._de_2017.pdf', '/personal/datos_micm_gob_do/Documents/Combustibles/2017/abril/Aviso-de-Precios-del-Gas-Natural-2017-094-semana-del-29-de-Abril-al-05-de-Mayo-de-2017.pdf']
+dl 200 application/octet-stream 143116
+sin cookie 403 
+https://micm.gob.do/sitemap_index.xml 200 <?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<sitemap>
+		<loc>https://micm.gob.do/post-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:49:59+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/page-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:59:10+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/comercio_exterior-sitemap.xml</loc>
+		<lastmod>2024-03-12T19:19:21+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/post_combustibles-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:56:33+00:00</lastmod>
+	
+https://micm.gob.do/wp-sitemap.xml 200 <?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<sitemap>
+		<loc>https://micm.gob.do/post-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:49:59+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/page-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:59:10+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/comercio_exterior-sitemap.xml</loc>
+		<lastmod>2024-03-12T19:19:21+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/post_combustibles-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:56:33+00:00</lastmod>
+	
+https://micm.gob.do/sitemap.xml 200 <?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<sitemap>
+		<loc>https://micm.gob.do/post-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:49:59+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/page-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:59:10+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/comercio_exterior-sitemap.xml</loc>
+		<lastmod>2024-03-12T19:19:21+00:00</lastmod>
+	</sitemap>
+	<sitemap>
+		<loc>https://micm.gob.do/post_combustibles-sitemap.xml</loc>
+		<lastmod>2026-12-04T19:56:33+00:00</lastmod>
+	
