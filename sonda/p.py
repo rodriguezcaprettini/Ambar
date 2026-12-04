@@ -1,3 +1,14 @@
-import requests
-r=requests.get("https://mercadodevalores.simv.gob.do/RegistrationCard?code=SIVEV-072",headers={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"},timeout=40)
-print(r.status_code,len(r.text),"CF" if "Just a moment" in r.text else "",r.text[:200])
+import sys,re;sys.path.insert(0,"scripts")
+import dgii as M
+F=M.Fuente(None);L=[]
+for sec,ruta in M.PAGINAS:
+  try:
+    for h,t in M.enlaces(F.pagina(ruta)):L.append((h,t))
+  except Exception as e:print("x",ruta,e)
+print([h for h,_ in L if "ParqueVehicular" in h])
+G=M.boletines(F,L)
+for g in G:
+  if "carga" in M.sin(g["n"]) and "marca" in M.sin(g["n"]):
+    print(g["n"])
+    for s in g["series"]:
+      if s["n"] in ("Total","Japoneses (subtotal)","Porsche"):print(s["n"],s.get("p"),s.get("v"))
