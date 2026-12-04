@@ -1,12 +1,16 @@
-import subprocess,sys,site,json,gzip,os,re
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","openpyxl","xlrd","pdfplumber"]);sys.path.append(site.getusersitepackages())
-sys.path.insert(0,"scripts");import supa
-os.makedirs("data",exist_ok=True);supa.bajar_archivo("dgii.json.gz","data/d.gz")
-J=json.loads(gzip.decompress(open("data/d.gz","rb").read()))
-for g in J["grupos"]:
-  for s in g["series"]:
-    if "mitsub" in s["n"].lower() or "mitsub" in s["id"]:
-      v=s["v"];p0=s.get("p0");P=s.get("p")
-      print(g["id"],g["n"][:60],"|",s["n"],p0 or (P[0],P[-1]),v[-14:])
-for g in J["grupos"]:
-  if any("toyota" in s["n"].lower() for s in g["series"]): print("GRUPO con toyota:",g["id"],g["n"][:70],[s["n"] for s in g["series"]][:60])
+import subprocess,sys,site,re,urllib.parse
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","openpyxl","xlrd","pdfplumber","beautifulsoup4"]);sys.path.append(site.getusersitepackages())
+sys.path.insert(0,"scripts");import dgii
+F=dgii.Fuente(False);L=[]
+for sec,ruta in dgii.PAGINAS:
+  try: L+=dgii.enlaces(F.pagina(ruta))
+  except Exception as e: pass
+for y in ("2023","2024","2025"):
+  h=[h for h,_ in L if re.search(r"ParqueVehicular%s\.zip$"%y,urllib.parse.unquote(h))][0]
+  for wb in F.zip_xlsx(h):
+    for ws in wb.worksheets:
+      R=[[c for c in r] for r in ws.iter_rows(values_only=True)]
+      txt=" ".join(str(c) for r in R[:8] for c in r if c)
+      if re.search(r"(?i)autom[oó]vil",txt) and re.search(r"(?i)marca",txt):
+        for r in R:
+          if any(isinstance(c,str) and re.search(r"(?i)mitsu|toyota|otro",c) for c in r): print(y,ws.title,[c for c in r if c not in (None,"")][:6])
