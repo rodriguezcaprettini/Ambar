@@ -26,7 +26,7 @@ import requests
 API = "https://apis.sb.gob.do/estadisticas/v2/"
 INICIO = "2012-01"
 SUB_INICIO = "2024-01"  # subagentes: más de 400 mil filas por mes; se guarda desde 2024
-VER = 2
+VER = 3
 TIPOS = {"BM": "Bancos múltiples", "BAyC": "Bancos de ahorro y crédito", "AAyP": "Asociaciones de ahorros y préstamos",
          "CC": "Corporaciones de crédito"}
 CORTO = {"BM": "BM", "BAyC": "BAC", "AAyP": "AAyP", "CC": "CC"}
