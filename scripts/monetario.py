@@ -185,11 +185,18 @@ def main():
         if subir: MOD["balance_general.pdf"] = ahora.get("balance_general.pdf")
     except Exception as e:
         print("Balance general del Banco Central: no se pudo leer", e)
+    HS = {}
     try:  # títulos valores del Banco Central: valores en circulación, repos, plazo promedio, vencimientos, tasas históricas
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import bc_omab
-        go, AO = bc_omab.omab()
+        ps = {}
+        if subir and supa.bajar_archivo("estado/bcrd_subastas.json", "data/bcrd_subastas.json"):
+            try: ps = json.load(open("data/bcrd_subastas.json"))
+            except Exception: ps = {}
+        go, AO, HS = bc_omab.omab(ps)
         G += go; A = A + AO
+        if subir and HS != ps:
+            json.dump(HS, open("data/bcrd_subastas.json", "w"), ensure_ascii=False); supa.subir_archivo("data/bcrd_subastas.json", "estado/bcrd_subastas.json")
         if subir:
             for u in bc_omab.ARCH.values(): MOD[u.rsplit("/", 1)[-1]] = ahora.get(u.rsplit("/", 1)[-1])
     except Exception as e:
@@ -203,6 +210,8 @@ def main():
          "titulo": "Sector monetario y financiero", "grupos": G, "archivos": A}
     M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A}, sort_keys=True).encode()).hexdigest()
     M["mod"] = MOD
+    try: M["sub_ult"] = {tp: d[max(d)] for tp, d in HS.items() if d}  # detalle por emisión de la última subasta de cada tipo
+    except Exception: pass
     M["actualizado"] = pd.Timestamp.now(tz="America/Santo_Domingo").strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
     crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
