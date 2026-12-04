@@ -1,86 +1,37 @@
-
-===== Letras_bc_resultados.xlsx 200 58369
--- Resumen 17 213
-   ['SUBASTA PUBLICA COMPETITIVA']
-   ['LETRAS DEL BANCO CENTRAL']
-   [datetime.datetime(2026, 12, 2, 0, 0)]
-   [1000000]
-   ['Días al Vencimiento', 'Monto de Subasta     (Millones RD$)']
-   [126, 250]
-   [189, 250]
-   [273, 250]
-   [364, 250]
-   ['Totales', 1000]
-   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
-   ['ISIN', 'Fecha de Vencimiento', 'Días al Vencimiento', 'Valor Nominal  (Millones RD$)', 'Precio de la Oferta', 'Valor Nominal  (Millones RD$)', 'Precio de Corte', 'Precio Promedio Ponderado', 'Rendimiento de Corte', 'Rendimiento Promedio Ponderado', 'Precio Promedio Ponderado', 'Rendimiento Promedio Ponderado']
-   ['DO1002261928', datetime.datetime(2027, 4, 9, 0, 0), '126', 100, 0.9716973707, 100, 0.9716973707, 0.9716973707, 0.08322, 0.08322, '', ' ']
-   ['DO1002262124', datetime.datetime(2027, 6, 11, 0, 0), '189', 2.5, 0.957021658274, 'Declarada Desierta', 0.957021658274, 0.08553986979231307]
-  ...
-   ['DO1002262124', datetime.datetime(2027, 6, 11, 0, 0), '189', 2.5, 0.957021658274, 'Declarada Desierta', 0.957021658274, 0.08553986979231307]
-   ['DO1002262223', datetime.datetime(2027, 9, 3, 0, 0), '273', 'Declarada Desierta']
-   ['DO1002262421', datetime.datetime(2027, 12, 3, 0, 0), '364', 500, 0.9102632178000001, 500, 0.9102632178000001, 0.9102632178000001, 0.0975, 0.0975, '', ' ']
-   ['TOTALES', 602.5, 600, 0.9205022432833334, 0.09498763269276013, 0.08553986979231307]
-
-===== notas_resultados.xlsx 200 59958
--- notas_resultados 20 215
-   ['E1']
-   ['ESCENARIO 1']
-   ['SUBASTA PUBLICA COMPETITIVA']
-   ['NOTAS DEL BANCO CENTRAL']
-   [datetime.datetime(2026, 12, 2, 0, 0)]
-   ['Días al Vencimiento', 'Monto de Subasta           (Millones RD$)']
-   ['483', 2500]
-   ['721', 2500]
-   ['1,155', 2500]
-   ['1,771', 2500]
-   ['Total', 10000]
-   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
-   ['ISIN', 'Fecha de Vencimiento', 'Días al Vencimiento', 'Valor Nominal  (Millones RD$)', 'Precio de la Oferta', 'Rendimiento de la Oferta', 'Valor Nominal (Millones RD$)', 'Precio de Corte', 'Precio Promedio Ponderado', 'Rendimiento ', 'Precio Promedio Ponderado']
-   ['Promedio Ponderado', 'Mediana', 'Promedio Ponderado', 'Mediana']
-  ...
-   ['DO1002261621', '01/02/2030', '1,155', 78.5, 0.9793822886923567, 0.10270574563370756, 0.10375, 'Declarada Desierta']
-   ['DO1002262322', '10/10/2031', '1,771', 34303.99, 0.9408429729706613, 0.11877322532020455, 0.1134, 1911.26, 0.9720967087, 0.9725071141308551, 0.1098858030570191, 0.11, 0.9389747017124552]
-   ['TOTALES', 35489.549999999996, 2323.4700000000003, 0.9770503895107511, 0.10806258191563205, 0.11]
-   ['#DIV/0!', 0, 0]
-
-===== Compra_de_titulos_resultados.xlsx 200 56641
--- Resumen 16 211
-   ['SUBASTA DE COMPRA DE TITULOS VALORES DEL BANCO CENTRAL']
-   [datetime.datetime(2024, 8, 1, 0, 0)]
-   [1000000]
-   ['EMISIONES', 'Monto de Subasta     (Millones RD$)']
-   [datetime.datetime(2024, 10, 4, 0, 0), 3000]
-   [datetime.datetime(2024, 10, 11, 0, 0), 4000]
-   [datetime.datetime(2024, 11, 29, 0, 0), 3000]
-   [datetime.datetime(2025, 1, 17, 0, 0), 5000]
-   ['Total', 15000]
-   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
-   ['ISIN', 'Fecha de Vencimiento', 'Días al Vencimiento', 'Valor Nominal  (Millones RD$)', 'Precio de la Oferta', 'Valor Nominal  (Millones RD$)', 'Precio de Corte', 'Precio Promedio Ponderado', 'Precio Promedio Ponderado']
-   ['DO1002217425', datetime.datetime(2024, 10, 4, 0, 0), 60, 7354.64, 1.007518170089739, 617.31, 0.9978546851, 0.9969178528924879, 1.0084894275179839]
-   ['DO1002220528', datetime.datetime(2024, 10, 11, 0, 0), 67, 10701.96, 1.0103236464454939, 386.33, 0.9983566404, 0.9979041006383945, 1.0107887700619531, '#REF!', '#REF!']
-   ['DO1002223423', datetime.datetime(2024, 11, 29, 0, 0), 116, 2867.79, 0.9984262486185853, 407.79, 0.9883273778, 0.9881529742696793, 1.0001292317676667]
-  ...
-   ['DO1002220528', datetime.datetime(2024, 10, 11, 0, 0), 67, 10701.96, 1.0103236464454939, 386.33, 0.9983566404, 0.9979041006383945, 1.0107887700619531, '#REF!', '#REF!']
-   ['DO1002223423', datetime.datetime(2024, 11, 29, 0, 0), 116, 2867.79, 0.9984262486185853, 407.79, 0.9883273778, 0.9881529742696793, 1.0001292317676667]
-   ['DO1002218621', datetime.datetime(2025, 1, 17, 0, 0), 165, 15884.54, 1.0241000812968495, 1368.94, 1.0029426784, 1.0022890009989118, 1.0261570448576434]
-   ['TOTALES', 36808.93, 2780.37, 0.9984139008022584]
-
-===== certificados_especial_resultado.pdf 200 41566
-1
-CERTIFICADOS DE INVERSION ESPECIAL DEL BANCO CENTRAL
-18/5/2018
-Monto de
-Días al
-Subasta
-Vencimiento
-(Millones RD$)
-2,331 7,270.0
-2,464 1,020.1
-Ofertas Recibidas Ofertas Adjudicadas
-Valor Nominal Precio Rendimiento
-Fecha de Días al Precio de la Valor Nominal
-ISIN Oferta Recibida Precio de Corte Promedio Promedio
-Vencimiento Vencimiento Oferta (Millones RD$)
-(En Millones RD$) Ponderado Ponderado
-DO1002217425 04/10/2024 2,331 7,266.6 93.83507451% 7,266.6 93.83507451% 93.83507451% 11.900000%
-DO1002218720 14/02/2025 2,464 1,020.1 93.59329752% 1,020.1 93.59329752% 93.59329752% 11.900000%
+Letra 6 [(0, 'SUBASTA PUBLICA COMPETITIVA')]
+Letra 7 [(0, 'LETRAS DEL BANCO CENTRAL')]
+Letra 8 [(0, datetime.datetime(2026, 12, 2, 0, 0))]
+Letra 9 [(2, 1000000)]
+Letra 10 [(1, 'Días al Vencimiento'), (2, 'Monto de Subasta     (Millones RD$)')]
+Letra 11 [(1, 126), (2, 250)]
+Letra 12 [(1, 189), (2, 250)]
+Letra 13 [(1, 273), (2, 250)]
+Letra 14 [(1, 364), (2, 250)]
+Letra 15 [(1, 'Totales'), (2, 1000)]
+Letra 17 [(1, 'Ofertas Recibidas'), (6, 'Ofertas Adjudicadas'), (11, 'Ofertas Rechazadas')]
+Letra 18 [(1, 'ISIN'), (2, 'Fecha de Vencimiento'), (3, 'Días al Vencimiento'), (4, 'Valor Nominal  (Millones RD$)'), (5, 'Precio de la Oferta'), (6, 'Valor Nominal  (Millones RD$)'), (7, 'Precio de Corte'), (8, 'Precio Promedio Ponderado'), (9, 'Rendimiento de Corte'), (10, 'Rendimiento Promedio Ponderado'), (11, 'Precio Promedio Ponderado'), (12, 'Rendimiento Promedio Ponderado')]
+Letra 19 [(1, 'DO1002261928'), (2, datetime.datetime(2027, 4, 9, 0, 0)), (3, '126'), (4, 100), (5, 0.9716973707), (6, 100), (7, 0.9716973707), (8, 0.9716973707), (9, 0.08322), (10, 0.08322), (12, ' ')]
+Letra 20 [(1, 'DO1002262124'), (2, datetime.datetime(2027, 6, 11, 0, 0)), (3, '189'), (4, 2.5), (5, 0.957021658274), (6, 'Declarada Desierta'), (11, 0.957021658274), (12, 0.08553986979231307)]
+Letra 21 [(1, 'DO1002262223'), (2, datetime.datetime(2027, 9, 3, 0, 0)), (3, '273'), (6, 'Declarada Desierta')]
+Letra 22 [(1, 'DO1002262421'), (2, datetime.datetime(2027, 12, 3, 0, 0)), (3, '364'), (4, 500), (5, 0.9102632178000001), (6, 500), (7, 0.9102632178000001), (8, 0.9102632178000001), (9, 0.0975), (10, 0.0975), (12, ' ')]
+Letra 23 [(1, 'TOTALES'), (4, 602.5), (6, 600), (8, 0.9205022432833334), (10, 0.09498763269276013), (12, 0.08553986979231307)]
+notas 1 [(8, 'E1')]
+notas 7 [(0, 'ESCENARIO 1')]
+notas 8 [(0, 'SUBASTA PUBLICA COMPETITIVA')]
+notas 9 [(0, 'NOTAS DEL BANCO CENTRAL')]
+notas 10 [(0, datetime.datetime(2026, 12, 2, 0, 0))]
+notas 11 [(1, 'Días al Vencimiento'), (2, 'Monto de Subasta           (Millones RD$)')]
+notas 12 [(1, '483'), (2, 2500)]
+notas 13 [(1, '721'), (2, 2500)]
+notas 14 [(1, '1,155'), (2, 2500)]
+notas 15 [(1, '1,771'), (2, 2500)]
+notas 16 [(1, 'Total'), (2, 10000)]
+notas 18 [(1, 'Ofertas Recibidas'), (8, 'Ofertas Adjudicadas'), (13, 'Ofertas Rechazadas')]
+notas 19 [(1, 'ISIN'), (2, 'Fecha de Vencimiento'), (3, 'Días al Vencimiento'), (4, 'Valor Nominal  (Millones RD$)'), (5, 'Precio de la Oferta'), (6, 'Rendimiento de la Oferta'), (8, 'Valor Nominal (Millones RD$)'), (9, 'Precio de Corte'), (10, 'Precio Promedio Ponderado'), (11, 'Rendimiento '), (13, 'Precio Promedio Ponderado')]
+notas 20 [(6, 'Promedio Ponderado'), (7, 'Mediana'), (11, 'Promedio Ponderado'), (12, 'Mediana')]
+notas 21 [(1, 'DO1002230824'), (2, '31/03/2028'), (3, '483'), (4, 1048.02), (5, 0.9937266544320842), (6, 0.10495820159957069), (7, 0.0999), (8, 353.17), (9, 0.999841878), (10, 0.9998797380799981), (11, 0.09986877292706423), (12, 0.0999), (13, 0.9905992390878607)]
+notas 22 [(1, 'DO1002261324'), (2, '24/11/2028'), (3, '721'), (4, 59.04), (5, 0.9875642693952236), (6, 0.09956622125752214), (7, 0.09949999999999999), (8, 59.04), (9, 0.9869844147000001), (10, 0.9875642693952236), (11, 0.09956622125752214), (12, 0.09949999999999999)]
+notas 23 [(1, 'DO1002261621'), (2, '01/02/2030'), (3, '1,155'), (4, 78.5), (5, 0.9793822886923567), (6, 0.10270574563370756), (7, 0.10375), (8, 'Declarada Desierta')]
+notas 24 [(1, 'DO1002262322'), (2, '10/10/2031'), (3, '1,771'), (4, 34303.99), (5, 0.9408429729706613), (6, 0.11877322532020455), (7, 0.1134), (8, 1911.26), (9, 0.9720967087), (10, 0.9725071141308551), (11, 0.1098858030570191), (12, 0.11), (13, 0.9389747017124552)]
+notas 25 [(1, 'TOTALES'), (4, 35489.549999999996), (8, 2323.4700000000003), (10, 0.9770503895107511), (11, 0.10806258191563205), (12, 0.11)]
+notas 29 [(9, '#DIV/0!'), (10, 0), (11, 0)]
