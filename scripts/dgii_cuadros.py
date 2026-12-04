@@ -60,7 +60,7 @@ ORIGEN = {"mitsubishi": "Japoneses", "daihatsu": "Japoneses", "subaru": "Japones
           "seat": "Alemanes", "jaguar": "Ingleses", "land rover": "Ingleses", "rover": "Ingleses", "daewoo": "Coreanos",
           "ssangyong": "Coreanos", "scania": "Suecos", "iveco": "Italianos", "man": "Alemanes", "jac": "Chinos", "chery": "Chinos",
           "great wall": "Chinos", "foton": "Chinos", "geely": "Chinos", "jmc": "Chinos", "changan": "Chinos", "dongfeng": "Chinos",
-          "porsche": "Alemanes", "bmw": "Alemanes", "audi": "Alemanes", "opel": "Alemanes", "smart": "Alemanes", "mini": "Ingleses",
+          "porsche": "Alemanes", "volkswagen": "Alemanes", "mercedes benz": "Alemanes", "peugeot": "Franceses", "renault": "Franceses", "fiat": "Italianos", "bmw": "Alemanes", "audi": "Alemanes", "opel": "Alemanes", "smart": "Alemanes", "mini": "Ingleses",
           "bentley": "Ingleses", "rolls royce": "Ingleses", "volvo": "Suecos", "saab": "Suecos", "alfa romeo": "Italianos",
           "ferrari": "Italianos", "maserati": "Italianos", "lamborghini": "Italianos", "citroen": "Franceses"}
 # los grupos europeos de ediciones viejas (alemanes, ingleses…) hoy van dentro de «Europeos»
