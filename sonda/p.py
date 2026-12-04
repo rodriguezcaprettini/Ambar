@@ -1,5 +1,5 @@
 import subprocess,sys,site,io,re
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","pdfplumber"]);sys.path.append(site.getusersitepackages())
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","pdfplumber","openpyxl"]);sys.path.append(site.getusersitepackages())
 sys.path.insert(0,"sonda");import micm,pdfplumber,requests,urllib.parse
 for h in ["https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-24-30-OCT-DE-2026.pdf","https://micm.gob.do/wp-content/uploads/2024/03/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-30-MAR-05-ABRL.-DE-2024-.pdf"]:
   b=micm.bajar(h)
