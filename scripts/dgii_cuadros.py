@@ -239,6 +239,7 @@ def leer_libro(wb, edicion, pub, D, meta):
 
 def grupos(D, meta, serie, grupo, anual, sec_de):
     G = []
+    ed_max = max([m.get("ed", 0) for m in meta.values()] or [0])
     for gid, m in meta.items():
         # el orden (y por tanto qué marca cuelga de qué subtotal) es el de la edición más reciente del cuadro
         uo = {n: i for i, n in enumerate(dict.fromkeys(m.get("ord_ult", [])))}
@@ -282,5 +283,14 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
         g = grupo(gid, m["n"] + (f" ({m['u']})" if m["u"] != "unidades" else " (unidades)"), S, f=m["f"])
         if not g["series"]: continue
         g["sec"], g["d"] = sec_de(m), m["sub"]
+        # aviso de datos faltantes (años sin boletín, o cuadro que la DGII dejó de publicar)
+        if m["f"] == "a":
+            ys = sorted({int(p[:4]) for x in S for p in (x.get("p") or [])})
+            if ys:
+                hueco = [y for y in range(ys[0], ys[-1] + 1) if y not in ys]
+                nota = []
+                if hueco: nota.append("Sin datos para " + ", ".join(map(str, hueco)) + ": la DGII no publicó el boletín de ese año.")
+                if ys[-1] < ed_max: nota.append(f"La DGII no publica este cuadro desde la edición {ys[-1] + 1}; el último dato es de {ys[-1]}.")
+                if nota: g["nota"] = " ".join(nota)
         G.append(g)
     return G
