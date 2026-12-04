@@ -1,29 +1,86 @@
-[('Total (valor de compra)', ['2004-12', '2005-12', '2006-12'], ['2026-10', '2026-11', '2026-12'], [858144.55, 858144.05]), ('Bancos Múltiples', ['2004-12', '2005-12', '2006-12'], ['2026-10', '2026-11', '2026-12'], [357596.04, 357789.66]), ('AA y P', ['2004-12', '2005-12', '2006-12'], ['2026-10', '2026-11', '2026-12'], [53641.02, 53941.02]), ('Otras Instituciones Financieras', ['2004-12', '2005-12', '2006-12'], ['2026-10', '2026-11', '2026-12'], [15733.49, 16031.21]), ('Instituciones No Financieras', ['2004-12', '2005-12', '2006-12'], ['2009-12', '2010-12', '2011-12'], [1379.07, 1379.07]), ('Público en General', ['2004-12', '2005-12', '2006-12'], ['2026-10', '2026-11', '2026-12'], [181017.87, 182009.08]), ('Depositantes de Baninter en M/N', ['2004-12', '2005-12', '2006-12'], ['2014-09', '2014-10', '2014-11'], [245.44, 245.44]), ('Depositantes de Baninter en US$', ['2004-12', '2005-12', '2006-12'], ['2009-12', '2010-12', '2011-12'], [2.25, 2.36]), ('Fondos de Pensiones', ['2007-12', '2008-12', '2009-12'], ['2026-10', '2026-11', '2026-12'], [190864.51, 190864.51]), ('Valores Vencidos', ['2007-12', '2008-12', '2009-12'], ['2014-09', '2014-10', '2014-11'], [314.02, 296.01]), ('Descuento Letras, Notas y CIE', ['2004-12', '2005-12', '2006-12'], ['2026-10', '2026-11', '2026-12'], [-10559.1, -10559.1]), ('Prima', ['2005-12', '2006-12', '2007-12'], ['2026-10', '2026-11', '2026-12'], [1.61, 1.61]), ('Puestos de Bolsa', ['2016-12', '2017-12', '2018-12'], ['2026-10', '2026-11', '2026-12'], [69849.11, 68066.06])]
-vcih 0 ['BANCO CENTRAL DE LA REPÚBLICA DOMINICANA', None, None, None, None, None]
-vcih 1 ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA', None, None, None, None, None]
-vcih 2 ['SUBDIRECCIÓN DE MERCADO ABIERTO Y DE CAPITALES', None, None, None, None, None]
-vcih 3 [None, None, None, None, None, None]
-vcih 4 ['VALORES EN CIRCULACION DEL BANCO CENTRAL POR TIPO DE INVERSIONISTA', None, None, None, None, None]
-vcih 5 [None, None, None, None, None, None]
-vcih 6 ['2004-2013', None, None, None, None, None]
-vcih 7 ['(En millones de RD$)', None, None, None, None, None]
-vcih 8 [None, None, None, None, None, None]
-vcih 9 ['TIPO DE INVERSIONISTA', None, 2004.0, 2005.0, 2006.0, 2007.0]
-vcih 10 [None, None, 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre']
-vcih 11 [None, None, None, None, None, None]
-vcih 12 [None, 'Bancos Múltiples', 25336.873777859997, 25972.062773859998, 16694.840473360007, 15075.54505801001]
-vcih 13 [None, 'AA y P', 23047.80433, 25016.872796999993, 22219.36378999999, 16062.602023999989]
-vci 0 ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA', None, None, None, None, None]
-vci 1 ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA', None, None, None, None, None]
-vci 2 ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES', None, None, None, None, None]
-vci 3 [None, None, None, None, None, None]
-vci 4 ['VALORES EN CIRCULACION DEL BANCO CENTRAL POR TIPO DE INVERSIONISTA', None, None, None, None, None]
-vci 5 ['VALORES EN CIRCULACION DE LOS BANCOS MULTIPLES POR TIPO DE EMISION Y DEPOSITOS REMUNERADOS DE CORTO PLAZO', None, None, None, None, None]
-vci 6 ['3 de Diciembre del 2026', None, None, None, None, None]
-vci 7 ['(En millones de RD$)', None, None, None, None, None]
-vci 8 [None, None, None, None, None, None]
-vci 9 ['TIPO DE INVERSIONISTA', None, 2014, 2015, 2016, 2017]
-vci 10 [None, None, 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre']
-vci 11 [None, None, None, None, None, None]
-vci 12 [None, 'Bancos Múltiples', 54509.13905954, 66776.00674781999, 74633.44314744999, 69428.20463]
-vci 13 [None, 'AA y P', 19182.34827365, 14712.089169089999, 15527.93850709, 18989]
+
+===== Letras_bc_resultados.xlsx 200 58369
+-- Resumen 17 213
+   ['SUBASTA PUBLICA COMPETITIVA']
+   ['LETRAS DEL BANCO CENTRAL']
+   [datetime.datetime(2026, 12, 2, 0, 0)]
+   [1000000]
+   ['Días al Vencimiento', 'Monto de Subasta     (Millones RD$)']
+   [126, 250]
+   [189, 250]
+   [273, 250]
+   [364, 250]
+   ['Totales', 1000]
+   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
+   ['ISIN', 'Fecha de Vencimiento', 'Días al Vencimiento', 'Valor Nominal  (Millones RD$)', 'Precio de la Oferta', 'Valor Nominal  (Millones RD$)', 'Precio de Corte', 'Precio Promedio Ponderado', 'Rendimiento de Corte', 'Rendimiento Promedio Ponderado', 'Precio Promedio Ponderado', 'Rendimiento Promedio Ponderado']
+   ['DO1002261928', datetime.datetime(2027, 4, 9, 0, 0), '126', 100, 0.9716973707, 100, 0.9716973707, 0.9716973707, 0.08322, 0.08322, '', ' ']
+   ['DO1002262124', datetime.datetime(2027, 6, 11, 0, 0), '189', 2.5, 0.957021658274, 'Declarada Desierta', 0.957021658274, 0.08553986979231307]
+  ...
+   ['DO1002262124', datetime.datetime(2027, 6, 11, 0, 0), '189', 2.5, 0.957021658274, 'Declarada Desierta', 0.957021658274, 0.08553986979231307]
+   ['DO1002262223', datetime.datetime(2027, 9, 3, 0, 0), '273', 'Declarada Desierta']
+   ['DO1002262421', datetime.datetime(2027, 12, 3, 0, 0), '364', 500, 0.9102632178000001, 500, 0.9102632178000001, 0.9102632178000001, 0.0975, 0.0975, '', ' ']
+   ['TOTALES', 602.5, 600, 0.9205022432833334, 0.09498763269276013, 0.08553986979231307]
+
+===== notas_resultados.xlsx 200 59958
+-- notas_resultados 20 215
+   ['E1']
+   ['ESCENARIO 1']
+   ['SUBASTA PUBLICA COMPETITIVA']
+   ['NOTAS DEL BANCO CENTRAL']
+   [datetime.datetime(2026, 12, 2, 0, 0)]
+   ['Días al Vencimiento', 'Monto de Subasta           (Millones RD$)']
+   ['483', 2500]
+   ['721', 2500]
+   ['1,155', 2500]
+   ['1,771', 2500]
+   ['Total', 10000]
+   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
+   ['ISIN', 'Fecha de Vencimiento', 'Días al Vencimiento', 'Valor Nominal  (Millones RD$)', 'Precio de la Oferta', 'Rendimiento de la Oferta', 'Valor Nominal (Millones RD$)', 'Precio de Corte', 'Precio Promedio Ponderado', 'Rendimiento ', 'Precio Promedio Ponderado']
+   ['Promedio Ponderado', 'Mediana', 'Promedio Ponderado', 'Mediana']
+  ...
+   ['DO1002261621', '01/02/2030', '1,155', 78.5, 0.9793822886923567, 0.10270574563370756, 0.10375, 'Declarada Desierta']
+   ['DO1002262322', '10/10/2031', '1,771', 34303.99, 0.9408429729706613, 0.11877322532020455, 0.1134, 1911.26, 0.9720967087, 0.9725071141308551, 0.1098858030570191, 0.11, 0.9389747017124552]
+   ['TOTALES', 35489.549999999996, 2323.4700000000003, 0.9770503895107511, 0.10806258191563205, 0.11]
+   ['#DIV/0!', 0, 0]
+
+===== Compra_de_titulos_resultados.xlsx 200 56641
+-- Resumen 16 211
+   ['SUBASTA DE COMPRA DE TITULOS VALORES DEL BANCO CENTRAL']
+   [datetime.datetime(2024, 8, 1, 0, 0)]
+   [1000000]
+   ['EMISIONES', 'Monto de Subasta     (Millones RD$)']
+   [datetime.datetime(2024, 10, 4, 0, 0), 3000]
+   [datetime.datetime(2024, 10, 11, 0, 0), 4000]
+   [datetime.datetime(2024, 11, 29, 0, 0), 3000]
+   [datetime.datetime(2025, 1, 17, 0, 0), 5000]
+   ['Total', 15000]
+   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
+   ['ISIN', 'Fecha de Vencimiento', 'Días al Vencimiento', 'Valor Nominal  (Millones RD$)', 'Precio de la Oferta', 'Valor Nominal  (Millones RD$)', 'Precio de Corte', 'Precio Promedio Ponderado', 'Precio Promedio Ponderado']
+   ['DO1002217425', datetime.datetime(2024, 10, 4, 0, 0), 60, 7354.64, 1.007518170089739, 617.31, 0.9978546851, 0.9969178528924879, 1.0084894275179839]
+   ['DO1002220528', datetime.datetime(2024, 10, 11, 0, 0), 67, 10701.96, 1.0103236464454939, 386.33, 0.9983566404, 0.9979041006383945, 1.0107887700619531, '#REF!', '#REF!']
+   ['DO1002223423', datetime.datetime(2024, 11, 29, 0, 0), 116, 2867.79, 0.9984262486185853, 407.79, 0.9883273778, 0.9881529742696793, 1.0001292317676667]
+  ...
+   ['DO1002220528', datetime.datetime(2024, 10, 11, 0, 0), 67, 10701.96, 1.0103236464454939, 386.33, 0.9983566404, 0.9979041006383945, 1.0107887700619531, '#REF!', '#REF!']
+   ['DO1002223423', datetime.datetime(2024, 11, 29, 0, 0), 116, 2867.79, 0.9984262486185853, 407.79, 0.9883273778, 0.9881529742696793, 1.0001292317676667]
+   ['DO1002218621', datetime.datetime(2025, 1, 17, 0, 0), 165, 15884.54, 1.0241000812968495, 1368.94, 1.0029426784, 1.0022890009989118, 1.0261570448576434]
+   ['TOTALES', 36808.93, 2780.37, 0.9984139008022584]
+
+===== certificados_especial_resultado.pdf 200 41566
+1
+CERTIFICADOS DE INVERSION ESPECIAL DEL BANCO CENTRAL
+18/5/2018
+Monto de
+Días al
+Subasta
+Vencimiento
+(Millones RD$)
+2,331 7,270.0
+2,464 1,020.1
+Ofertas Recibidas Ofertas Adjudicadas
+Valor Nominal Precio Rendimiento
+Fecha de Días al Precio de la Valor Nominal
+ISIN Oferta Recibida Precio de Corte Promedio Promedio
+Vencimiento Vencimiento Oferta (Millones RD$)
+(En Millones RD$) Ponderado Ponderado
+DO1002217425 04/10/2024 2,331 7,266.6 93.83507451% 7,266.6 93.83507451% 93.83507451% 11.900000%
+DO1002218720 14/02/2025 2,464 1,020.1 93.59329752% 1,020.1 93.59329752% 93.59329752% 11.900000%
