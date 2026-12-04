@@ -1,8 +1,5 @@
-import sys,gzip,json;sys.path.insert(0,"scripts");import supa
-for f in ["banca_ind.json.gz","banca_ent.json.gz"]:
-  supa.bajar_archivo(f,"/tmp/x.gz");d=json.loads(gzip.open("/tmp/x.gz").read())
-  print(f,list(d.keys()) if isinstance(d,dict) else type(d))
-  G=d["grupos"] if "grupos" in d else d
-  print(len(G));
-  for g in G[:200]:print(g.get("id"),"|",g.get("n"),"|",g.get("sub"),"|",len(g["series"]),"|",{k:(v if k!="v" else str(v)[:60]) for k,v in g["series"][0].items()})
-  print([s["n"] for s in G[0]["series"]][:80])
+import requests,re
+H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"}
+r=requests.get("https://cepm.com.do/inversionistas/",headers=H,timeout=40);t=r.text;print(r.status_code,len(t),"CF" if "Just a moment" in t else "")
+L=re.findall(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>',t,re.S|re.I);print(len(L))
+for u,x in L[:200]:print(u," | ",re.sub(r"\s+"," ",re.sub("<[^>]+>","",x))[:80])
