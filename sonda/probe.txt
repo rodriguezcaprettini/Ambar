@@ -1,11 +1,44 @@
 Enlaces encontrados: 518
+Informes PDF leídos ahora: 0 · pendientes: 0 · en caché: 179 · sin cuadro: 41
+Recaudación: se descarta 2019-08 por atípica: 325560.08 vs. mediana 39242.28
+Boletín leído: ParqueVehicular2013.zip
+Boletín leído: ParqueVehicular2014.zip
+Boletín leído: ParqueVehicular2015.zip
+Boletín leído: ParqueVehicular2016.zip
+Boletín leído: ParqueVehicular2018.zip
+Boletín leído: ParqueVehicular2019.zip
+Boletín leído: ParqueVehicular2020.zip
+Boletín leído: ParqueVehicular2021.zip
+Boletín leído: ParqueVehicular2022.zip
+Boletín leído: ParqueVehicular2023.zip
+Boletín leído: ParqueVehicular2024.zip
+Boletín leído: ParqueVehicular2025.zip
+rec 138 series 2007-05 234
+itbis_rec 48 series 2007-01 238
+itbis_tot 49 series 2007-01 237
+itbis_grav 51 series 2007-01 237
+alc_lit 7 series 2008-01 111
+alc_op 7 series 2008-01 111
+hid 15 series 2011-01 190
+veh_nue 12 series 2019-01 94
+veh_par 18 series 2019-01 94
+tcs 1 series 2019-01-04 413
+tet 47 series 2015-12 8
+dc_e5dbe712 51 series 2013-12 12
+dc_61c7ee30 21 series 2013-12 10
+dc_33e62f1c 27 series 2013-12 10
+dc_e4d198db 7 series 2013-12 4
+dc_d4825faa 9 series 2013-12 13
+dc_9c1f10f9 56 series 2014-12 11
+dc_fafba90e 7 series 2014-12 1
+dc_7f52341e 9 series 2017-12 9
+dc_720534b0 14 series 2014-12 6
+dc_1e101c62 7 series 2018-12 8
+dc_02648401 9 series 2005-12 21
+dc_f5ad5dda 297 series 2022-12 4
+dgii.json 663 KB · 200 KB comprimido · biblioteca: 518
+Subido dgii.json (datos nuevos).
 
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/scripts/dgii.py", line 696, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/Ambar/Ambar/scripts/dgii.py", line 634, in main
-    open("data/dgii_ult.txt", "w").write(datetime.datetime.now(datetime.timezone.utc).isoformat())
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'data/dgii_ult.txt'
+/home/runner/.local/lib/python3.14/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
 
