@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><script>try{if(localStorage.getItem("ambar_tema")!="dia")document.documentElement.classList.add("noche")}catch(e){document.documentElement.classList.add("noche")}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ámbar — Terminal financiera</title>
 <script>try{if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))document.documentElement.classList.add("ses");document.documentElement.lang=localStorage.getItem("ambar-lang")||"es"}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3"><link rel="apple-touch-icon" href="docs/marca/icono-512.png">
@@ -1877,7 +1877,7 @@ function tzElegir(forzar){let loc=RDTZ;try{loc=Intl.DateTimeFormat().resolvedOpt
  const fin=z=>{TZU=z;const mo=$("mktov");if(mo)mo.remove();try{localStorage.setItem("ambar_tz",z);localStorage.setItem("ambar_tz_preg","1")}catch(e){}ov.remove();tzBtn();show(location.hash.slice(1)||"mercado")};
  ov.querySelector("#tzrd").onclick=()=>fin(RDTZ);ov.querySelector("#tzok").onclick=()=>fin(ov.querySelector("#tzs").value)}
 const tzNom=z=>{const o=tzOff(z),h=Math.floor(Math.abs(o)/60);return (z==RDTZ?tr("Hora de RD"):z.split("/").pop().replace(/_/g," "))+` (UTC${o<0?"−":"+"}${h})`};
-(function(){const ap=n=>{document.documentElement.classList.toggle("noche",n);const c=document.getElementById("tema");if(c)c.checked=n};let n=false;try{n=localStorage.getItem("ambar_tema")=="noche"}catch(e){}ap(n);
+(function(){const ap=n=>{document.documentElement.classList.toggle("noche",n);const c=document.getElementById("tema");if(c)c.checked=n};let n=true;try{n=localStorage.getItem("ambar_tema")!="dia"}catch(e){}ap(n);
  document.addEventListener("change",e=>{if(e.target&&e.target.id=="tema"){ap(e.target.checked);try{localStorage.setItem("ambar_tema",e.target.checked?"noche":"dia")}catch(x){}}});setTimeout(()=>ap(n),0)})();
 function tzBtn(){const i=$("info");if(!i)return;let b=$("tzb");if(!b){b=document.createElement("span");b.id="tzb";b.className="tzb notr";i.after(b);setInterval(tzBtn,1000)}if(b.previousElementSibling!==i)i.after(b);  // #info se mueve a la barra de abajo al arrancar: el reloj lo sigue
  const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:RDTZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(o=>[o.type,o.value]));
