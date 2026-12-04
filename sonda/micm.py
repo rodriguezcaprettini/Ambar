@@ -255,6 +255,12 @@ MAPAS = [  # orden de las columnas según la época del aviso; se elige el que c
     ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "bono", "pag", "var"],
     ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag"],
     ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "var"],  # 2006–2014: sin ajuste por resolución
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "var"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi"],
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi"],
+    ["ppi", "imp", "mdi", "mde", "tra", "ofi", "var"],  # 2001–2005: un solo impuesto, sin ad valorem
+    ["ppi", "imp", "mdi", "mde", "tra", "ofi"],
 ]
 SUMA = ("ppi", "imp", "i57", "adv", "mdi", "mde", "tra")
 
@@ -276,6 +282,7 @@ def fila(V):
         if len(V) != len(M): continue
         v = dict(zip(M, V))
         if abs(sum(v.get(k, 0) for k in SUMA) - v["ofi"]) > 0.06: continue
+        v.setdefault("aju", 0.0); v.setdefault("pag", v["ofi"]); v.setdefault("adv", 0.0)
         if abs(v["ofi"] + v["aju"] + v.get("bono", 0) - v["pag"]) > 0.06: continue
         if "i57" in v: v["imp"] = round(v["imp"] + v.pop("i57"), 2)  # Ley 557-05 (vigente hasta 2016): se suma al impuesto selectivo
         v.pop("bono", None); v.pop("var", None)
@@ -422,7 +429,7 @@ def entrada(g, h):
 
 def nom_aviso(n):
     t = sin(n)
-    if "glp" in t or "gas licuado" in t: return "Gas licuado de petróleo (GLP)"
+    if "glp" in t or "gas licuado" in t: return "Gas licuado de petróleo (GLP) · no subsidiado" if "no subsidiado" in t else "Gas licuado de petróleo (GLP)"
     return nomvar(t.replace("( inter. y no interconectado)", "").replace("(inter. y no interconectado)", "").replace("egp-c", "egp-c").strip())
 
 
