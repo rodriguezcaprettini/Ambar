@@ -234,6 +234,12 @@ def fecha_url(h):
     """«…CORTE-21-27-NOV-DE-2026.pdf» o «…CORTE-28-NOV-04-DIC-DE-2026.pdf» → fecha de inicio."""
     n = re.sub(r"[-_ .]+", "-", h.upper().rsplit("/", 1)[-1]).replace("-AL-", "-").replace("-DEL-", "-DE-")
     n = re.sub(r"ABRL", "ABR", n); n = re.sub(r"-(ENERO|FEBRERO|MARZO|ABRIL|MAYO|JUNIO|JULIO|AGOSTO|SEPTIEMBRE|OCTUBRE|NOVIEMBRE|DICIEMBRE)-", lambda m: "-" + m.group(1)[:3] + "-", n)
+    g = re.search(r"GN-(\d{1,2})-(\d{1,2})-(\d{1,2})-(20\d\d)", n) or re.search(r"GN-(\d\d)(\d\d)-(\d\d)(\d\d)-(20\d\d)", n)
+    if g:
+        try:
+            if len(g.groups()) == 4: return datetime.date(int(g.group(4)), int(g.group(3)) - (1 if int(g.group(2)) < int(g.group(1)) else 0) or 12, int(g.group(1))).isoformat()
+            return datetime.date(int(g.group(5)), int(g.group(2)), int(g.group(1))).isoformat()
+        except ValueError: pass
     m = re.search(r"(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(?:DE-)?(\d{4})", n)
     if m and m.group(2) in M3 and m.group(4) in M3:
         y = int(m.group(5)) - (1 if M3[m.group(2)] == 12 and M3[m.group(4)] == 1 else 0)
@@ -386,7 +392,9 @@ def avisos(previos, bib):
         for h in paginas(u):
             if h.lower().endswith(".pdf") and not es_gn(h): lista.append((h, None))
     for u in GN_PAGS:
-        for h in paginas(u): bib.append(entrada("Avisos semanales de precios de gas natural", h))
+        for h in paginas(u):
+            bib.append(entrada("Avisos semanales de precios de gas natural", h))
+            if h.lower().endswith(".pdf"): lista.append((h, None))
     for h, _ in lista: bib.append(entrada("Avisos semanales de precios de combustibles", h))
     try:
         t = S.get(AV_PAG, timeout=60).text
@@ -403,19 +411,22 @@ def avisos(previos, bib):
             yk = (y.group(1) + "-12") if y else ""
             bib.append({"g": "Avisos semanales de precios de gas natural" if gn else "Avisos semanales de precios de combustibles", "t": nm,
                         "p": yk[:4], "y": yk[:4], "yk": yk, "u": enlace, "x": "pdf", "sp": 1})
-            if not gn: lista.append(("sp:" + f, s))
+            lista.append(("sp:" + f, s))
     print("Avisos de combustibles encontrados:", len(lista), "· ya leídos o descartados:", len(hechos & {h for h, _ in lista}))
     n = 0
     for h, s in lista:
         if h in hechos: continue
         if TOPE[0] and time.time() > TOPE[0]: print("Se acabó el tiempo de esta corrida; se sigue en la próxima."); break
+        gn = es_gn(h)
         try:
             b = s.get(f"{SP}/_api/web/GetFileByServerRelativeUrl('{urllib.parse.quote(h[3:])}')/$value", timeout=90).content if h.startswith("sp:") else bajar(h)
-            r = aviso_pdf(b, h)
+            r = aviso_gn(b, h) if gn else aviso_pdf(b, h)
         except Exception as e: r = None; print("Aviso no leído:", h[-70:], e)
-        if r and r["f"] not in A: A[r["f"]] = r
+        if r:
+            dest = A.setdefault("gn", {}) if gn else A
+            if r["f"] not in dest: dest[r["f"]] = r
         A.setdefault("_urls" if r else "_fallo", []).append(h); hechos.add(h); n += 1
-    print("Avisos leídos en esta corrida:", n, "· semanas con desglose:", len([k for k in A if not k.startswith("_")]))
+    print("Avisos leídos en esta corrida:", n, "· semanas con desglose:", len([k for k in A if not k.startswith("_") and k != "gn"]), "· gas natural:", len(A.get("gn", {})))
     return A
 
 
@@ -425,6 +436,81 @@ def entrada(g, h):
     f = fecha_url(h)
     if f: yk = f[:7]
     return {"g": g, "t": nm, "p": f"{MM[int(yk[5:]) - 1]}-{yk[:4]}" if yk else "", "y": yk[:4], "yk": yk, "u": h, "x": h.rsplit(".", 1)[-1].lower()[:4]}
+
+
+GN_PART = [("ppi", "Precio de paridad de importación", r"paridad"), ("adv", "Ad valorem 16% sobre la paridad", r"ad.?valorem"),
+           ("gal", "Gastos administrativos (Ley 112)", r"gastos admin|^gal"), ("sic", "Margen del operador SICOEX", r"sicoex"),
+           ("mdg", "Margen de desarrollo del gas natural vehicular", r"desarrollo|mdgnv"), ("pro", "Margen de procesamiento mayorista", r"procesamiento"),
+           ("dis", "Margen de distribución", r"distribuci"), ("tra", "Margen de transporte", r"transporte"), ("rep", "Repago de estaciones", r"repago"),
+           ("det", "Margen del detallista", r"detallista"), ("pvp", "Precio de venta al público", r"venta al p")]
+GN_TIPOS = [("gnc", "Gas natural comprimido (GNC)", "DOP por MMBtu"), ("gnl", "Gas natural licuado (GNL)", "DOP por MMBtu"),
+            ("gas", "Gasoducto tradicional", "DOP por MMBtu"), ("m3", "Gas natural por metro cúbico", "DOP por m³")]
+
+
+def aviso_gn(b, h=""):
+    """Aviso semanal de gas natural: 11 partidas × 4 columnas (GNC, GNL, gasoducto en RD$/MMBtu y RD$/m³)."""
+    import pdfplumber
+    filas, texto = [], []
+    with pdfplumber.open(io.BytesIO(b)) as pdf:
+        for pg in pdf.pages:
+            texto.append(pg.extract_text(x_tolerance=6) or "")
+            W = pg.extract_words(x_tolerance=6, y_tolerance=2)
+            rows = []
+            for w in sorted(W, key=lambda w: (w["top"], w["x0"])):
+                if rows and abs(rows[-1][0] - w["top"]) <= 3: rows[-1][1].append(w)
+                else: rows.append([w["top"], [w]])
+            for _, ws in rows:
+                ws.sort(key=lambda w: w["x0"])
+                V = [numtok(w["text"]) for w in ws]
+                nums = [v for v in V if v is not None]
+                lab = " ".join(w["text"] for w, v in zip(ws, V) if v is None)
+                if len(nums) == 4: filas.append((sin(lab), nums))
+    P = {}
+    if len(filas) >= 11:
+        filas = filas[:11]
+        for (k, _, rx), (lab, nums) in zip(GN_PART, filas): P[k] = nums
+        tot = sum(P[k][0] for k, *_ in GN_PART[:-1])
+        if abs(tot - P["pvp"][0]) > 0.5: P = {}
+    t = "\n".join(texto)
+    f = fecha_gn(t) or fecha_url(h)
+    if not f or not P: return None
+    tc = re.search(r"US\$\s*1\.00\s*=\s*RD\$\s*([\d.,]+)", t)
+    return {"f": f, "tc": numtok(tc.group(1)) if tc else None, "p": P}
+
+
+def fecha_gn(t):
+    t = re.sub(r"\s+", " ", t)
+    m = re.search(r"d[íi]a\s+[a-záéíóúñ ]*\((\d{1,2})\)\s+(?:de\s+([a-záéíóú]+)\s+)?al\s+[a-záéíóúñ ]*\((\d{1,2})\)\s+del\s+mes\s+de\s+([a-záéíóú]+),?\s+del\s+a[ñn]o\s+[a-záéíóúñ ]*\((\d{4})\)", t, re.I)
+    if m:
+        d0, mes0, d1, mes1, y = int(m.group(1)), sin(m.group(2) or ""), int(m.group(3)), sin(m.group(4)), int(m.group(5))
+        mm = MESN.get(mes0) or MESN.get(mes1)
+        if mm and not MESN.get(mes0) and d1 < d0: mm = (mm - 2) % 12 + 1
+        if mm:
+            try: return datetime.date(y - (1 if mm == 12 and MESN.get(mes1) == 1 else 0), mm, d0).isoformat()
+            except ValueError: return None
+    m = re.search(r"d[íi]a\s+(?:s[áa]bado\s+)?(\d{1,2})\s+de\s+([a-záéíóú]+),?\s+del?\s+(?:a[ñn]o\s+)?(\d{4})", t, re.I)
+    if m and MESN.get(sin(m.group(2))):
+        try: return datetime.date(int(m.group(3)), MESN[sin(m.group(2))], int(m.group(1))).isoformat()
+        except ValueError: return None
+    return fecha_texto(t)
+
+
+def grupos_gn(GN):
+    if not GN: return []
+    G = []
+    W = {}
+    for f, a in GN.items():
+        for k, *_ in GN_PART:
+            for j, (tk, *_r) in enumerate(GN_TIPOS):
+                if k in a["p"]: W.setdefault((tk, k), {})[f] = a["p"][k][j]
+    Ss = [semanal(f"gn_pvp_{tk}", nt, u, 0, W[(tk, "pvp")]) for tk, nt, u in GN_TIPOS if (tk, "pvp") in W]
+    G.append(grupo("gn_precios", "Precios oficiales del gas natural", Ss, ["niv", "yoy", "pop"],
+                   "Precio de venta al público fijado cada semana por el MICM (aviso semanal de gas natural). GNC, GNL y gasoducto en pesos por millón de BTU; la última serie en pesos por metro cúbico."))
+    for tk, nt, u in GN_TIPOS:
+        Ss = [semanal(f"gnd_{tk}_{k}", nk, u, 0 if k == "pvp" else 1, W[(tk, k)]) for k, nk, _ in GN_PART if (tk, k) in W]
+        G.append(grupo(f"gn_des_{tk}", f"Estructura del precio · {nt} ({u})", Ss, ["niv", "yoy", "pop"],
+                       "Cada partida del precio según el aviso semanal de gas natural del MICM; las partidas suman el precio de venta al público."))
+    return G
 
 
 def nom_aviso(n):
@@ -569,7 +655,8 @@ def main():
     try:
         TOPE[0] = time.time() + 60 * float(os.environ.get("MICM_MIN", "9"))
         AV = avisos(previos, BIB)
-        Gav, ultp = grupos_avisos(AV)
+        Gav, ultp = grupos_avisos({k: v for k, v in AV.items() if k != "gn"})
+        Gav += grupos_gn(AV.get("gn", {}))
         G += Gav
         os.makedirs("data", exist_ok=True)
         open("data/micm_avisos.json.gz", "wb").write(gzip.compress(json.dumps(AV, ensure_ascii=False).encode(), 9))
