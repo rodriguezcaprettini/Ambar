@@ -1,17 +1,41 @@
-['page-numbers prev"', 'page-numbers current"', 'page-numbers" href="https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combusti', 'page-numbers" href="https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combusti', 'page-numbers dots"', 'page-numbers" href="https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combusti', 'page-numbers next" href="https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-com']
-[]
-page/2/ 200 10 ['https://micm.gob.do/wp-content/uploads/2024/08/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-17-23-DE-AGO.-DE-2024-.pdf', 'https://micm.gob.do/wp-content/uploads/2024/08/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-24-30-DE-AGO.-DE-2024-.pdf']
-?e-page-1=2 200 10 ['https://micm.gob.do/wp-content/uploads/2024/10/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-26-OCT-01-DE-NOV-DE-2024-.pdf', 'https://micm.gob.do/wp-content/uploads/2024/11/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-02-08-DE-NOV-DE-2024-.pdf']
-3.3 15.8 26 55.2 76.1-31.2 22.4-7.4 46.8-16.5 68.4-20.1 18.9 10.2 41 17 55.8 17 25.5 0 28-28.2 17.5-38.7zm-198.1 77.8c5.1-13.7 24.5-29.5 30.4-35-19 30.3-30.4 35.7-30.4 35zm81.6-190.6c7.4 0 6.7 32.1 1.8 40.8-4.4-13.9-4.3-40.8-1.8-40.8zm-24.4 136.6c9.7-16.9 18-37 24.7-54.7 8.3 15.1 18.9 27.2 30.1 35.5-20.8 4.3-38.9 13.1-54.8 19.2zm131.6-5s-5 6-37.3-7.8c35.1-2.6 40.9 5.4 37.3 7.8z"></path></svg>			</div>
-		</div>
-						</div>
-				</div>
-		<div class="elementor-element elementor-element-e91b226 e-con-full e-flex e-con e-parent" data-id="e91b226" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-115d045 elementor-widget elementor-widget-heading" data-id="115d045" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default">Aviso Precios Combustibles del 28 de Diciembre del 2024 al 3 de Enero del 2025</h2>				</div>
-				</div>
-		<div class="elementor-element elementor-element-96de88d e-con-full e-flex e-con e-parent" data-id="96de88d" data-element_type="container" data-e-type="container">
-				<div class="elementor-element elementor-element-2de02d5 elementor-align-justify elementor-widget elementor-widget-button" data-id="2de02d5" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
-										<a class="elementor-button elementor-button-link elementor-size-sm" href="https://micm.gob.do/wp-content/uploads/2024/12/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-28-DIC-03-DE-ENE-DE-2025-.pdf" target="_blank">
-						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text">Descargar .PDF</
+Conjuntos del MICM en datos.gob.do: estaciones-registradas, micro-pequenas-y-medianas-empresas-certificadas, precios-de-los-combustibles, precios-justos
+Avisos de combustibles encontrados: 1582 · ya leídos o descartados: 0
+Se acabó el tiempo de esta corrida; se sigue en la próxima.
+Avisos leídos en esta corrida: 627 · semanas con desglose: 207
+cmb_precios 22 series · 2010-01-02 → 2026-12-05
+cmb_des_gasolina_premium 9 series · 2022-05-21 → 2026-12-05
+cmb_des_gasolina_regular 9 series · 2022-05-21 → 2026-12-05
+cmb_des_gasoil_optimo 9 series · 2022-05-21 → 2026-12-05
+cmb_des_gasoil_regular 9 series · 2022-05-21 → 2026-12-05
+cmb_des_gas_licuado_de_petroleo_glp 9 series · 2022-05-21 → 2026-12-05
+cmb_des_avtur_combustible_de_aviacion 9 series · 2022-05-21 → 2026-12-05
+cmb_des_fuel_oil 9 series · 2022-05-21 → 2026-12-05
+cmb_des_fuel_oil_1_azufre 9 series · 2022-05-21 → 2026-12-05
+cmb_des_fuel_oil_1_azufre_generadoras_egp_c 9 series · 2022-05-21 → 2026-12-05
+cmb_des_fuel_oil_1_azufre_generadoras_egp_t 9 series · 2023-12-23 → 2026-06-27
+cmb_des_fuel_oil_generadoras_egp_c 9 series · 2022-05-21 → 2026-12-05
+cmb_des_fuel_oil_generadoras_egp_t 9 series · 2022-05-21 → 2026-12-05
+cmb_des_gasoil_regular_generadoras_egp_c 9 series · 2022-05-21 → 2026-12-05
+cmb_des_gasoil_regular_generadoras_egp_t 9 series · 2022-05-21 → 2026-12-05
+cmb_des_kerosene 9 series · 2022-05-21 → 2026-12-05
+cmb_av_ppi 15 series · 2022-05-21 → 2026-12-05
+cmb_av_imp 15 series · 2022-05-21 → 2026-12-05
+cmb_av_adv 15 series · 2022-05-21 → 2026-12-05
+cmb_av_mdi 15 series · 2022-05-21 → 2026-12-05
+cmb_av_mde 15 series · 2022-05-21 → 2026-12-05
+cmb_av_tra 15 series · 2022-05-21 → 2026-12-05
+cmb_av_ofi 15 series · 2022-05-21 → 2026-12-05
+cmb_av_aju 15 series · 2022-05-21 → 2026-12-05
+cmb_av_pag 15 series · 2022-05-21 → 2026-12-05
+cmb_av_tc 1 series · 2022-05-21 → 2026-12-05
+pal_mercados 97 series · 2023-08-08 → 2026-10-26
+pal_colmados 46 series · 2023-08-07 → 2026-10-26
+cmb_estaciones 51 series · 2017-12 → 2026-12
+mip_cert 10 series · 2008-12 → 2026-12
+micm.json 1735 KB · 140 KB comprimido · biblioteca: 2101
+ok 209 fallo 418
+fallos ej ['https://micm.gob.do/wp-content/uploads/2024/03/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-30-MAR-05-ABRL.-DE-2024-.pdf', 'https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-31-OCT-06-NOV-DE-2026.pdf', 'https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-24-30-OCT-DE-2026.pdf', 'https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-17-23-OCT-DE-2026.pdf', 'https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-10-16-OCT-DE-2026.pdf', 'https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-03-09-OCT-DE-2026.pdf', 'https://micm.gob.do/wp-content/uploads/2026/09/AVISO-PRE.-SEM.CORTE-26-SEP-02-OCT-DE-2026-ESC.-2-ESC.-3.pdf', 'https://micm.gob.do/wp-content/uploads/2026/09/AVISO-PRE.-SEM.CORTE-19-25-SEP-DE-2026.pdf']
+semanas 207 ['2022-05-21', '2022-05-28', '2022-06-04'] ['2026-11-21', '2026-11-28', '2026-12-05']
+Counter({'Avisos semanales de precios de combustibles': 1351, 'Avisos semanales de precios de gas natural': 642, 'Estudios de la industria': 33, 'Ofertas exportables y proyectos': 13, 'Importación de petróleo y derivados': 13, 'El Monitor de Industria, Comercio y Mipymes': 12, 'Desarrollo industrial: boletines y documentos': 11, 'Memorias institucionales': 7, 'Documentos de integración comercial': 6, 'Otras publicaciones de análisis económico': 4, 'Documentos de comercio exterior': 4, 'Distribuidores e importadores de combustibles': 3, 'Empresas clasificadas Mipymes': 2})
+2022-05-21 238 [157.64, 157.9, 158.07, 158.16, 158.33]
+143521
