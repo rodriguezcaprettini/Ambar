@@ -697,7 +697,7 @@ document.addEventListener("mousedown",e=>{if(e.button==1&&wtRuta(e.target))e.pre
 function back(){location.hash=prev&&prev!=location.hash.slice(1)?prev:"mercado"}
 function tbl(cols,rows,left=[0],ids){return `<table class=rsz><tr>${cols.map((c,i)=>`<th class="${left.includes(i)?"l":""}">${c}</th>`).join("")}</tr>${rows.map((r,j)=>`<tr${ids&&ids[j]?` class=click onclick="go('t-${ids[j]}')"`:""}>${r.map((c,i)=>`<td class="${left.includes(i)?"l":""}">${c}</td>`).join("")}</tr>`).join("")}</table>`}
 const seg=(id,opts,val)=>`<span class=seg id=${id}>${opts.map(([k,v])=>`<button data-v="${k}" class="${k==val?"on":""}">${v}</button>`).join("")}</span>`;
-function segBind(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
+function segBind(id,cb){if(!$(id))return;$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb(b.dataset.v)})}
 const segVal=id=>$(id).querySelector("button.on").dataset.v;
 const PER=[["21","1M"],["63","3M"],["126","6M"],["252","1A"],["all","Todo"]];
 const perStart=v=>v=="all"?0:Math.max(0,NS-+v);
@@ -2861,7 +2861,7 @@ function emrPag(E){const b=$("emrb");if(!b||!E)return;const hoy=D.fecha,S=EMRSEL
  <div class=pn><h2>${tr("Actividad en bolsa")} <small class=src>· ${tr("monto transado y operaciones por mes")}</small></h2><div class=chartbox style="height:240px"><canvas id=emract></canvas></div></div>
  ${emrDocs(E)}
  <div id=emrnw></div>`;
- if(hayNoc)segBind("emrmon",v=>{S.mon=v;emrPag(E)});segBind("emrt",v=>{S.t=v;emrPag(E)});if(T.some(r=>r.mon=="USD")&&T.some(r=>r.mon=="DOP"))segBind("emrcur",v=>{S.cur=v;emrPag(E)});
+ if(hayNoc&&!BV)segBind("emrmon",v=>{S.mon=v;emrPag(E)});segBind("emrt",v=>{S.t=v;emrPag(E)});if(T.some(r=>r.mon=="USD")&&T.some(r=>r.mon=="DOP"))segBind("emrcur",v=>{S.cur=v;emrPag(E)});
  // tabla de emisiones
  const F=(S.t=="vig"?vig.concat(sinv):S.t=="ven"?ven:T).filter(r=>S.cur=="todas"||r.mon==S.cur).sort((a,b)=>(a.ve||"9")<(b.ve||"9")?-1:1),TT={F:tr("Fija"),V:tr("Variable")};
  $("emrtab").innerHTML=F.length?tbl([tr("Título"),"ISIN",tr("Moneda"),tr("Tasa %"),tr("Tipo de tasa"),tr("Emisión"),tr("Vencimiento"),tr("Monto emitido (MM)"),tr("Colocado (MM)"),tr("Agente colocador"),tr("Estado"),tr("Último precio"),tr("Rend. %"),tr("Operaciones")],
