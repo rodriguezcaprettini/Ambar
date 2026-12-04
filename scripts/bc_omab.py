@@ -1,0 +1,252 @@
+"""
+Títulos valores del Banco Central (sección «Subasta» / operaciones de mercado abierto).
+Fuente: https://www.bancentral.gov.do/a/d/2598-subasta — archivos en cdn.bancentral.gov.do
+
+  · Valores en circulación por tipo de inversionista: diciembre de cada año desde 2004 y cada mes del año en curso.
+  · Repos a plazos del BCRD: operaciones diarias por plazo (7, 14, 21, 28 y 56 días) y balance vigente, desde 2022.
+  · Plazo promedio de vencimiento de los valores del BC (meses), desde 2004, en las fechas que publica el BC.
+  · Vencimientos semanales programados (perfil hacia adelante, por tipo de valor).
+  · Tasas de los certificados de inversión por plazo, 1990–2009 (cada cambio de tasa).
+  · Valores en circulación por plazo de colocación y plazo residual (foto del último corte): a la biblioteca.
+
+Los resultados de cada subasta los carga la página desde un servicio interno del BC que no responde a robots
+(403); no se fuerza. Lo usa monetario.py y se publica dentro de monetario.json (MACRO · Sector monetario).
+"""
+import datetime, io, re, unicodedata
+import requests
+
+UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
+B = "https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/"
+ARCH = {"vci": B + "valores_circulacion.xlsx", "vcih": B + "valores_circulacion_serie_historica.xls",
+        "repo": B + "Reporto-Plazos-BCRD.xlsx", "plazo": B + "valores_promedio_plazos.xlsx", "venc": B + "valores_vencimientos.xls",
+        "tpz": B + "valores_inversionistas_tipodeplazos.xlsx", "ti": "https://cdn.bancentral.gov.do/documents/certificados_inversion_ti.xls"}
+MESN = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8, "septiembre": 9, "setiembre": 9,
+        "octubre": 10, "noviembre": 11, "diciembre": 12}
+MM = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
+
+
+def sin(s): return " ".join(unicodedata.normalize("NFD", str(s or "")).encode("ascii", "ignore").decode().lower().split())
+
+
+def slug(s): return re.sub(r"[^a-z0-9]+", "_", sin(s)).strip("_")
+
+
+def num(v):
+    if isinstance(v, (int, float)) and not isinstance(v, bool): return float(v)
+    try: return float(str(v).replace(",", "").strip())
+    except (TypeError, ValueError): return None
+
+
+def filas(k):
+    b = requests.get(ARCH[k], headers=UA, timeout=90).content
+    if ARCH[k].endswith(".xls"):
+        import xlrd
+        wb = xlrd.open_workbook(file_contents=b)
+        out = []
+        for sh in wb.sheets():
+            R = []
+            for i in range(sh.nrows):
+                r = []
+                for j, c in enumerate(sh.row(i)):
+                    v = c.value
+                    if c.ctype == 3:  # fecha de Excel
+                        try: v = datetime.datetime(*xlrd.xldate_as_tuple(v, wb.datemode))
+                        except Exception: pass
+                    r.append(None if v == "" else v)
+                R.append(r)
+            out.append((sh.name, R))
+        return out
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(b), data_only=True)
+    return [(ws.title, [list(r) for r in ws.iter_rows(values_only=True)]) for ws in wb.worksheets]
+
+
+def serie(sid, n, u, lv, D, dec=2):
+    P = sorted(p for p, v in D.items() if v is not None)
+    if not P: return None
+    return {"id": sid[:60], "n": n, "u": u, "lv": lv, "p": P, "v": [round(D[p], dec) for p in P]}
+
+
+def grupo(gid, n, f, S, meds, nota=None, dflt=None):
+    S = [s for s in S if s]
+    g = {"id": gid, "n": n, "f": f, "series": S, "meds": meds, "dm": "niv", "def": dflt or [s["id"] for s in S[:1]]}
+    if nota: g["nota"] = nota
+    return g
+
+
+# ---------------------------------------------------------------- valores en circulación por inversionista
+def inversionistas():
+    D, orden = {}, []
+    for k in ("vcih", "vci"):
+        for _, R in filas(k):
+            hi = next((i for i, r in enumerate(R) if r and any(sin(c).startswith("tipo de inversionista") for c in r if isinstance(c, str))), None)
+            if hi is None: continue
+            jn = next(j for j, c in enumerate(R[hi]) if isinstance(c, str) and sin(c).startswith("tipo de inversionista"))
+            anios, meses = R[hi], R[hi + 1]
+            cols, y = [], None
+            for j in range(jn + 1, len(anios)):
+                a = num(anios[j]) if j < len(anios) else None
+                if a and 1990 < a < 2100: y = int(a)
+                m = MESN.get(sin(meses[j] if j < len(meses) else "").strip())
+                if y and m: cols.append((j, f"{y}-{m:02d}"))
+            for r in R[hi + 2:]:
+                n = re.sub(r"\s+", " ", str(next((c for c in r[:jn + 2] if isinstance(c, str) and c.strip()), "") or "")).strip()
+                if not n or n.startswith(("*", "Notas", "Nota")) or re.match(r"^\d\)|^\d/", n): continue
+                n = re.sub(r"\s*\d/\s*$|\*+$", "", n).strip()
+                tot = sin(n).startswith("total")
+                if tot: n = "Total (valor de compra)"
+                for j, p in cols:
+                    v = num(r[j]) if j < len(r) else None
+                    if v is None: continue
+                    D.setdefault(n, {})[p] = v
+                if n not in orden: orden.append(n)
+    if not D: return None
+    orden = ["Total (valor de compra)"] + [n for n in orden if n != "Total (valor de compra)"]
+    S = [serie("vci_" + slug(n)[:40], n, "MM DOP", 0 if i == 0 or sin(n).startswith(("descuento", "prima")) else 1, D[n]) for i, n in enumerate(orden) if n in D]
+    return grupo("vci", "Valores en circulación del Banco Central por tipo de inversionista (MM DOP)", "m", S, ["niv", "yoy"],
+                 "El Banco Central publica el saldo a diciembre de cada año y, para el año en curso, cada mes (el último mes es el corte más reciente, no fin de mes). "
+                 "«Total (valor de compra)» = valor a vencimiento menos descuentos más primas, como en los estados financieros del BC.",
+                 [s["id"] for s in S[:6] if s])
+
+
+# ---------------------------------------------------------------- repos a plazos
+def repos():
+    for _, R in filas("repo"):
+        hi = next((i for i, r in enumerate(R) if r and any(sin(c).startswith("fecha de operacion") for c in r if c)), None)
+        if hi is None: continue
+        plz = next((R[i] for i in range(hi + 1, hi + 3) if R[i] and sum(1 for c in R[i] if num(c) in (7, 14, 21, 28, 56)) >= 3), None)
+        if not plz: continue
+        jp = [(j, int(num(c))) for j, c in enumerate(plz) if num(c) in (7, 14, 21, 28, 56)]
+        jb = max(j for j, _ in jp) + 1
+        D = {}
+        for r in R[hi + 2:]:
+            f = r[0] if r else None
+            if not isinstance(f, datetime.datetime): continue
+            p = f.date().isoformat()
+            tot = 0
+            for j, d in jp:
+                v = num(r[j]) if j < len(r) else None
+                if v is not None: D.setdefault(f"Operaciones a {d} días", {})[p] = v; tot += v
+            D.setdefault("Operaciones del día (todos los plazos)", {})[p] = tot
+            b = num(r[jb]) if jb < len(r) else None
+            if b is not None: D.setdefault("Balance vigente", {})[p] = b
+        orden = ["Balance vigente", "Operaciones del día (todos los plazos)"] + [f"Operaciones a {d} días" for _, d in jp]
+        S = [serie("repo_" + slug(n)[:40], n, "MM DOP", 0 if i < 2 else 1, D[n]) for i, n in enumerate(orden) if n in D]
+        return grupo("repo", "Repos a plazos del Banco Central (MM DOP, diario)", "d", S, ["niv"],
+                     "Operaciones de reporto a plazo del BCRD por fecha de operación y plazo, y el balance vigente al cierre de cada día.")
+    return None
+
+
+# ---------------------------------------------------------------- plazo promedio de vencimiento
+def plazo_prom():
+    D = {}
+    for _, R in filas("plazo"):
+        y = m = None
+        for r in R:
+            c = [x for x in r if x is not None]
+            if len(c) < 2: continue
+            v = num(c[-1])
+            if v is None: continue
+            if isinstance(c[0], (int, float)) and 1990 < c[0] < 2100: y = int(c[0]); c = c[1:]
+            t = c[0]
+            if isinstance(t, datetime.datetime): y, m, d = t.year, t.month, t.day
+            elif isinstance(t, str):
+                mm = re.search(r"(\d{1,2})?\s*(?:de\s+)?([A-Za-záéíóú]+)\s*(\d{4})?", t)
+                if not mm or not MESN.get(sin(mm.group(2))): continue
+                m = MESN[sin(mm.group(2))]; d = int(mm.group(1) or 1)
+                if mm.group(3): y = int(mm.group(3))
+            elif isinstance(t, (int, float)) and 1 <= t <= 31 and m: d = int(t)
+            else: continue
+            if not (y and m): continue
+            try: D[datetime.date(y, m, d).isoformat()] = v
+            except ValueError: pass
+    if not D: return None
+    return grupo("plazo", "Plazo promedio de vencimiento de los valores del Banco Central (meses)", "d",
+                 [serie("plazo_prom", "Plazo promedio de vencimiento", "meses", 0, D)], ["niv"],
+                 "Desde mayo de 2008 el Banco Central presenta el plazo promedio de forma consolidada para todos sus instrumentos.")
+
+
+# ---------------------------------------------------------------- vencimientos programados
+def vencimientos():
+    for _, R in filas("venc"):
+        hi = next((i for i, r in enumerate(R) if r and any(sin(c).startswith("desde") for c in r if isinstance(c, str))), None)
+        if hi is None: continue
+        cab = R[hi]
+        jd = next(j for j, c in enumerate(cab) if sin(c).startswith("desde"))
+        cols = [(j, re.sub(r"\s+", " ", str(c)).strip()) for j, c in enumerate(cab) if j > jd + 1 and c]
+        D = {}
+        for r in R[hi + 1:]:
+            f = r[jd] if jd < len(r) else None
+            if isinstance(f, (int, float)) and f > 30000: f = datetime.datetime(1899, 12, 30) + datetime.timedelta(days=f)
+            if not isinstance(f, datetime.datetime) or f.year > datetime.date.today().year + 40: continue  # el archivo trae alguna fecha imposible (año 3031)
+            p = f.date().isoformat()
+            for j, n in cols:
+                v = num(r[j]) if j < len(r) else None
+                if v: D.setdefault("Total" if sin(n) == "total" else n, {})[p] = v / 1e6
+        if not D: continue
+        orden = ["Total"] + [n for _, n in cols if n in D and sin(n) != "total"]
+        corte = next((re.sub(r"\s+", " ", str(c)) for r in R[:hi] for c in r if isinstance(c, str) and re.search(r"(?i)^al ", c.strip())), "")
+        S = [serie("venc_" + slug(n)[:40], n, "MM DOP", 0 if n == "Total" else 1, D[n]) for n in orden]
+        return grupo("venc", "Vencimientos programados de los valores del Banco Central por semana (MM DOP)", "w", S, ["niv"],
+                     f"Perfil de vencimientos semana a semana (lunes a domingo) según el saldo en circulación {corte.lower()}; cambia con cada colocación o redención.")
+    return None
+
+
+# ---------------------------------------------------------------- tasas de certificados 1990–2009
+def tasas_ti():
+    for _, R in filas("ti"):
+        hp = next((i for i, r in enumerate(R) if r and sum(1 for c in r if isinstance(c, str) and re.search(r"d[ií]as|meses", c)) >= 5), None)
+        if hp is None: continue
+        sec = R[hp - 2] if hp >= 2 else []
+        cols = []
+        tipo = "Redención anticipada"
+        for j, c in enumerate(R[hp]):
+            if j < len(sec) and isinstance(sec[j], str) and "plazo fijo" in sin(sec[j]): tipo = "Plazo fijo"
+            if isinstance(c, str) and re.search(r"d[ií]as|meses", c): cols.append((j, f"{tipo} · {c.strip()}"))
+        # la cabecera de «Plazo fijo» empieza donde se repite «180 días»
+        vistos, cols2 = set(), []
+        for j, n in cols:
+            pl = n.split(" · ")[1]
+            t = "Plazo fijo" if pl in vistos or "Plazo fijo" in n else "Redención anticipada"
+            vistos.add(pl); cols2.append((j, f"Certificados {('de redención anticipada' if t.startswith('Red') else 'a plazo fijo')} · {pl}"))
+        D, y, m = {}, None, None
+        for r in R[hp + 1:]:
+            t = r[0] if r else None
+            if not isinstance(t, str) or not t.strip() or sin(t).startswith("nota"): continue
+            mm = re.match(r"\s*([A-Za-záéíóú]+)\s*,?\s*(\d{1,2}(?!\d))?\s*,?\s*(\d{4})?", t)
+            if not mm or not MESN.get(sin(mm.group(1))): continue
+            m = MESN[sin(mm.group(1))]; d = int(mm.group(2)) if mm.group(2) else 1
+            yy = re.search(r"(19|20)\d\d", t)
+            if yy: y = int(yy.group(0))
+            if not y: continue
+            try: p = datetime.date(y, m, d).isoformat()
+            except ValueError: continue
+            for j, n in cols2:
+                v = num(r[j]) if j < len(r) else None
+                if v is not None: D.setdefault(n, {})[p] = v
+        S = [serie("ti_" + slug(n)[:44], n, "%", 0, D[n]) for _, n in cols2 if n in D]
+        if S: return grupo("ti", "Tasas de interés de los certificados de inversión del Banco Central, 1990–2009 (%)", "d", S, ["niv"],
+                           "Cada dato es la fecha en que el Banco Central fijó una tasa nueva para ese plazo. Desde septiembre de 2009 se suspendieron las nuevas inversiones a plazo fijo.",
+                           [s["id"] for s in S[:4]])
+    return None
+
+
+def omab():
+    """Devuelve (grupos, archivos) para monetario.json."""
+    G = []
+    for f in (inversionistas, repos, plazo_prom, vencimientos, tasas_ti):
+        try:
+            g = f()
+            if g and g["series"]: G.append(g)
+        except Exception as e:
+            import traceback; traceback.print_exc(); print("Títulos del BC:", f.__name__, e)
+    nom = {"vci": "Valores en circulación por tipo de inversionista (2014–hoy)", "vcih": "Valores en circulación por tipo de inversionista (2004–2013)",
+           "repo": "Repos a plazos del BCRD (histórico)", "plazo": "Plazo promedio de vencimiento de los valores",
+           "venc": "Vencimientos semanales de los valores del BC", "tpz": "Valores en circulación por plazo de colocación y plazo residual",
+           "ti": "Tasas de interés de los certificados de inversión 1990–2009"}
+    hoy = datetime.date.today()
+    A = [{"g": "Títulos valores del Banco Central (mercado abierto)", "t": nom[k], "p": f"{MM[hoy.month - 1]}-{hoy.year}", "y": str(hoy.year),
+          "yk": f"{hoy.year}-{hoy.month:02d}", "u": u, "x": u.rsplit(".", 1)[-1]} for k, u in ARCH.items()]
+    for u, t in (("https://cdn.bancentral.gov.do/documents/Requisitos_Para_Invertir.pdf", "Requisitos para invertir en el Banco Central"),):
+        A.append({"g": "Títulos valores del Banco Central (mercado abierto)", "t": t, "p": "", "y": "", "yk": "", "u": u, "x": "pdf"})
+    return G, A

@@ -153,7 +153,11 @@ def main():
         BCB = "https://cdn.bancentral.gov.do/documents/institucional/documents/balance_general.pdf"
         try: ahora["balance_general.pdf"] = requests.head(BCB, params={"v": time.time_ns()}, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
         except Exception: ahora["balance_general.pdf"] = None
-        if prev and all(ahora.get(f) and ahora[f] == prev.get(f) for f in list(ARCH.values()) + ["balance_general.pdf"]) and "--forzar" not in sys.argv:
+        import bc_omab
+        for u in bc_omab.ARCH.values():
+            try: ahora[u.rsplit("/", 1)[-1]] = requests.head(u, params={"v": time.time_ns()}, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
+            except Exception: ahora[u.rsplit("/", 1)[-1]] = None
+        if prev and all(ahora.get(f) and ahora[f] == prev.get(f) for f in list(ARCH.values()) + ["balance_general.pdf"] + [u.rsplit("/", 1)[-1] for u in bc_omab.ARCH.values()]) and "--forzar" not in sys.argv:
             print("Sector monetario: ningún archivo cambió en el Banco Central."); return
     G = []
     def intenta(k, fn):
@@ -181,6 +185,15 @@ def main():
         if subir: MOD["balance_general.pdf"] = ahora.get("balance_general.pdf")
     except Exception as e:
         print("Balance general del Banco Central: no se pudo leer", e)
+    try:  # títulos valores del Banco Central: valores en circulación, repos, plazo promedio, vencimientos, tasas históricas
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import bc_omab
+        go, AO = bc_omab.omab()
+        G += go; A = A + AO
+        if subir:
+            for u in bc_omab.ARCH.values(): MOD[u.rsplit("/", 1)[-1]] = ahora.get(u.rsplit("/", 1)[-1])
+    except Exception as e:
+        print("Títulos valores del Banco Central: no se pudieron leer", e)
     for g in G:
         s0 = g["series"][0] if g["series"] else None
         print(g["id"], len(g["series"]), "series", (s0["p"][0] + " → " + s0["p"][-1]) if s0 else "")
