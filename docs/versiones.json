@@ -286,5 +286,13 @@
   "rama": "respaldo-2026-12-04-4",
   "fecha": "2026-12-04",
   "resumen": "Arrastre fluido en todas las gráficas con período (MACRO, inflación, banca, DGII, Hacienda, pensiones, EMR); inflación acumulada comparada con la misma fecha del año anterior y tarjeta en color."
+ },
+ {
+  "version": "36",
+  "nombre": "v2026.12.04-5",
+  "commit": "bc00b34",
+  "rama": "respaldo-2026-12-04-5",
+  "fecha": "2026-12-04",
+  "resumen": "Modo noche: tarjetas en rojo y verde con un tono visible."
  }
 ]
