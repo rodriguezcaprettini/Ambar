@@ -51,7 +51,7 @@ CAT = [("cal", r"calificaci|rating|feller|fitch|\bpcr\b|moody|clasificaci"),
        ("pro", r"prospecto|aviso de (oferta|colocaci)|suplemento|programa de emisi|colocaci[oó]n primaria|adenda"),
        ("anu", r"informe (gri|eh)|sostenibilidad|hoja de datos|memoria"),
        ("fin", r"\bef\b|\befs\b|ifrs|niif|\b[1-4]q ?20\d\d|\bq[1-4]\b|\bfy ?\d\d|informes? (trimestral|semestral)|informe .{0,40}sivem|estados? financier|\beeff\b|auditad|interin|financial statement|balance general|estado de (resultado|situaci)|trimestr|informe financiero|resumen de informes financ"),
-       ("hr", r"hecho.? relevante|notificaci|comunicado|aviso"),
+       ("hr", r"hecho.? relevante|^hr\b|notificaci|comunicado|aviso|asamblea"),
        ("anu", r"memoria|informe anual|gobierno corporativo|annual report|sostenibilidad|informe de gesti")]
 MES = {m: i + 1 for i, m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
 MES.update({"setiembre": 9, "ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6, "jul": 7, "ago": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dic": 12})
@@ -115,7 +115,7 @@ def emisor(c):
     L = []
     for d in docs.values():
         t = re.sub(r"\.(pdf|xlsx?|docx?)$", "", d["t"], flags=re.I).strip()
-        if len(t) < 4 or re.fullmatch(r"(descargar|ver|leer( mas)?|aqu[ií]|click|pdf|download)", sin(t)): t = U.unquote(d["u"].rsplit("/", 1)[-1]).rsplit(".", 1)[0].replace("-", " ").replace("_", " ")
+        if len(t) < 4 or re.fullmatch(r"(descargar|ver( aqui)?|leer( mas)?|aqui|click|pdf|download|descargar pdf)", sin(t)): t = U.unquote(d["u"].rsplit("/", 1)[-1]).rsplit(".", 1)[0].replace("-", " ").replace("_", " ")
         k = categoria(t, d["u"])
         if c in FILTRO and not re.search(FILTRO[c], sin(t + " " + U.unquote(d["u"]))): continue
         if k == "otr" and not CLAVE.search(sin(t + " " + U.unquote(d["u"]))): continue
