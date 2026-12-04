@@ -3,7 +3,7 @@ H={"User-Agent":"AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
 def g(u):
   try: r=requests.get(u,headers=H,timeout=60);print("\n==",u,r.status_code,r.headers.get("content-type"),len(r.content));return r
   except Exception as e: print("==",u,"ERR",e)
-import pandas as pd
+import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pandas","openpyxl"]);sys.path.append(site.getusersitepackages());import pandas as pd
 for u in ["https://micm.gob.do/transparencias/datos-abiertos/precios-de-combustibles/precios-de-combustibles-2010-2026.csv",
 "https://micm.gob.do/transparencias/datos-abiertos/precios_colmados/Monitoreo de precios de Colmados.csv",
 "https://micm.gob.do/transparencias/datos-abiertos/precios-mercados/monitoreo-precios-promedios-globales-de-los-productos-alimenticios-en-mercados-populares.xlsx",
