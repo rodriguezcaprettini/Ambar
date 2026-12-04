@@ -1,91 +1,104 @@
-['https://micm.gob.do/post-sitemap.xml', 'https://micm.gob.do/page-sitemap.xml', 'https://micm.gob.do/comercio_exterior-sitemap.xml', 'https://micm.gob.do/post_combustibles-sitemap.xml', 'https://micm.gob.do/category-sitemap.xml', 'https://micm.gob.do/post_tag-sitemap.xml', 'https://micm.gob.do/author-sitemap.xml']
 
-## https://micm.gob.do/post-sitemap.xml 862
-['https://micm.gob.do/cepal-identifica-obstaculos-por-superar-para-que-pedernales-potencialice-su-oferta-turistica/', 'https://micm.gob.do/ompi-apoyara-a-la-republica-dominicana-en-el-uso-de-la-propiedad-intelectual-como-herramienta-de-innovacion-y-desarrollo/', 'https://micm.gob.do/actividades-para-el-sector-mipymes-del-28-de-marzo-al-3-de-abril/', 'https://micm.gob.do/autoridades-de-seis-paises-de-centroamerica-y-de-rd-acuerdan-fortalecer-las-politicas-regionales-de-propiedad-intelectual/', 'https://micm.gob.do/programa-nacional-de-educacion-financiera-favorece-inclusion-de-800-mipymes-con-capacitaciones-y-charlas/', 'https://micm.gob.do/bisono-visita-y-da-apoyo-a-empresa-productora-de-orquideas/', 'https://micm.gob.do/director-general-de-la-organizacion-mundial-de-propiedad-intelectual-agotara-agenda-oficial-en-rd/', 'https://micm.gob.do/rd-sera-sede-de-la-vii-reunion-ministerial-de-centroamerica-sobre-propiedad-intelectual/']
+## /publicaciones/ files 0 Counter() sp 0 posts 0
 
-## https://micm.gob.do/page-sitemap.xml 149
-['https://micm.gob.do/', 'https://micm.gob.do/publicaciones/', 'https://micm.gob.do/dependencias/subcomision-prosperidad/integrantes-subcomision-prosperidad/subcomision-documentos-de-interes%ef%bf%bc/', 'https://micm.gob.do/galerias-de-videos/', 'https://micm.gob.do/dependencias/subcomision-prosperidad/integrantes-subcomision-prosperidad/', 'https://micm.gob.do/nosotros/', 'https://micm.gob.do/nosotros/perfil-de-funcionarios/viceministros/carlos-guillermo-flaquer/', 'https://micm.gob.do/nosotros/perfil-de-funcionarios/viceministros/vilma-i-arbaje-de-contreras/']
-https://micm.gob.do/publicaciones/
-https://micm.gob.do/dependencias/subcomision-prosperidad/integrantes-subcomision-prosperidad/subcomision-documentos-de-interes%ef%bf%bc/
-https://micm.gob.do/viceministerios/comercio-exterior/participacion-del-pais-en-organismos-internacionales/
-https://micm.gob.do/viceministerios/comercio-exterior/tratados-comerciales/
-https://micm.gob.do/viceministerios/comercio-exterior/instituciones-nacionales-vinculadas-al-comercio-exterior/
-https://micm.gob.do/viceministerios/comercio-exterior/
-https://micm.gob.do/viceministerios/comercio-exterior/servicios-ofrecidos/
-https://micm.gob.do/viceministerios/comercio-interno/proyectos/
-https://micm.gob.do/viceministerios/comercio-interno/legislacion-alimentaria/
-https://micm.gob.do/viceministerios/comercio-interno/contacto-para-servicios/
-https://micm.gob.do/viceministerios/comercio-exterior/guia-para-exportar/
-https://micm.gob.do/viceministerios/desarrollo-industrial/logros/
-https://micm.gob.do/viceministerios/desarrollo-industrial/anteproyectos/
-https://micm.gob.do/viceministerios/desarrollo-industrial/proyectos/
-https://micm.gob.do/viceministerios/desarrollo-industrial/listas-de-empresas-miembros-de-adacam-y-anrd/
-https://micm.gob.do/viceministerios/fomento-a-las-pymes/semana-mipymes/
-https://micm.gob.do/viceministerios/fomento-a-las-pymes/normativa-de-calidad-para-micro-pequena-y-mediana-empresas-mipymes/
-https://micm.gob.do/viceministerios/fomento-a-las-pymes/implementacion-de-centros-de-servicios-de-apoyo-integral-a-las-pymes-en-republica-dominicana/
-https://micm.gob.do/viceministerios/comercio-exterior/cursos-y-capacitaciones-sobre-comercio/
-https://micm.gob.do/viceministerios/comercio-exterior/marco-legal/
-https://micm.gob.do/viceministerios/comercio-exterior/noticias-de-interes/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/precios-internacionales-barril-de-petroleo-crudo/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/consumo-de-combustibles/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/historico-aviso-oficial-precios-de-combustibles/
-https://micm.gob.do/direcciones/comercio-interno/
-https://micm.gob.do/direcciones/comercio-interno/marco-legal/
-https://micm.gob.do/direcciones/comercio-interno/departamento-de-supervision-del-registro-de-comercio/
-https://micm.gob.do/direcciones/comercio-interno/departamento-de-desarrollo-del-mercado-interno/
-https://micm.gob.do/direcciones/comercio-interno/departamento-de-regulacion-del-mercado-interno/
-https://micm.gob.do/direcciones/comercio-interno/departamento-de-promocion-del-mercado-interno/
-https://micm.gob.do/direcciones/comercio-interno/capacitaciones/
-https://micm.gob.do/direcciones/comercio-interno/listado-de-empresas-clasificadas-mipymes/
-https://micm.gob.do/direcciones/comercio-interno/servicios/
-https://micm.gob.do/direcciones/integracion-comercial/acuerdos-comerciales-vigentes/tratado-rd-centroamerica-estados-unidos/
-https://micm.gob.do/direcciones/integracion-comercial/documentos-de-interes/
-https://micm.gob.do/direcciones/comercio-exterior/
-https://micm.gob.do/viceministerios/desarrollo-industrial/otros-documentos/
-https://micm.gob.do/viceministerios/desarrollo-industrial/contacto-para-servicios/
-https://micm.gob.do/viceministerios/desarrollo-industrial/
-https://micm.gob.do/viceministerios/comercio-exterior/documentos-de-comercio-exterior/
-https://micm.gob.do/viceministerios/comercio-interno/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/
-https://micm.gob.do/direcciones/analisis-economico/otras-publicaciones/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/avisos-semanales-de-precios-de-combustibles-2024/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-gas-natural/avisos-de-precios-de-gas-natural-2024/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/importacion-de-petroleo-y-derivados/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/listados-distribuidores/
-https://micm.gob.do/direcciones/combustibles/estadisticas-institucionales/listados-mayoristas/
-https://micm.gob.do/viceministerios/comercio-exterior/ofertas-exportables/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/avisos-semanales-de-precios-de-combustibles-2025/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-gas-natural/avisos-de-precios-de-gas-natural-2025/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-gas-natural/
-https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/
-https://micm.gob.do/viceministerios/comercio-interno/perfil-del-viceministro/
-https://micm.gob.do/memorias-institucionales/
-https://micm.gob.do/ruta-mipymes/
-https://micm.gob.do/consultas-publicas/
-https://micm.gob.do/direcciones/analisis-economico/el-monitor-de-industria-comercio-y-mipymes/
-https://micm.gob.do/viceministerios/comercio-exterior/perfil-del-viceministro/
-https://micm.gob.do/viceministerios/desarrollo-industrial/perfil-de-la-viceministra/
-https://micm.gob.do/viceministerios/fomento-a-las-pymes/perfil-del-viceministro-fomento-a-las-mipymes/
-https://micm.gob.do/viceministerios/fomento-a-la-agroindustria/
-https://micm.gob.do/viceministerios/fomento-a-la-agroindustria/perfil-de-la-viceministra/
-https://micm.gob.do/viceministerios/fomento-a-la-agroindustria/enfa/
-https://micm.gob.do/viceministerios/fomento-a-la-agroindustria/quienes-somos/
-https://micm.gob.do/viceministerios/fomento-a-la-agroindustria/agroimpulsa/
+## /direcciones/combustibles/estadisticas-institucionales/ files 0 Counter() sp 0 posts 0
 
-## https://micm.gob.do/comercio_exterior-sitemap.xml 91
-['https://micm.gob.do/comercio_exterior/', 'https://micm.gob.do/comercio_exterior/exportaciones-superan-expectativas-con-crecimiento-de-37/', 'https://micm.gob.do/comercio_exterior/las-exportaciones-de-costa-rica-se-recuperan-un-11-en-el-primer-trimestre/', 'https://micm.gob.do/comercio_exterior/ecuador-lanza-nuevo-plan-de-credito-para-rescatar-a-las-castigadas-mipymes/', 'https://micm.gob.do/comercio_exterior/exportaciones-salvadorenas-marcan-record-y-deficit-comercial-crece-un-36/', 'https://micm.gob.do/comercio_exterior/el-embajador-de-eeuu-se-reunio-con-candidatos-finalistas-de-ecuador/', 'https://micm.gob.do/comercio_exterior/ley-no-290-66/', 'https://micm.gob.do/comercio_exterior/bloqueo-del-canal-de-suez-no-trajo-problemas-para-el-comercio-del-pais/']
+## /direcciones/combustibles/estadisticas-institucionales/precios-internacionales-barril-de-petroleo-crudo/ files 0 Counter() sp 0 posts 0
 
-## https://micm.gob.do/post_combustibles-sitemap.xml 641
-['https://micm.gob.do/post_combustibles/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2015/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2003/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2004/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2005/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2006/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2007/', 'https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2008/']
+## /direcciones/combustibles/estadisticas-institucionales/consumo-de-combustibles/ files 0 Counter() sp 0 posts 0
 
-## https://micm.gob.do/category-sitemap.xml 14
-['https://micm.gob.do/category/combustible-liquido-2024/', 'https://micm.gob.do/category/combustible-liquido-2025/', 'https://micm.gob.do/category/comercio-exterior-documentos-de-comercio-exterior/', 'https://micm.gob.do/category/comercio-exterior-marco-legal/', 'https://micm.gob.do/category/comercio-exterior-noticias-de-interes/', 'https://micm.gob.do/category/desarrollo-industrial-economia-de-la-industria-y-el-comercio/', 'https://micm.gob.do/category/direccion-aviso-semanal-combustibles/', 'https://micm.gob.do/category/direccion-importacion-de-petroleo-y-derivados/']
+## /direcciones/combustibles/estadisticas-institucionales/historico-aviso-oficial-precios-de-combustibles/ files 0 Counter() sp 0 posts 0
 
-## https://micm.gob.do/post_tag-sitemap.xml 121
-['https://micm.gob.do/tag/abinader/', 'https://micm.gob.do/tag/agroempresarial/', 'https://micm.gob.do/tag/agroindustria/', 'https://micm.gob.do/tag/aird/', 'https://micm.gob.do/tag/alemania/', 'https://micm.gob.do/tag/arizona/', 'https://micm.gob.do/tag/azua/', 'https://micm.gob.do/tag/banco-sabadell/']
+## /direcciones/combustibles/estadisticas-institucionales/importacion-de-petroleo-y-derivados/ files 10 Counter({'pdf': 10}) sp 0 posts 0
+    https://micm.gob.do/wp-content/uploads/2023/07/Importacion_de_petroleo_2013.pdf
+    https://micm.gob.do/wp-content/uploads/2023/07/Importacion_de_petroleo__y_derivados_2005.pdf
+    https://micm.gob.do/wp-content/uploads/2023/07/Importacion_de_petroleo_y_derivados_2006.pdf
+    https://micm.gob.do/wp-content/uploads/2023/07/Importacion_de_petroleo_y_derivados_2009.pdf
+    https://micm.gob.do/wp-content/uploads/2023/07/Importaciones_2015_PUBLICAR-1.pdf
+    https://micm.gob.do/wp-content/uploads/2023/07/Importaciones_2015_PUBLICAR.pdf
 
-## https://micm.gob.do/author-sitemap.xml 4
-['https://micm.gob.do/author/eliazar-delapazmicm-gob-do/', 'https://micm.gob.do/author/francisco-diazmicm-gob-do/', 'https://micm.gob.do/author/fausto-ramirez/', 'https://micm.gob.do/author/ezequiel-santos/']
-https://micm.gob.do/post_combustibles/aviso-precios-combustibles-05-al-11-de-diciembre-del-2026/ []
-https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2006/ []
+## /direcciones/combustibles/estadisticas-institucionales/listados-distribuidores/ files 1 Counter({'xls': 1}) sp 0 posts 0
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/DISTRIBUIDORES_GLP_Direcciones_tels_Representantes.xls
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/DISTRIBUIDORES_GLP_Direcciones_tels_Representantes.xls
+
+## /direcciones/combustibles/estadisticas-institucionales/listados-mayoristas/ files 2 Counter({'xls': 1, 'pdf': 1}) sp 0 posts 0
+    icm.gob.do/wp-content/uploads/2023/07/Importadores_de_Combustibles_por_categoria_y_Dists._de_Combusts_liqs.xls
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Listado-de-distribuidores-mayoristas.pdf
+    icm.gob.do/wp-content/uploads/2023/07/Importadores_de_Combustibles_por_categoria_y_Dists._de_Combusts_liqs.xls
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Listado-de-distribuidores-mayoristas.pdf
+
+## /direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/avisos-semanales-de-precios-de-combustibles-2024/ files 10 Counter({'pdf': 10}) sp 0 posts 0
+    ps://micm.gob.do/wp-content/uploads/2024/10/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-26-OCT-01-DE-NOV-DE-2024-.pdf
+    https://micm.gob.do/wp-content/uploads/2024/11/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-02-08-DE-NOV-DE-2024-.pdf
+    https://micm.gob.do/wp-content/uploads/2024/11/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-09-15-DE-NOV-DE-2024-.pdf
+    https://micm.gob.do/wp-content/uploads/2024/11/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-16-22-DE-NOV-DE-2024-.pdf
+    https://micm.gob.do/wp-content/uploads/2024/12/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-21-27-DE-DIC-DE-2024-.pdf
+    ps://micm.gob.do/wp-content/uploads/2024/12/AVISO-PRECIOS-COMBUSTIBLES-SEM.CORTE-28-DIC-03-DE-ENE-DE-2025-.pdf
+
+## /direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/avisos-semanales-de-precios-de-combustibles-2025/ files 10 Counter({'pdf': 10}) sp 0 posts 0
+    https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-03-09-OCT-DE-2026.pdf
+    https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-10-16-OCT-DE-2026.pdf
+    https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-17-23-OCT-DE-2026.pdf
+    https://micm.gob.do/wp-content/uploads/2026/10/AVISO-PRE.-SEM.CORTE-24-30-OCT-DE-2026.pdf
+    https://micm.gob.do/wp-content/uploads/2026/11/AVISO-PRE.-SEM.CORTE-28-NOV-04-DIC-DE-2026.pdf
+    https://micm.gob.do/wp-content/uploads/2026/12/AVISO-PRE.-SEM.CORTE-05-11-DIC-DE-2026.pdf
+
+## /direcciones/analisis-economico/el-monitor-de-industria-comercio-y-mipymes/ files 12 Counter({'pdf': 12}) sp 0 posts 0
+    https://micm.gob.do/wp-content/uploads/2023/07/E-Monitor-MICM-Q3-2022-compilado.pdf
+    https://micm.gob.do/wp-content/uploads/2023/12/Monitor-2023-Enero-Abril-Final.pdf
+    https://micm.gob.do/wp-content/uploads/2024/02/Monitor-Q2-2023.pdf
+    https://micm.gob.do/wp-content/uploads/2024/05/Monitor-Q3-2023-24.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Monitor_MICM_Q3_2021_compiladoF.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Monitor_MICM_Q3_2022_Enr-Marz3.pdf
+
+## /direcciones/analisis-economico/otras-publicaciones/ files 4 Counter({'pdf': 4}) sp 0 posts 0
+    https://micm.gob.do/wp-content/uploads/2024/08/INFORME-Ejecucion-de-la-DAE-B.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/INFORME_GEM_2021.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Informe_de_Perspectivas_Economicas_2022-2023.pdf
+    m.gob.do/wp-content/uploads/2023/07/PNUD_ENDIS_ENCUESTA_NACIONAL_DE_DESARROLLO_INDUSTRIAL_Y_SOSTENIBILIDAD.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Informe_de_Perspectivas_Economicas_2022-2023.pdf
+    m.gob.do/wp-content/uploads/2023/07/PNUD_ENDIS_ENCUESTA_NACIONAL_DE_DESARROLLO_INDUSTRIAL_Y_SOSTENIBILIDAD.pdf
+
+## /viceministerios/comercio-exterior/documentos-de-comercio-exterior/ files 4 Counter({'pdf': 4}) sp 0 posts 0
+    https://micm.gob.do/wp-content/uploads/2023/06/Informe_Anual_de_Detenciones_2021.pdf
+    https://micm.gob.do/wp-content/uploads/2023/06/Informe_de_Desempeno_Comercial_2021.pdf
+    https://micm.gob.do/wp-content/uploads/2024/03/WIPO-Video-Games-FINAL-ENGLISH-PRINT.pdf
+    https://micm.gob.do/wp-content/uploads/2024/03/WIPO-Video-Games-FINAL-SPANISH-PRINT.pdf
+    https://micm.gob.do/wp-content/uploads/2024/03/WIPO-Video-Games-FINAL-ENGLISH-PRINT.pdf
+    https://micm.gob.do/wp-content/uploads/2024/03/WIPO-Video-Games-FINAL-SPANISH-PRINT.pdf
+
+## /direcciones/integracion-comercial/documentos-de-interes/ files 6 Counter({'pdf': 6}) sp 0 posts 0
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/Informe_COVID-19_Cuatrimestre_1_2019vs2020.pdf
+    taging.micm.gob.do/wp-content/uploads/2023/07/Reglamento_UE-2020-1693_Posposicion_Reglamento_UE-2018-848-1.pdf
+    CM_participa_en_Conferencia_sobre_Reformas_al_Sistema_Inversionista-Estado_en_la_Universidad_de_Georgetown.pdf
+    do/wp-content/uploads/2023/07/Tribunal_Arbitral_del_DR-CAFTA_desestima_demanda_contra_Republica_Dominicana.pdf
+    pa-en-curso-avanzado-de-analisis-economico-para-politicas-comerciales-en-organizacion-mundial-del-comercio.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/policyresearch-book3-en.pdf
+
+## /viceministerios/desarrollo-industrial/otros-documentos/ files 5 Counter({'pdf': 5}) sp 0 posts 0
+    https://micm.gob.do/wp-content/uploads/2023/06/Boletin_22_-_Industrias_Culturales_y_Creativas.pdf
+    https://micm.gob.do/wp-content/uploads/2023/06/Boletin_23_-_Gastos_en_las_Mipymes_R1.pdf
+    https://micm.gob.do/wp-content/uploads/2023/06/Comercio_bilateral_entre_Republica_Dominicana_y_China.pdf
+    https://micm.gob.do/wp-content/uploads/2023/06/Dime_que_produces_y_te_dire_si_vendes.pdf
+    https://micm.gob.do/wp-content/uploads/2023/06/Dime_que_produces_y_te_dire_si_vendes.pdf
+    https://micm.gob.do/wp-content/uploads/2023/06/innovacion-15072019.pdf
+
+## /direcciones/comercio-interno/listado-de-empresas-clasificadas-mipymes/ files 2 Counter({'pdf': 2}) sp 0 posts 0
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/LISTADO-GENERAL-ABRIL-20126.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/VIGENCIA-ABRIL-2016.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/LISTADO-GENERAL-ABRIL-20126.pdf
+    https://staging.micm.gob.do/wp-content/uploads/2023/07/VIGENCIA-ABRIL-2016.pdf
+
+## /viceministerios/comercio-exterior/ofertas-exportables/ files 13 Counter({'pdf': 13}) sp 0 posts 0
+    ministerios/comercio-exterior/proyectos/fortalecimiento-capacidad-exportadora/ANUNCIO_GENERAL_CONTRATACION.pdf
+    sterios/comercio-exterior/proyectos/fortalecimiento-capacidad-exportadora/Brochure_proyecto_CBD_MICM__copy.pdf
+    ceministerios/comercio-exterior/proyectos/fortalecimiento-capacidad-exportadora/Doc_web_proyecto_CBD_MICM_.pdf
+    ios/comercio-exterior/proyectos/fortalecimiento-capacidad-exportadora/Fact_Sheet_proyecto_CBD_MICM__copy-1.pdf
+    s/comercio-exterior/proyectos/fortalecimiento-capacidad-exportadora/TERMINOS_DE_REFERENCIA_-_CONSULTORIA_4.pdf
+    /comercio-exterior/proyectos/fortalecimiento-capacidad-exportadora/TERMINOS_DE_REFERENCIA__-_CONSULTORIA_1.pdf
+
+## /category/desarrollo-industrial-economia-de-la-industria-y-el-comercio/ files 0 Counter() sp 0 posts 0
+
+## /category/comercio-exterior-documentos-de-comercio-exterior/ files 0 Counter() sp 0 posts 0
+[('aviso-precios-combustibles', 95), ('aviso-semanal-precio-gas-natural', 17), ('importacion-de-petroleo-y-derivados', 15), ('aviso-semanal-precio-gas-natural-del-25-', 10), ('aviso-precios-combustibles-del-15-al-21-', 9), ('aviso-semanal-precio-gas-natural-del-22-', 9), ('aviso-semanal-precio-gas-natural-del-15-', 9), ('aviso-precios-combustibles-del-18-al-24-', 9), ('aviso-precios-combustibles-del-11-al-17-', 9), ('aviso-semanal-precio-gas-natural-del-14-', 9), ('aviso-semanal-precio-gas-natural-del-21-', 9), ('aviso-semanal-precio-gas-natural-del-28-', 9), ('aviso-semanal-precio-gas-natural-del-11-', 9), ('aviso-semanal-precio-gas-natural-del-18-', 9), ('aviso-semanal-precio-gas-natural-del-24-', 8), ('aviso-semanal-precio-gas-natural-del-17-', 8), ('aviso-semanal-precio-gas-natural-del-20-', 8), ('aviso-semanal-precio-gas-natural-del-29-', 8), ('aviso-precios-combustibles-del-10-al-16-', 8), ('aviso-precios-combustibles-del-17-al-23-', 8), ('aviso-precios-combustibles-del-13-al-19-', 8), ('aviso-precios-combustibles-del-22-al-28-', 8), ('aviso-semanal-precio-gas-natural-del-12-', 8), ('aviso-precios-combustibles-del-19-al-25-', 8), ('aviso-semanal-precio-gas-natural-del-19-', 8), ('aviso-precios-combustibles-del-16-al-22-', 8), ('aviso-semanal-precio-gas-natural-del-16-', 8), ('aviso-semanal-precio-gas-natural-del-27-', 8), ('aviso-precios-combustibles-del-23-al-29-', 8), ('aviso-semanal-precio-gas-natural-del-23-', 8)]
+POSTFILES https://micm.gob.do/post_combustibles/importacion-de-petroleo-y-derivados-2015/ [] []
