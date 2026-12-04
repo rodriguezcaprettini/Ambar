@@ -1,17 +1,4 @@
-True 2026-11-21 [1187.16, 1187.16, 1187.16, 43.97] L-27-11-2026-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA-1.pdf
-True 2025-02-22 [1187.16, 1187.16, 1187.16, 43.97] -AL-28-02-2025-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA.pdf
-True 2025-05-17 [1187.16, 1187.16, 1187.16, 43.97] -AL-23-05-2025-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA.pdf
-True 2024-06-15 [1187.16, 1187.16, 1187.16, 43.97] 21-06-2024-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA-MOD.pdf
-True 2026-03-28 [1187.16, 1187.16, 1187.16, 43.97] /2026/03/AVISO-DE-PRECIO-GN-28-MAR-AL-03-ABRIL-2026.pdf
-True 2025-02-01 [1187.16, 1187.16, 1187.16, 43.97] -AL-07-02-2025-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA.pdf
-True 2025-09-20 [1187.16, 1187.16, 1187.16, 43.97] -AL-26-09-2025-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA.pdf
-True 2025-03-15 [1187.16, 1187.16, 1187.16, 43.97] 5-AL21-03-2025-RES-152-09-CON-ADV-Y-PPI-MOD-CONGELA.pdf
-True 2021-05-15 [782.16, 782.16, 782.16, 28.97] E_PRECIO_GAS_NATURAL_SEMANA_CORTE_15-_21_DE_MAYO_DE_2021.pdf
-True 2021-11-06 [782.16, 782.16, 782.16, 28.97] AVISO_PRECIO_GAS_NATURAL_SEMCORTE_06_-_12_DE_NOV_DE_2021.pdf
-True 2021-08-14 [782.16, 782.16, 782.16, 28.97] _PRECIO_GAS_NATURAL_SEMANA_CORTE_14_-_20_DE_AGO._DE_2021.pdf
-False None None bustibles/2016/Aviso_Semanal_Precio_Gas_Natural_2016-033.pdf
-False None None ents/Combustibles/2016/Aviso_Precio_Gas_Natural_2016-196.pdf
-False None None bustibles/2016/Aviso_Semanal_Precio_Gas_Natural_2016-028.pdf
-False None None bustibles/2013/Aviso_Semanal_Precio_Gas_Natural_2013-242.pdf
-False None None bustibles/2013/Aviso_Semanal_Precio_Gas_Natural_2013-340.pdf
-False None None bustibles/2013/Aviso_Semanal_Precio_Gas_Natural_2013-233.pdf
+['dc_e5dbe712 51 series 2013-12 12', 'Subido dgii.json (datos nuevos).']
+/home/runner/.local/lib/python3.14/site-packages/openpyxl/worksheet/_reader.py:329: UserWarning: Unknown extension is not supported and will be removed
+  warn(msg)
+
