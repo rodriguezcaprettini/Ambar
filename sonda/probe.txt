@@ -1,60 +1,57 @@
-
-### banca {'fuente': 'Superintendencia de Bancos de la República Dominicana · API de Estadísticas del Sistema Financiero v2', 'titulo': 'Sistema financiero', 'ultimo': '2026-10', 'pendientes': {}, 'tipos': {'BM': 'Bancos múltiples', 'BAyC': 'Bancos de ahorro y crédito', 'AAyP': 'Asociaciones de ahorros y préstamos', 'CC': 'Corporaciones de crédito'}, 'compacto': 1, 'entidades': {'ACTIVO': 'Bancos múltiples', 'ADEMI': 'Bancos de ahorro y crédito', 'ADOPEM': 'Bancos de ahorro y crédito', 'ALAVER': 'Asociaciones de ahorros y préstamos', 'AMERICA': 'Corporaciones de crédito', 'APAP': 'Asociaciones de ahorros y préstamos', 'APRECA': 'Corporaciones de crédito', 'ATLANTICO': 'Bancos de ahorro y crédito', 'ATLAS': 'Bancos de ahorro y crédito', 'BANACI': 'Bancos de ahorro y crédito', 'BANCAMERICA': 'Bancos múltiples', 'BANCO BACC': 'Bancos de ahorro y crédito', 'BANCOTUI': 'Bancos de ahorro y crédito', 'BANESCO': 'Bancos múltiples', 'BANFONDESA': 'Bancos de ahorro y crédito', 'BANIDECOSA': 'Bancos de ahorro y crédito', 'BANPERAVIA': 'Bancos de ahorro y crédito', 'BANRESERVAS': 'Bancos múltiples', 'BDA': 'Bancos de ahorro y crédito', 'BDI': 'Bancos múltiples', 'BELLBANK': 'Bancos de ahorro y crédito', 'BHD': 'Bancos múltiples', 'BHD*': 'Bancos múltiples', 'BLH': 'Bancos múltiples', 'BONANZA': 'Bancos de ahorro y crédito', 'BONAO': 'Asociaciones de ahorros y préstamos', 'CAPITAL': 'Bancos de ahorro y crédito', 'CARIBE': 'Bancos múltiples', 'CIBAO': 'Asociaciones de ahorros y préstamos', 'CITIBANK': 'Bancos múltiples', 'COFACI': 'Bancos de ahorro y crédito', 'CONFISA': 'Bancos de ahorro y crédito', 'CREDIMAR': 'Corporaciones de crédito', 'DUARTE': 'Asociaciones de ahorros y préstamos', 'ELEFECTIVO': 'Corporaciones de crédito', 'EMPIRE': 'Bancos de ahorro y crédito', 'FEDERAL': 'Bancos de ahorro y crédito', 'FIHOGAR': 'Bancos de ahorro y crédito', 'FIMOTORS': 'Corporaciones de crédito', 'FINANZAR': 'Corporaciones de crédito', 'FINATAL': 'Corporaciones de crédito', 'GRUFICORP': 'Bancos de ahorro y crédito', 'JMMB': 'Bancos de ahorro y crédito', 'LA AMERICANA': 'Corporaciones de crédito', 'LA NACIONAL': 'Asociaciones de ahorros y préstamos', 'LAFISE': 'Bancos múltiples', 'LEASCONFISA': 'Corporaciones de crédito', 'LEON': 'Bancos múltiples', 'MAGUANA': 'Asociaciones de ahorros y préstamos', 'MICRO': 'Bancos de ahorro y crédito', 'MOCANA': 'Asociaciones de ahorros y préstamos', 'MONUMENTAL': 'Corporaciones de crédito', 'MOTOR CREDITO': 'Bancos de ahorro y crédito', 'NAGUERA': 'Corporaciones de crédito', 'NORPRESA': 'Corporaciones de crédito', 'OFICORP': 'Corporaciones de crédito', 'OPTIMA': 'Corporaciones de crédito', 'ORIENTAL': 'Corporaciones de crédito', 'PALOSA': 'Corporaciones de crédito', 'PERAVIA': 'Asociaciones de ahorros y préstamos', 'POPULAR': 'Bancos múltiples', 'PREINDESA': 'Corporaciones de crédito', 'PROGRESO': 'Bancos múltiples', 'PROMERICA': 'Bancos múltiples', 'PROVIDENCIAL': 'Bancos de ahorro y crédito', 'PUERTOPLATEÑA': 'Corporaciones de crédito', 'PYME BHD': 'Bancos de ahorro y crédito', 'QIK BANCO DIGITAL': 'Bancos múltiples', 'REIDCO': 'Corporaciones de crédito', 'ROMANA': 'Asociaciones de ahorros y préstamos', 'RONA': 'Corporaciones de crédito', 'SANTA CRUZ': 'Bancos múltiples', 'SCOTIABANK': 'Bancos múltiples', 'TOINSA': 'Corporaciones de crédito', 'UNION': 'Bancos de ahorro y crédito', 'VIMENCA': 'Bancos múltiples'}, 'actualizado': '2026-12-04 17:12'}
-  sis_activos | Activos totales · sistema financiero | 1 | desde 2012-01
-  sis_cartera | Cartera de créditos · sistema financiero | 1 | desde 2012-01
-  sis_solvencia | Índice de solvencia · sistema financiero | 1 | desde 2012-01
-  sis_morosidad | Índice de morosidad · sistema financiero | 1 | desde 2012-01
-  sis_roa | ROA (rentabilidad de los activos) · sistema financiero | 1 | desde 2012-01
-  sis_tasaActiva | Tasa activa promedio ponderada · sistema financiero | 1 | desde 2012-01
-  sis_tasaPasiva | Tasa pasiva promedio ponderada · sistema financiero | 1 | desde 2012-07
-  sis_margen | Margen de intermediación (activa − pasiva) · sistema financiero | 1 | desde 2012-07
-  bal | Balance del sistema financiero (MM DOP) | 40 | desde 2012-01
-  res | Estado de resultados del sistema financiero (acumulado en el año, MM D | 75 | desde 2012-01
-  car_tipo | Cartera de créditos por tipo (MM DOP) | 5 | desde 2012-01
-  car_tasa | Tasa promedio ponderada de la cartera por tipo (%) | 5 | desde 2012-01
-  car_mora | Cartera vencida / cartera total, por tipo (%) | 5 | desde 2012-01
-  car_mon | Cartera de créditos por moneda (MM DOP) | 2 | desde 2012-01
-  car_sec | Cartera de créditos por sector económico (MM DOP) | 20 | desde 2012-01
-  car_ent | Cartera de créditos por tipo de entidad (MM DOP) | 4 | desde 2012-01
-  cap | Captaciones por instrumento (MM DOP) | 17 | desde 2012-07
-  cap_mon | Captaciones por moneda (MM DOP equivalentes) | 3 | desde 2012-07
-  cap_tasa | Tasa promedio ponderada de las captaciones en pesos por instrumento (% | 16 | desde 2012-07
-
-### banca_ent {'fuente': 'Superintendencia de Bancos de la República Dominicana · API de Estadísticas del Sistema Financiero v2', 'titulo': 'Sistema financiero', 'ultimo': '2026-10', 'pendientes': {'sub': ['2024', '2025', '2026']}, 'tipos': {'BM': 'Bancos múltiples', 'BAyC': 'Bancos de ahorro y crédito', 'AAyP': 'Asociaciones de ahorros y préstamos', 'CC': 'Corporaciones de crédito'}, 'compacto': 1, 'actualizado': '2026-12-03 22:26'}
-  ent_act | Activos por entidad (MM DOP) | 76 | desde 2012-01
-  ent_car | Cartera de créditos por entidad (MM DOP) | 74 | desde 2012-01
-  ent_dep | Depósitos del público por entidad (MM DOP) | 47 | desde 2022-01
-  ent_pat | Patrimonio por entidad (MM DOP) | 76 | desde 2012-01
-  ent_uti | Utilidad neta por entidad (acumulada en el año, MM DOP) | 76 | desde 2012-01
-  ent_rai | Utilidad antes de impuesto por entidad (acumulada, MM DOP) | 76 | desde 2012-01
-  ent_ifi | Ingresos financieros por entidad (acumulados, MM DOP) | 76 | desde 2012-01
-  ent_mfb | Margen financiero bruto por entidad (acumulado, MM DOP) | 76 | desde 2012-01
-  ent_mfn | Margen financiero neto por entidad (acumulado, MM DOP) | 76 | desde 2012-01
-  ent_com | Comisiones por servicios por entidad (acumuladas, MM DOP) | 76 | desde 2012-01
-  ent_gop | Gastos operativos por entidad (acumulados, MM DOP) | 76 | desde 2012-01
-  ent_pro | Provisiones para cartera por entidad (acumuladas, MM DOP) | 76 | desde 2012-01
-  ent_suc | Sucursales de subagentes bancarios por entidad | 20 | desde 2015-02
-
-### banca_det {'fuente': 'Superintendencia de Bancos de la República Dominicana · API de Estadísticas del Sistema Financiero v2', 'titulo': 'Sistema financiero', 'ultimo': '2026-10', 'pendientes': {}, 'tipos': {'BM': 'Bancos múltiples', 'BAyC': 'Bancos de ahorro y crédito', 'AAyP': 'Asociaciones de ahorros y préstamos', 'CC': 'Corporaciones de crédito'}, 'compacto': 1, 'actualizado': '2026-12-04 17:12'}
-  car_rie | Cartera de créditos por clasificación de riesgo (MM DOP) | 7 | desde 2012-01
-  car_riep | Cartera por clasificación de riesgo (% de la cartera) | 7 | desde 2012-01
-  car_prov | Cartera de créditos por provincia (MM DOP) | 33 | desde 2012-01
-  car_reg | Cartera de créditos por región (MM DOP) | 5 | desde 2012-01
-  car_gen | Cartera de créditos por género del deudor (MM DOP) | 5 | desde 2012-01
-  car_gen_tasa | Tasa promedio ponderada por género del deudor (%) | 5 | desde 2012-01
-  car_fac | Cartera de créditos por tipo de facilidad (MM DOP) | 51 | desde 2012-01
-  cap_prov | Captaciones por provincia (MM DOP) | 32 | desde 2012-07
-  cap_reg | Captaciones por región (MM DOP) | 4 | desde 2012-07
-  cap_per | Captaciones por tipo de persona (MM DOP) | 2 | desde 2012-07
-  cap_dep | Captaciones por sector del depositante (MM DOP) | 8 | desde 2012-07
-  inv_con | Cartera de inversiones por contraparte (MM DOP) | 36 | desde 2012-01
-  inv_ins | Cartera de inversiones por instrumento (MM DOP) | 58 | desde 2012-01
-  inv_mon | Cartera de inversiones por moneda (MM DOP) | 2 | desde 2012-01
-  mor_est | Morosidad estresada: componentes (MM DOP) | 7 | desde 2012-01
-  prov_req | Provisiones requeridas por tipo de cartera (MM DOP) | 5 | desde 2012-01
-  cobert | Cobertura: provisiones requeridas / cartera vencida (%) | 5 | desde 2012-01
-  solv | Solvencia: componentes del capital (MM DOP) | 8 | desde 2012-01
-  sub_val | Subagentes bancarios: valor de las operaciones por tipo (MM DOP) | 8 | desde 2024-03
-  sub_can | Subagentes bancarios: cantidad de operaciones por tipo (miles) | 8 | desde 2024-03
-  sub_reg | Subagentes bancarios: valor de las operaciones por región (MM DOP) | 6 | desde 2024-03
-  sub_suc | Subagentes bancarios: sucursales | 1 | desde 2015-02
+bal | Activos | 2012-01 2026-10 | último 4576801.8869
+bal | Cartera de créditos | 2012-01 2026-10 | último 2464440.7233
+bal | Inversiones | 2012-01 2026-10 | último 1191092.8508
+bal | Efectivo y equivalentes de efectivo | 2022-01 2026-10 | último 693220.3772
+bal | Fondos disponibles | 2012-01 2021-12 | último 401460.9707
+bal | Otros activos | 2012-01 2026-10 | último 101123.0394
+bal | Propiedades, muebles y equipos, neto | 2022-01 2026-10 | último 69998.5227
+bal | Propiedad, muebles y equipos | 2012-01 2021-12 | último 45242.7619
+bal | Participaciones en otras sociedades | 2022-01 2026-10 | último 35483.2792
+bal | Inversiones en acciones | 2012-01 2021-12 | último 21646.9263
+bal | Cuentas por cobrar | 2012-01 2026-10 | último 15658.5077
+bal | Bienes recibidos en recuperación de crédito, neto | 2022-01 2026-10 | último 3280.5716
+bal | Bienes recibidos en recuperaciòn de créditos | 2012-01 2021-12 | último 1770.3095
+bal | Derivados y contratos de compraventa al contado | 2022-01 2026-10 | último 1225.0856
+bal | Deudores por aceptaciones | 2012-01 2026-10 | último 976.4867
+bal | Derechos en fideicomiso | 2022-01 2026-10 | último 302.4427
+bal | Créditos por préstamo de valores | 2022-01 2026-10 | último 0.0
+bal | Fondos interbancarios | 2012-01 2026-10 | último 0.0
+bal | Pasivos | 2012-01 2026-10 | último 4011201.4635
+bal | Depósitos del público | 2022-01 2026-10 | último 3149605.2464
+bal | Obligaciones con el público | 2012-01 2021-12 | último 1574020.572
+bal | Valores en Circulación | 2012-01 2021-12 | último 453897.1903
+bal | Depósitos de entidades financieras del país y del exterior | 2022-01 2026-10 | último 415750.2722
+bal | Fondos tomados a préstamo | 2012-01 2026-10 | último 223830.7799
+bal | Otros pasivos | 2012-01 2026-10 | último 116049.9983
+bal | Depósitos de instituciones financieras del paìs y del exterior | 2012-01 2021-12 | último 110335.5987
+bal | Obligaciones asimilables de capital | 2022-01 2026-10 | último 102673.8419
+bal | Obigaciones subordinadas | 2012-01 2021-12 | último 73333.7461
+bal | Obligaciones por pactos de recompra de títulos | 2012-01 2021-12 | último 31351.1167
+bal | Valores en circulación | 2022-01 2026-10 | último 1321.6823
+bal | Derivados y contratos compraventa al contado | 2022-01 2026-10 | último 993.1559
+bal | Aceptaciones en circulación | 2012-01 2026-10 | último 976.4867
+bal | Fondos Interbancarios | 2012-01 2026-10 | último 0.0
+bal | Obligaciones por préstamo de valores | 2022-01 2026-10 | último 0.0
+bal | Patrimonio | 2012-01 2026-10 | último 565600.4234
+bal | Patrimonio neto | 2012-01 2026-10 | último 565600.4234
+bal | Cuentas Contingentes | 2012-01 2021-12 | último 326385.1532
+bal | Cuentas Contingentes | 2012-01 2021-12 | último 326385.1532
+bal | Cuentas de Orden | 2012-01 2021-12 | último 8150940.8229
+bal | Cuentas de Orden | 2012-01 2021-12 | último 8150940.8229
+cap | Total | 2012-07 2026-10 | último 3566677.201
+cap | Depósitos a plazo | 2012-07 2026-10 | último 1626689.7856
+cap | Cuentas de ahorro | 2012-07 2026-10 | último 1176424.1258
+cap | Cuentas corrientes remuneradas | 2012-07 2026-10 | último 484779.1077
+cap | Cuentas corrientes no remuneradas | 2012-07 2026-10 | último 186553.0685
+cap | Certificados financieros | 2012-07 2026-10 | último 88870.9752
+cap | Cuenta de ahorro programado | 2015-06 2026-10 | último 2758.756
+cap | Cédulas (hipotecarias) | 2012-07 2021-12 | último 1833.286
+cap | Bonos de caja o básicos | 2012-07 2026-10 | último 561.9115
+cap | Bonos rescatables (callable) | 2017-08 2024-02 | último 300.2363
+cap | Certificados de inversión | 2012-07 2023-02 | último 274.2396
+cap | Depósitos overnight bc | 2012-09 2012-09 | último 145.7757
+cap | Cuentas básicas de nómina | 2021-06 2026-10 | último 39.467
+cap | Depósitos interbancarios | 2012-10 2021-03 | último 23.8889
+cap | Certificados de participación | 2012-07 2026-08 | último 18.9746
+cap | Aceptaciones bancarias | 2015-06 2015-06 | último 0.0098
+cap | Cuentas básicas de ahorro | 2022-12 2026-10 | último 0.0038
