@@ -210,7 +210,7 @@ def main():
          "titulo": "Sector monetario y financiero", "grupos": G, "archivos": A}
     M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A}, sort_keys=True).encode()).hexdigest()
     M["mod"] = MOD
-    try: M["sub_ult"] = {tp: d[max(d)] for tp, d in HS.items() if d}  # detalle por emisión de la última subasta de cada tipo
+    try: M["sub_ult"] = {tp: d[max(d)] for tp, d in HS.items() if d and not tp.startswith("_")}  # detalle por emisión de la última subasta de cada tipo
     except Exception: pass
     M["actualizado"] = pd.Timestamp.now(tz="America/Santo_Domingo").strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
