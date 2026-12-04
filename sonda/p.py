@@ -1,10 +1,6 @@
-import requests,io,subprocess,sys,site
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl"]);sys.path.append(site.getusersitepackages())
-import openpyxl
-H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"}
-for f in ["colocacion-rf.xlsx","colocacion-rv.xlsx","custodia-por-emisor.xlsx"]:
-  wb=openpyxl.load_workbook(io.BytesIO(requests.get("https://deepblue.simv.gob.do/api/reports/"+f,headers=H,timeout=60).content),read_only=True,data_only=True)
-  for ws in wb.worksheets:
-    R=list(ws.iter_rows(values_only=True));print("###",f,ws.title,len(R))
-    for r in R[:12]:print("  ",[c for c in r][:16])
-    print("  ...");[print("  ",r[:16]) for r in R[-3:]]
+import subprocess,sys,site,os,gzip,json;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl"]);sys.path.append(site.getusersitepackages())
+os.makedirs("data",exist_ok=True)
+r=subprocess.run([sys.executable,"scripts/simv.py","--forzar"],capture_output=True,text=True,timeout=900,env={**os.environ,"PYTHONPATH":site.getusersitepackages()});print(r.stdout[-2500:],r.stderr[-1500:])
+d=json.loads(gzip.decompress(open("data/out/simv.json.gz","rb").read()))
+print(os.path.getsize("data/out/simv.json.gz"));print(d["rf"][-3:]);print(d["cust_emi"]["rows"][-2:]);print(d.get("cust_ins",{}).get("rows",[])[-2:]);print(d.get("cust_n",{}).get("rows",[])[-2:])
+import collections;print(collections.Counter(r[1] for r in d["rf"]).most_common(60))
