@@ -10,6 +10,9 @@ on:
       minutos:
         description: "Minutos máximos de descarga en esta corrida"
         default: "45"
+      sub_mensual:
+        description: "Subagentes mes por mes (sí = 1)"
+        default: ""
 concurrency: { group: banca, cancel-in-progress: false }
 jobs:
   banca:
@@ -20,6 +23,8 @@ jobs:
       SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       SB_API_KEY: ${{ secrets.SB_API_KEY }}
       BANCA_MIN: ${{ github.event.inputs.minutos || '45' }}
+      BANCA_SUB_MES: ${{ github.event.inputs.sub_mensual || '' }}
+      BANCA_FAM: ${{ github.event.inputs.sub_mensual && 'sub' || '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5

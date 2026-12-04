@@ -398,7 +398,8 @@ def main():
     # "sub" (subagentes bancarios) es la consulta más lenta de la API de la SB: si un tramo se pasa del tiempo
     # 3 corridas seguidas, se deja de pedir (y se avisa) para no repetir la misma corrida de 55 minutos sin fin
     # ni bajar el caché de 4 MB cada vez. Se reactiva con --completo o borrando "sin_sub" del caché.
-    if C.get("sin_sub"):
+    SUBMES = bool(os.environ.get("BANCA_SUB_MES"))  # corrida manual: subagentes mes por mes
+    if C.get("sin_sub") and not SUBMES:
         globals()["FAM"] = [f for f in FAM if f != "sub"]
         print("Banca: subagentes desactivados (la API no responde a tiempo; ver estado/banca_cache).")
     H, ENT = C.get("A", {}), C.get("ent", {})
@@ -456,6 +457,12 @@ def main():
     # más lenta de la API: si va primero se come la corrida entera y la historia de ext nunca avanza.
     PRI = {"base": 0, "ext": 1, "sub": 2}
     tramos.sort(key=lambda t: (PRI.get(next(iter(t[1])), 9), t[0] != reciente, [-int(c) for c in t[0][0].replace("-", "")[:6]]))
+    if SUBMES:
+        # cada mes es una consulta aparte: más llamadas, pero cada una responde dentro del tiempo
+        hechos_m = set(C.setdefault("sub_mes", []))
+        tramos = [((p, p), {"sub"}) for y in sorted(SUBY, reverse=True) if y not in anos["sub"]
+                  for p in [f"{y}-{m:02d}" for m in range(12, 0, -1)] if SUB_INICIO <= p <= ult and p not in hechos_m]
+        print("Banca: subagentes mes por mes, pendientes", len(tramos), flush=True)
     reciente_ok = set()
     for (a, b), fams in tramos:
         if time.time() > LIM:
@@ -484,6 +491,12 @@ def main():
             if a not in trim: trim.append(a)
             y = a[:4]
             if all(f"{y}-{q:02d}" in trim or f"{y}-{q:02d}" > ult for q in (1, 4, 7, 10)) and y not in anos["ext"]: anos["ext"].append(y)
+        if SUBMES and fams == {"sub"} and a == b:
+            C["sub_mes"] = sorted(set(C.get("sub_mes", [])) | {a}); C["fallos_sub"] = 0; C.pop("sin_sub", None)
+            y = a[:4]
+            if all(f"{y}-{m:02d}" in C["sub_mes"] or f"{y}-{m:02d}" > ult for m in range(1, 13)) and y not in anos["sub"]: anos["sub"].append(y)
+            if all(p in C["sub_mes"] for p in [reciente[0], reciente[1]]):
+                rec["fams"] = sorted(set(rec["fams"]) | {"sub"}); C["rec"] = rec
         if (a, b) == reciente:
             reciente_ok |= fams; rec["fams"] = sorted(set(rec["fams"]) | fams); C["rec"] = rec
         print(f"Banca: tramo {a}..{b} {sorted(fams)} listo en {time.time() - t0:.0f} s · llamadas {LLAMADAS[0]}", flush=True)
