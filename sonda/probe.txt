@@ -1,12 +1,58 @@
-Letras_bc_resultados.xlsx 200 0 [] … []
-Letras_bc_resultados.pdf 200 1 ['20260114064445'] … ['20260114064445']
-notas_resultados.xlsx 200 0 [] … []
-notas_resultados.pdf 200 0 [] … []
-certificados_especial_resultado.pdf 200 0 [] … []
-Compra_de_titulos_resultados.xlsx 200 0 [] … []
-letras_bc_convocatoria.pdf 200 1 ['20260114061519'] … ['20260114061519']
-notas_convocatoria.pdf 200 0 [] … []
-503 <html><head><meta charset="UTF-8"><title>Internet Archive: Temporarily Offline</title><style>p{font-size:24px;}img{margin-bottom:2rem;}</style></head>
-<body style="padding:30px 0;">
-<div style="float:left;width:260px;text-align:center;">
-<img xsrc="logo_ia.jpg" src="data:image/jpeg;base64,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
+
+===== Historico_Subastas_Notas.xlsx 200 54267
+-- Detalle Notas 235
+   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
+   ['HISTORICO DE RESULTADOS DE SUBASTAS DE NOTAS BANCO CENTRAL']
+   ['2008-2026']
+   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
+   ['Código ISIN/\nCódigo de Emisión', 'Plazos \n(En años)', 'Tasa de Cupón', 'Fecha Subasta', 'Fecha Liquidación', 'Fecha de vencimiento', 'Días al vencimiento', 'Valor Nominal RD$', 'Precio promedio ponderado', 'Valor Nominal RD$', 'Precio de Corte', 'Precio Promedio Ponderado', 'Tasas de Rendimiento Promedio Ponderado', 'Precio Promedio Ponderado']
+   ['DOBCNO012011', 3, 0.12, datetime.datetime(2008, 1, 8, 0, 0), datetime.datetime(2008, 1, 11, 0, 0), datetime.datetime(2011, 1, 7, 0, 0), 1092, 2795300000, 0.9326547333381032, 2770300000, 0.929919, 0.9327296054939898, 0.14875075006037997, 0.924358]
+   ['DOBCNO012013', 5, 0.13, datetime.datetime(2008, 1, 8, 0, 0), datetime.datetime(2008, 1, 11, 0, 0), datetime.datetime(2013, 1, 11, 0, 0), 1827, 3125000000, 0.886925808, 2750000000, 0.876303, 0.8928554363636364, 0.1621394520265216, 0.8434418666666667]
+   ['DOBCNO012015', 7, 0.14, datetime.datetime(2008, 1, 8, 0, 0), datetime.datetime(2008, 1, 11, 0, 0), datetime.datetime(2015, 1, 9, 0, 0), 2555, 1299100000, 0.8506739150180894, 767100000, 0.84435, 0.8798095919697563, 0.17042820644205317, 0.8086626785714286]
+  ...
+   ['DO1002261324', 2, 0.0925, datetime.datetime(2026, 12, 2, 0, 0), datetime.datetime(2026, 12, 4, 0, 0), datetime.datetime(2028, 11, 24, 0, 0), 721, 59040000, 0.9875642693952236, 59040000, 0.9869844147, 0.9875642693952236, 0.09956622125752214]
+   ['DO1002261621', 4, 0.095, datetime.datetime(2026, 12, 2, 0, 0), datetime.datetime(2026, 12, 4, 0, 0), datetime.datetime(2030, 2, 1, 0, 0), 1155, 78500000, 0.9793822886923567, 0.9793822886923567]
+   ['DO1002262322', 5, 0.1025, datetime.datetime(2026, 12, 2, 0, 0), datetime.datetime(2026, 12, 4, 0, 0), datetime.datetime(2031, 10, 10, 0, 0), 1771, 34303990000, 0.9408429729706613, 1911260000, 0.9720967087, 0.9725071141308551, 0.1098858030570191, 0.9389747017124552]
+
+===== Historico_Subastas_Letras.xlsx 404 215
+
+===== Historico_Notas_detalle.xlsx 200 26409
+-- Detalle Notas 91
+   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
+   ['DETALLE EMISIONES NOTAS DEL BANCO CENTRAL VIGENTES']
+   [' A 2026']
+   ['DETALLE DE OPERACIONES (En RD$)']
+   ['Fecha Liquidación', 'VENTA', 'COMPRA']
+   ['Fecha Vencimiento', 'Código ISIN', 'Nemotécnico', 'Plazos    (En años)', 'Tasa de Cupón', 'Valor Nominal ', 'Valor de Compra', 'Precio promedio ponderado', 'Rendimiento promedio ponderado', 'Pond.', 'Valor Nominal']
+   [datetime.datetime(2026, 12, 11, 0, 0), 'DO1002227721', 3, 0.09, datetime.datetime(2024, 1, 5, 0, 0), 18646380000, 17779817025.469997, 0.9535264767461565, 0.10888268607317725]
+   [datetime.datetime(2024, 1, 12, 0, 0), 32203280000, 30648871358.590004, 0.9517313565136845, 0.10973782184807018]
+  ...
+   [datetime.datetime(2026, 11, 18, 0, 0), 10974130000, 10670347262.239996, 0.9723182848472315, 0.10990709952942485]
+   [datetime.datetime(2026, 11, 25, 0, 0), 3390430000, 3296299586.03, 0.9722364363885787, 0.10994486094636231]
+   [datetime.datetime(2026, 12, 2, 0, 0), 1911260000, 1858713947.6600018, 0.9725071141308551, 0.1098858030570203]
+
+===== Notas_historico_vigentes.xlsx 200 19967
+-- Emisiones Notas 26
+   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
+   ['NOTAS DEL BANCO CENTRAL VIGENTES']
+   [' A 2026']
+   ['Fecha \nEmisión', 'Fecha Vencimiento', 'Código ISIN', 'Serie de Emisión', 'Autorizado', 'VENTA', 'COMPRA', 'Balance en Circulación', 'Valor Disponible', 'Plazos (En años)', 'Tasa de Cupón', 'Tasa de Rendimiento promedio ponderado por Emisión', 'Fecha pago de cupones', 'Físicos (F) o Desmaterializado (D)']
+   [datetime.datetime(2023, 12, 11, 0, 0), datetime.datetime(2026, 12, 11, 0, 0), 'DO1002227721', 'DOBCNO9.00%111226', 100000000000, 99999600000, 99999600000, 400000, 3, 0.09, 0.10957013553528229, 'Diciembre', 'Junio', 'D']
+   [datetime.datetime(2022, 1, 15, 0, 0), datetime.datetime(2027, 1, 15, 0, 0), 'DO1002223621', 'DOBCNO08.00%150127', 60000000000, 59017670000, 59017670000, 982330000, 5, 0.08, 0.10313120708691942, 'Enero', 'Julio', 'D']
+   [datetime.datetime(2022, 2, 12, 0, 0), datetime.datetime(2027, 2, 12, 0, 0), 'DO1002223928', 'DOBCNO08.00%120227', 60000000000, 59963450000, 59963450000, 36550000, 5, 0.08, 0.1086052568656297, 'Febrero', 'Agosto', 'D']
+   [datetime.datetime(2022, 2, 26, 0, 0), datetime.datetime(2027, 2, 26, 0, 0), 'DO1002224223', 'DOBCNO08.00%260227', 60000000000, 7394460000, 7394460000, 52605540000, 5, 0.08, 0.10988999480527444, 'Febrero', 'Agosto', 'D']
+  ...
+   [datetime.datetime(2026, 3, 1, 0, 0), datetime.datetime(2030, 3, 1, 0, 0), 'DO1002261829', 'DOBCNO9.50%010330', 50000000000, 49146050000, 49146050000, 853950000, 4, 0.095, 0.09961336492524415, 'Marzo', 'Septiembre', 'D']
+   [datetime.datetime(2026, 10, 10, 0, 0), datetime.datetime(2031, 10, 10, 0, 0), 'DO1002262322', 'DOBCNO10.25%101031', 60000000000, 39350000000, 39350000000, 20650000000, 5, 0.1025, 0.10962510842270888, 'Octubre', 'Abril', 'D']
+   ['TOTAL DE EMISIONES VIGENTES', 1290000000000, 858406800000, 0, 858406800000, 431593200000]
+
+===== Historico_Letras_detalle.xlsx 404 215
+
+===== Letras_historico_vigentes.xlsx 404 215
+2712 200 102793
