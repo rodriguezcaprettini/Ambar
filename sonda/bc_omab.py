@@ -90,7 +90,7 @@ def inversionistas():
                 m = MESN.get(sin(meses[j] if j < len(meses) else "").strip())
                 if y and m: cols.append((j, f"{y}-{m:02d}"))
             for r in R[hi + 2:]:
-                n = re.sub(r"\s+", " ", str((r[jn] if jn < len(r) else "") or "")).strip()
+                n = re.sub(r"\s+", " ", str(next((c for c in r[:jn + 2] if isinstance(c, str) and c.strip()), "") or "")).strip()
                 if not n or n.startswith(("*", "Notas", "Nota")) or re.match(r"^\d\)|^\d/", n): continue
                 n = re.sub(r"\s*\d/\s*$|\*+$", "", n).strip()
                 tot = sin(n).startswith("total")
