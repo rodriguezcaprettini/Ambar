@@ -78,6 +78,24 @@ def main():
         out[k] = {"cols": cols, "rows": [[periodo(r[0], r[1]), str(r[2] or "").strip()] + [float(x) if isinstance(x, (int, float)) else None for x in r[3:3 + len(cols)]]
                                          for r in R if periodo(r[0], r[1])]}
         print("SIMV:", k, len(out[k]["rows"]), "filas ·", cols)
+    # perfil oficial de vencimientos de los valores del Banco Central (BCRD, semanal, por tipo de instrumento)
+    try:
+        import pandas as pd
+        r = requests.get("https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/valores_vencimientos.xls",
+                         headers=UA, timeout=120)
+        df = pd.read_excel(io.BytesIO(r.content), header=None)
+        h = next(i for i in range(len(df)) if sin(df.iat[i, 0]) == "ano")
+        cols = [" ".join(str(df.iat[h, j]).split()) for j in range(4, df.shape[1] - 1)]
+        corte = next((str(df.iat[i, 0]).strip() for i in range(h) if sin(df.iat[i, 0]).startswith("al ")), "")
+        rows = []
+        for i in range(h + 1, len(df)):
+            a, z = df.iat[i, 2], df.iat[i, 3]
+            if not isinstance(z, (pd.Timestamp, datetime.datetime)): continue
+            rows.append([str(pd.Timestamp(a).date()), str(pd.Timestamp(z).date())] + [float(df.iat[i, j]) if pd.notna(df.iat[i, j]) else 0.0 for j in range(4, df.shape[1] - 1)])
+        out["bcrd_venc"] = {"cols": cols, "rows": rows, "corte": corte}
+        print("BCRD vencimientos:", len(rows), "semanas ·", cols, "·", corte)
+    except Exception as e:
+        print("BCRD vencimientos: no se pudo leer", e)
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     open("data/out/simv.json.gz", "wb").write(gzip.compress(js.encode(), 9))
     if not subir: return
