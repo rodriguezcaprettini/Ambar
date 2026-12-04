@@ -1,0 +1,20 @@
+# Temporal, solo lectura: imprime qué estados financieros tiene Ámbar por emisor. Corre solo en la rama inventario-eeff.
+name: Inventario de estados financieros
+on:
+  push:
+    branches: [inventario-eeff]
+permissions:
+  contents: read
+jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python herramientas/inventario_eeff.py
