@@ -1,13 +1,13 @@
-import requests,re,json
+import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pdfplumber"]);sys.path.append(site.getusersitepackages())
+import requests,io,pdfplumber,re
 H={"User-Agent":"AmbarBot/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-t=requests.get("https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/",headers=H,timeout=60).text
-# link text near each sharepoint link
-for m in re.finditer(r'<a[^>]+href="(https://mindustriard-my\.sharepoint\.com[^"]+)"[^>]*>(.*?)</a>',t,re.S):
-  print(re.sub(r"<[^>]+>|\s+"," ",m.group(2)).strip()[:60],"|",m.group(1)[-40:])
-for m in re.finditer(r'href="([^"]+\.pdf)"',t,re.I): print("PDF",m.group(1))
-u=re.findall(r'https://mindustriard-my\.sharepoint\.com[^"]+',t)[0]
-S=requests.Session();S.headers.update(H)
-r=S.get(u,timeout=60,allow_redirects=True);print("SP",r.status_code,r.url[:200],len(r.text))
-print(re.findall(r'"FileLeafRef":"[^"]+"',r.text)[:20])
-print(re.findall(r'(ListData|g_listData|"Row"\s*:)',r.text)[:5])
-print(r.text[:800] if r.status_code!=200 else "")
+for u in ["https://micm.gob.do/wp-content/uploads/2026/12/AVISO-PRE.-SEM.CORTE-05-11-DIC-DE-2026.pdf"]:
+  b=requests.get(u,headers=H,timeout=60).content
+  with pdfplumber.open(io.BytesIO(b)) as pdf:
+    for i,pg in enumerate(pdf.pages):
+      print("--- page",i);print(pg.extract_text())
+      for t in pg.extract_tables(): print("TABLE");[print(r) for r in t]
+t=requests.get("https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-gas-natural/",headers=H,timeout=60).text
+print(re.findall(r'href="([^"]+\.pdf)"',t,re.I))
+t=requests.get("https://micm.gob.do/memorias-institucionales/",headers=H,timeout=60).text
+print(re.findall(r'href="([^"]+\.pdf)"',t,re.I))
