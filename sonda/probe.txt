@@ -1,263 +1,45 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/sonda/micm.py", line 421, in main
-    try: G += f(R)
-              ~^^^
-  File "/home/runner/work/Ambar/Ambar/sonda/micm.py", line 328, in mipymes
-    if mv and datetime.date(int(mv.group(3)), int(mv.group(2)), int(mv.group(1))) >= hoy:
-              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: month must be in 1..12, not 27
-Conjuntos del MICM en datos.gob.do: estaciones-registradas, micro-pequenas-y-medianas-empresas-certificadas, precios-de-los-combustibles, precios-justos
-Aviso leído: 2026-11-14 14 combustibles
-Aviso leído: 2026-11-28 14 combustibles
-Aviso leído: 2026-12-05 14 combustibles
-Falló mipymes month must be in 1..12, not 27
-cmb_precios 22 series · 2010-01-02 → 2026-12-05
-cmb_des_gasolina_premium 9 series · 2026-11-14 → 2026-12-05
-cmb_des_gasolina_regular 9 series · 2026-11-14 → 2026-12-05
-cmb_des_gasoil_optimo 9 series · 2026-11-14 → 2026-12-05
-cmb_des_gasoil_regular 9 series · 2026-11-14 → 2026-12-05
-cmb_des_gas_licuado_de_petroleo_glp 9 series · 2026-11-14 → 2026-12-05
-cmb_des_avtur_combustible_de_aviacion 9 series · 2026-11-14 → 2026-12-05
-cmb_des_fuel_oil 9 series · 2026-11-14 → 2026-12-05
-cmb_des_fuel_oil_1_azufre 9 series · 2026-11-14 → 2026-12-05
-cmb_des_fuel_oil_1_azufre_generadoras_egp_c 9 series · 2026-11-14 → 2026-12-05
-cmb_des_fuel_oil_generadoras_egp_c 9 series · 2026-11-14 → 2026-12-05
-cmb_des_fuel_oil_generadoras_egp_t 9 series · 2026-11-14 → 2026-12-05
-cmb_des_gasoil_regular_generadoras_egp_c 9 series · 2026-11-14 → 2026-12-05
-cmb_des_gasoil_regular_generadoras_egp_t 9 series · 2026-11-14 → 2026-12-05
-cmb_des_kerosene 9 series · 2026-11-14 → 2026-12-05
-cmb_av_ppi 14 series · 2026-11-14 → 2026-12-05
-cmb_av_imp 14 series · 2026-11-14 → 2026-12-05
-cmb_av_adv 14 series · 2026-11-14 → 2026-12-05
-cmb_av_mdi 14 series · 2026-11-14 → 2026-12-05
-cmb_av_mde 14 series · 2026-11-14 → 2026-12-05
-cmb_av_tra 14 series · 2026-11-14 → 2026-12-05
-cmb_av_ofi 14 series · 2026-11-14 → 2026-12-05
-cmb_av_aju 14 series · 2026-11-14 → 2026-12-05
-cmb_av_pag 14 series · 2026-11-14 → 2026-12-05
-cmb_av_tc 1 series · 2026-11-14 → 2026-12-05
-pal_mercados 97 series · 2023-08-08 → 2026-10-26
-pal_colmados 46 series · 2023-08-07 → 2026-10-26
-cmb_estaciones 51 series · 2017-12 → 2026-12
-micm.json 810 KB · 74 KB comprimido · biblioteca: 20
-{"f": "2026-12-05", "s": {"cmb_gasolina_premium": {"n": "Gasolina premium", "v": 362.1, "f": "2026-12-05", "a": 362.1, "y": 290.0}, "cmb_gasolina_regular": {"n": "Gasolina regular", "v": 317.5, "f": "2026-12-05", "a": 317.5, "y": 272.0}, "cmb_gasoil_optimo": {"n": "Gasoil óptimo", "v": 322.1, "f": "2026-12-05", "a": 322.1, "y": 242.0}, "cmb_gasoil_regular": {"n": "Gasoil regular", "v": 270.8, "f": "2026-12-05", "a": 270.8, "y": 224.0}, "cmb_glp": {"n": "Gas licuado de petróleo (GLP)", "v": 135.2, "f": "2026-12-05", "a": 135.2, "y": 137.0}, "cmb_avtur": {"n": "Avtur (combustible de aviación)", "v": 279.92, "f": "2026-12-05", "a": 275.93, "y": 197.0}, "cmb_fuel_oil": {"n": "Fuel oil", "v": 167.94, "f": "2026-12-05", "a": 162.72, "y": 144.0}, "cmb_kerosene": {"n": "Kerosene", "v": 317.7, "f": "2026-12-05", "a": 312.9, "y": 229.0}}}
-
-## cmb_precios Precios oficiales de los combustibles (DOP por galón) 22 
-   cmb_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [362.1, 362.1, 362.1]
-   cmb_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [317.5, 317.5, 317.5]
-   cmb_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [322.1, 322.1, 322.1]
-   cmb_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [270.8, 270.8, 270.8]
-   cmb_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [135.2, 135.2, 135.2]
-   cmb_avtur | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [333.54, 275.93, 279.92]
-
-## cmb_des_gasolina_premium Estructura del precio · Gasolina premium (DOP por galón) 9 
-   avc_gasolina_premium_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [210.87, 210.7, 210.53]
-   avc_gasolina_premium_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [71.85, 71.85, 71.85]
-   avc_gasolina_premium_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [33.74, 33.71, 33.68]
-   avc_gasolina_premium_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [16.59, 16.59, 16.59]
-   avc_gasolina_premium_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [27.07, 28.07, 28.07]
-   avc_gasolina_premium_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_gasolina_regular Estructura del precio · Gasolina regular (DOP por galón) 9 
-   avc_gasolina_regular_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [179.16, 178.99, 179.16]
-   avc_gasolina_regular_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [63.83, 63.83, 63.83]
-   avc_gasolina_regular_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [28.67, 28.64, 28.67]
-   avc_gasolina_regular_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [16.59, 16.59, 16.59]
-   avc_gasolina_regular_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [27.07, 27.67, 27.67]
-   avc_gasolina_regular_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_gasoil_optimo Estructura del precio · Gasoil óptimo (DOP por galón) 9 
-   avc_gasoil_optimo_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [212.1, 211.24, 211.16]
-   avc_gasoil_optimo_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [34.53, 34.53, 34.53]
-   avc_gasoil_optimo_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [33.94, 33.8, 33.78]
-   avc_gasoil_optimo_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [14.52, 14.52, 14.52]
-   avc_gasoil_optimo_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [24.03, 25.03, 25.03]
-   avc_gasoil_optimo_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_gasoil_regular Estructura del precio · Gasoil regular (DOP por galón) 9 
-   avc_gasoil_regular_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [173.56, 173.04, 173.21]
-   avc_gasoil_regular_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [28.06, 28.06, 28.06]
-   avc_gasoil_regular_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [27.77, 27.69, 27.72]
-   avc_gasoil_regular_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [14.28, 14.28, 14.28]
-   avc_gasoil_regular_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [23.75, 24.35, 24.35]
-   avc_gasoil_regular_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_gas_licuado_de_petroleo_glp Estructura del precio · Gas licuado de petróleo (GLP) (DOP por galón) 9 
-   avc_gas_licuado_de_petroleo_glp_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [84.58, 83.71, 83.72]
-   avc_gas_licuado_de_petroleo_glp_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_gas_licuado_de_petroleo_glp_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [13.53, 13.4, 13.39]
-   avc_gas_licuado_de_petroleo_glp_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [11.71, 11.71, 11.71]
-   avc_gas_licuado_de_petroleo_glp_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.9, 18.9, 18.9]
-   avc_gas_licuado_de_petroleo_glp_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_avtur_combustible_de_aviacion Estructura del precio · Avtur (combustible de aviación) (DOP por galón) 9 
-   avc_avtur_combustible_de_aviacion_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [286.41, 232.32, 236.07]
-   avc_avtur_combustible_de_aviacion_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.3, 6.3, 6.3]
-   avc_avtur_combustible_de_aviacion_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [18.62, 15.1, 15.34]
-   avc_avtur_combustible_de_aviacion_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [15.53, 15.53, 15.53]
-   avc_avtur_combustible_de_aviacion_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_avtur_combustible_de_aviacion_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_fuel_oil Estructura del precio · Fuel oil (DOP por galón) 9 
-   avc_fuel_oil_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [124.24, 117.68, 122.18]
-   avc_fuel_oil_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.99, 17.99, 17.99]
-   avc_fuel_oil_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [19.88, 18.83, 19.55]
-   avc_fuel_oil_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [1.54, 1.54, 1.54]
-   avc_fuel_oil_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_fuel_oil_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_fuel_oil_1_azufre Estructura del precio · Fuel oil 1% azufre (DOP por galón) 9 
-   avc_fuel_oil_1_azufre_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [157.69, 151.75, 156.86]
-   avc_fuel_oil_1_azufre_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.99, 17.99, 17.99]
-   avc_fuel_oil_1_azufre_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [25.23, 24.28, 25.1]
-   avc_fuel_oil_1_azufre_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [1.54, 1.54, 1.54]
-   avc_fuel_oil_1_azufre_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_fuel_oil_1_azufre_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_fuel_oil_1_azufre_generadoras_egp_c Estructura del precio · Fuel oil 1% azufre · generadoras EGP-C (DOP por galón) 9 
-   avc_fuel_oil_1_azufre_generadoras_egp_c_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [155.65, 149.71, 154.83]
-   avc_fuel_oil_1_azufre_generadoras_egp_c_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.99, 17.99, 17.99]
-   avc_fuel_oil_1_azufre_generadoras_egp_c_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [24.9, 23.95, 24.77]
-   avc_fuel_oil_1_azufre_generadoras_egp_c_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [1.35, 1.35, 1.35]
-   avc_fuel_oil_1_azufre_generadoras_egp_c_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_fuel_oil_1_azufre_generadoras_egp_c_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_fuel_oil_generadoras_egp_c Estructura del precio · Fuel oil · generadoras EGP-C (DOP por galón) 9 
-   avc_fuel_oil_generadoras_egp_c_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [122.2, 115.65, 120.14]
-   avc_fuel_oil_generadoras_egp_c_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.99, 17.99, 17.99]
-   avc_fuel_oil_generadoras_egp_c_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [19.55, 18.5, 19.22]
-   avc_fuel_oil_generadoras_egp_c_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [1.35, 1.35, 1.35]
-   avc_fuel_oil_generadoras_egp_c_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_fuel_oil_generadoras_egp_c_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_fuel_oil_generadoras_egp_t Estructura del precio · Fuel oil · generadoras EGP-T (DOP por galón) 9 
-   avc_fuel_oil_generadoras_egp_t_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [122.2, 115.65, 120.14]
-   avc_fuel_oil_generadoras_egp_t_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.99, 17.99, 17.99]
-   avc_fuel_oil_generadoras_egp_t_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [19.55, 18.5, 19.22]
-   avc_fuel_oil_generadoras_egp_t_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [1.35, 1.35, 1.35]
-   avc_fuel_oil_generadoras_egp_t_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_fuel_oil_generadoras_egp_t_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-
-## cmb_des_gasoil_regular_generadoras_egp_c Estructura del precio · Gasoil regular · generadoras EGP-C (DOP por galón) 9 
-   avc_gasoil_regular_generadoras_egp_c_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [238.77, 221.18, 221.89]
-   avc_gasoil_regular_generadoras_egp_c_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [28.06, 28.06, 28.06]
-   avc_gasoil_regular_generadoras_egp_c_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [38.2, 35.39, 35.5]
-   avc_gasoil_regular_generadoras_egp_c_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [5.24, 5.24, 5.24]
-   avc_gasoil_regular_generadoras_egp_c_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_gasoil_regular_generadoras_egp_c_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_des_gasoil_regular_generadoras_egp_t Estructura del precio · Gasoil regular · generadoras EGP-T (DOP por galón) 9 
-   avc_gasoil_regular_generadoras_egp_t_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [238.77, 221.18, 221.89]
-   avc_gasoil_regular_generadoras_egp_t_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [28.06, 28.06, 28.06]
-   avc_gasoil_regular_generadoras_egp_t_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [38.2, 35.39, 35.5]
-   avc_gasoil_regular_generadoras_egp_t_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [5.24, 5.24, 5.24]
-   avc_gasoil_regular_generadoras_egp_t_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   avc_gasoil_regular_generadoras_egp_t_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-
-## cmb_des_kerosene Estructura del precio · Kerosene (DOP por galón) 9 
-   avc_kerosene_ppi | Precio de paridad de importación | ['2026-11-14', '2026-11-28', '2026-12-05'] [284.07, 230.02, 233.72]
-   avc_kerosene_imp | Impuesto Ley 112-00 | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.99, 17.99, 17.99]
-   avc_kerosene_adv | Impuesto ad valorem 16% (Ley 495-06) | ['2026-11-14', '2026-11-28', '2026-12-05'] [45.45, 36.8, 37.4]
-   avc_kerosene_mdi | Margen del distribuidor | ['2026-11-14', '2026-11-28', '2026-12-05'] [9.1, 9.1, 9.1]
-   avc_kerosene_mde | Margen del detallista | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.01, 17.01, 17.01]
-   avc_kerosene_tra | Comisión de transporte | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_av_ppi Precio de paridad de importación por combustible (DOP por galón) 14 
-   av_ppi_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [210.87, 210.7, 210.53]
-   av_ppi_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [179.16, 178.99, 179.16]
-   av_ppi_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [212.1, 211.24, 211.16]
-   av_ppi_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [173.56, 173.04, 173.21]
-   av_ppi_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [84.58, 83.71, 83.72]
-   av_ppi_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [286.41, 232.32, 236.07]
-
-## cmb_av_imp Impuesto Ley 112-00 por combustible (DOP por galón) 14 
-   av_imp_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [71.85, 71.85, 71.85]
-   av_imp_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [63.83, 63.83, 63.83]
-   av_imp_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [34.53, 34.53, 34.53]
-   av_imp_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [28.06, 28.06, 28.06]
-   av_imp_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   av_imp_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.3, 6.3, 6.3]
-
-## cmb_av_adv Impuesto ad valorem 16% (Ley 495-06) por combustible (DOP por galón) 14 
-   av_adv_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [33.74, 33.71, 33.68]
-   av_adv_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [28.67, 28.64, 28.67]
-   av_adv_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [33.94, 33.8, 33.78]
-   av_adv_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [27.77, 27.69, 27.72]
-   av_adv_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [13.53, 13.4, 13.39]
-   av_adv_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [18.62, 15.1, 15.34]
-
-## cmb_av_mdi Margen del distribuidor por combustible (DOP por galón) 14 
-   av_mdi_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [16.59, 16.59, 16.59]
-   av_mdi_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [16.59, 16.59, 16.59]
-   av_mdi_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [14.52, 14.52, 14.52]
-   av_mdi_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [14.28, 14.28, 14.28]
-   av_mdi_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [11.71, 11.71, 11.71]
-   av_mdi_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [15.53, 15.53, 15.53]
-
-## cmb_av_mde Margen del detallista por combustible (DOP por galón) 14 
-   av_mde_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [27.07, 28.07, 28.07]
-   av_mde_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [27.07, 27.67, 27.67]
-   av_mde_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [24.03, 25.03, 25.03]
-   av_mde_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [23.75, 24.35, 24.35]
-   av_mde_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [17.9, 18.9, 18.9]
-   av_mde_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-
-## cmb_av_tra Comisión de transporte por combustible (DOP por galón) 14 
-   av_tra_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-   av_tra_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-   av_tra_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-   av_tra_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-   av_tra_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-   av_tra_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [6.68, 6.68, 6.68]
-
-## cmb_av_ofi Precio oficial (antes de ajuste) por combustible (DOP por galón) 14 
-   av_ofi_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [366.8, 367.6, 367.4]
-   av_ofi_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [322.0, 322.4, 322.6]
-   av_ofi_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [325.8, 325.8, 325.7]
-   av_ofi_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [274.1, 274.1, 274.3]
-   av_ofi_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [134.4, 134.4, 134.4]
-   av_ofi_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [333.54, 275.93, 279.92]
-
-## cmb_av_aju Ajuste por resolución (subsidio) por combustible (DOP por galón) 14 
-   av_aju_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [-4.7, -5.5, -5.3]
-   av_aju_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [-4.5, -4.9, -5.1]
-   av_aju_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [-3.7, -3.7, -3.6]
-   av_aju_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [-3.3, -3.3, -3.5]
-   av_aju_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-   av_aju_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [0.0, 0.0, 0.0]
-
-## cmb_av_pag Precio a pagar por el público por combustible (DOP por galón) 14 
-   av_pag_gasolina_premium | Gasolina premium | ['2026-11-14', '2026-11-28', '2026-12-05'] [362.1, 362.1, 362.1]
-   av_pag_gasolina_regular | Gasolina regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [317.5, 317.5, 317.5]
-   av_pag_gasoil_optimo | Gasoil óptimo | ['2026-11-14', '2026-11-28', '2026-12-05'] [322.1, 322.1, 322.1]
-   av_pag_gasoil_regular | Gasoil regular | ['2026-11-14', '2026-11-28', '2026-12-05'] [270.8, 270.8, 270.8]
-   av_pag_gas_licuado_de_petroleo_glp | Gas licuado de petróleo (GLP) | ['2026-11-14', '2026-11-28', '2026-12-05'] [135.2, 135.2, 135.2]
-   av_pag_avtur_combustible_de_aviacion | Avtur (combustible de aviación) | ['2026-11-14', '2026-11-28', '2026-12-05'] [333.54, 275.93, 279.92]
-
-## cmb_av_tc Tasa de cambio usada en el aviso (DOP por USD) 1 
-   av_tc | Tasa de cambio promedio del mercado bancario | ['2026-11-14', '2026-11-28', '2026-12-05'] [60.9, 60.21, 61.24]
-
-## pal_mercados Precios de alimentos en mercados populares (DOP) 97 
-   pal_mercados_aceite_de_soya_crisol_galon_128_oz | Aceite de soya Crisol (galón 128 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [648.33, 656.67, 665.0]
-   pal_mercados_aceite_de_soya_la_joya_galon_128_oz | Aceite de soya La Joya (galón 128 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [620.83, 625.0, 625.0]
-   pal_mercados_aceite_el_gallo_galon_128_oz | Aceite el Gallo (galón 128 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [617.0, 625.0, 625.0]
-   pal_mercados_aceite_de_soya_crisol_1_2_galon_64 | Aceite de soya Crisol (1/2 galón 64 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [329.17, 331.67, 337.5]
-   pal_mercados_aceite_de_soya_la_joya_galon_64_oz | Aceite de Soya La Joya (galón 64 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [320.83, 317.5, 322.5]
-   pal_mercados_aceite_el_gallo_galon_64_oz | Aceite el Gallo (galón 64 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [303.0, 303.0, 308.0]
-
-## pal_colmados Precios de alimentos en colmados (DOP) 46 
-   pal_colmados_aceite_de_soya_crisol_8_oz | Aceite de soya Crisol (8 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [57.78, 57.57, 57.43]
-   pal_colmados_aceite_de_soya_crisol_16_oz | Aceite de soya Crisol (16 oz) | ['2026-10-12', '2026-10-19', '2026-10-26'] [112.22, 110.68, 113.12]
-   pal_colmados_arroz_campo_libra | Arroz Campo (libra) | ['2026-10-12', '2026-10-19', '2026-10-26'] [56.57, 57.18, 56.58]
-   pal_colmados_arroz_selecto_libra | Arroz selecto (libra) | ['2026-10-12', '2026-10-19', '2026-10-26'] [42.57, 42.36, 43.91]
-   pal_colmados_habichuelas_rojas_libra | Habichuelas Rojas (libra) | ['2026-10-12', '2026-10-19', '2026-10-26'] [84.21, 83.28, 84.18]
-   pal_colmados_habichuelas_gira_libra | Habichuelas Gira (libra) | ['2026-10-12', '2026-10-19', '2026-10-26'] [71.35, 68.52, 69.8]
-
-## cmb_estaciones Estaciones de expendio registradas en el año 51 
-   est_total | Total | ['2024-12', '2025-12', '2026-12'] [104, 183, 8]
-   est_tipo_glp | GLP | ['2024-12', '2025-12', '2026-12'] [14, 69, 3]
-   est_tipo_gnv | Tipo: GNV | ['2021-12', '2025-12'] [1, 1]
-   est_tipo_gnv_glp | Tipo: GNV  GLP | ['2018-12', '2020-12', '2025-12'] [1, 1, 2]
-   est_tipo_gnv_liquidos | Tipo: GNV  Líquidos | ['2022-12', '2024-12', '2025-12'] [2, 1, 2]
-   est_tipo_gnv_glp | Tipo: GNV - GLP | ['2025-12'] [2]
-[('Memorias institucionales', 'MEMORIA 2018'), ('Memorias institucionales', 'MEMORIA MICM 2017 Tomo 1'), ('Memorias institucionales', 'Memorias MIC 2016 Tomo I'), ('Memorias institucionales', 'Memorias Institucionales Adscritas 2016 Tomo II'), ('Memorias institucionales', 'Memoria MIC 2015 1'), ('Memorias institucionales', 'Memoria MIC 2015'), ('Memorias institucionales', 'Memoria MIC 2014 Ano 2014 tomo 1'), ('Estudios de la industria', 'Perfil Economico de la Industria de Elaboracion de Bebidas'), ('Estudios de la industria', 'Perfil economico Industrias basicas Hierro y Acero'), ('Estudios de la industria', 'PPT de coyuntura agosto 2026'), ('Estudios de la industria', 'PLAN CARACTERIZACION MEMBRESIA BLUE COMPASS'), ('Estudios de la industria', 'Informe de las Principales Acciones Desarrolladas del VDI'), ('Avisos semanales de precios de gas natural', 'AVISO PRECIO GN 05 AL 11 12 2026 RES 152 09 CON ADV Y PPI MOD CONGELA 1'), ('Avisos semanales de precios de gas natural', 'AVISO PRECIO GN 2811 AL 0412 2026 RES 152 09 CON ADV Y PPI MOD CONGELA 1'), ('Avisos semanales de precios de gas natural', 'AVISO PRECIO GN 21 AL 27 11 2026 RES 152 09 CON ADV Y PPI MOD CONGELA 1'), ('Avisos semanales de precios de gas natural', 'AVISO GNV 14 AL 20 NOV 2026'), ('Avisos semanales de precios de combustibles', 'AVISO PRE. SEM.CORTE 05 11 DIC DE 2026'), ('Avisos semanales de precios de combustibles', 'AVISO PRE. SEM.CORTE 28 NOV 04 DIC DE 2026'), ('Avisos semanales de precios de combustibles', 'AVISO PRE. SEM.CORTE 21 27 NOV DE 2026'), ('Avisos semanales de precios de combustibles', 'AVISO PRE. SEM.CORTE 14 20 NOV DE 2026')]
+<span class="elementor-icon-list-icon">
+							<sv https://mindustriard-my.sharepoint.com/:f:/g/personal/datos_micm_gob_do/EqeO3bzDitRGpEOO881O5LkBLaEkJDjXwEwbFvOH-CXLsA?e=JqWq6B
+200 https://mindustriard-my.sharepoint.com/personal/datos_micm_gob_do/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fdatos_micm_gob_do%2FDocuments%2FCombustibles%2F2023 ['FedAuth', 'ScaleCompatibilityDeviceId']
+folder /personal/datos_micm_gob_do/Documents/Combustibles/2023
+200 {"value":[]}
+200 {"value":[{"Name":"Combustible 2023","ServerRelativeUrl":"/personal/datos_micm_gob_do/Documents/Combustibles/2023/Combustible 2023"},{"Name":"GN 2023","ServerRelativeUrl":"/personal/datos_micm_gob_do/Documents/Combustibles/2023/GN 2023"}]}
+RLDAS 200 { "Row" : 
+[{
+"ID": "16760",
+"PermMask": "0x3008031021",
+"FSObjType": "1",
+"HTML_x0020_File_x0020_Type": "",
+"UniqueId": "{93812A6E-4D73-491E-AD1A-9213B24D5E1A}",
+"ProgId": "",
+"NoExecute": "0",
+"NoExecute.value": "0",
+"File_x0020_Type": "",
+"HTML_x0020_File_x0020_Type.File_x0020_Type.mapall": "icgen.gif|||",
+"HTML_x0020_File_x0020_Type.File_x0020_Type.mapcon": "",
+"HTML_x0020_File_x0020_Type.File_x0020_Type.mapico": "",
+"serverurl.progid": "",
+"serverurl.progid.encoded": "",
+"ServerRedirectedEmbedUrl": "",
+"File_x0020_Type.progid": "FALSE",
+"File_x0020_Type.url": "",
+"_FileArchiveStatus": "",
+"_FileArchiveTimeLastModified": "",
+"_FileArchiveTimeLastModified.": "",
+"FileRef": "\u002fpersonal\u002fdatos_micm_gob_do\u002fDocuments\u002fCombustibles\u002f2023\u002fGN 2023",
+"FileRef.urlencode": "%2Fpersonal%2Fdatos%5Fmicm%5Fgob%5Fdo%2FDocuments%2FCombustibles%2F2023%2FGN%202023",
+"FileRef.urlencodeasurl": "\u002fpersonal\u002fdatos_micm_gob_do\u002fDocuments\u002fCombustibles\u002f2023\u002fGN%202023",
+"FileRef.urlencoding": "\u002fpersonal\u002fdatos_micm_gob_do\u002fDocuments\u002fCombustibles\u002f2023\u002fGN%202023",
+"FileRef.scriptencodeasurl": "\\u002fpersonal\\u002fdatos_micm_gob_do\\u002fDocuments\\u002fCombustibles\\u002f2023\\u002fGN 2023",
+"FileLeafRef": "GN 2023",
+"FileLeafRef.Name": "GN 2023",
+"FileLeafRef.Suffix": "",
+"CheckoutUser": "",
+"CheckoutUser.id": "",
+"CheckoutUser.title": "",
+"CheckoutUser.span": "<div class=\"ms-peopleux-
+['<a href="https://datacomex.micm.gob.do">DATACOMEX RD</a>', 'DATACOMEX RD', 'Panel Interactivo de Datos de Comercio Exterior', 'IMPORTACIóN', 'INTERCAMBIO COMERCIAL', 'EXPORTACIóN', 'DATACOMEX RD', 'DATACOMEX']
+PJ 520 <!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-
