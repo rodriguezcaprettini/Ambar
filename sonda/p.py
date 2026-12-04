@@ -7,9 +7,18 @@ for sec,ruta in M.PAGINAS:
     for h,t in M.enlaces(F.pagina(ruta)):L.append((h,t))
   except Exception as e:print("x",ruta,e)
 print([h for h,_ in L if "ParqueVehicular" in h])
+import dgii_cuadros as dc
+orig=dc.leer_libro
+def ll(wb,ed,pub,D,meta):
+  if ed>=2024:
+    for ws in wb.worksheets:
+      try:
+        for q in dc.cuadros(ws):
+          t=" | ".join(q["tits"])
+          if "carga" in dc.sin(t):print("ED",ed,ws.title,"::",t[:200],"::",q["cols"][:4],"::",q["filas"][:3])
+      except Exception as e:print("ERR",ws.title,e)
+  return orig(wb,ed,pub,D,meta)
+dc.leer_libro=ll
 G=M.boletines(F,L)
 for g in G:
-  if "carga" in M.sin(g["n"]) and "marca" in M.sin(g["n"]):
-    print(g["n"])
-    for s in g["series"]:
-      if s["n"] in ("Total","Japoneses (subtotal)","Porsche"):print(s["n"],s.get("p"),s.get("v"))
+  if "carga" in M.sin(g["n"]):print("G",g["n"],[ (s["n"],s.get("p",[None])[-1]) for s in g["series"][:2]])
