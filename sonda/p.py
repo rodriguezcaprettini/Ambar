@@ -1,4 +1,7 @@
-import sys,site,subprocess,os,re;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","pandas","xlrd","bs4"]);sys.path.append(site.getusersitepackages())
-os.makedirs("data",exist_ok=True);env={**os.environ,"PYTHONPATH":site.getusersitepackages()}
-r=subprocess.run([sys.executable,"scripts/externo.py","--forzar"],capture_output=True,text=True,timeout=1500,env=env)
-print("\n".join(l for l in r.stdout.splitlines() if re.search("Subido|deudap|Falló|error",l,re.I))[-1500:],r.stderr[-600:])
+import requests,re,json
+H={"User-Agent":"Mozilla/5.0 Ambar/1.0","Accept":"application/json,text/html,*/*"}
+for u in ["https://deepblue.simv.gob.do/api/reports/","https://deepblue.simv.gob.do/api/reports","https://deepblue.simv.gob.do/","https://deepblue.simv.gob.do/api/","https://deepblue.simv.gob.do/swagger/index.html","https://deepblue.simv.gob.do/swagger/v1/swagger.json","https://deepblue.simv.gob.do/api/swagger.json"]:
+  try:
+    r=requests.get(u,headers=H,timeout=40);print("##",u,r.status_code,r.headers.get("content-type"),len(r.content));print(r.text[:1500].replace("\n"," "))
+    for m in sorted(set(re.findall(r'(?:/api/[A-Za-z0-9_/\-{}.]+)',r.text)))[:80]:print("  ",m)
+  except Exception as e:print("ERR",u,e)
