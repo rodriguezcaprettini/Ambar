@@ -134,8 +134,15 @@ def repos():
             if b is not None: D.setdefault("Balance vigente", {})[p] = b
         orden = ["Balance vigente", "Operaciones del día (todos los plazos)"] + [f"Operaciones a {d} días" for _, d in jp]
         S = [serie("repo_" + slug(n)[:40], n, "MM DOP", 0 if i < 2 else 1, D[n]) for i, n in enumerate(orden) if n in D]
-        return grupo("repo", "Repos a plazos del Banco Central (MM DOP, diario)", "d", S, ["niv"],
-                     "Operaciones de reporto a plazo del BCRD por fecha de operación y plazo, y el balance vigente al cierre de cada día.")
+        bal = D.get("Balance vigente", {})
+        act = [p for p, v in sorted(bal.items()) if v]
+        nota = "Operaciones de reporto a plazo del BCRD por fecha de operación y plazo, y el balance vigente al cierre de cada día."
+        if act and act[-1] < max(bal):
+            f = datetime.date.fromisoformat(act[-1])
+            nota += f" El balance vigente está en cero desde el {f.day:02d}-{MM[f.month - 1]}-{f.year}: el Banco Central no tiene repos a plazo activos desde entonces."
+        g = grupo("repo", "Repos a plazos del Banco Central (MM DOP, diario)", "d", S, ["niv"], nota)
+        g["nl"] = "Monto (MM DOP)"; g["rq"] = "all"
+        return g
     return None
 
 
@@ -163,9 +170,10 @@ def plazo_prom():
             try: D[datetime.date(y, m, d).isoformat()] = v
             except ValueError: pass
     if not D: return None
-    return grupo("plazo", "Plazo promedio de vencimiento de los valores del Banco Central (meses)", "d",
-                 [serie("plazo_prom", "Plazo promedio de vencimiento", "meses", 0, D)], ["niv"],
-                 "Desde mayo de 2008 el Banco Central presenta el plazo promedio de forma consolidada para todos sus instrumentos.")
+    g = grupo("plazo", "Plazo promedio de vencimiento de los valores del Banco Central (meses)", "d",
+              [serie("plazo_prom", "Plazo promedio de vencimiento", "meses", 0, D)], ["niv"],
+              "Desde mayo de 2008 el Banco Central presenta el plazo promedio de forma consolidada para todos sus instrumentos.")
+    g["nl"] = "Meses"; return g
 
 
 # ---------------------------------------------------------------- vencimientos programados
@@ -227,9 +235,9 @@ def tasas_ti():
                 v = num(r[j]) if j < len(r) else None
                 if v is not None: D.setdefault(n, {})[p] = v
         S = [serie("ti_" + slug(n)[:44], n, "%", 0, D[n]) for _, n in cols2 if n in D]
-        if S: return grupo("ti", "Tasas de interés de los certificados de inversión del Banco Central, 1990–2009 (%)", "d", S, ["niv"],
+        if S: return dict(grupo("ti", "Tasas de interés de los certificados de inversión del Banco Central, 1990–2009 (%)", "d", S, ["niv"],
                            "Cada dato es la fecha en que el Banco Central fijó una tasa nueva para ese plazo. Desde septiembre de 2009 se suspendieron las nuevas inversiones a plazo fijo.",
-                           [s["id"] for s in S[:4]])
+                           [s["id"] for s in S[:4]]), nl="Tasa (%)", rq="all")
     return None
 
 
@@ -332,13 +340,16 @@ def omab(prev_sub=None):
     G = []
     try:
         gs, HS = subastas(prev_sub)
+        for g in gs: g.setdefault("nl", "Valor"); g["rq"] = "all"
         G += gs
     except Exception as e:
         import traceback; traceback.print_exc(); HS = prev_sub or {}
     for f in (inversionistas, repos, plazo_prom, vencimientos, tasas_ti):  # noqa
         try:
             g = f()
-            if g and g["series"]: G.append(g)
+            if g and g["series"]:
+                if g["id"] == "venc": g["nl"] = "Monto que vence (MM DOP)"; g["rq"] = "all"
+                G.append(g)
         except Exception as e:
             import traceback; traceback.print_exc(); print("Títulos del BC:", f.__name__, e)
     nom = {"vci": "Valores en circulación por tipo de inversionista (2014–hoy)", "vcih": "Valores en circulación por tipo de inversionista (2004–2013)",
