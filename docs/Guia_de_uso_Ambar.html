@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.03-6</title>
+<title>Ámbar · Guía de uso · v2026.12.03-7</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 28 · v2026.12.03-6<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 29 · v2026.12.03-7<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -102,6 +102,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <tr><td>RF</td><td>Renta fija: bonos, precios, rendimientos y curva.</td></tr>
 <tr><td>FND</td><td>Fondos de inversión y fideicomisos.</td></tr>
 <tr><td>EMI</td><td>Emisiones registradas.</td></tr>
+<tr><td>EMR</td><td>Emisores: una página por emisor con operaciones, nocional en circulación (DOP, USD y total a la tasa de referencia del BCRD), perfil de vencimientos, custodia y colocaciones (SIMV), historial de emisiones (clic para abrir cada título), calificaciones, documentos por categoría y, para bancos, datos financieros e indicadores de crédito (SB). Cada gráfica tiene su propio período.</td></tr>
 <tr><td>OPS</td><td>Operaciones de la bolsa.</td></tr>
 <tr><td>PDB</td><td>Puestos de bolsa.</td></tr>
 <tr><td>FX</td><td>Divisas del Banco Central: referencia, promedio compra/venta, sondeo, otras monedas, volatilidad, derivados y volumen. Puede verse USD/DOP o DOP/USD.</td></tr>
@@ -121,6 +122,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <tr><td>RF</td><td>Fixed income: bonds, prices, yields and curve.</td></tr>
 <tr><td>FND</td><td>Investment funds and trusts.</td></tr>
 <tr><td>EMI</td><td>Registered issues.</td></tr>
+<tr><td>EMR</td><td>Issuers: one page per issuer with trades, notional outstanding (DOP, USD and total at the BCRD reference rate), maturity profile, custody and placements (SIMV), issuance history (click to open each security), ratings, documents by category and, for banks, financial highlights and credit ratios (SB). Each chart has its own period.</td></tr>
 <tr><td>OPS</td><td>Exchange trades.</td></tr>
 <tr><td>PDB</td><td>Brokerage firms.</td></tr>
 <tr><td>FX</td><td>Central Bank FX: reference, buy/sell average, survey, other currencies, volatility, derivatives and volume. USD/DOP or DOP/USD.</td></tr>
@@ -253,21 +255,21 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (28 · v2026.12.03-6)</h2><h2 data-l="en">11. What's new (28 · v2026.12.03-6)</h2>
+<h2 data-l="es">11. Novedades de esta versión (29 · v2026.12.03-7)</h2><h2 data-l="en">11. What's new (29 · v2026.12.03-7)</h2>
 <div data-l="es"><ul>
-<li>MACRO · Sector monetario: <b>Balance del Banco Central</b> (activos, pasivos, patrimonio y resultado del BCRD, mensual desde 2009).</li>
-<li>DGII: boletín de <b>parque vehicular por origen y marca</b>, provincia y clase; recaudación 2020–2024 corregida.</li>
-<li>BCO y PEN: bibliotecas de estados financieros por entidad, con filtro y estantes por tipo; PEN con cartera por emisor, instrumento y fondo.</li>
-<li>Tablas con rango propio, desplazamiento y títulos fijos; lista de series con «Marcar todas» y «Marcar solo las principales» (hasta 12 series).</li>
-<li>Cajita de la gráfica con el nombre completo de cada serie; encabezados alineados; botón «Ver en …» a la sección de origen.</li>
-<li>Correcciones: error al abrir la terminal, reloj de RD en la barra de abajo, paneles de inflación y tasa de cambio, deuda pública en % del PIB.</li></ul></div>
+<li>Nueva sección <b>EMR · Emisores</b>: pestañas por tipo de emisor, página por emisor con 4 indicadores (operaciones, nocional DOP, USD y total), perfil de vencimientos (oficial del BCRD para el Banco Central), saldo en custodia y colocaciones de la SIMV, historial de emisiones con filtro DOP/USD y enlace a cada título.</li>
+<li>EMR · Documentos por categoría: estados e informes financieros, calificaciones (Feller Rate y sitio del emisor), hechos relevantes, informes del representante de tenedores, prospectos, memorias y gobierno corporativo.</li>
+<li>EMR · Bancos: datos financieros destacados e indicadores de crédito (rentabilidad, calidad de activos, capital, liquidez, solvencia) de la Superintendencia de Bancos.</li>
+<li>Series nuevas de la SIMV (custodia y colocaciones por emisor) en CREAR, el buscador y la configuración de MKT.</li>
+<li><b>Modo día / noche</b>: interruptor arriba junto a ES/EN; la terminal abre en noche y recuerda tu elección.</li>
+<li>Noticias y publicaciones leídas en gris con ✓; noticias de última hora parpadean en la fila completa; botón Volver al abrir una publicación.</li></ul></div>
 <div data-l="en"><ul>
-<li>MACRO · Monetary sector: <b>Central Bank balance sheet</b> (BCRD assets, liabilities, equity and result, monthly since 2009).</li>
-<li>DGII: <b>vehicle fleet by origin and brand</b>, province and class; 2020–2024 revenue corrected.</li>
-<li>BCO and PEN: financial statement libraries by entity, with filter and type shelves; PEN portfolio by issuer, instrument and fund.</li>
-<li>Tables with their own range, scrolling and fixed headers; series list with "Tick all" and "Tick only the main ones" (up to 12 series).</li>
-<li>Chart box with each series' full name; aligned headers; "View in …" button to the home section.</li>
-<li>Fixes: startup error, DR clock in the bottom bar, inflation and exchange-rate panels, public debt as % of GDP.</li></ul></div>
+<li>New <b>EMR · Issuers</b> section: tabs by issuer type, one page per issuer with 4 indicators (trades, DOP, USD and total notional), maturity profile (official BCRD profile for the Central Bank), SIMV custody and placements, issuance history with DOP/USD filter and a link to each security.</li>
+<li>EMR · Documents by category: financial statements and reports, ratings (Feller Rate and issuer site), material events, bondholder representative reports, prospectuses, annual reports and corporate governance.</li>
+<li>EMR · Banks: financial highlights and credit ratios (profitability, asset quality, capital, liquidity, solvency) from the Superintendency of Banks.</li>
+<li>New SIMV series (custody and placements by issuer) in CREATE, search and MKT settings.</li>
+<li><b>Day / night mode</b>: switch at the top next to ES/EN; the terminal opens in night mode and remembers your choice.</li>
+<li>Read news and publications turn grey with ✓; breaking news flashes across the whole row; Back button when opening a publication.</li></ul></div>
 </section>
 </main>
 </div>

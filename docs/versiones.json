@@ -230,5 +230,13 @@
   "rama": "respaldo-2026-12-03-6",
   "fecha": "2026-12-02",
   "resumen": "Reloj de RD de vuelta en la barra de abajo; gráfica de divisas en MKT se corre al último dato aunque el rango venga guardado; paneles de inflación y tasa de cambio vuelven a dibujarse; deuda pública en % del PIB como porcentaje."
+ },
+ {
+  "version": "29",
+  "nombre": "v2026.12.03-7",
+  "commit": "1b566bc",
+  "rama": "respaldo-2026-12-03-7",
+  "fecha": "2026-12-03",
+  "resumen": "Nueva sección EMISORES (EMR): página por emisor con operaciones, nocional en DOP y USD, perfil de vencimientos (oficial del BCRD), custodia y colocaciones de la SIMV, historial de emisiones enlazado a cada título, calificaciones de Feller Rate, documentos del sitio de cada emisor por categoría, datos financieros e indicadores de crédito de la SB para bancos, período ajustable por gráfica; modo noche por defecto con colores originales en encabezado, logo, bandera y anuncios; noticias leídas en gris con ✓; parpadeo de última hora en fila completa; botón Volver al abrir publicaciones."
  }
 ]
