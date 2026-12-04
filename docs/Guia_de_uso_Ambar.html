@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.03-9</title>
+<title>Ámbar · Guía de uso · v2026.12.04-1</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 31 · v2026.12.03-9<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 32 · v2026.12.04-1<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -102,6 +102,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <tr><td>RF</td><td>Renta fija: bonos, precios, rendimientos y curva.</td></tr>
 <tr><td>FND</td><td>Fondos de inversión y fideicomisos.</td></tr>
 <tr><td>EMI</td><td>Emisiones registradas.</td></tr>
+<tr><td>SER</td><td>Series: catálogo de todas las series por categoría, con frecuencia, último dato, publicador, próxima actualización estimada, gráfica arrastrable, tabla, medidas (valor, variaciones, acumulados) y botón EDITAR que abre CREAR. Incluye la BVRD (mercado secundario y primario, por emisor y por puesto). Escribe HELP en el buscador para ver todas las funciones.</td></tr>
 <tr><td>EMR</td><td>Emisores: una página por emisor con operaciones, nocional en circulación (DOP, USD y total a la tasa de referencia del BCRD), perfil de vencimientos, custodia y colocaciones (SIMV), historial de emisiones (clic para abrir cada título), calificaciones, documentos por categoría y, para bancos, datos financieros e indicadores de crédito (SB). Cada gráfica tiene su propio período.</td></tr>
 <tr><td>OPS</td><td>Operaciones de la bolsa.</td></tr>
 <tr><td>PDB</td><td>Puestos de bolsa.</td></tr>
@@ -122,6 +123,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <tr><td>RF</td><td>Fixed income: bonds, prices, yields and curve.</td></tr>
 <tr><td>FND</td><td>Investment funds and trusts.</td></tr>
 <tr><td>EMI</td><td>Registered issues.</td></tr>
+<tr><td>SER</td><td>Series: catalog of every series by category, with frequency, latest data, publisher, estimated next update, draggable chart, table, measures (value, changes, cumulative) and an EDIT button that opens CREATE. Includes the BVRD (secondary and primary market, by issuer and by broker). Type HELP in the search box to see every function.</td></tr>
 <tr><td>EMR</td><td>Issuers: one page per issuer with trades, notional outstanding (DOP, USD and total at the BCRD reference rate), maturity profile, custody and placements (SIMV), issuance history (click to open each security), ratings, documents by category and, for banks, financial highlights and credit ratios (SB). Each chart has its own period.</td></tr>
 <tr><td>OPS</td><td>Exchange trades.</td></tr>
 <tr><td>PDB</td><td>Brokerage firms.</td></tr>
@@ -255,11 +257,19 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (31 · v2026.12.03-9)</h2><h2 data-l="en">11. What's new (31 · v2026.12.03-9)</h2>
+<h2 data-l="es">11. Novedades de esta versión (32 · v2026.12.04-1)</h2><h2 data-l="en">11. What's new (32 · v2026.12.04-1)</h2>
 <div data-l="es"><ul>
-<li>Letra más nítida: <b>JetBrains Mono</b> en peso 500 en gráficas, noticias y publicaciones; suavizado del modo noche ajustado.</li></ul></div>
+<li>Nueva sección <b>SER · Series</b> con todas las series de la terminal, incluida la BVRD.</li>
+<li><b>HELP</b>: ayuda con todas las funciones por área (se abre escribiendo HELP).</li>
+<li>EMR más compacto, con arrastre en las gráficas y fichas al pasar el mouse por los títulos.</li>
+<li>DGII: Europeos como serie continua, Total primero y avisos en rojo cuando faltan datos.</li>
+<li>Modo noche corregido (buscador, fotos, bandera, tarjetas, sin parpadeo) y menos consumo de datos.</li></ul></div>
 <div data-l="en"><ul>
-<li>Crisper text: <b>JetBrains Mono</b> at weight 500 in charts, news and publications; night-mode smoothing adjusted.</li></ul></div>
+<li>New <b>SER · Series</b> section with every series in the terminal, including the BVRD.</li>
+<li><b>HELP</b>: help with every function by area (open it by typing HELP).</li>
+<li>More compact EMR, with chart dragging and previews when hovering over securities.</li>
+<li>DGII: Europeans as a continuous series, Total first and red notices when data is missing.</li>
+<li>Night mode fixed (search, photos, flag, cards, no flicker) and lower data usage.</li></ul></div>
 </section>
 </main>
 </div>
