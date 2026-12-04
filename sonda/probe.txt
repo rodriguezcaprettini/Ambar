@@ -1,69 +1,115 @@
-OK 2024 2024-10-19 14 60.2 S-COMBUSTIBLES-SEM.CORTE-19-25-DE-OCT-DE-2024-.pdf
-OK 2024 2024-08-17 14 59.79 -COMBUSTIBLES-SEM.CORTE-17-23-DE-AGO.-DE-2024-.pdf
-OK 2024 2024-08-31 14 59.84 STIBLES-SEM.CORTE-31-AGOST-06-DE-SEPT-DE-2024-.pdf
-OK 2026 2026-04-04 15 60.71 AVISO-PRE.-SEM.CORTE-04-10-de-abril.-DE-2026-v.pdf
-OK 2024 2024-03-30 14 None OMBUSTIBLES-SEM.CORTE-30-MAR-05-ABRL.-DE-2024-.pdf
-OK 2026 2026-07-11 14 59.36 2026/07/AVISO-PRE.-SEM.CORTE-11-17-JUL-DE-2026.pdf
-OK 2026 2026-10-17 14 None 2026/10/AVISO-PRE.-SEM.CORTE-17-23-OCT-DE-2026.pdf
-OK 2025 2025-01-18 15 61.56 S-COMBUSTIBLES-SEM.CORTE-18-24-DE-ENE-DE-2025-.pdf
-OK 2024 2024-01-13 15 58.7 IBLES-SEM.CORTE-13-19-ENE.-DE-2024-ESCENARIO-2.pdf
-OK 2024 2024-11-23 14 60.3 S-COMBUSTIBLES-SEM.CORTE-23-29-DE-NOV-DE-2024-.pdf
-OK 2025 2025-03-08 14 62.54 OMBUSTIBLES-SEM.CORTE-08-14-DE-MAR-DE-2025-1-1.pdf
-OK 2024 2024-04-20 14 59.3 COMBUSTIBLES-SEM.CORTE-20-26-DE-ABRL.-DE-2024-.pdf
-OK 2023 2023-03-25 14 54.84 S_COMBUSTIBLES_SEM.CORTE_25_-_31_MARZO_DE_2023.pdf
-OK 2023 2023-08-26 14 56.84 IOS-COMBUSTIBLES-SEM.CORTE-26-01-SEPT.-DE-2023.pdf
-OK 2023 2023-08-12 14 56.66 IOS-COMBUSTIBLES-SEM.CORTE-12-18-AGOST-DE-2023.pdf
-OK 2023 2023-09-09 14 56.91 BLES-SEM.CORTE-09-15-SEPT.-DE-2023-ESCANARIO-2.pdf
-OK 2022 2022-07-30 14 54.49 TIBLES_SEM.CORTE_30_JULIO_-_05_DE_AGOS_DE_2022.pdf
-OK 2022 2022-03-19 14 55.02 _COMBUSTIBLES_SEM.CORTE_19_-_25_DE_MAR_DE_2022.pdf
-OK 2022 2022-06-25 14 54.84 TIBLES_SEM.CORTE_25_JUN._-_01_DE_JULIO_DE_2022.pdf
-OK 2022 2022-09-10 14 53.2 COMBUSTIBLES_SEM.CORTE_10_-_16_DE_SEPT_DE_2022.pdf
-OK 2021 2021-05-08 14 57.03 MBUSTIBLES_SEMANA_CORTE_08-_14_DE_MAYO_DE_2021.pdf
-OK 2021 2021-11-27 14 56.72 TIBLES_SEM.CORTE_27_DE_NOV_-_03_DE_DIC_DE_2021.pdf
-OK 2021 2021-09-04 14 57.12 USTIBLES_SEMANA_CORTE_04_-_10_DE_SEPT._DE_2021.pdf
-OK 2021 2021-09-18 14 56.86 USTIBLES_SEMANA_CORTE_18_-_24_DE_SEPT._DE_2021.pdf
-OK 2020 2020-03-28 15 53.79 O_DE_PRECIOS_COMBUS._28_AL_03_DE_ABRIL_DE_2020.pdf
-OK 2020 2020-02-08 15 53.23 SO_DE_PRECIOS_COMBUS._08_AL_14_DE_FEB._DE_2020.pdf
-OK 2020 2020-11-21 14 58.45 AVISO_DE_PRECIOS_COMBUS._21_AL_27_NOV._DE_2020.pdf
-OK 2020 2020-06-13 15 57.52 O_DE_PRECIOS_COMBUS._13_AL_19_DE_JUNIO_DE_2020.pdf
-OK 2019 2019-02-02 16 50.44 SO_DE_PRECIOS_COMBUS._02_AL_08_DE_FEB._DE_2019.pdf
-OK 2019 2019-05-04 16 50.56 SO_DE_PRECIOS_COMBUS._04_AL_10_DE_MAYO_DE_2019.pdf
-OK 2019 2019-09-07 16 51.35 O_DE_PRECIOS_COMBUS._07_AL_13_DE_SEPT._DE_2019.pdf
-OK 2019 2019-09-21 16 51.53 O_DE_PRECIOS_COMBUS._21_AL_27_DE_SEPT._DE_2019.pdf
-OK 2018 2018-08-11 16 49.74 _DE_PRECIOS_COMBUS._11_AL_17_DE_AGOSTO_DE_2018.pdf
-OK 2018 2018-05-26 16 49.48 PRECIOS_COMBUS._26_MAY._AL_01_DE_JUNIO_DE_2018.pdf
-OK 2018 2018-07-21 16 49.65 O_DE_PRECIOS_COMBUS._21_AL_27_DE_JULIO_DE_2018.pdf
-OK 2017 2017-07-01 16 47.52 s_Combustibles_y_GLP__01_al_07_de_Jul._de_2017.pdf
-OK 2017 2017-05-27 16 47.46 bustibles_y_GLP__27_May._al_02_de_Jun._de_2017.pdf
-OK 2017 2017-10-07 16 47.79 Combustibles_y_GLP_07_al_13_de_Octubre_de_2017.pdf
-OK 2017 2017-10-14 16 47.84 s_Combustibles_y_GLP__14_al_20_de_Oct._de_2017.pdf
-OK 2016 2016-04-16 13 45.86 ISO-COMBUSTIBLES-del 16 al 22 de Abril de 2016.pdf
-OK 2016 2016-10-22 13 46.49 -COMBUSTIBLES-del  22 al 28 de Octubre de 2016.pdf
-OK 2016 2016-10-01 13 46.27 m_gob_do/Documents/Combustibles/2016/aviso 1-7.pdf
-OK 2016 2016-11-19 15 46.65 ombustibles 2016- 253 de 19 al 25 de noviembre.pdf
-OK 2015 2015-12-05 13 45.46 -COMBUSTIBLES-del 5 al 11 de Diciembre de 2015.pdf
-OK 2015 2015-10-10 13 45.29 O-COMBUSTIBLES-del 10 al 16 de Octubre de 2015.pdf
-OK 2015 2015-06-13 18 44.89 ISO-COMBUSTIBLES-del 13 al 19 de Junio de 2015.pdf
-OK 2015 2015-07-11 18 44.97 ISO-COMBUSTIBLES-del 11 al 17 de Julio de 2015.pdf
-[('2001', 4), ('2002', 4), ('2003', 4), ('2004', 4), ('2005', 4), ('2006', 4), ('2007', 4), ('2008', 4), ('2009', 4), ('2010', 4), ('2011', 4), ('2012', 4), ('2013', 4), ('2014', 4), ('2015', 4), ('2016', 4), ('2017', 4), ('2018', 4), ('2019', 4), ('2020', 4), ('2021', 4), ('2022', 4), ('2023', 4), ('2024', 7), ('2025', 2), ('2026', 3)]
-[('2015', 4), ('2016', 4), ('2017', 4), ('2018', 3), ('2019', 4), ('2020', 4), ('2021', 4), ('2022', 4), ('2023', 4), ('2024', 7), ('2025', 2), ('2026', 3)]
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2018/01-enero/Aviso_de_Precios_de_los_Combs._y_GLP__13_AL_19_DE_ENE._DE_2018.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/aviso_precios_combustibles__2014-131.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/Aviso de Precios Combustibles 2014-145.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/AVISO-COMBUSTIBLES-de 4 al 10 de Enero de 2014.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2014/AVISO-COMBUSTIBLES-de 28 de Diciembre de 2013 al 3 de Enero de 2014.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/aviso_precios_combustibles__2013-040.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/AVISO-COMBUSTIBLES-de 19 al 25 de Octubre de 2013.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/AVISO-COMBUSTIBLES-del 14 al 20 de Septiembre de 2013.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2013/Aviso precios combustibles  2013-081.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/aviso_precios_combustibles__2012-254.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/Aviso Precios Combustibles  2012-283.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/aviso_precios_combustibles_2012-75.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2012/aviso_precios_combustibles_2012-264.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-327.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-393.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-184.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2011/Aviso Precios Combustibles 2011-289.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2010/aviso_precios_combustibles_2010-177.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2010/aviso_precios_combustibles_2010-49.pdf
-sp:/personal/datos_micm_gob_do/Documents/Combustibles/2010/aviso_precios_combustibles_2010-173.pdf
+
+#### bles/2014/AVISO-COMBUSTIBLES-de 4 al 10 de Enero de 2014.pdf 113526 1
+República Dominicana
+Ministerio de Industria y Comercio
+Santo Domingo, Distrito Nacional
+“AÑO DE LA SUPERACION DEL ANALFABETISMO”
+AVISO
+El Ministerio de Industria y Comercio conforme a lo indicado en el Art. 8 de la Ley de
+Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y derivados del
+petróleo, dispone mediante el presente aviso los precios oficiales de los combustibles que
+regirán a partir de las 00:00 horas del día sábado 4 de Enero de 2014.
+TIPO *PRECIO IMPUESTOS MARGENES DE COMERCIALIZACION PRECIO VARIACION
+DE PARIDAD LEY 112-00 LEY 557-05 LEY 495-06 DISTRIBUIDOR DETALLISTA COMISION OFICIAL AUM/ (DISM.)
+COMBUSTIBLE IMPORTACION AD-VALOREM TRANSPORTE (RD$/GL.) (RD$/GL.)
+REFORMA FISCAL
+16%
+AVTUR 6.5%
+Gasolina Premium 124,12 66,35 0,00 19,86 9,92 22,47 4,68 247,40 0,00
+Gasolina Regular 120,21 58,93 0,00 19,24 8,60 21,14 4,68 232,80 0,00
+Gasoil Regular 133,23 25,92 0,00 21,32 8,47 19,38 4,68 213,00 0,00
+Gasoil Regular EGP-C (No Interconectado1)33,23 0,00 7,05 21,32 5,24 0,00 4,68 171,52 0,00
+Gasoil Regular EGP-T (No Interconectado1)33,23 0,00 7,05 21,32 5,24 0,00 0,00 166,84 0,00
+Gasoil Regular EGP-C (Interconectado)133,23 0,00 0,00 0,00 5,24 0,00 4,68 143,15 0,00
+Gasoil Regular EGP-T (Interconectado)133,23 0,00 0,00 0,00 5,24 0,00 0,00 138,47 0,00
+Gasoil Premium 133,23 31,89 0,00 21,31 8,60 19,99 4,68 219,70 0,00
+Gasoil Premium EGP-C 133,23 31,89 0,00 21,32 5,50 0,00 4,68 196,62 0,00
+Gasoil Premium EGP-T 133,23 31,89 0,00 21,32 5,50 0,00 0,00 191,94 0,00
+Gasoil Optimo 139,57 31,89 0,00 22,33 8,60 20,73 4,68 227,80 0,00
+Avtur 129,77 5,81 0,00 8,44 7,70 0,00 4,68 156,40 0,00
+Kerosene 128,14 16,61 0,00 20,50 6,60 17,67 4,68 194,20 0,00
+Fuel Oil 105,29 16,61 0,00 16,84 1,54 0,00 4,68 144,96 0,00
+Fuel Oil EGP-C (No Interconectado) 104,50 0,00 0,00 16,72 1,35 0,00 4,68 127,25 0,00
+Fuel Oil EGP-T (No Interconectado) 104,50 0,00 0,00 16,72 1,35 0,00 0,00 122,57 0,00
+Fuel Oil EGP-C (Interconectado) 104,50 0,00 0,00 0,00 1,35 0,00 4,68 110,53 0,00
+Fuel Oil EGP-T (Interconectado) 104,50 0,00 0,00 0,00 1,35 0,00 0,00 105,85 0,00
+TIPO *PRECIO IMPUESTOS M A R G E N E S COMISION COMISION PRECIO VARIACION
+DE PARIDAD LEY 112-00 LEY 557-05 LEY 495-0
+
+#### ts/Combustibles/2012/aviso_precios_combustibles_2012-316.pdf 32603 1
+República Dominicana
+Ministerio de Industria y Comercio
+Santo Domingo, Distrito Nacional
+“AÑO DEL FORTALECIMIENTO DEL ESTADO SOCIAL Y DEMOCRATICO DE DERECHO”
+AVISO
+El Ministerio de Industria y Comercio conforme a lo indicado en el Art. 8 de la Ley de
+Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y derivados del
+petróleo, dispone mediante el presente aviso los precios oficiales de los combustibles que
+regirán a partir de las 00:00 horas del día sábado 08 de Diciembre de 2012.
+TIPO *PRECIO IMPUESTOS MARGENES DE COMERCIALIZACION PRECIO VARIACION
+DE PARIDAD LEY 112-00 LEY 557-05 LEY 495-06 DISTRIBUIDOR DETALLISTA COMISION OFICIAL AUM/ (DISM.)
+COMBUSTIBLE IMPORTACION AD-VALOREM TRANSPORTE (RD$/GL.) (RD$/GL.)
+REFORMA FISCAL
+16%
+AVTUR 6.5%
+Gasolina Premium 113.29 66.35 0.00 18.13 6.92 23.73 4.68 233.10 0.00
+Gasolina Regular 107.83 58.93 0.00 17.25 5.60 21.71 4.68 216.00 0.00
+Gasoil Regular 128.22 25.92 0.00 20.51 5.47 18.80 4.68 203.60 0.00
+Gasoil Regular EGP-C (No Interconectad1o2)7.61 0.00 7.05 20.42 3.24 0.00 4.68 163.00 0.00
+Gasoil Regular EGP-T (No Interconectad1o)27.61 0.00 7.05 20.42 3.24 0.00 0.00 158.32 0.00
+Gasoil Regular EGP-C (Interconectado)127.61 0.00 0.00 0.00 3.24 0.00 4.68 135.53 0.00
+Gasoil Regular EGP-T (Interconectado)127.61 0.00 0.00 0.00 3.24 0.00 0.00 130.85 0.00
+Gasoil Premium 128.21 31.89 0.00 20.51 5.60 19.41 4.68 210.30 0.00
+Gasoil Premium EGP-C 127.61 31.89 0.00 20.42 3.50 0.00 4.68 188.10 0.00
+Gasoil Premium EGP-T 127.61 31.89 0.00 20.42 3.50 0.00 0.00 183.42 0.00
+Gasoil Optimo 135.02 31.89 0.00 21.60 7.60 19.41 4.68 220.20 (1.50)
+Avtur 127.73 5.81 0.00 8.30 6.43 0.00 4.68 152.95 0.00
+Kerosene 124.54 16.61 0.00 19.93 5.60 17.84 4.68 189.20 0.00
+Fuel Oil 98.17 16.61 0.00 15.71 1.04 0.00 4.68 136.21 1.29
+Fuel Oil EGP-C (No Interconectado)97.60 0.00 0.00 15.62 0.85 0.00 4.68 118.75 1.28
+Fuel Oil EGP-T (No Interconectado)97.60 0.00 0.00 15.62 0.85 0.00 0.00 114.07 1.28
+Fuel Oil EGP-C (Interconectado) 97.60 0.00 0.00 0.00 0.85 0.00 4.68 103.13 1.10
+Fuel Oil EGP-T (Interconectado) 97.60 0.00 0.00 0.00 0.85 0.00 0.00 98.45 1.10
+TIPO *PRECIO IMPUESTOS M A R G E N E S COMISION COMISION PRECIO VARIACION
+DE PARIDAD LEY 
+
+#### ts/Combustibles/2005/Aviso Precios Combustibles 2005-032.pdf 14330 1
+República Dominicana
+Secretaría de Estado de Industria y Comercio
+Santo Domingo, Distrito Nacional
+AVISO
+La Secretaría de Estado de Industria y Comercio conforme a lo indicado en el Art. 8
+de la Ley de Hidrocarburos No. 112-00 que establece un impuesto a los
+Combustibles Fósiles y Derivados del Petróleo, dispone mediante el presente aviso
+los precios oficiales de los combustibles que regirán a partir de las 00:00 horas del
+día sábado 19 de Febrero del 2005.
+*PRECIO IMPUESTO M A R G E N E S COMISION PRECIO
+COMBUSTIBLES PARIDAD DISTRIBUIDORDETALLISTATRANSPORTE OFICIAL
+IMPORTACION (RD$/GL.)
+Gasolina Premium 44.84 38.13 3.71 7.32 2.10 96.10
+Gasolina Regular 44.14 31.78 2.46 6.72 2.10 87.20
+Gasoil Regular 45.19 10.59 1.75 4.97 2.10 64.60
+Gasoil Regular EGP-C (No Interconectado) 44.97 10.59 0.99 0.00 2.10 58.65
+Gasoil Regular EGP-T (No Interconectado) 44.97 10.59 0.99 0.00 0.00 56.55
+Gasoil Regular EGP-C (Interconectado) 44.97 0.00 0.99 0.00 2.10 48.06
+Gasoil Regular EGP-T (Interconectado) 44.97 0.00 0.99 0.00 0.00 45.96
+Gasoil Premium 0.3% A. 45.35 13.35 2.50 4.60 2.10 67.90
+Gasoil Premium EGP-C 45.14 13.35 1.25 0.00 2.10 61.84
+Gasoil Premium EGP-T 45.14 13.35 1.25 0.00 0.00 59.74
+Avtur 47.25 3.70 2.92 0.00 2.10 55.97
+Kerosene 46.69 10.59 2.32 3.00 2.10 64.70
+Fuel Oil 25.16 10.59 0.79 0.00 2.10 38.64
+Fuel Oil EGP-C (No Interconectado) 24.98 10.59 0.60 0.00 2.10 38.27
+Fuel Oil EGP-T (No Interconectado) 24.98 10.59 0.60 0.00 0.00 36.17
+Fuel Oil EGP-C (Interconectado) 24.98 0.00 0.60 0.00 2.10 27.68
+Fuel Oil EGP-T (Interconectado) 24.98 0.00 0.60 0.00 0.00 25.58
+Gas Licuado de Petróleo (GLP) -SUBSIDIADO- 16.74 0.00 2.85 3.31 2.10 25.00
+Gas Licuado de Petróleo (GLP) -NO SUBSIDIADO- 37.45 0.00 2.85 3.31 2.10 45.71
+** Precio de Venta del GLP al Público en las Envasadoras -SUBSIDIADO-
+Cilindros de 100 Lbs. (22.50 Gls.) 562.50
+Cilindros de 50 Lbs. (11.25 Gls.) 281.25
+Cilindros de 25 Lbs. (5.63 Gls.) 140.75
+Cilindros de 15 Lbs. (3.38 Gls.) 84.50
+Tasa de Cambio Promedio-Mercado Bancario, aplicada para todos los combustibles RD$29.19
+* Correspondientes a la semana del 19 al 25 de Febrero del 2005.
+** Los precios del GLP consignados en el presente aviso se establecen de conformi
