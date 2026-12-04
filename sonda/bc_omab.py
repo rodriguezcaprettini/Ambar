@@ -213,7 +213,7 @@ def tasas_ti():
         for r in R[hp + 1:]:
             t = r[0] if r else None
             if not isinstance(t, str) or not t.strip() or sin(t).startswith("nota"): continue
-            mm = re.match(r"\s*([A-Za-záéíóú]+)\s*,?\s*(\d{1,2})?\s*,?\s*(\d{4})?", t)
+            mm = re.match(r"\s*([A-Za-záéíóú]+)\s*,?\s*(\d{1,2}(?!\d))?\s*,?\s*(\d{4})?", t)
             if not mm or not MESN.get(sin(mm.group(1))): continue
             m = MESN[sin(mm.group(1))]; d = int(mm.group(2)) if mm.group(2) else 1
             yy = re.search(r"(19|20)\d\d", t)
