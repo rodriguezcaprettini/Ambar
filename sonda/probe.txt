@@ -1,57 +1,41 @@
-bal | Activos | 2012-01 2026-10 | último 4576801.8869
-bal | Cartera de créditos | 2012-01 2026-10 | último 2464440.7233
-bal | Inversiones | 2012-01 2026-10 | último 1191092.8508
-bal | Efectivo y equivalentes de efectivo | 2022-01 2026-10 | último 693220.3772
-bal | Fondos disponibles | 2012-01 2021-12 | último 401460.9707
-bal | Otros activos | 2012-01 2026-10 | último 101123.0394
-bal | Propiedades, muebles y equipos, neto | 2022-01 2026-10 | último 69998.5227
-bal | Propiedad, muebles y equipos | 2012-01 2021-12 | último 45242.7619
-bal | Participaciones en otras sociedades | 2022-01 2026-10 | último 35483.2792
-bal | Inversiones en acciones | 2012-01 2021-12 | último 21646.9263
-bal | Cuentas por cobrar | 2012-01 2026-10 | último 15658.5077
-bal | Bienes recibidos en recuperación de crédito, neto | 2022-01 2026-10 | último 3280.5716
-bal | Bienes recibidos en recuperaciòn de créditos | 2012-01 2021-12 | último 1770.3095
-bal | Derivados y contratos de compraventa al contado | 2022-01 2026-10 | último 1225.0856
-bal | Deudores por aceptaciones | 2012-01 2026-10 | último 976.4867
-bal | Derechos en fideicomiso | 2022-01 2026-10 | último 302.4427
-bal | Créditos por préstamo de valores | 2022-01 2026-10 | último 0.0
-bal | Fondos interbancarios | 2012-01 2026-10 | último 0.0
-bal | Pasivos | 2012-01 2026-10 | último 4011201.4635
-bal | Depósitos del público | 2022-01 2026-10 | último 3149605.2464
-bal | Obligaciones con el público | 2012-01 2021-12 | último 1574020.572
-bal | Valores en Circulación | 2012-01 2021-12 | último 453897.1903
-bal | Depósitos de entidades financieras del país y del exterior | 2022-01 2026-10 | último 415750.2722
-bal | Fondos tomados a préstamo | 2012-01 2026-10 | último 223830.7799
-bal | Otros pasivos | 2012-01 2026-10 | último 116049.9983
-bal | Depósitos de instituciones financieras del paìs y del exterior | 2012-01 2021-12 | último 110335.5987
-bal | Obligaciones asimilables de capital | 2022-01 2026-10 | último 102673.8419
-bal | Obigaciones subordinadas | 2012-01 2021-12 | último 73333.7461
-bal | Obligaciones por pactos de recompra de títulos | 2012-01 2021-12 | último 31351.1167
-bal | Valores en circulación | 2022-01 2026-10 | último 1321.6823
-bal | Derivados y contratos compraventa al contado | 2022-01 2026-10 | último 993.1559
-bal | Aceptaciones en circulación | 2012-01 2026-10 | último 976.4867
-bal | Fondos Interbancarios | 2012-01 2026-10 | último 0.0
-bal | Obligaciones por préstamo de valores | 2022-01 2026-10 | último 0.0
-bal | Patrimonio | 2012-01 2026-10 | último 565600.4234
-bal | Patrimonio neto | 2012-01 2026-10 | último 565600.4234
-bal | Cuentas Contingentes | 2012-01 2021-12 | último 326385.1532
-bal | Cuentas Contingentes | 2012-01 2021-12 | último 326385.1532
-bal | Cuentas de Orden | 2012-01 2021-12 | último 8150940.8229
-bal | Cuentas de Orden | 2012-01 2021-12 | último 8150940.8229
-cap | Total | 2012-07 2026-10 | último 3566677.201
-cap | Depósitos a plazo | 2012-07 2026-10 | último 1626689.7856
-cap | Cuentas de ahorro | 2012-07 2026-10 | último 1176424.1258
-cap | Cuentas corrientes remuneradas | 2012-07 2026-10 | último 484779.1077
-cap | Cuentas corrientes no remuneradas | 2012-07 2026-10 | último 186553.0685
-cap | Certificados financieros | 2012-07 2026-10 | último 88870.9752
-cap | Cuenta de ahorro programado | 2015-06 2026-10 | último 2758.756
-cap | Cédulas (hipotecarias) | 2012-07 2021-12 | último 1833.286
-cap | Bonos de caja o básicos | 2012-07 2026-10 | último 561.9115
-cap | Bonos rescatables (callable) | 2017-08 2024-02 | último 300.2363
-cap | Certificados de inversión | 2012-07 2023-02 | último 274.2396
-cap | Depósitos overnight bc | 2012-09 2012-09 | último 145.7757
-cap | Cuentas básicas de nómina | 2021-06 2026-10 | último 39.467
-cap | Depósitos interbancarios | 2012-10 2021-03 | último 23.8889
-cap | Certificados de participación | 2012-07 2026-08 | último 18.9746
-cap | Aceptaciones bancarias | 2015-06 2015-06 | último 0.0098
-cap | Cuentas básicas de ahorro | 2022-12 2026-10 | último 0.0038
+Activos                                                 [2630805, 2688063, 2749660, 2781966, 2715644, 2762753]
+Cartera de créditos                                     [1294386, 1323986, 1340303, 1354041, 1356246, 1379791]
+Inversiones                                             [818509, 823128, 877096, 731690, 702303, 686863]
+Efectivo y equivalentes de efectivo                     [0, 0, 0, 562686, 523510, 561513]
+Fondos disponibles                                      [392117, 409002, 401461, 0, 0, 0]
+Otros activos                                           [50214, 55973, 55566, 57100, 55888, 56757]
+Propiedades, muebles y equipos, neto                    [0, 0, 0, 45067, 45117, 45145]
+Propiedad, muebles y equipos                            [44769, 44802, 45243, 0, 0, 0]
+Participaciones en otras sociedades                     [0, 0, 0, 21166, 21413, 21783]
+Inversiones en acciones                                 [20713, 21141, 21647, 0, 0, 0]
+Cuentas por cobrar                                      [8118, 7752, 6040, 7360, 7381, 7204]
+Bienes recibidos en recuperación de crédito, neto       [0, 0, 0, 1755, 1832, 1725]
+Bienes recibidos en recuperaciòn de créditos            [1506, 1749, 1770, 0, 0, 0]
+Derivados y contratos de compraventa al contado         [0, 0, 0, 572, 1533, 1482]
+Deudores por aceptaciones                               [472, 530, 533, 529, 421, 491]
+Derechos en fideicomiso                                 [0, 0, 0, 0, 0, 0]
+Créditos por préstamo de valores                        [0, 0, 0, 0, 0, 0]
+Fondos interbancarios                                   [0, 0, 0, 0, 0, 0]
+Pasivos                                                 [2335940, 2393271, 2451691, 2460364, 2403371, 2451173]
+Depósitos del público                                   [0, 0, 0, 1789210, 1761032, 1777943]
+Obligaciones con el público                             [1495708, 1531461, 1574021, 0, 0, 0]
+Valores en Circulación                                  [449391, 462030, 453897, 0, 0, 0]
+Depósitos de entidades financieras del país y del exter [0, 0, 0, 152867, 140261, 136388]
+Fondos tomados a préstamo                               [135826, 132196, 150508, 184673, 179704, 178586]
+Otros pasivos                                           [63764, 70246, 57712, 64350, 64250, 69002]
+Depósitos de instituciones financieras del paìs y del e [88986, 97627, 110336, 0, 0, 0]
+Obligaciones asimilables de capital                     [0, 0, 0, 74004, 72368, 72658]
+Obigaciones subordinadas                                [66414, 66460, 73334, 0, 0, 0]
+Obligaciones por pactos de recompra de títulos          [35379, 32721, 31351, 0, 0, 0]
+Valores en circulación                                  [0, 0, 0, 194082, 181944, 213119]
+Derivados y contratos compraventa al contado            [0, 0, 0, 649, 3391, 2987]
+Aceptaciones en circulación                             [472, 530, 533, 529, 421, 491]
+Fondos Interbancarios                                   [0, 0, 0, 0, 0, 0]
+Obligaciones por préstamo de valores                    [0, 0, 0, 0, 0, 0]
+Patrimonio                                              [294865, 294792, 297969, 321602, 312273, 311579]
+Patrimonio neto                                         [294865, 294792, 297969, 321602, 312273, 311579]
+Cuentas Contingentes                                    [311583, 314175, 326385, 0, 0, 0]
+Cuentas Contingentes                                    [311583, 314175, 326385, 0, 0, 0]
+Cuentas de Orden                                        [7794349, 8051713, 8150941, 0, 0, 0]
+Cuentas de Orden                                        [7794349, 8051713, 8150941, 0, 0, 0]
+cap total [2091118, 2138253, 2136159, 2083237]
