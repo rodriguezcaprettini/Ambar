@@ -88,7 +88,7 @@ def bajar(ruta, **q):
         try: d = r.json()
         except ValueError: raise RuntimeError(f"{ruta}: respuesta no válida ({r.status_code})")
         if isinstance(d, dict):
-            m = str(d.get("Message", ""))
+            m = str(d.get("Message") or d.get("message") or "") or f"HTTP {r.status_code} {json.dumps(d, ensure_ascii=False)[:300]}"
             if "tipo de entidad incorrecto" in m or "No se ha encontrado" in m: return out
             raise RuntimeError(f"{ruta}: {m}")
         out += d

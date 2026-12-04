@@ -1,10 +1,12 @@
-import subprocess,sys,site,io,re,urllib.parse
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","pdfplumber","openpyxl"]);sys.path.append(site.getusersitepackages())
-sys.path.insert(0,"sonda");import micm,pdfplumber
-t=micm.S.get(micm.AV_PAG,timeout=60).text
-for enl,txt in re.findall(r'<a[^>]+href="(https://mindustriard-my\.sharepoint\.com[^"]+)"[^>]*>(.*?)</a>',t,re.S):
-  if not re.search(r"2012|2005|2014",txt): continue
-  s,F=micm.sp_archivos(enl);F=[f for f in F if f.lower().endswith(".pdf") and not micm.es_gn(f)]
-  f=F[len(F)//2];b=s.get(f"{micm.SP}/_api/web/GetFileByServerRelativeUrl('{urllib.parse.quote(f)}')/$value",timeout=90).content
-  with pdfplumber.open(io.BytesIO(b)) as pdf:
-    print("\n####",f[-60:],len(b),len(pdf.pages));print((pdf.pages[0].extract_text(x_tolerance=6) or "")[:2200])
+import subprocess,sys,site,json,gzip,os,re
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","openpyxl","xlrd","pdfplumber"]);sys.path.append(site.getusersitepackages())
+sys.path.insert(0,"scripts");import supa
+os.makedirs("data",exist_ok=True);supa.bajar_archivo("dgii.json.gz","data/d.gz")
+J=json.loads(gzip.decompress(open("data/d.gz","rb").read()))
+for g in J["grupos"]:
+  for s in g["series"]:
+    if "mitsub" in s["n"].lower() or "mitsub" in s["id"]:
+      v=s["v"];p0=s.get("p0");P=s.get("p")
+      print(g["id"],g["n"][:60],"|",s["n"],p0 or (P[0],P[-1]),v[-14:])
+for g in J["grupos"]:
+  if any("toyota" in s["n"].lower() for s in g["series"]): print("GRUPO con toyota:",g["id"],g["n"][:70],[s["n"] for s in g["series"]][:60])

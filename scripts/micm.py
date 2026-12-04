@@ -12,11 +12,11 @@ La última semana publicada se guarda también aparte («semana») para las tarj
 
 Uso: python scripts/micm.py [--no-subir] [--forzar]
 """
-import csv, datetime, gzip, hashlib, io, json, os, re, sys, unicodedata
+import csv, datetime, gzip, hashlib, io, json, os, re, sys, time, unicodedata
 import requests, openpyxl
 
 UA = {"User-Agent": "Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
-VER = 2
+VER = 4
 API = "https://datos.gob.do/api/3/action/package_search?fq=organization:ministerio-de-industria-comercio-y-mipymes&rows=100"
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -217,31 +217,343 @@ def estaciones(R):
     return [g] if Ss else []
 
 
-# ------------------------------------------------------------------------------------------- biblioteca
-def biblioteca():
-    A = []
+# ------------------------------------------------------------------------------- avisos semanales (PDF)
+AV_PAG = "https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/"
+GN_PAG = "https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-gas-natural/"
+COMP = [("ppi", "Precio de paridad de importación"), ("imp", "Impuesto Ley 112-00"), ("adv", "Impuesto ad valorem 16% (Ley 495-06)"),
+        ("mdi", "Margen del distribuidor"), ("mde", "Margen del detallista"), ("tra", "Comisión de transporte"),
+        ("ofi", "Precio oficial (antes de ajuste)"), ("aju", "Ajuste por resolución (subsidio)"), ("pag", "Precio a pagar por el público")]
+MESN = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8, "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
+NUMS = {"uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9}
+
+
+M3 = {"ENE": 1, "FEB": 2, "MAR": 3, "ABR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AGO": 8, "SEP": 9, "SEPT": 9, "OCT": 10, "NOV": 11, "DIC": 12}
+
+
+def fecha_url(h):
+    """«…CORTE-21-27-NOV-DE-2026.pdf» o «…CORTE-28-NOV-04-DIC-DE-2026.pdf» → fecha de inicio."""
+    n = re.sub(r"[-_ .]+", "-", h.upper().rsplit("/", 1)[-1]).replace("-AL-", "-").replace("-DEL-", "-DE-")
+    n = re.sub(r"ABRL", "ABR", n); n = re.sub(r"-(ENERO|FEBRERO|MARZO|ABRIL|MAYO|JUNIO|JULIO|AGOSTO|SEPTIEMBRE|OCTUBRE|NOVIEMBRE|DICIEMBRE)-", lambda m: "-" + m.group(1)[:3] + "-", n)
+    m = re.search(r"(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(?:DE-)?(\d{4})", n)
+    if m and m.group(2) in M3 and m.group(4) in M3:
+        y = int(m.group(5)) - (1 if M3[m.group(2)] == 12 and M3[m.group(4)] == 1 else 0)
+        if not 1 <= int(m.group(1)) <= 31: return None
+        return datetime.date(y, M3[m.group(2)], int(m.group(1))).isoformat()
+    m = re.search(r"(\d{1,2})-(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(?:DE-)?(\d{4})", n)
+    if m and m.group(3) in M3:
+        y, mm = int(m.group(4)), M3[m.group(3)]
+        if int(m.group(2)) < int(m.group(1)): mm -= 1  # «27-02-FEB»: la semana empieza el mes anterior
+        if mm == 0: mm, y = 12, y - 1
+        return datetime.date(y, mm, int(m.group(1))).isoformat()
+    return None
+
+
+MAPAS = [  # orden de las columnas según la época del aviso; se elige el que cuadra (componentes = precio oficial)
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag", "var"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag", "var"],
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "bono", "pag", "var"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "bono", "pag", "var"],
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "var"],  # 2006–2014: sin ajuste por resolución
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "var"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi"],
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi"],
+    ["ppi", "imp", "mdi", "mde", "tra", "ofi", "var"],  # 2001–2005: un solo impuesto, sin ad valorem
+    ["ppi", "imp", "mdi", "mde", "tra", "ofi"],
+]
+SUMA = ("ppi", "imp", "i57", "adv", "mdi", "mde", "tra")
+
+
+def numtok(t):
+    t = t.strip()
+    neg = t.startswith("(") and t.endswith(")")
+    t = t.strip("()")
+    if not re.match(r"^-?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})$|^-?\d+[.,]\d{1,2}$", t): return None
+    if re.match(r"^-?\d+,\d{1,2}$", t): t = t.replace(",", ".")
+    elif "," in t and "." in t: t = t.replace(",", "") if t.rfind(".") > t.rfind(",") else t.replace(".", "").replace(",", ".")
+    try: v = float(t)
+    except ValueError: return None
+    return -v if neg else v
+
+
+def fila(V):
+    for M in MAPAS:
+        if len(V) != len(M): continue
+        v = dict(zip(M, V))
+        if abs(sum(v.get(k, 0) for k in SUMA) - v["ofi"]) > 0.06: continue
+        v.setdefault("aju", 0.0); v.setdefault("pag", v["ofi"]); v.setdefault("adv", 0.0)
+        if abs(v["ofi"] + v["aju"] + v.get("bono", 0) - v["pag"]) > 0.06: continue
+        if "i57" in v: v["imp"] = round(v["imp"] + v.pop("i57"), 2)  # Ley 557-05 (vigente hasta 2016): se suma al impuesto selectivo
+        v.pop("bono", None); v.pop("var", None)
+        return v
+    return None
+
+
+def aviso_pdf(b, h=""):
+    """Lee un aviso semanal (todas las épocas: 2001–hoy). Las filas se arman por posición en la página, así sirven
+    también los PDF con las columnas en bloques separados."""
+    import pdfplumber
+    P, texto = {}, []
+    with pdfplumber.open(io.BytesIO(b)) as pdf:
+        for pg in pdf.pages:
+            texto.append(pg.extract_text(x_tolerance=6) or "")
+            W = pg.extract_words(x_tolerance=6, y_tolerance=2, keep_blank_chars=False)
+            filas = []
+            for w in sorted(W, key=lambda w: (w["top"], w["x0"])):
+                if filas and abs(filas[-1][0] - w["top"]) <= 3: filas[-1][1].append(w)
+                else: filas.append([w["top"], [w]])
+            for _, ws in filas:
+                ws.sort(key=lambda w: w["x0"])
+                V = [numtok(w["text"]) for w in ws]
+                nums = [v for v in V if v is not None]
+                nombre = " ".join(w["text"] for w, v in zip(ws, V) if v is None and re.search(r"[A-Za-zÁÉÍÓÚáéíóú]", w["text"]))
+                nombre = re.sub(r"\*+", "", nombre).strip()
+                if len(nums) < 9 or not nombre or re.search(r"cilindro|tasa de cambio|factor", sin(nombre)): continue
+                v = fila(nums)
+                if v and nombre not in P: P[nombre] = v
+    t = "\n".join(texto)
+    f = fecha_texto(t) or fecha_url(h)
+    if not f or not P: return None
+    tc = re.search(r"Tasa de Cambio[^\n]*?RD\$\s*([\d.,]+)", t)
+    return {"f": f, "tc": numtok(tc.group(1)) if tc else None, "p": P}
+
+
+def fecha_texto(t):
+    t = re.sub(r"\s+", " ", t)
+    m = re.search(r"s[áa]bado\s+[a-záéíóúñ ]*\((\d{1,2})\)\s+(?:de\s+([a-záéíóú]+)\s+)?.{0,80}?\((\d{1,2})\)\s+de\s+([a-záéíóú]+)\s+de\s+[a-záéíóú ]+\((\d{4})\)", t, re.I)
+    if not m:
+        m = re.search(r"s[áa]bado\s+(\d{1,2})(?:\s+de\s+([a-záéíóú]+))?\s+(?:al\s+(?:d[íi]a\s+)?(?:viernes\s+)?(\d{1,2})\s+)?de\s+([a-záéíóú]+)\s+(?:del?\s+)?(?:a[ñn]o\s+)?(\d{4})", t, re.I)
+    if not m: return None
+    d0, mes0, mes1, y = int(m.group(1)), sin(m.group(2) or ""), sin(m.group(4)), int(m.group(5))
+    mm = MESN.get(mes0) or MESN.get(mes1)
+    if not mm: return None
+    if not MESN.get(mes0) and m.group(3) and int(m.group(3)) < d0: mm = (MESN[mes1] - 2) % 12 + 1
+    yy = y - 1 if (mm == 12 and MESN.get(mes1) == 1) else y
+    try: return datetime.date(yy, mm, d0).isoformat()
+    except ValueError: return None
+
+
+B = "https://micm.gob.do"
+SP = "https://mindustriard-my.sharepoint.com/personal/datos_micm_gob_do"
+TOPE = [None]  # hora límite de la corrida para leer avisos viejos (se continúa en la próxima)
+CMB_PAGS = [AV_PAG, AV_PAG + "avisos-semanales-de-precios-de-combustibles-2024/", AV_PAG + "avisos-semanales-de-precios-de-combustibles-2025/"]
+GN_PAGS = [GN_PAG, GN_PAG + "avisos-de-precios-de-gas-natural-2024/", GN_PAG + "avisos-de-precios-de-gas-natural-2025/"]
+
+
+def paginas(u, maxp=40):
+    """Una página de listado y sus páginas siguientes (/page/2/, /page/3/ …): todos los archivos que enlazan."""
+    out, vistos = [], set()
+    while u and u not in vistos and len(vistos) < maxp:
+        vistos.add(u)
+        try: t = S.get(u, timeout=60).text
+        except Exception as e: print("No se pudo abrir", u, e); break
+        for h in re.findall(r'href=["\']([^"\'#]+\.(?:pdf|xlsx?|csv|docx?|zip|pptx?))["\']', t, re.I):
+            h = h.replace("staging.micm.gob.do", "micm.gob.do")
+            if h.startswith("/"): h = B + h
+            if h not in out: out.append(h)
+        nx = re.search(r'class="page-numbers next"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="page-numbers next"', t)
+        u = (nx.group(1) or nx.group(2)) if nx else None
+    return out
+
+
+def sp_archivos(enlace):
+    """Carpeta pública de OneDrive del MICM (enlace compartido «cualquiera con el vínculo»): lista recursiva de archivos."""
+    import urllib.parse
+    s = requests.Session(); s.headers.update(UA)
+    r = s.get(enlace, timeout=60)
+    raiz = urllib.parse.parse_qs(urllib.parse.urlparse(r.url).query).get("id", [""])[0]
+    if not raiz: return s, []
+    out, pend = [], [raiz]
+    J = {"Accept": "application/json;odata=nometadata"}
+    while pend:
+        f = urllib.parse.quote(pend.pop().replace("'", "''"))
+        for x in s.get(f"{SP}/_api/web/GetFolderByServerRelativeUrl('{f}')/Files?$select=Name,ServerRelativeUrl", headers=J, timeout=60).json().get("value", []):
+            out.append(x["ServerRelativeUrl"])
+        pend += [d["ServerRelativeUrl"] for d in s.get(f"{SP}/_api/web/GetFolderByServerRelativeUrl('{f}')/Folders?$select=Name,ServerRelativeUrl", headers=J, timeout=60).json().get("value", []) if d["Name"] != "Forms"]
+    return s, out
+
+
+def es_gn(h): return bool(re.search(r"gas.?natural|[_\- /]gn[_\- /]|/gn ", sin(h)))
+
+
+def avisos(previos, bib):
+    """Avisos de combustibles: los del sitio (con sus páginas) y el archivo 2001–2023 en OneDrive. Se leen una vez y se guardan."""
+    import urllib.parse
+    A = dict(previos); hechos = set(A.get("_urls", [])) | set(A.get("_fallo", []))
+    lista = []
+    for u in CMB_PAGS:
+        for h in paginas(u):
+            if h.lower().endswith(".pdf") and not es_gn(h): lista.append((h, None))
+    for u in GN_PAGS:
+        for h in paginas(u): bib.append(entrada("Avisos semanales de precios de gas natural", h))
+    for h, _ in lista: bib.append(entrada("Avisos semanales de precios de combustibles", h))
     try:
-        t = S.get("https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/", timeout=60).text
-        for h in sorted(set(re.findall(r'href=["\']([^"\']+\.pdf)["\']', t, re.I))):
-            if h.startswith("/"): h = "https://micm.gob.do" + h
-            nm = re.sub(r"[-_]+", " ", h.rsplit("/", 1)[1][:-4]).strip()
-            m = re.search(r"(\d{4})/(\d\d)/", h)
-            yk = f"{m.group(1)}-{m.group(2)}" if m else ""
-            A.append({"g": "Avisos semanales de precios de combustibles", "t": nm, "p": f"{MM[int(yk[5:]) - 1]}-{yk[:4]}" if yk else "",
-                      "y": yk[:4], "yk": yk, "u": h, "x": "pdf"})
-    except Exception as e: print("Biblioteca (avisos):", e)
-    try:
-        t = S.get("https://industriasrd.micm.gob.do/", timeout=60).text
-        for h in sorted(set(re.findall(r'href="(https?://industriasrd\.micm\.gob\.do/wp-content/uploads/[^"]+\.pdf)"', t))):
-            nm = re.sub(r"[-_]+", " ", h.rsplit("/", 1)[1][:-4]).strip()
-            m = re.search(r"/(\d{4})/(\d\d)/", h); yk = f"{m.group(1)}-{m.group(2)}" if m else ""
-            A.append({"g": "Estudios de la industria", "t": nm, "p": f"{MM[int(yk[5:]) - 1]}-{yk[:4]}" if yk else "", "y": yk[:4], "yk": yk, "u": h, "x": "pdf"})
-    except Exception as e: print("Biblioteca (industria):", e)
+        t = S.get(AV_PAG, timeout=60).text
+        carpetas = re.findall(r'<a[^>]+href="(https://mindustriard-my\.sharepoint\.com[^"]+)"[^>]*>(.*?)</a>', t, re.S)
+    except Exception: carpetas = []
+    for enlace, txt in carpetas:
+        y = re.search(r"(20\d\d)", re.sub(r"<[^>]+>", " ", txt))
+        try: s, F = sp_archivos(enlace)
+        except Exception as e: print("OneDrive:", e); continue
+        for f in F:
+            if not f.lower().endswith(".pdf"): continue
+            gn = es_gn(f)
+            nm = re.sub(r"[_]+", " ", f.rsplit("/", 1)[-1][:-4]).strip()
+            yk = (y.group(1) + "-12") if y else ""
+            bib.append({"g": "Avisos semanales de precios de gas natural" if gn else "Avisos semanales de precios de combustibles", "t": nm,
+                        "p": yk[:4], "y": yk[:4], "yk": yk, "u": enlace, "x": "pdf", "sp": 1})
+            if not gn: lista.append(("sp:" + f, s))
+    print("Avisos de combustibles encontrados:", len(lista), "· ya leídos o descartados:", len(hechos & {h for h, _ in lista}))
+    n = 0
+    for h, s in lista:
+        if h in hechos: continue
+        if TOPE[0] and time.time() > TOPE[0]: print("Se acabó el tiempo de esta corrida; se sigue en la próxima."); break
+        try:
+            b = s.get(f"{SP}/_api/web/GetFileByServerRelativeUrl('{urllib.parse.quote(h[3:])}')/$value", timeout=90).content if h.startswith("sp:") else bajar(h)
+            r = aviso_pdf(b, h)
+        except Exception as e: r = None; print("Aviso no leído:", h[-70:], e)
+        if r and r["f"] not in A: A[r["f"]] = r
+        A.setdefault("_urls" if r else "_fallo", []).append(h); hechos.add(h); n += 1
+    print("Avisos leídos en esta corrida:", n, "· semanas con desglose:", len([k for k in A if not k.startswith("_")]))
     return A
+
+
+def entrada(g, h):
+    nm = re.sub(r"[-_]+", " ", h.rsplit("/", 1)[1].rsplit(".", 1)[0]).strip()
+    m = re.search(r"/(\d{4})/(\d\d)/", h); yk = f"{m.group(1)}-{m.group(2)}" if m else ""
+    f = fecha_url(h)
+    if f: yk = f[:7]
+    return {"g": g, "t": nm, "p": f"{MM[int(yk[5:]) - 1]}-{yk[:4]}" if yk else "", "y": yk[:4], "yk": yk, "u": h, "x": h.rsplit(".", 1)[-1].lower()[:4]}
+
+
+def nom_aviso(n):
+    t = sin(n)
+    if "glp" in t or "gas licuado" in t: return "Gas licuado de petróleo (GLP) · no subsidiado" if "no subsidiado" in t else "Gas licuado de petróleo (GLP)"
+    return nomvar(t.replace("( inter. y no interconectado)", "").replace("(inter. y no interconectado)", "").replace("egp-c", "egp-c").strip())
+
+
+def grupos_avisos(A):
+    W = {}  # (combustible, componente) → {fecha: valor}
+    tc = {}
+    for f, a in A.items():
+        if f.startswith("_"): continue
+        if a.get("tc"): tc[f] = a["tc"]
+        for n, v in a["p"].items():
+            for k, _ in COMP:
+                if k in v: W.setdefault((nom_aviso(n), k), {})[f] = v[k]
+    if not W: return [], {}
+    combs = sorted({c for c, _ in W}, key=lambda c: (next((i for i, p in enumerate(PRINC) if NOMBRE.get(p) == c), 99), c))
+    G = []
+    for k, nk in COMP:
+        Ss = [semanal(f"av_{k}_{slug(c)[:44]}", c, "DOP por galón", 0 if c in NOMBRE.values() else 1, W[(c, k)]) for c in combs if (c, k) in W]
+        G.append(grupo(f"cmb_av_{k}", f"{nk} por combustible (DOP por galón)", Ss, ["niv", "yoy", "pop"] if k not in ("aju",) else ["niv"],
+                       "Desglose del precio según el aviso semanal del MICM (PDF). Ámbar acumula cada aviso desde que empezó a leerlos; el archivo histórico del MICM está en carpetas de OneDrive que no se leen automáticamente."))
+    por = []
+    for c in combs:
+        Ss = [semanal(f"avc_{slug(c)[:40]}_{k}", nk, "DOP por galón", 0 if k in ("ofi", "pag") else 1, W[(c, k)]) for k, nk in COMP if (c, k) in W]
+        por.append(grupo(f"cmb_des_{slug(c)[:40]}", f"Estructura del precio · {c} (DOP por galón)", Ss, ["niv", "yoy", "pop"],
+                         "Cada componente del precio según el aviso semanal del MICM. Precio oficial = paridad + impuestos + márgenes + transporte; precio a pagar = oficial + ajuste."))
+    if tc: G.append(grupo("cmb_av_tc", "Tasa de cambio usada en el aviso (DOP por USD)", [semanal("av_tc", "Tasa de cambio promedio del mercado bancario", "DOP por USD", 0, tc, 4)], ["niv", "yoy", "pop"]))
+    ult = {}  # último precio a pagar por combustible, para alargar la serie del CSV
+    for (c, k), D in W.items():
+        if k == "pag": ult[c] = D
+    return por + G, ult
+
+
+# ------------------------------------------------------------------------------------------- mipymes
+def mipymes(R):
+    u = next((x for f, x in R.get("micro-pequenas-y-medianas-empresas-certificadas", []) if f == "CSV"), None)
+    if not u: return []
+    b = bajar(u)
+    try: t = b.decode("utf-8-sig")
+    except UnicodeDecodeError: t = b.decode("latin-1")
+    sep = ";" if t.split("\n")[0].count(";") > t.split("\n")[0].count(",") else ","
+    C = {}
+    hoy = datetime.date.today()
+    vig = {}
+    for r in csv.DictReader(io.StringIO(t), delimiter=sep):
+        r = {sin(k): (v or "").strip() for k, v in r.items() if k}
+        fe = r.get("fecha emision", ""); cl = (r.get("clasificacion") or "").strip().capitalize()
+        m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", fe)
+        if not m or not cl: continue
+        p = f"{m.group(3)}-12"  # el archivo mezcla día/mes y mes/día: solo se usa el año
+        for k in ("Total", cl):
+            C.setdefault(k, {}); C[k][p] = C[k].get(p, 0) + 1
+        mv = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", r.get("fecha de vencimiento", ""))
+        fv = None
+        if mv:
+            a_, b_, y_ = int(mv.group(1)), int(mv.group(2)), int(mv.group(3))
+            for d_, m_ in ((a_, b_), (b_, a_)):
+                try: fv = datetime.date(y_, m_, d_); break
+                except ValueError: pass
+        if fv and fv >= hoy:
+            vig[cl] = vig.get(cl, 0) + 1; vig["Total"] = vig.get("Total", 0) + 1
+    if not C: return []
+    orden = {"Total": 0, "Micro": 1, "Pequena": 2, "Pequeña": 2, "Mediana": 3}
+    Ss = []
+    for k in sorted(C, key=lambda k: (orden.get(k, 9), k)):
+        P = sorted(p for p in C[k] if p >= "2008-12")
+        Ss.append({"id": "mip_" + slug(k), "n": ("Certificaciones emitidas · " + k.lower()) if k != "Total" else "Certificaciones Mipymes emitidas · total",
+                   "u": "empresas", "lv": 0 if k == "Total" else 1, "p": P, "v": [C[k][p] for p in P]})
+    g = {"id": "mip_cert", "n": "Certificaciones Mipymes emitidas en el año", "f": "a", "series": Ss, "dm": "niv", "meds": ["niv", "yoy"],
+         "def": [s["id"] for s in Ss[:4]], "vig": vig,
+         "nota": "Certificados de clasificación Mipymes emitidos por el MICM cada año (el certificado vence al año). El año en curso está incompleto."}
+    return [g]
+
+
+# ------------------------------------------------------------------------------------------- biblioteca
+BIBLIO = [  # (grupo, página de listado)
+    ("Memorias institucionales", B + "/memorias-institucionales/"),
+    ("Importación de petróleo y derivados", B + "/direcciones/combustibles/estadisticas-institucionales/importacion-de-petroleo-y-derivados/"),
+    ("Distribuidores e importadores de combustibles", B + "/direcciones/combustibles/estadisticas-institucionales/listados-distribuidores/"),
+    ("Distribuidores e importadores de combustibles", B + "/direcciones/combustibles/estadisticas-institucionales/listados-mayoristas/"),
+    ("El Monitor de Industria, Comercio y Mipymes", B + "/direcciones/analisis-economico/el-monitor-de-industria-comercio-y-mipymes/"),
+    ("Otras publicaciones de análisis económico", B + "/direcciones/analisis-economico/otras-publicaciones/"),
+    ("Documentos de comercio exterior", B + "/viceministerios/comercio-exterior/documentos-de-comercio-exterior/"),
+    ("Documentos de integración comercial", B + "/direcciones/integracion-comercial/documentos-de-interes/"),
+    ("Desarrollo industrial: boletines y documentos", B + "/viceministerios/desarrollo-industrial/otros-documentos/"),
+    ("Ofertas exportables y proyectos", B + "/viceministerios/comercio-exterior/ofertas-exportables/"),
+    ("Empresas clasificadas Mipymes", B + "/direcciones/comercio-interno/listado-de-empresas-clasificadas-mipymes/"),
+    ("Estudios de la industria", "https://industriasrd.micm.gob.do/"),
+    ("Estudios de la industria", "https://industriasrd.micm.gob.do/publicacionesind/estudios-e-informes/"),
+]
+
+
+def biblioteca(bib):
+    A = list(bib)
+    for g, pag in BIBLIO:
+        try:
+            for h in paginas(pag): A.append(entrada(g, h))
+        except Exception as e: print("Biblioteca:", g, e)
+    vistos, out = set(), []
+    for a in A:  # sin duplicados (la misma URL o el mismo archivo en dos páginas)
+        k = (a["g"], a["t"].lower()) if a.get("sp") else a["u"]
+        if k in vistos: continue
+        vistos.add(k); out.append(a)
+    return out
+
+
+def compactar(G):
+    """Series semanales con semanas exactas: fecha inicial («w0») + un valor por semana (null si falta). Ahorra transferencia."""
+    for g in G:
+        for x in g["series"]:
+            P = x.get("p") or []
+            if not P or len(P[0]) != 10: continue
+            d = [datetime.date.fromisoformat(f) for f in P]
+            if not all((y - d[0]).days % 7 == 0 for y in d): continue
+            k = {(y - d[0]).days // 7: v for y, v in zip(d, x["v"])}
+            x["w0"] = P[0]; x["v"] = [k.get(i) for i in range(max(k) + 1)]; del x["p"]
+            x.pop("av", None)
+
+
+subir_estado = [False]
 
 
 def main():
     subir = "--no-subir" not in sys.argv
+    subir_estado[0] = subir
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     R = recursos()
     print("Conjuntos del MICM en datos.gob.do:", ", ".join(sorted(R)))
     G, sem, ult = [], {}, ""
@@ -249,13 +561,46 @@ def main():
         g, sem, ult = combustibles(R); G.append(g)
     except Exception as e:
         import traceback; traceback.print_exc(); print("Falló combustibles:", e)
-    for f in (alimentos, estaciones):
+    previos, BIB = {}, []
+    if subir_estado[0]:
+        import supa
+        if supa.bajar_archivo("estado/micm_avisos.json.gz", "data/micm_avisos.json.gz"):
+            previos = json.loads(gzip.decompress(open("data/micm_avisos.json.gz", "rb").read()))
+    try:
+        TOPE[0] = time.time() + 60 * float(os.environ.get("MICM_MIN", "9"))
+        AV = avisos(previos, BIB)
+        Gav, ultp = grupos_avisos(AV)
+        G += Gav
+        os.makedirs("data", exist_ok=True)
+        open("data/micm_avisos.json.gz", "wb").write(gzip.compress(json.dumps(AV, ensure_ascii=False).encode(), 9))
+        if subir_estado[0] and AV != previos: supa.subir_archivo("data/micm_avisos.json.gz", "estado/micm_avisos.json.gz")
+        # el CSV de datos abiertos va con semanas de atraso: se completa con el precio a pagar de los avisos más recientes
+        g0 = next((g for g in G if g["id"] == "cmb_precios"), None)
+        if g0:
+            for s_ in g0["series"]:
+                D = ultp.get(s_["n"]) if s_["n"] in NOMBRE.values() else None
+                if not D: continue
+                for f, v in sorted(D.items()):
+                    if f > s_["p"][-1]:
+                        s_["p"].append(f); s_["v"].append(round(v, 2)); s_.setdefault("av", []).append(f)
+                W_ = dict(zip(s_["p"], s_["v"]))
+                P_ = s_["p"]
+                if s_["id"] in sem and P_[-1] > sem[s_["id"]]["f"]:
+                    f1 = P_[-1]; f0 = (datetime.date.fromisoformat(f1) - datetime.timedelta(days=364)).isoformat()
+                    sem[s_["id"]] = {"n": s_["n"], "v": W_[f1], "f": f1, "a": W_[P_[-2]] if len(P_) > 1 else None,
+                                     "y": next((W_[q] for q in reversed(P_) if q <= f0), None)}
+            ult = max([ult] + [s_["p"][-1] for s_ in g0["series"] if s_["n"] in NOMBRE.values()])
+            g0["nota"] += " Las semanas más recientes, que todavía no están en el archivo de datos abiertos, vienen del aviso semanal (PDF)."
+    except Exception as e:
+        import traceback; traceback.print_exc(); print("Falló avisos:", e)
+    for f in (alimentos, estaciones, mipymes):
         try: G += f(R)
         except Exception as e:
             import traceback; traceback.print_exc(); print("Falló", f.__name__, e)
     if not G: raise SystemExit("No se pudo leer ninguna serie del MICM.")
     for g in G: print(g["id"], len(g["series"]), "series ·", g["series"][0]["p"][0] if g["series"] else "", "→", g["series"][0]["p"][-1] if g["series"] else "")
-    A = biblioteca(); A.sort(key=lambda a: (a["g"], a["yk"], a["t"]), reverse=True)
+    compactar(G)
+    A = biblioteca(BIB); A.sort(key=lambda a: (a["g"], a["yk"], a["t"]), reverse=True)
     M = {"fuente": "Ministerio de Industria, Comercio y Mipymes (MICM) · Datos abiertos", "titulo": "Industria y comercio", "ver": VER,
          "grupos": G, "archivos": A, "semana": {"f": ult, "s": sem}}
     M["hash"] = hashlib.sha1(json.dumps({"g": G, "a": A, "s": M["semana"]}, sort_keys=True).encode()).hexdigest()
