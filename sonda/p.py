@@ -1,4 +1,5 @@
-import requests
-H={"User-Agent":"Mozilla/5.0 Ambar/1.0"}
-for u in ["https://www.bvrd.com.do/indice/Data/factsheet.pdf"]:
-  r=requests.get(u,headers=H,timeout=60);print(u,r.status_code,r.headers.get("content-type"),len(r.content),r.content[:8])
+import subprocess,sys,site,os,gzip,json,base64;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","pandas","xlrd"]);sys.path.append(site.getusersitepackages())
+os.makedirs("data",exist_ok=True)
+r=subprocess.run([sys.executable,"scripts/simv.py","--forzar"],capture_output=True,text=True,timeout=900,env={**os.environ,"PYTHONPATH":site.getusersitepackages()});print(r.stdout[-1500:],r.stderr[-800:])
+d=json.loads(gzip.decompress(open("data/out/simv.json.gz","rb").read()));print(d["bcrd_venc"]["rows"][:2],d["bcrd_venc"]["rows"][-1])
+print("B64");print(base64.b64encode(open("data/out/simv.json.gz","rb").read()).decode())
