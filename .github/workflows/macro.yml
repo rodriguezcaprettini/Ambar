@@ -59,6 +59,10 @@ jobs:
       - name: Mercado de valores (SIMV) · colocaciones y custodia por emisor
         continue-on-error: true
         run: python scripts/simv.py
+      - name: Calificaciones de riesgo (Feller Rate) · semanal
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/feller.py
       - name: Estados financieros publicados por cada entidad financiera (una vez al día)
         continue-on-error: true
         timeout-minutes: 8
