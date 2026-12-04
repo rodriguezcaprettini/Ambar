@@ -20,7 +20,8 @@ B = "https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumen
 ARCH = {"vci": B + "valores_circulacion.xlsx", "vcih": B + "valores_circulacion_serie_historica.xls",
         "repo": B + "Reporto-Plazos-BCRD.xlsx", "plazo": B + "valores_promedio_plazos.xlsx", "venc": B + "valores_vencimientos.xls",
         "tpz": B + "valores_inversionistas_tipodeplazos.xlsx", "ti": "https://cdn.bancentral.gov.do/documents/certificados_inversion_ti.xls",
-        "sl": B + "Letras_bc_resultados.xlsx", "sn": B + "notas_resultados.xlsx", "sc": B + "Compra_de_titulos_resultados.xlsx"}
+        "sl": B + "Letras_bc_resultados.xlsx", "sn": B + "notas_resultados.xlsx", "sc": B + "Compra_de_titulos_resultados.xlsx",
+        "sh": B + "Historico_Subastas_Notas.xlsx"}
 SUB = {"sl": "Letras", "sn": "Notas", "sc": "Compra de valores"}
 MESN = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8, "septiembre": 9, "setiembre": 9,
         "octubre": 10, "noviembre": 11, "diciembre": 12}
@@ -134,8 +135,15 @@ def repos():
             if b is not None: D.setdefault("Balance vigente", {})[p] = b
         orden = ["Balance vigente", "Operaciones del día (todos los plazos)"] + [f"Operaciones a {d} días" for _, d in jp]
         S = [serie("repo_" + slug(n)[:40], n, "MM DOP", 0 if i < 2 else 1, D[n]) for i, n in enumerate(orden) if n in D]
-        return grupo("repo", "Repos a plazos del Banco Central (MM DOP, diario)", "d", S, ["niv"],
-                     "Operaciones de reporto a plazo del BCRD por fecha de operación y plazo, y el balance vigente al cierre de cada día.")
+        bal = D.get("Balance vigente", {})
+        act = [p for p, v in sorted(bal.items()) if v]
+        nota = "Operaciones de reporto a plazo del BCRD por fecha de operación y plazo, y el balance vigente al cierre de cada día."
+        if act and act[-1] < max(bal):
+            f = datetime.date.fromisoformat(act[-1])
+            nota += f" El balance vigente está en cero desde el {f.day:02d}-{MM[f.month - 1]}-{f.year}: el Banco Central no tiene repos a plazo activos desde entonces."
+        g = grupo("repo", "Repos a plazos del Banco Central (MM DOP, diario)", "d", S, ["niv"], nota)
+        g["nl"] = "Monto (MM DOP)"; g["rq"] = "all"
+        return g
     return None
 
 
@@ -163,9 +171,10 @@ def plazo_prom():
             try: D[datetime.date(y, m, d).isoformat()] = v
             except ValueError: pass
     if not D: return None
-    return grupo("plazo", "Plazo promedio de vencimiento de los valores del Banco Central (meses)", "d",
-                 [serie("plazo_prom", "Plazo promedio de vencimiento", "meses", 0, D)], ["niv"],
-                 "Desde mayo de 2008 el Banco Central presenta el plazo promedio de forma consolidada para todos sus instrumentos.")
+    g = grupo("plazo", "Plazo promedio de vencimiento de los valores del Banco Central (meses)", "d",
+              [serie("plazo_prom", "Plazo promedio de vencimiento", "meses", 0, D)], ["niv"],
+              "Desde mayo de 2008 el Banco Central presenta el plazo promedio de forma consolidada para todos sus instrumentos.")
+    g["nl"] = "Meses"; return g
 
 
 # ---------------------------------------------------------------- vencimientos programados
@@ -227,10 +236,141 @@ def tasas_ti():
                 v = num(r[j]) if j < len(r) else None
                 if v is not None: D.setdefault(n, {})[p] = v
         S = [serie("ti_" + slug(n)[:44], n, "%", 0, D[n]) for _, n in cols2 if n in D]
-        if S: return grupo("ti", "Tasas de interés de los certificados de inversión del Banco Central, 1990–2009 (%)", "d", S, ["niv"],
+        if S: return dict(grupo("ti", "Tasas de interés de los certificados de inversión del Banco Central, 1990–2009 (%)", "d", S, ["niv"],
                            "Cada dato es la fecha en que el Banco Central fijó una tasa nueva para ese plazo. Desde septiembre de 2009 se suspendieron las nuevas inversiones a plazo fijo.",
-                           [s["id"] for s in S[:4]])
+                           [s["id"] for s in S[:4]]), nl="Tasa (%)", rq="all")
     return None
+
+
+# ---------------------------------------------------------------- historial de subastas
+HIST_LETRAS = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "datos", "letras_resultados_historicos.txt")
+MES_ES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8, "septiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
+
+
+def _fecha_txt(t):
+    t = t.strip()
+    m = re.match(r"^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$", t)
+    if m:
+        y = int(m.group(3)); y += 2000 if y < 100 else 0
+        try: return datetime.date(y, int(m.group(2)), int(m.group(1)))
+        except ValueError: return None
+    m = re.match(r"^(\d{1,2}) de ([a-záéíóú]+) de (\d{4})$", sin(t))
+    if m and MES_ES.get(m.group(2)): return datetime.date(int(m.group(3)), MES_ES[m.group(2)], int(m.group(1)))
+    return None
+
+
+def _nums(txt):
+    txt = re.sub(r"(\d) ,(\d)", r"\1,\2", txt)
+    out = []
+    for tok in txt.split():
+        t = tok.rstrip("%")
+        if re.match(r"^-?[\d,]*\.?\d+$", t) and re.search(r"\d", t):
+            try: out.append(float(t.replace(",", "")))
+            except ValueError: pass
+    return out
+
+
+def letras_pdf(b, nombre=""):
+    """Resultado de una subasta de letras en PDF (2011–hoy; el formato cambió varias veces)."""
+    import pdfplumber
+    with pdfplumber.open(io.BytesIO(b)) as pdf: t = "\n".join(pg.extract_text(x_tolerance=3) or "" for pg in pdf.pages)
+    L = [l.strip() for l in t.split("\n") if l.strip()]
+    fecha = next((d for d in (_fecha_txt(l) for l in L[:8]) if d), None)
+    if not fecha:
+        m = re.search(r"(\d{2})-(\d{2})-(\d{2,4})", nombre)
+        if m:
+            y = int(m.group(3)); y += 2000 if y < 100 else 0
+            fecha = datetime.date(y, int(m.group(2)), int(m.group(1)))
+    if not fecha: return None
+    i_of = next((i for i, l in enumerate(L) if sin(l).startswith("ofertas")), len(L))
+    conv = []
+    for l in L[:i_of]:
+        m = re.match(r"^(\d{1,3})(?: d[ií]as)? ([\d,]+\.\d+)$", l)
+        if m: conv.append([int(m.group(1)), float(m.group(2).replace(",", ""))])
+    X, tot = [], {}
+    for k, l in enumerate(L[i_of:]):
+        m = re.match(r"^(DO\w{10})?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\s+(\d{1,3})\b(.*)$", l)
+        if m:
+            n = _nums(m.group(4))
+            big = any(v > 1e5 for v in n[:1] + n[2:3])
+            esc = 1e6 if big else 1
+            rec = n[0] / esc if n else 0
+            sig = L[i_of + k + 1] if i_of + k + 1 < len(L) else ""
+            des = "desierta" in sin(sig) or "desierta" in sin(l)
+            x = {"isin": m.group(1) or "", "venc": (_fecha_txt(m.group(2)) or fecha).isoformat(), "dias": int(m.group(3)), "rec": rec, "adj": 0,
+                 "pc": None, "rp": None, "rc": None, "ro": None, "des": des or len(n) < 6}
+            if len(n) >= 6 and not des:
+                x["adj"] = n[2] / esc; x["pc"] = n[3] / 100 if n[3] > 1.5 else n[3]
+                ys = []
+                for v in n[5:]:
+                    if v < 30: ys.append(v)
+                    else: break
+                if not ys and n[4] < 30: ys = [n[4]]  # sin precio promedio de adjudicación
+                if len(ys) >= 2: x["rc"], x["rp"] = ys[0], ys[1]
+                elif ys: x["rp"] = ys[0]
+            X.append(x)
+        elif sin(l).startswith("total") and X:
+            n = _nums(l)
+            if len(n) >= 2:
+                esc = 1e6 if n[0] > 1e5 else 1
+                ys = [v for v in n[2:] if v < 30]
+                tot = {"rec": n[0] / esc, "adj": n[1] / esc, "rp": ys[0] if ys else None}
+    if not X: return None
+    return {"f": fecha.isoformat(), "conv": conv, "x": X, "tot": tot}
+
+
+def notas_hist():
+    """Histórico oficial de resultados de las subastas de notas (2008–hoy), un renglón por emisión y subasta."""
+    for _, R in filas("sh"):
+        h = next((i for i, r in enumerate(R) if any(isinstance(c, str) and "isin" in sin(c) for c in r)), None)
+        if h is None: continue
+        g = R[h - 1]
+        ja = next((j for j, c in enumerate(g) if isinstance(c, str) and "adjudicadas" in sin(c)), None)
+        jr = next((j for j, c in enumerate(g) if isinstance(c, str) and "rechazadas" in sin(c)), 999)
+        cab = [sin(c) if isinstance(c, str) else "" for c in R[h]]
+        col = lambda pat, a=0, b=999: next((j for j in range(a, min(b, len(cab))) if re.search(pat, cab[j])), None)
+        ji, jf, jv, jd = col("isin"), col("fecha subasta"), col("fecha de vencimiento"), col("dias")
+        jvr = col("valor nominal", 0, ja); jva = col("valor nominal", ja, jr); jpc = col("precio de corte", ja, jr)
+        jrp = col("rendimiento", ja, jr)
+        H = {}
+        for r in R[h + 1:]:
+            at = lambda j: r[j] if j is not None and j < len(r) else None
+            isin, f = at(ji), at(jf)
+            if not isinstance(isin, str) or not isinstance(f, datetime.datetime): continue
+            v = at(jv); va = num(at(jva))
+            x = {"isin": isin.strip(), "venc": v.date().isoformat() if isinstance(v, datetime.datetime) else str(v or ""), "dias": int(num(at(jd)) or 0),
+                 "rec": (num(at(jvr)) or 0) / 1e6, "adj": (va or 0) / 1e6, "pc": num(at(jpc)), "rp": (num(at(jrp)) * 100) if num(at(jrp)) is not None and va else None,
+                 "rc": None, "ro": None, "des": not va}
+            k = f.date().isoformat()
+            H.setdefault(k, {"f": k, "conv": [], "x": [], "tot": {}})["x"].append(x)
+        return H
+    return {}
+
+
+def historial(prev, tope):
+    """Completa el historial: notas desde el Excel oficial; letras leyendo cada PDF archivado (una vez)."""
+    import time
+    H = dict(prev or {})
+    try:
+        for f, r in notas_hist().items():
+            act = H.setdefault("Notas", {}).get(f)
+            if not act or not act.get("conv"): H["Notas"][f] = r if not act else {**r, "conv": act.get("conv", [])}
+    except Exception as e: print("Histórico de notas:", e)
+    hechos = set(H.get("_letras_pdf", []))
+    try: lista = [l.strip() for l in open(HIST_LETRAS) if l.strip() and not l.startswith("#")]
+    except Exception: lista = []
+    n = 0
+    for nom in lista:
+        if nom in hechos: continue
+        if time.time() > tope: print("Letras: se sigue en la próxima corrida."); break
+        try:
+            rq = requests.get(B + nom, headers=UA, timeout=60)
+            r = letras_pdf(rq.content, nom) if rq.status_code == 200 and rq.content[:4] == b"%PDF" else None
+        except Exception as e: r = None; print("Letras", nom, e)
+        if r and r["f"] not in H.setdefault("Letras", {}): H["Letras"][r["f"]] = r
+        H.setdefault("_letras_pdf", []).append(nom); hechos.add(nom); n += 1
+    print("Subastas de letras leídas del archivo:", n, "· total letras:", len(H.get("Letras", {})), "· notas:", len(H.get("Notas", {})))
+    return H
 
 
 # ---------------------------------------------------------------- subastas (resultados)
@@ -292,7 +432,8 @@ def tramo(tipo, d):
 
 def subastas(prev):
     """Acumula los resultados de cada subasta (el BC publica solo la última) y arma las series."""
-    H = dict(prev or {})
+    import time
+    H = historial(prev, time.time() + 60 * 8)
     for k, tipo in SUB.items():
         try: r = una_subasta(k)
         except Exception as e: print("Subasta", tipo, e); r = None
@@ -301,6 +442,7 @@ def subastas(prev):
     for tipo in ("Letras", "Notas", "Compra de valores"):
         S_ = H.get(tipo) or {}
         if not S_: continue
+        ini = min(S_)
         M, Y = {}, {}
         for f, r in S_.items():
             conv = sum(m for _, m in r["conv"]) if r["conv"] else None
@@ -309,7 +451,8 @@ def subastas(prev):
             M.setdefault("Ofertas recibidas", {})[f] = rec
             M.setdefault("Monto adjudicado", {})[f] = adj
             ad = [x for x in r["x"] if x["adj"] and x["rp"] is not None]
-            if ad: Y.setdefault("Promedio ponderado de la subasta", {})[f] = sum(x["rp"] * x["adj"] for x in ad) / sum(x["adj"] for x in ad)
+            if (r.get("tot") or {}).get("rp"): Y.setdefault("Promedio ponderado de la subasta", {})[f] = r["tot"]["rp"]  # el que publica el BC
+            elif ad: Y.setdefault("Promedio ponderado de la subasta", {})[f] = sum(x["rp"] * x["adj"] for x in ad) / sum(x["adj"] for x in ad)
             for x in r["x"]:
                 t = tramo(tipo, x["dias"])
                 M.setdefault(f"Adjudicado · {t}", {})[f] = M.get(f"Adjudicado · {t}", {}).get(f, 0) + x["adj"]
@@ -319,10 +462,10 @@ def subastas(prev):
         orden = lambda d: sorted(d, key=lambda n: (0 if not n.startswith(("Adjudicado ·", "Rendimiento")) else 1, n))
         G.append(grupo(gid + "_m", f"Subastas de {tipo.lower()} del Banco Central: montos (MM DOP)" if tipo != "Compra de valores" else "Subastas de compra de valores del Banco Central: montos (MM DOP)", "d",
                        [serie(gid + "_m_" + slug(n)[:36], n, "MM DOP", 1 if "·" in n else 0, M[n]) for n in orden(M)], ["niv"],
-                       "Cada dato es una subasta. El Banco Central publica solo el resultado de la última subasta; Ámbar guarda cada una desde el 04-DIC-2026."))
+                       "Cada dato es una subasta. Notas: histórico oficial del Banco Central desde 2008. Letras: cada resultado archivado en el sitio del Banco Central desde 2011."))
         if Y: G.append(grupo(gid + "_r", f"Subastas de {tipo.lower()} del Banco Central: rendimientos (%)", "d",
                              [serie(gid + "_r_" + slug(n)[:36], n, "%", 1 if "·" in n else 0, Y[n], 3) for n in orden(Y)], ["niv"],
-                             "Rendimiento de las ofertas adjudicadas en cada subasta, por plazo aproximado al vencimiento. Cada dato es una subasta; el historial empieza el 04-DIC-2026."))
+                             "Rendimiento de las ofertas adjudicadas en cada subasta, por plazo aproximado al vencimiento. Cada dato es una subasta."))
     return G, H
 
 
@@ -331,13 +474,16 @@ def omab(prev_sub=None):
     G = []
     try:
         gs, HS = subastas(prev_sub)
+        for g in gs: g.setdefault("nl", "Valor"); g["rq"] = "all"
         G += gs
     except Exception as e:
         import traceback; traceback.print_exc(); HS = prev_sub or {}
     for f in (inversionistas, repos, plazo_prom, vencimientos, tasas_ti):  # noqa
         try:
             g = f()
-            if g and g["series"]: G.append(g)
+            if g and g["series"]:
+                if g["id"] == "venc": g["nl"] = "Monto que vence (MM DOP)"; g["rq"] = "all"
+                G.append(g)
         except Exception as e:
             import traceback; traceback.print_exc(); print("Títulos del BC:", f.__name__, e)
     nom = {"vci": "Valores en circulación por tipo de inversionista (2014–hoy)", "vcih": "Valores en circulación por tipo de inversionista (2004–2013)",
