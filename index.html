@@ -2303,7 +2303,7 @@ function grVentana(d,c){const R=d.Rg;if(!R.min||!R.max||!c.id)return false;
  ch.options.scales.x.min=a;ch.options.scales.x.max=b;ch.update("none");if(typeof grAutoY=="function")grAutoY(ch);return true}
 function grPan(c,cur){let d=null;
  c.addEventListener("mousedown",e=>{if(e.button!=0||c.id=="gbcv")return;{const dp=c.closest("[draggable=true]");if(dp)dp.draggable=false}const ch=cur();if(!ch||!ch.scales.x||ch.config.type=="doughnut")return;const x=ch.scales.x;
-  const Rg=grRango(c,ch),rr=Rg&&Rg.get();const per=rr&&rr[0]&&rr[1]?rr:null;
+  const Rg=grRango(c,ch);if(Rg&&Rg.vivo==null&&Rg.min&&Rg.max&&c.id)Rg.vivo=true;const rr=Rg&&Rg.get();const per=rr&&rr[0]&&rr[1]?rr:null;
   d={ch,x0:e.clientX,a:x.min,b:x.max,mov:false,per,Rg,lab:null,na:null,nb:null,px:(x.right-x.left)||1,tit:c.title,raf:0};
   const mm=ev=>{if(!d)return;const dx=ev.clientX-d.x0;if(!d.mov&&Math.abs(dx)<4)return;if(!d.mov){c.title="";}d.mov=true;document.body.style.cursor="grabbing";
    grSinTip(c);
@@ -2909,7 +2909,7 @@ function emrPag(E){const b=$("emrb");if(!b||!E)return;const hoy=D.fecha,S=EMRSEL
  <div id=emrfin></div>
  <div id=emrnw></div>`;
  if(hayNoc&&!BV)segBind("emrmon",v=>{S.mon=v;emrPag(E)});segBind("emrt",v=>{S.t=v;emrPag(E)});setTimeout(()=>[["emrcu","cu"],["emrco","co"],["emract","act"]].forEach(([id,k])=>{const c=$(id),all=(S.fu[k]||[]).map(m=>String(m).slice(0,7)).sort();if(!c||all.length<2)return;const r=RG(k);
- c.$rango={vivo:false,min:all[0]+"-01",max:all.at(-1)+"-28",fmt:x=>mL(x.slice(0,7)),get:()=>{const v=all.filter(m=>inR(k,m));return v.length?[v[0]+"-01",v.at(-1)+"-28"]:null},set:(a,b)=>{r.q="c";r.a=a.slice(0,7);r.b=b.slice(0,7);emrPag(E)}}}),0);["cu","co","act"].forEach(k=>{const r=RG(k);segBind("emrr_"+k,v=>{r.q=v;if(v=="c"&&!r.a){const d=new Date(hoy);r.b=d.toISOString().slice(0,7);d.setFullYear(d.getFullYear()-3);r.a=d.toISOString().slice(0,7)}emrPag(E)});[["a","emra_"],["b","emrb_"]].forEach(([f,pre])=>{const x=$(pre+k);if(x)x.onchange=()=>{r[f]=x.value;emrPag(E)}})});if(T.some(r=>r.mon=="USD")&&T.some(r=>r.mon=="DOP"))segBind("emrcur",v=>{S.cur=v;emrPag(E)});
+ c.$rango={min:all[0]+"-01",max:all.at(-1)+"-28",fmt:x=>mL(x.slice(0,7)),get:()=>{const v=all.filter(m=>inR(k,m));return v.length?[v[0]+"-01",v.at(-1)+"-28"]:null},set:(a,b)=>{r.q="c";r.a=a.slice(0,7);r.b=b.slice(0,7);emrPag(E)}}}),0);["cu","co","act"].forEach(k=>{const r=RG(k);segBind("emrr_"+k,v=>{r.q=v;if(v=="c"&&!r.a){const d=new Date(hoy);r.b=d.toISOString().slice(0,7);d.setFullYear(d.getFullYear()-3);r.a=d.toISOString().slice(0,7)}emrPag(E)});[["a","emra_"],["b","emrb_"]].forEach(([f,pre])=>{const x=$(pre+k);if(x)x.onchange=()=>{r[f]=x.value;emrPag(E)}})});if(T.some(r=>r.mon=="USD")&&T.some(r=>r.mon=="DOP"))segBind("emrcur",v=>{S.cur=v;emrPag(E)});
  // tabla de emisiones
  const F=(S.t=="vig"?vig.concat(sinv):S.t=="ven"?ven:T).filter(r=>S.cur=="todas"||r.mon==S.cur).sort((a,b)=>(a.ve||"9")<(b.ve||"9")?-1:1),TT={F:tr("Fija"),V:tr("Variable")};
  $("emrtab").innerHTML=F.length?tbl([tr("Título"),"ISIN",tr("Moneda"),tr("Tasa %"),tr("Tipo de tasa"),tr("Emisión"),tr("Vencimiento"),tr("Monto emitido (MM)"),tr("Colocado (MM)"),tr("Agente colocador"),tr("Estado"),tr("Último precio"),tr("Rend. %"),tr("Operaciones")],
