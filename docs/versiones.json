@@ -246,5 +246,13 @@
   "rama": "respaldo-2026-12-03-8",
   "fecha": "2026-12-03",
   "resumen": "Letra JetBrains Mono en las gráficas (ejes, leyendas, notas) y en noticias y publicaciones; cuadrícula de las gráficas en modo noche en tono intermedio."
+ },
+ {
+  "version": "31",
+  "nombre": "v2026.12.03-9",
+  "commit": "cfde645",
+  "rama": "respaldo-2026-12-03-9",
+  "fecha": "2026-12-03",
+  "resumen": "Letra más nítida: JetBrains Mono en peso 500 en gráficas, noticias y publicaciones; suavizado del modo noche ajustado."
  }
 ]
