@@ -449,7 +449,7 @@ html.noche{filter:invert(.96) hue-rotate(180deg);background:#fff;-webkit-font-sm
 .srarch{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-bottom:8px}.srarch a{display:flex;flex-direction:column;border:1px solid var(--ln);border-radius:6px;padding:6px 10px;text-decoration:none;background:#fff}.srarch a:hover{border-color:#e09a2c}.srarch b{font:500 12px var(--mono);color:#14233b;word-break:break-all}.srarch span{font-size:11px;color:#0a1628}
 .grlab{position:fixed;z-index:9500;pointer-events:none;background:#14233b;color:#fff;font:600 11px var(--mono);padding:4px 8px;border-radius:5px;white-space:nowrap}
 /* leído vs no leído (noticias y publicaciones) */
-.nl1.leido .nt1,.nl1.pubr.leido .nt1,.nbh.leido{color:#0a1628!important;font-weight:400}
+.nl1.leido,.nl1.leido *,.nl1.pubr.leido .nt1,.nbh.leido,.sernl a.leido,.sernl a.leido *{color:#98a2b3!important;font-weight:400!important}.nl1.leido .nt1::after,.nbh.leido::after,.sernl a.leido b::after{content:" ✓";color:#98a2b3}
 .nl1.brk.leido .nt1::before,.nbr.brk .nbh.leido::before{color:#b98a8a}
 /* columnas ajustables en las tablas */
 .colrs{position:absolute;top:15%;right:0;width:9px;height:70%;cursor:col-resize;z-index:3;user-select:none;background:linear-gradient(90deg,transparent 3px,#b8c2cc 3px,#b8c2cc 5px,transparent 5px)}
@@ -915,7 +915,7 @@ async function pubPanel(){const el=$("mpub");if(!el)return;const[L]=await Promis
  if(!L.length){el.innerHTML=`<p class=src>${tr("Todavía no hay publicaciones registradas. Los robots anotan aquí cada dato nuevo del Banco Central y de la BVRD en cuanto lo encuentran.")}</p>`;return}
  $("mpubn").innerHTML="";
  el.innerHTML=L.map(r=>{const k=pubKey(r),[fe,ho]=r.inicial?["—","—"]:pubFH(r.detectado);return `<a class="nl1 pubr ${PUBL.leidos.has(k)?"leido":""}" href="${esc(r.url||"#")}" data-k="${k}" data-r="${esc(r.ruta||"")}" data-u="${esc(r.url||"")}" title="${r.url?tr("Abrir el documento en el sitio del Banco Central"):tr("Ver estos datos en la terminal")+" ("+esc(wtNombre(r.ruta||"mercado"))+")"}"><span class=nt1><span class=publk>${esc(r.cat&&BPI[r.cat]?tr(BPI[r.cat][0]):tr(r.titulo))}</span> <i class=pubic>${r.url?bpFmt(r.url)+" ↗":"→"}</i></span><em class=np>${esc(r.cat?bpPer({py:r.py,pm:r.pm},{id:r.cat,frec:BPFR[r.cat]||"I"}):pubPer(r.periodo))}</em><em class=nd>${fe}</em><em class=nh>${ho}</em><em class=ns>${pubFte(r.fuente)}</em></a>`}).join("");
- el.querySelectorAll("a.pubr").forEach(t=>t.onclick=e=>{e.preventDefault();pubLeido(t.dataset.k);if(t.dataset.u){window.open(t.dataset.u,"_blank","noopener");pubPanel();return}const r=t.dataset.r;if(r)go(r)})}
+ el.querySelectorAll("a.pubr").forEach(t=>t.onclick=e=>{e.preventDefault();pubLeido(t.dataset.k);t.classList.add("leido");if(t.dataset.u){window.open(t.dataset.u,"_blank","noopener");pubPanel();return}const r=t.dataset.r;if(r)go(r)})}
 // ---------- terminal en vivo: los robots anotan cada dato nuevo en "publicaciones" y la terminal lo recibe al instante (mismo canal que el chat) ----------
 const VIVO={pend:new Set(),info:{}};
 function vivoIniciar(){if(window.__vivo)return;window.__vivo=1;
@@ -1106,7 +1106,7 @@ const brkC=n=>esBreak(n)?(nReciente(n)?" brk brkv":" brk"):"";
 const NREAD=(()=>{try{return new Set(JSON.parse(localStorage.getItem("ambar_news_l")||"[]"))}catch(e){return new Set()}})();
 function nLeido(u){if(u&&!NREAD.has(u)){NREAD.add(u);try{localStorage.setItem("ambar_news_l",JSON.stringify([...NREAD].slice(-4000)))}catch(e){}}}
 // marcar leído al hacer clic en cualquier titular (abre en pestaña nueva de forma nativa)
-document.addEventListener("click",e=>{const a=e.target.closest("#main a.nl1:not(.pubr)[href],#main a.nbh[href]");if(a){const u=a.getAttribute("href");if(u&&u!="#"){nLeido(u);a.classList.add("leido")}}});
+document.addEventListener("click",e=>{const a=e.target.closest("#main a.nl1:not(.pubr)[href],#main a.nbh[href],.sernl a[href]");if(a){const u=a.getAttribute("href");if(u&&u!="#"){nLeido(u);a.classList.add("leido")}}});
 const newsHTML=()=>[...NEWS].sort((a,b)=>((b.d||"")+(b.h&&b.h!="00:00"?b.h:""))<((a.d||"")+(a.h&&a.h!="00:00"?a.h:""))?-1:1).slice(0,30).map(n=>`<a class="nl1${brkC(n)}${NREAD.has(n.u)?" leido":""}" href="${n.u}" target="_blank" rel="noopener" title="${(n.t||"").replace(/"/g,"&quot;")}"><span class="nt1" data-t="${(n.t||"").replace(/"/g,"&quot;")}">${n.t}</span><em class=nd>${n.d?fd(nD(n)):""}</em><em class=nh>${nH(n)}</em><em class=ns>${n.s}</em></a>`).join("")||`<p class=src>${tr("Sin noticias.")}</p>`;
 // MKT: titulares en vivo desde la tabla (cada 5 minutos), para no depender del archivo cargado al entrar
 async function newsLive(){try{const {data,error}=await qNews({n:250,cuenta:false});medir("Noticias en vivo");if(!error&&data&&data.length){const vistos=new Set(data.map(n=>n.u));NEWS.splice(0,NEWS.length,...data,...NEWS.filter(n=>!vistos.has(n.u)));if($("mnews"))$("mnews").innerHTML=newsHTML()}}catch(e){}}
@@ -3125,7 +3125,7 @@ async function serieVista(spec){const m=$("main"),[ctx,gid,sid]=spec.split("~");
  $("sert").innerHTML=tbl([tr("Periodo"),tr(S.u),tr(ML[st.med])],rows);
  $("serxl").onclick=e=>{e.stopPropagation();xlsx("Ambar_"+tr(S.n).slice(0,40),[[tr(S.n).slice(0,31),[[tr("Periodo"),tr(S.n)+" ("+S.u+")",tr(ML[st.med])],...X.map(p=>[srLab(p,G.f),S.v[S.ix[p]],(v=>v==null?"":+v.toFixed(4))(val(p))])]]])};
  const res=await Promise.all(nq.map(q=>qNews({q,n:12,cuenta:false}).then(r=>r.data||[]).catch(()=>[]))),vis=new Set(),N=res.flat().filter(n=>!vis.has(n.u)&&vis.add(n.u)).sort((a,b)=>(b.d+(b.h||"")).localeCompare(a.d+(a.h||""))).slice(0,12);
- if(!$("sernw"))return;$("sernw").innerHTML=N.length?`<div class=sernl>${N.map(n=>`<a href="${esc(n.u)}" target=_blank rel=noopener class="${brkC(n).trim()}"><em>${fd(n.d)}${n.h?" · "+n.h.slice(0,5):""} · ${esc(n.s)}</em><b>${esc(n.t)}</b></a>`).join("")}</div><p class=src><a class=lk onclick="window.NQ='${nq[0]}';go('noticias')">${tr("Ver todas las noticias")} →</a></p>`:`<p class=src>${tr("No hay noticias recientes sobre este tema.")}</p>`}
+ if(!$("sernw"))return;$("sernw").innerHTML=N.length?`<div class=sernl>${N.map(n=>`<a href="${esc(n.u)}" target=_blank rel=noopener class="${(brkC(n)+(NREAD.has(n.u)?" leido":"")).trim()}"><em>${fd(n.d)}${n.h?" · "+n.h.slice(0,5):""} · ${esc(n.s)}</em><b>${esc(n.t)}</b></a>`).join("")}</div><p class=src><a class=lk onclick="window.NQ='${nq[0]}';go('noticias')">${tr("Ver todas las noticias")} →</a></p>`:`<p class=src>${tr("No hay noticias recientes sobre este tema.")}</p>`}
 async function mnTab(){srUsar("monet");const el=$("mcb");if(!el)return;if(!SR){el.innerHTML=`<p class=src>${tr("Cargando…")}</p>`;const r=await srCargar();if(MCS!="monet"||!$("mcb"))return;
   if(!r){el.innerHTML=`<div class=pn><p class=src>${tr("Los datos del sector monetario todavía no están disponibles. El robot MACRO los descarga del Banco Central.")}</p></div>`;return}}
  const G=SR.G,ser=(g,re)=>G[g]?.series.find(s=>re.test(s.n)),card=(t,v,c,sub)=>`<div class="srkc${c==null?"":c>0?" ksup":c<0?" ksdn":""}"><span>${t}</span><b>${v}</b><em>${sub}</em></div>`,k=[];
