@@ -270,5 +270,13 @@
   "rama": "respaldo-2026-12-04-2",
   "fecha": "2026-12-04",
   "resumen": "Chat sin conversaciones de usuarios eliminados y sin error al abrir conversaciones cuyo otro usuario ya no existe."
+ },
+ {
+  "version": "34",
+  "nombre": "v2026.12.04-3",
+  "commit": "b108221",
+  "rama": "respaldo-2026-12-04-3",
+  "fecha": "2026-12-04",
+  "resumen": "Nombres de entidades financieras legibles en gráficas de banca (tipo de entidad explícito y medida delante); gráficas guardadas en los tableros de MKT arrastrables para moverse en el tiempo."
  }
 ]
