@@ -2064,7 +2064,7 @@ async function chatDraw(keep){const b=$("chbody");if(!b)return;
   const send=async()=>{const t=$("chin").value.trim();if(!t)return;$("chsend").disabled=true;const{error}=await sb.from("mensajes").insert({conv_id:c.id,user_id:ME.id,texto:t});$("chsend").disabled=false;
    if(error){$("cherr").textContent=error.message;return}$("chin").value="";$("cherr").textContent="";marcarLeido(c.id)};
   if($("chsend")){$("chsend").onclick=send;$("chin").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();send()}};}
-  if(noLeidos(c.id))marcarLeido(c.id);if(c.tipo=="dm"&&!keep)estCargar([otro.id]).then(()=>{const el=document.querySelector(".chhn small");if(el)el.textContent=pSubE(otro)});return}
+  if(noLeidos(c.id))marcarLeido(c.id);if(c.tipo=="dm"&&!keep&&otro&&otro.id)estCargar([otro.id]).then(()=>{const el=document.querySelector(".chhn small");if(el)el.textContent=pSubE(otro)});return}
  if(CHV.view=="grupo"){const add=!!CHV.addTo;CHV.sel=CHV.sel||[];
   b.innerHTML=`<div class=chhd><a class=lk id=chback>←</a><div class=chhn><b>${tr(add?"Agregar personas":"Nuevo grupo")}</b></div></div>
   <div class=chgp>${add?"":`<input id=chgn maxlength=60 placeholder="${tr("Nombre del grupo")}">`}<input id=chq placeholder="${tr("Buscar persona o compañía…")}" value="${esc(CHV.q)}"><div class=chsel id=chsel></div></div><div class=chls id=chls></div>
