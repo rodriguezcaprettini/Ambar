@@ -232,12 +232,14 @@ M3 = {"ENE": 1, "FEB": 2, "MAR": 3, "ABR": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AGO
 
 def fecha_url(h):
     """«…CORTE-21-27-NOV-DE-2026.pdf» o «…CORTE-28-NOV-04-DIC-DE-2026.pdf» → fecha de inicio."""
-    n = h.upper().rsplit("/", 1)[-1]
-    m = re.search(r"(\d{1,2})-([A-Z]{3,4})\.?-(\d{1,2})-([A-Z]{3,4})\.?-DE-(\d{4})", n)
+    n = re.sub(r"[-_ .]+", "-", h.upper().rsplit("/", 1)[-1]).replace("-AL-", "-").replace("-DEL-", "-DE-")
+    n = re.sub(r"ABRL", "ABR", n); n = re.sub(r"-(ENERO|FEBRERO|MARZO|ABRIL|MAYO|JUNIO|JULIO|AGOSTO|SEPTIEMBRE|OCTUBRE|NOVIEMBRE|DICIEMBRE)-", lambda m: "-" + m.group(1)[:3] + "-", n)
+    m = re.search(r"(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(?:DE-)?(\d{4})", n)
     if m and m.group(2) in M3 and m.group(4) in M3:
         y = int(m.group(5)) - (1 if M3[m.group(2)] == 12 and M3[m.group(4)] == 1 else 0)
+        if not 1 <= int(m.group(1)) <= 31: return None
         return datetime.date(y, M3[m.group(2)], int(m.group(1))).isoformat()
-    m = re.search(r"(\d{1,2})-(\d{1,2})-([A-Z]{3,4})\.?-DE-(\d{4})", n)
+    m = re.search(r"(\d{1,2})-(\d{1,2})-(?:DE-)?([A-Z]{3,4})-?(?:DE-)?(\d{4})", n)
     if m and m.group(3) in M3:
         y, mm = int(m.group(4)), M3[m.group(3)]
         if int(m.group(2)) < int(m.group(1)): mm -= 1  # «27-02-FEB»: la semana empieza el mes anterior
@@ -246,37 +248,83 @@ def fecha_url(h):
     return None
 
 
+MAPAS = [  # orden de las columnas según la época del aviso; se elige el que cuadra (componentes = precio oficial)
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag", "var"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag", "var"],
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "bono", "pag", "var"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "bono", "pag", "var"],
+    ["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag"],
+    ["ppi", "imp", "i57", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag"],
+]
+SUMA = ("ppi", "imp", "i57", "adv", "mdi", "mde", "tra")
+
+
+def numtok(t):
+    t = t.strip()
+    neg = t.startswith("(") and t.endswith(")")
+    t = t.strip("()")
+    if not re.match(r"^-?\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})$|^-?\d+[.,]\d{1,2}$", t): return None
+    if re.match(r"^-?\d+,\d{1,2}$", t): t = t.replace(",", ".")
+    elif "," in t and "." in t: t = t.replace(",", "") if t.rfind(".") > t.rfind(",") else t.replace(".", "").replace(",", ".")
+    try: v = float(t)
+    except ValueError: return None
+    return -v if neg else v
+
+
+def fila(V):
+    for M in MAPAS:
+        if len(V) != len(M): continue
+        v = dict(zip(M, V))
+        if abs(sum(v.get(k, 0) for k in SUMA) - v["ofi"]) > 0.06: continue
+        if abs(v["ofi"] + v["aju"] + v.get("bono", 0) - v["pag"]) > 0.06: continue
+        if "i57" in v: v["imp"] = round(v["imp"] + v.pop("i57"), 2)  # Ley 557-05 (vigente hasta 2016): se suma al impuesto selectivo
+        v.pop("bono", None); v.pop("var", None)
+        return v
+    return None
+
+
 def aviso_pdf(b, h=""):
-    """Lee un aviso semanal: fecha de inicio, tasa de cambio y el desglose del precio de cada combustible."""
+    """Lee un aviso semanal (todas las épocas: 2001–hoy). Las filas se arman por posición en la página, así sirven
+    también los PDF con las columnas en bloques separados."""
     import pdfplumber
-    with pdfplumber.open(io.BytesIO(b)) as pdf: t = "\n".join(pg.extract_text() or "" for pg in pdf.pages)
-    m = re.search(r"s[áa]bado\s+[a-záéíóúñ ]*\((\d{1,2})\)\s+(?:de\s+)?([a-záéíóú]+)?.{0,80}?\((\d{1,2})\)\s+de\s+([a-záéíóú]+)\s+de\s+[a-záéíóú ]+\((\d{4})\)", t, re.S | re.I)
-    f = None
-    if m:
-        d0, mes0, mes1, y = int(m.group(1)), sin(m.group(2) or ""), sin(m.group(4)), int(m.group(5))
-        mm = MESN.get(mes0) or MESN.get(mes1)
-        if mm:
-            if not MESN.get(mes0) and int(m.group(3)) < d0: mm = (MESN[mes1] - 2) % 12 + 1  # «27 al 2 de enero»: empieza el mes anterior
-            yy = y - 1 if (mm == 12 and MESN.get(mes1) == 1) else y
-            f = datetime.date(yy, mm, d0).isoformat()
-    f = f or fecha_url(h)
-    if not f: return None
+    P, texto = {}, []
+    with pdfplumber.open(io.BytesIO(b)) as pdf:
+        for pg in pdf.pages:
+            texto.append(pg.extract_text(x_tolerance=6) or "")
+            W = pg.extract_words(x_tolerance=6, y_tolerance=2, keep_blank_chars=False)
+            filas = []
+            for w in sorted(W, key=lambda w: (w["top"], w["x0"])):
+                if filas and abs(filas[-1][0] - w["top"]) <= 3: filas[-1][1].append(w)
+                else: filas.append([w["top"], [w]])
+            for _, ws in filas:
+                ws.sort(key=lambda w: w["x0"])
+                V = [numtok(w["text"]) for w in ws]
+                nums = [v for v in V if v is not None]
+                nombre = " ".join(w["text"] for w, v in zip(ws, V) if v is None and re.search(r"[A-Za-zÁÉÍÓÚáéíóú]", w["text"]))
+                nombre = re.sub(r"\*+", "", nombre).strip()
+                if len(nums) < 9 or not nombre or re.search(r"cilindro|tasa de cambio|factor", sin(nombre)): continue
+                v = fila(nums)
+                if v and nombre not in P: P[nombre] = v
+    t = "\n".join(texto)
+    f = fecha_texto(t) or fecha_url(h)
+    if not f or not P: return None
     tc = re.search(r"Tasa de Cambio[^\n]*?RD\$\s*([\d.,]+)", t)
-    P = {}
-    for ln in t.split("\n"):
-        mm_ = re.match(r"^([A-Za-zÁÉÍÓÚáéíóúñ][A-Za-zÁÉÍÓÚáéíóúñ0-9 %,().\-/]*?)\s*\**\s+((?:\(?-?[\d,]+\.\d\d\)?\s*){9,11})$", ln.strip())
-        if not mm_: continue
-        nombre = re.sub(r"\s+", " ", mm_.group(1)).strip()
-        V = [(-1 if x.startswith("(") else 1) * float(x.strip("()").replace(",", "")) for x in mm_.group(2).split()]
-        if "glp" in sin(nombre) or "gas licuado" in sin(nombre):
-            if len(V) < 11: continue
-            v = dict(zip(["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "bono", "pag", "var"], V))
-        else:
-            if len(V) != 10: continue
-            v = dict(zip(["ppi", "imp", "adv", "mdi", "mde", "tra", "ofi", "aju", "pag", "var"], V))
-        if abs(sum(v[k] for k in ("ppi", "imp", "adv", "mdi", "mde", "tra")) - v["ofi"]) > 1.5: continue  # fila mal leída del PDF
-        P[nombre] = v
-    return {"f": f, "tc": num(tc.group(1)) if tc else None, "p": P} if P else None
+    return {"f": f, "tc": numtok(tc.group(1)) if tc else None, "p": P}
+
+
+def fecha_texto(t):
+    t = re.sub(r"\s+", " ", t)
+    m = re.search(r"s[áa]bado\s+[a-záéíóúñ ]*\((\d{1,2})\)\s+(?:de\s+([a-záéíóú]+)\s+)?.{0,80}?\((\d{1,2})\)\s+de\s+([a-záéíóú]+)\s+de\s+[a-záéíóú ]+\((\d{4})\)", t, re.I)
+    if not m:
+        m = re.search(r"s[áa]bado\s+(\d{1,2})(?:\s+de\s+([a-záéíóú]+))?\s+(?:al\s+(?:d[íi]a\s+)?(?:viernes\s+)?(\d{1,2})\s+)?de\s+([a-záéíóú]+)\s+(?:del?\s+)?(?:a[ñn]o\s+)?(\d{4})", t, re.I)
+    if not m: return None
+    d0, mes0, mes1, y = int(m.group(1)), sin(m.group(2) or ""), sin(m.group(4)), int(m.group(5))
+    mm = MESN.get(mes0) or MESN.get(mes1)
+    if not mm: return None
+    if not MESN.get(mes0) and m.group(3) and int(m.group(3)) < d0: mm = (MESN[mes1] - 2) % 12 + 1
+    yy = y - 1 if (mm == 12 and MESN.get(mes1) == 1) else y
+    try: return datetime.date(yy, mm, d0).isoformat()
+    except ValueError: return None
 
 
 B = "https://micm.gob.do"
