@@ -203,9 +203,13 @@ def main():
         b, n = reservas(hoja("res"))
         return grupo("res", "Reservas internacionales (mensual)", "m", "MM USD", [("Reservas internacionales brutas", 0, b), ("Reservas internacionales netas", 0, n)], ["niv", "yoy", "pop"], "niv")
     intenta("res", res)
+    def pct(F):
+        # la hoja de % del PIB viene como fracción (0.57 = 57 %): se pasa a porcentaje
+        mx = max((abs(x) for _, _, v in F for x in v.values() if x is not None), default=0)
+        return [(n, l, {p: (x * 100 if x is not None else None) for p, x in v.items()}) for n, l, v in F] if 0 < mx <= 1.5 else F
     def deu():
         return [grupo("deuda", "Deuda pública consolidada (trimestral, MM USD)", "q", "MM USD", deuda(hoja("deuda", 0)), ["niv", "yoy"], "niv"),
-                grupo("deudap", "Deuda pública consolidada (trimestral, % del PIB)", "q", "% PIB", deuda(hoja("deuda", 1)), ["niv"], "niv")]
+                grupo("deudap", "Deuda pública consolidada (trimestral, % del PIB)", "q", "% PIB", pct(deuda(hoja("deuda", 1))), ["niv"], "niv")]
     intenta("deuda", deu)
     for g in G:
         s0 = g["series"][0] if g["series"] else None
