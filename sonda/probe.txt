@@ -1,9 +1,27 @@
-0 /Estadistica-Adm.-Central-Balance-Mensual-2004-2026-DIGEPRESRD-12.xlsx 200 336298
-1 S-AC-CLASIFICACION-ECONOMICA-MENSUAL-2009-2026-DIGEPRESRD_Octubre.xlsx 200 1093941
-2 ICA-INGRESOS-AC-RECAUDADORA-MENSUALl-2009-2026-DIGEPRESRD_Octubre.xlsx 200 1882063
-3 _Adm__Central_-_Clasificacion_Economica_Mensual_2004-2026_Octubre.xlsx 200 710524
-4 o_Adm_Central_-_Clasificacion_Funcional_Mensual_2004-2026_Octubre.xlsx 200 806349
-5 dm_-Central-Clasificacion-Institucional-Mensual-2004-2026_Octubre.xlsx 200 809803
-6 no-central-presupuestario-estado-de-operaciones-mensual-RD-y-US-3.xlsx 200 986654
-7 ISCALES-POR-PRINCIPALES-PARTIDAS-ENERO-OCTUBRE-2026-ESTIMADO-2026.xlsx 200 117440
-8 pres.gob.do/wp-content/uploads/2026/12/Reporte-Semanal-27-11-2026.xlsx 200 1582639
+Boletín leído: ParqueVehicular2013.zip
+Boletín leído: ParqueVehicular2014.zip
+Boletín leído: ParqueVehicular2015.zip
+Boletín leído: ParqueVehicular2016.zip
+Boletín leído: ParqueVehicular2018.zip
+Boletín leído: ParqueVehicular2019.zip
+Boletín leído: ParqueVehicular2020.zip
+Boletín leído: ParqueVehicular2021.zip
+Boletín leído: ParqueVehicular2022.zip
+Boletín leído: ParqueVehicular2023.zip
+Boletín leído: ParqueVehicular2024.zip
+Boletín leído: ParqueVehicular2025.zip
+[('Total', 0), ('Japoneses (subtotal)', 0), ('Toyota', 1), ('Honda', 1), ('Nissan', 1), ('Mazda', 1), ('Suzuki', 1), ('Otro', 1), ('Mitsubishi', 1), ('Daihatsu', 1), ('Subaru', 1), ('Acura', 1), ('Lexus', 1), ('Coreanos (subtotal)', 0), ('Hyundai', 1), ('Kia', 1), ('Estadounidenses (subtotal)', 0), ('Chevrolet', 1), ('Ford', 1), ('Tesla', 1), ('Dodge', 1), ('Chrysler', 1), ('Europeos (subtotal)', 0), ('Alemanes (subtotal)', 1), ('Volkswagen', 2), ('Mercedes Benz', 2), ('Bmw', 2), ('Audi', 2), ('Porsche', 2), ('Opel', 2), ('Skoda', 2), ('Franceses (subtotal)', 1), ('Peugeot', 2), ('Renault', 2), ('Citroen', 2), ('Italianos (subtotal)', 1), ('Fiat', 2), ('Alfa Romeo', 2), ('Ferrari', 2), ('Maserati', 2), ('Ingleses (subtotal)', 1), ('Mini', 2), ('Jaguar', 2), ('Suecos (subtotal)', 1), ('Volvo', 2), ('SAAB', 2), ('Otros Europeos', 1), ('Chinos (subtotal)', 0), ('BYD', 1), ('Brilliance', 1), ('MG', 1)]
+Sin datos para 2017: la DGII no publicó el boletín de ese año.
+Total [('2013-12', 717087.0), ('2014-12', 741583.0), ('2015-12', 773019.0), ('2016-12', 816470.0), ('2018-12', 909420.0), ('2019-12', 956994.0), ('2020-12', 994301.0), ('2021-12', 1045414.0), ('2022-12', 1085675.0), ('2023-12', 1121695.0), ('2024-12', 1157870.0), ('2025-12', 1188583.0)]
+Europeos (subtotal) [('2013-12', 84590.0), ('2014-12', 85990.0), ('2015-12', 87362.0), ('2016-12', 88557.0), ('2018-12', 90868.0), ('2019-12', 92195.0), ('2020-12', 93249.0), ('2021-12', 94784.0), ('2022-12', 96177.0), ('2023-12', 97142.0), ('2024-12', 98251.0), ('2025-12', 99195.0)]
+Alemanes (subtotal) [('2024-12', 51613.0), ('2025-12', 52304.0)]
+ 56 series 2014-12 11
+dc_fafba90e 7 series 2014-12 1
+dc_7f52341e 9 series 2017-12 9
+dc_720534b0 14 series 2014-12 6
+dc_1e101c62 7 series 2018-12 8
+dc_02648401 9 series 2005-12 21
+dc_f5ad5dda 297 series 2022-12 4
+dgii.json 655 KB · 197 KB comprimido · biblioteca: 518
+Subido dgii.json (datos nuevos).
+
