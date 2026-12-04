@@ -294,5 +294,13 @@
   "rama": "respaldo-2026-12-04-5",
   "fecha": "2026-12-04",
   "resumen": "Modo noche: tarjetas en rojo y verde con un tono visible."
+ },
+ {
+  "version": "37",
+  "nombre": "v2026.12.04-6",
+  "commit": "12c46ff",
+  "rama": "respaldo-2026-12-04-6",
+  "fecha": "2026-12-04",
+  "resumen": "Nueva sección MICM (combustibles, estructura del precio 2008–2026, gas natural, alimentos, mipymes y biblioteca de 2,101 documentos); frecuencia semanal en todo el sistema de series; BCO continuo desde 2012 a través del manual contable de 2022."
  }
 ]
