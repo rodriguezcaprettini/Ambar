@@ -1,58 +1,129 @@
 
-===== Historico_Subastas_Notas.xlsx 200 54267
--- Detalle Notas 235
-   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
-   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
-   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
-   ['HISTORICO DE RESULTADOS DE SUBASTAS DE NOTAS BANCO CENTRAL']
-   ['2008-2026']
-   ['Ofertas Recibidas', 'Ofertas Adjudicadas', 'Ofertas Rechazadas']
-   ['Código ISIN/\nCódigo de Emisión', 'Plazos \n(En años)', 'Tasa de Cupón', 'Fecha Subasta', 'Fecha Liquidación', 'Fecha de vencimiento', 'Días al vencimiento', 'Valor Nominal RD$', 'Precio promedio ponderado', 'Valor Nominal RD$', 'Precio de Corte', 'Precio Promedio Ponderado', 'Tasas de Rendimiento Promedio Ponderado', 'Precio Promedio Ponderado']
-   ['DOBCNO012011', 3, 0.12, datetime.datetime(2008, 1, 8, 0, 0), datetime.datetime(2008, 1, 11, 0, 0), datetime.datetime(2011, 1, 7, 0, 0), 1092, 2795300000, 0.9326547333381032, 2770300000, 0.929919, 0.9327296054939898, 0.14875075006037997, 0.924358]
-   ['DOBCNO012013', 5, 0.13, datetime.datetime(2008, 1, 8, 0, 0), datetime.datetime(2008, 1, 11, 0, 0), datetime.datetime(2013, 1, 11, 0, 0), 1827, 3125000000, 0.886925808, 2750000000, 0.876303, 0.8928554363636364, 0.1621394520265216, 0.8434418666666667]
-   ['DOBCNO012015', 7, 0.14, datetime.datetime(2008, 1, 8, 0, 0), datetime.datetime(2008, 1, 11, 0, 0), datetime.datetime(2015, 1, 9, 0, 0), 2555, 1299100000, 0.8506739150180894, 767100000, 0.84435, 0.8798095919697563, 0.17042820644205317, 0.8086626785714286]
-  ...
-   ['DO1002261324', 2, 0.0925, datetime.datetime(2026, 12, 2, 0, 0), datetime.datetime(2026, 12, 4, 0, 0), datetime.datetime(2028, 11, 24, 0, 0), 721, 59040000, 0.9875642693952236, 59040000, 0.9869844147, 0.9875642693952236, 0.09956622125752214]
-   ['DO1002261621', 4, 0.095, datetime.datetime(2026, 12, 2, 0, 0), datetime.datetime(2026, 12, 4, 0, 0), datetime.datetime(2030, 2, 1, 0, 0), 1155, 78500000, 0.9793822886923567, 0.9793822886923567]
-   ['DO1002262322', 5, 0.1025, datetime.datetime(2026, 12, 2, 0, 0), datetime.datetime(2026, 12, 4, 0, 0), datetime.datetime(2031, 10, 10, 0, 0), 1771, 34303990000, 0.9408429729706613, 1911260000, 0.9720967087, 0.9725071141308551, 0.1098858030570191, 0.9389747017124552]
+##### Letras_bc_resultados14-01-26.pdf 200 137315
+SUBASTA PUBLICA COMPETITIVA
+LETRAS DEL BANCO CENTRAL
+14/01/2026
+1000000
+Días al Monto de Subasta
+Vencimiento (Millones RD$)
+49 200.0
+140 400.0
+259 400.0
+Totales 1,000.0
+Ofertas Recibidas Ofertas Adjudicadas Ofertas Rechazadas
+Rendimiento Rendimiento
+Fecha de Días al Valor Nominal Valor Nominal Precio Promedio Rendimiento Precio Promedio
+ISIN Precio de la Oferta Precio de Corte Promedio Promedio
+Vencimiento Vencimiento (Millones RD$) (Millones RD$) Ponderado de Corte Ponderado
+Ponderado Ponderado
+DO1002228927 06/03/2026 49 1,902.0 99.03475826% 1,702.0 99.02951079% 99.03772695% 7.200000% 7.138453% 99.00949454% 7.349985%
+DO1002260821 05/06/2026 140 2,120.0 97.30693966% 1,900.0 97.30980324% 97.31149390% 7.108892% 7.104301% 97.26760758% 7.223527%
+DO1002261225 02/10/2026 259 649.8 94.06076698% 136.4 94.29467516% 94.30161809% 8.409999% 8.399146% 93.99680644% 8.877118%
+TOTALES 4,671.9 3,738.4 97.98762795% 7.165470% 8.143600%
 
-===== Historico_Subastas_Letras.xlsx 404 215
+##### Letras_bc_resultados30-03-22.pdf 200 156252
+SUBASTA PUBLICA COMPETITIVA
+LETRAS DEL BANCO CENTRAL
+30-03-22
+1000000
+Días al Monto de Subasta
+Vencimiento (Millones RD$)
+98 500.0
+203 500.0
+245 500.0
+308 500.0
+Total 2,000.0
+Ofertas
+Ofertas Recibidas Ofertas Adjudicadas
+Rechazadas
+Rendimiento
+Fecha de Días al Valor Nominal Valor Nominal Precio Promedio Precio Promedio
+ISIN Precio de la Oferta Precio de Corte Promedio
+Vencimiento Vencimiento (Millones RD$) (Millones RD$) Ponderado Ponderado
+Ponderado
+DO1002222821 08-07-2022 98
+DO1002222920 21-10-2022 203
+DO1002224322 02-12-2022 245 1.3 94.89791884% 1.3 94.89791884% 94.89791884% 7.900000%
+DO1002223829 03-02-2023 308 485.5 93.40764802% 485.5 93.40702109% 93.40764802% 8.249160%
+TOTALES 486.8 486.8 93.41165873% 8.248206%
 
-===== Historico_Notas_detalle.xlsx 200 26409
--- Detalle Notas 91
-   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
-   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
-   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
-   ['DETALLE EMISIONES NOTAS DEL BANCO CENTRAL VIGENTES']
-   [' A 2026']
-   ['DETALLE DE OPERACIONES (En RD$)']
-   ['Fecha Liquidación', 'VENTA', 'COMPRA']
-   ['Fecha Vencimiento', 'Código ISIN', 'Nemotécnico', 'Plazos    (En años)', 'Tasa de Cupón', 'Valor Nominal ', 'Valor de Compra', 'Precio promedio ponderado', 'Rendimiento promedio ponderado', 'Pond.', 'Valor Nominal']
-   [datetime.datetime(2026, 12, 11, 0, 0), 'DO1002227721', 3, 0.09, datetime.datetime(2024, 1, 5, 0, 0), 18646380000, 17779817025.469997, 0.9535264767461565, 0.10888268607317725]
-   [datetime.datetime(2024, 1, 12, 0, 0), 32203280000, 30648871358.590004, 0.9517313565136845, 0.10973782184807018]
-  ...
-   [datetime.datetime(2026, 11, 18, 0, 0), 10974130000, 10670347262.239996, 0.9723182848472315, 0.10990709952942485]
-   [datetime.datetime(2026, 11, 25, 0, 0), 3390430000, 3296299586.03, 0.9722364363885787, 0.10994486094636231]
-   [datetime.datetime(2026, 12, 2, 0, 0), 1911260000, 1858713947.6600018, 0.9725071141308551, 0.1098858030570203]
+##### Letras_bc_resultados_28-10-20.pdf 200 25919
+SUBASTA PUBLICA COMPETITIVA
+LETRAS DEL BANCO CENTRAL
+28/10/2020
+1000000
+Días al Monto de Subasta
+Vencimiento (Millones RD$)
+35 2,000.0
+203 2,000.0
+294 1,000.0
+Totales 5,000.0
+Ofertas Recibidas Ofertas Adjudicadas Ofertas Rechazadas
+Rendimiento
+Fecha de Días al Valor Nominal Precio de la Valor Nominal Precio Promedio Precio Promedio
+ISIN Precio de Corte Promedio
+Vencimiento Vencimiento (Millones RD$) Oferta (Millones RD$) Ponderado Ponderado
+Ponderado
+DO1002221328 04/12/2020 35 6,525.0 99.50462147% 6 ,025.0 99.49506256% 99.50565435% 5.109959% 99.49217535%
+DO1002221120 21/05/2021 203 5,590.0 96.61055694% 4 ,430.0 96.53967092% 96.63599252% 6.173401% 96.51341933%
+DO1002221229 20/08/2021 294 1,265.0 94.85617159% 1 ,210.0 94.77550053% 94.86117179% 6.633317% 94.74616712%
+Totales 13,380.0 11,665.0 97.93407906% 5.661526%
 
-===== Notas_historico_vigentes.xlsx 200 19967
--- Emisiones Notas 26
-   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
-   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
-   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
-   ['NOTAS DEL BANCO CENTRAL VIGENTES']
-   [' A 2026']
-   ['Fecha \nEmisión', 'Fecha Vencimiento', 'Código ISIN', 'Serie de Emisión', 'Autorizado', 'VENTA', 'COMPRA', 'Balance en Circulación', 'Valor Disponible', 'Plazos (En años)', 'Tasa de Cupón', 'Tasa de Rendimiento promedio ponderado por Emisión', 'Fecha pago de cupones', 'Físicos (F) o Desmaterializado (D)']
-   [datetime.datetime(2023, 12, 11, 0, 0), datetime.datetime(2026, 12, 11, 0, 0), 'DO1002227721', 'DOBCNO9.00%111226', 100000000000, 99999600000, 99999600000, 400000, 3, 0.09, 0.10957013553528229, 'Diciembre', 'Junio', 'D']
-   [datetime.datetime(2022, 1, 15, 0, 0), datetime.datetime(2027, 1, 15, 0, 0), 'DO1002223621', 'DOBCNO08.00%150127', 60000000000, 59017670000, 59017670000, 982330000, 5, 0.08, 0.10313120708691942, 'Enero', 'Julio', 'D']
-   [datetime.datetime(2022, 2, 12, 0, 0), datetime.datetime(2027, 2, 12, 0, 0), 'DO1002223928', 'DOBCNO08.00%120227', 60000000000, 59963450000, 59963450000, 36550000, 5, 0.08, 0.1086052568656297, 'Febrero', 'Agosto', 'D']
-   [datetime.datetime(2022, 2, 26, 0, 0), datetime.datetime(2027, 2, 26, 0, 0), 'DO1002224223', 'DOBCNO08.00%260227', 60000000000, 7394460000, 7394460000, 52605540000, 5, 0.08, 0.10988999480527444, 'Febrero', 'Agosto', 'D']
-  ...
-   [datetime.datetime(2026, 3, 1, 0, 0), datetime.datetime(2030, 3, 1, 0, 0), 'DO1002261829', 'DOBCNO9.50%010330', 50000000000, 49146050000, 49146050000, 853950000, 4, 0.095, 0.09961336492524415, 'Marzo', 'Septiembre', 'D']
-   [datetime.datetime(2026, 10, 10, 0, 0), datetime.datetime(2031, 10, 10, 0, 0), 'DO1002262322', 'DOBCNO10.25%101031', 60000000000, 39350000000, 39350000000, 20650000000, 5, 0.1025, 0.10962510842270888, 'Octubre', 'Abril', 'D']
-   ['TOTAL DE EMISIONES VIGENTES', 1290000000000, 858406800000, 0, 858406800000, 431593200000]
+##### LetrasBC_resultados26-04-2017.pdf 200 31434
+LETRAS DEL BANCO CENTRAL
+26/4/17
+Días al
+Monto de Subasta
+Vencimiento
+84 100.0
+168 100.0
+252 100.0
+Totales 300.0
+Ofertas
+Ofertas Recibidas Ofertas Adjudicadas
+Rechazadas
+Valor Nominal Rendimiento
+Fecha de Días al Precio de la Valor Nominal Precio de Precio Promedio Precio Promedio
+ISIN Oferta Recibida Promedio
+Vencimiento Vencimiento Oferta (En Millones RD$) Corte Ponderado Ponderado
+(En Millones RD$) Ponderado
+DO1002216823 21/7/17 84 265.0 97.92684892 65.0 97.94540000 97.94540000 8.990140% 97.92081982
+DO1002216922 13/10/17 168 181.1 95.81149498 180.0 95.79770000 95.81196308 9.366643% 95.73347800
+DO1002217029 5/1/18 252 237.5 93.82093113 230.0 93.76465073 93.82774783 9.397543% 93.61104610
+Totales 683.6 475.0 95.14312917 9.328359%
 
-===== Historico_Letras_detalle.xlsx 404 215
+##### LetrasBC_resultados19-11-2014.pdf 200 141681
+100
+Resultados Letras del Banco Central
+Letras del Banco Central Desmaterializadas
+19 de noviembre de 2014
+Montos de la
+Días al
+Subasta (En
+Vencimiento
+millones RD$)
+28 días 75.00
+70 días 45.00
+140 días 45.00
+210 días 45.00
+308 días 90.00
+Total 300.00
+100
+Ofertas
+Ofertas Recibidas Ofertas Adjudicadas
+Rechazadas
+Precio Tasa de Precio
+Fecha de Valor Nominal Precio Promedio Valor Nominal Precio de
+Días al Venc. Promedio Rendimiento Promedio
+Venc. RD$ Ponderado RD$ Corte
+Ponderado Prom. Pond. Ponderado
+19/12/2014 28 15,000,000 99.2027%
+30/01/2015 70 15,000,000 97.9370%
+10/04/2015 140 30,000,000 95.7787%
+DECLARADA DESIERTA
+19/06/2015 210 40,000,000 93.5218%
+25/09/2015 308 106,800,000 90.5504%
+Total 206,800,000
 
-===== Letras_historico_vigentes.xlsx 404 215
-2712 200 102793
+##### LetrasBC_resultados21-12-2011.pdf 404 215
+{'Letras_bc_resultados14-01-26.pdf': 200, 'Letras_bc_resultados23-09-26.pdf': 200, 'Letras_bc_resultados05-11-25.pdf': 200, 'Letras_bc_resultados01-05-24.pdf': 200, 'Letras_bc_resultados04-04-23.pdf': 200, 'Letras_bc_resultados27-09-23.pdf': 200, 'Letras_bc_resultados30-03-22.pdf': 200, 'Letras_bc_resultados21-09-22.pdf': 200, 'Letras_bc_resultados30-03-21.pdf': 200, 'Letras_bc_resultados_22-09-21.pdf': 200, 'Letras_bc_resultados_28-10-20.pdf': 200, 'Letras_bc_resultados_21-08-19.pdf': 200, 'Letras_bc_resultados_02-05-18.pdf': 200, 'LetrasBC_resultados15-02-2017.pdf': 200, 'LetrasBC_resultados24-02-2016.pdf': 200, 'LetrasBC_resultados25-02-2015.pdf': 200, 'LetrasBC_resultados12-02-2014.pdf': 200, 'LetrasBC_resultados09-01-2013.pdf': 200, 'LetrasBC_resultados03-07-2013.pdf': 200, 'LetrasBC_resultados04-01-2012.pdf': 404, 'LetrasBC_resultados19-12-2012.pdf': 200, 'LetrasBC_resultados21-12-2011.pdf': 404}
