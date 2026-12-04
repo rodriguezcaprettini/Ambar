@@ -238,5 +238,13 @@
   "rama": "respaldo-2026-12-03-7",
   "fecha": "2026-12-03",
   "resumen": "Nueva sección EMISORES (EMR): página por emisor con operaciones, nocional en DOP y USD, perfil de vencimientos (oficial del BCRD), custodia y colocaciones de la SIMV, historial de emisiones enlazado a cada título, calificaciones de Feller Rate, documentos del sitio de cada emisor por categoría, datos financieros e indicadores de crédito de la SB para bancos, período ajustable por gráfica; modo noche por defecto con colores originales en encabezado, logo, bandera y anuncios; noticias leídas en gris con ✓; parpadeo de última hora en fila completa; botón Volver al abrir publicaciones."
+ },
+ {
+  "version": "30",
+  "nombre": "v2026.12.03-8",
+  "commit": "73ebb03",
+  "rama": "respaldo-2026-12-03-8",
+  "fecha": "2026-12-03",
+  "resumen": "Letra JetBrains Mono en las gráficas (ejes, leyendas, notas) y en noticias y publicaciones; cuadrícula de las gráficas en modo noche en tono intermedio."
  }
 ]
