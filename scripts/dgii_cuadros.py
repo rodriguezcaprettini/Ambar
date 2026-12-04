@@ -312,6 +312,13 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
                 nota = []
                 if hueco: nota.append("Sin datos para " + ", ".join(map(str, hueco)) + ": la DGII no publicó el boletín de ese año.")
                 if ys[-1] < ed_max: nota.append(f"La DGII no publica este cuadro desde la edición {ys[-1] + 1}; el último dato es de {ys[-1]}.")
+                # marcas que la DGII dejó de publicar por separado (pasan a «Otros»): se avisa para no leerlo como caída
+                fin = {}
+                for x in S:
+                    if x.get("p") and "(subtotal)" not in x["n"] and not re.match(r"(?i)^(total|otro)", x["n"]) and int(x["p"][-1][:4]) < ys[-1]:
+                        fin.setdefault(int(x["p"][-1][:4]) + 1, []).append(x["n"])
+                for y0, ns in sorted(fin.items()):
+                    nota.append(f"Desde la edición {y0} la DGII no publica por separado: {', '.join(ns)}. El pie del cuadro no dice dónde quedaron; «Otros» sube ese año, así que lo más probable es que estén ahí.")
                 if nota: g["nota"] = " ".join(nota)
         G.append(g)
     return G
