@@ -383,7 +383,13 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     if subir: import supa
     os.makedirs("data/out", exist_ok=True)
-    pr = bajar("indicadores/principales", periodoInicial=INICIO)
+    pr = None
+    for i in range(3):
+        try: pr = bajar("indicadores/principales", periodoInicial=INICIO); break
+        except RuntimeError as e:
+            print("Aviso: la API de la Superintendencia no respondió bien:", e, "· reintento", i + 1); time.sleep(60)
+    if not pr:
+        print("Banca: la API de la Superintendencia no está disponible ahora; se conserva la data anterior."); return
     ult = max(x["periodo"] for x in pr)
     marca = f"{ult}|v{VER}"
     # 1) estado diminuto: si el último mes y la versión coinciden, no se baja nada más (casi cero egress)
