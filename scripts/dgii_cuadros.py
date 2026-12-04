@@ -264,6 +264,27 @@ def grupos(D, meta, serie, grupo, anual, sec_de):
                 nuevo.append(n); m["lv"][n] = 0
             tot = [n for n in nuevo if re.match(r"(?i)^totale?s?$", n.strip())]
             m["orden"] = tot + [n for n in nuevo if n not in tot]
+        # Europa: hasta 2023 la DGII publicaba un solo «Europeos (subtotal)»; desde 2024 lo parte por país
+        # (Alemanes, Franceses…). Se mantiene «Europeos» como serie continua (antes: el publicado; después: la suma
+        # de los países) y los países y sus marcas cuelgan de él.
+        EU = ("aleman", "frances", "italiano", "ingles", "sueco")
+        subs = [n for n in m["orden"] if "(subtotal)" in n and sin(n).startswith(EU)]
+        n0 = next((n for (g, n) in D if g == gid and sin(n).startswith("europeo") and "subtotal" in sin(n)), None)
+        if subs and n0:
+            otros = [n for n in m["orden"] if sin(n).startswith("otros europeo")]
+            per = {p for x in subs + otros for p in D.get((gid, x), {})}
+            comb = dict(D[(gid, n0)])
+            for p in per:
+                if p not in comb: comb[p] = sum(D.get((gid, x), {}).get(p) or 0 for x in subs + otros)
+            D[(gid, n0)] = comb
+            orden = [n for n in m["orden"] if n != n0]
+            i0 = orden.index(subs[0]); orden.insert(i0, n0); m["lv"][n0] = 0
+            dentro = False
+            for n in orden[i0 + 1:]:
+                if n in subs or n in otros: dentro = True; m["lv"][n] = 1; continue
+                if m["lv"].get(n) == 0: break
+                if dentro: m["lv"][n] = 2
+            m["orden"] = orden
         # nombre actual de lo que la DGII renombró
         REN = {"Americanos (subtotal)": "Estadounidenses (subtotal)", "Totales": "Total"}
         S = []
