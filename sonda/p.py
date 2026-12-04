@@ -1,3 +1,4 @@
+import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","xlrd","pdfplumber"]);sys.path.append(site.getusersitepackages())
 import sys,re;sys.path.insert(0,"scripts")
 import dgii as M
 F=M.Fuente(None);L=[]
