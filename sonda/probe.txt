@@ -14,9 +14,9 @@
    0 Plazo promedio de vencimiento | 2004-08-13 → 2026-11-27 1151 | [22.56, 23.01, 23.31]
 
 ## venc w Vencimientos programados de los valores del Banco Central por semana (MM DOP) 4 Perfil de vencimientos semana a semana (lunes a domingo) según el saldo en circu
-   0 Total | 2026-11-30 → 3031-10-06 106 | [13189.69, 49146.05, 37438.74]
+   0 Total | 2026-11-30 → 2030-02-25 105 | [62232.04, 13189.69, 49146.05]
    1 Certificados de Inversión y otros Certificados | 2026-11-30 → 2029-11-26 98 | [5.49, 9.66, 5.62]
-   1 Notas | 2026-12-07 → 3031-10-06 19 | [13189.69, 49146.05, 37438.74]
+   1 Notas | 2026-12-07 → 2030-02-25 18 | [62232.04, 13189.69, 49146.05]
    1 Letras | 2027-04-05 → 2027-08-30 3 | [2590.03, 210.0, 1016.12]
 
 ## ti d Tasas de interés de los certificados de inversión del Banco Central, 1990–2009 (%) 16 Cada dato es la fecha en que el Banco Central fijó una tasa nueva para ese plazo
