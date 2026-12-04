@@ -1,5 +1,4 @@
-
-#### 2026/10/AVISO-PRE.-SEM.CORTE-24-30-OCT-DE-2026.pdf 174996 3941
+### xt 6
 AVISO
 El Ministerio de Industria, Comercio y MiPymes (MICM) conforme a lo indicado en el Artículo 8 de
 la Ley de Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y
@@ -10,142 +9,106 @@ aviso los precios oficiales de los combustibles que regirán a partir de la 00:0
 veinticuatro (24) al día viernes treinta (30) de octubre de dos mil veintiséis (2026).
 DADA en la ciudad de Santo Domingo de Guzmán, Distrito Nacional, capital de la República
 Dominicana, el día veintitrés (23) del mes de octubre de dos mil veintiséis (2026).
-TIPO *PRECIO IM PUESTOS M ARGENES DE COM ERCIALIZACION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA COM ISION
-COM BUSTIBLE IM PORTACION AD-VALOREM TRANSPORTE
-REFORM A FISCAL
+TIPO *PRECIO IMPUESTOS MARGENES DE COMERCIALIZACION
+DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA COMISION
+COMBUSTIBLE IMPORTACION AD-VALOREM TRANSPORTE
+REFORMA FISCAL
 16%
 AVTUR 6.5%
-2 0 7 .8 5 7 1 .8 5 3 3 .2 6 1 6 .5 9 2 7 .0 7 6 .6 8 G asolina Prem ium
-1 7 9 .6 8 6 3 .8 3 2 8 .7 5 1 6 .5 9 2 7 .0 7 6 .6 8 G asolina Regular
-1 7 3 .8 2 2 8 .0 6 2 7 .8 1 1 4 .2 8 2 3 .7 5 6 .6 8 G asoil Regular
-2 7 3 .7 3 2 8 .0 6 4 3 .8 0 5 .2 4 0 .0 0 6 .6 8 G asoil Regular EG P-C ( Inter. y No Interconectado)
-2 7 3 .7 3 2 8 .0 6 4 3 .8 0 5 .2 4 0 .0 0 0 .0 0 G asoil Regular EG P-T ( Inter. y No Interconectado)
-2 0 8 .7 4 3 4 .5 3 3 3 .4 0 1 4 .5 2 2 4 .0 3 6 .6 8 G asoil O ptim o
-3 1 0 .0 0 6 .3 0 2 0 .1 5 1 5 .5 3 0 .0 0 6 .6 8 Avtur
-3 0 7 .6 0 1 7 .9 9 4 9 .2 2 9 .1 0 1 7 .0 1 6 .6 8 Kerosene
-1 4 6 .2 6 1 7 .9 9 2 3 .4 0 1 .5 4 0 .0 0 6 .6 8 Fuel O il
-1 4 4 .2 3 1 7 .9 9 2 3 .0 8 1 .3 5 0 .0 0 6 .6 8 Fuel O il EG P-C ( Inter. y No Interconectado)
-1 4 4 .2 3 1 7 .9 9 2 3 .0 8 1 .3 5 0 .0 0 0 .0 0 Fuel O il EG P-T ( Inter. y No Interconectado)
-1 7 7 .9 6 1 7 .9 9 2 8 .4 7 1 .5 4 0 .0 0 6 .6 8 Fuel O il 1% Azufre (FO 6, 1% S)
-1 7 5 .9 2 1 7 .9 9 2 8 .1 5 1 .3 5 0 .0 0 6 .6 8 Fuel O il 1% Azufre (FO 6, 1% S) EG P-C ( Inter. y No Interconectado)
-1 7 5 .9 2 1 7 .9 9 2 8 .1 5 1 .3 5 0 .0 0 0 .0 0 74.00 11.84 Fuel O il 1% Azufre (FO 6, 1% S) EG P-T ( Inter. y No Interconectado)
-TIPO *PRECIO IM PUESTOS M A R G E N E S COM ISION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA TRANSPORTE COM BUSTIBLE IM PORTACION AD-VALOREM
-REFORM A FISCAL
+207.85 71.85 33.26 16.59 27.07 6.68 Gasolina Premium
+179.68 63.83 28.75 16.59 27.07 6.68 Gasolina Regular
+173.82 28.06 27.81 14.28 23.75 6.68 Gasoil Regular
+273.73 28.06 43.80 5.24 0.00 6.68 Gasoil Regular EGP-C ( Inter. y No Interconectado)
+273.73 28.06 43.80 5.24 0.00 0.00 Gasoil Regular EGP-T ( Inter. y No Interconectado)
+208.74 34.53 33.40 14.52 24.03 6.68 Gasoil Optimo
+310.00 6.30 20.15 15.53 0.00 6.68 Avtur
+307.60 17.99 49.22 9.10 17.01 6.68 Kerosene
+146.26 17.99 23.40 1.54 0.00 6.68 Fuel Oil
+144.23 17.99 23.08 1.35 0.00 6.68 Fuel Oil EGP-C ( Inter. y No Interconectado)
+144.23 17.99 23.08 1.35 0.00 0.00 Fuel Oil EGP-T ( Inter. y No Interconectado)
+177.96 17.99 28.47 1.54 0.00 6.68 Fuel Oil 1% Azufre (FO6, 1%S)
+175.92 17.99 28.15 1.35 0.00 6.68 Fuel Oil 1% Azufre (FO6, 1%S) EGP-C ( Inter. y No Interconectado)
+175.92 17.99 28.15 1.35 0.00 0.00 74.00 11.84 Fuel Oil 1% Azufre (FO6, 1%S) EGP-T ( Inter. y No Interconectado)
+TIPO *PRECIO IMPUESTOS M A R G E N E S COMISION
+DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA TRANSPORTE COMBUSTIBLE IMPORTACION AD-VALOREM
+REFORMA FISCAL
 16%
-G a s L icua d o d e P e tró le o (G L P ) ** 8 4 .5 8 0 .0 0 1 3 .5 3 1 1 .7 1 1 7 .9 0
-
-#### OMBUSTIBLES-SEM.CORTE-30-MAR-05-ABRL.-DE-2024-.pdf 548271 3993
-AVISO
-El Ministerio de Industria, Comercio y MiPymes (MICM) conforme a lo indicado en el Artículo 8 de
-la Ley de Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y
-derivados del petróleo y la Ley No. 37-17, que reorganiza el Ministerio de Industria, Comercio y
-MiPymes, de fecha cuatro (4) de febrero de dos mil diecisiete (2017), modificada por la Ley No.
-10-21, de fecha once (11) de febrero de dos mil veintiuno (2021), dispone mediante el presente
-aviso los precios oficiales de los combustibles que regirán a partir de la 00:00 hora del sábado
-treinta (30) de marzo al día cinco (05) de abril de dos mil veinticuatro (2024).
-DADA en la ciudad de Santo Domingo de Guzmán, Distrito Nacional, capital de la República
-Dominicana, el día veintinueve (29) del mes de marzo de dos mil veinticuatro (2024).
-Víctor O. Bisonó Haza
-Ministro.-
-TIPO *PRECIO IM PUESTOS M ARGENES DE COM ERCIALIZACION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA COM ISION
-COM BUSTIBLE IM PORTACION AD-VALOREM TRANSPORTE
-REFORM A FISCAL
-16%
-AVTUR 6.5%
-1 5 4 .2 3 7 1 .8 5 2 4 .6 8 1 5 .0 9 2 2 .5 7 5 .6 8 G asolina Prem ium
-1 4 6 .0 6 6 3 .8 3 2 3 .3 7 1 5 .0 9 2 2 .5 7 5 .6 8 G asolina Regular
-1 3 6 .4 1 2 8 .0 6 2 1 .8 2 1 2 .7 8 1 9 .2 5 5 .6 8 G asoil Regular
-1 6 4 .3 4 2 8 .0 6 2 6 .2 9 5 .2 4 0 .0 0 5 .6 8 G asoil Regular EG P-C ( Inter. y No Interconectado)
-1 6 4 .3 4 2 8 .0 6 2 6 .2 9 5 .2 4 0 .0 0 0 .0 0 G asoil Regular EG P-T ( Inter. y No Interconectado)
-1 4 5 .3 8 3 4 .5 3 2 3 .2 6 1 3 .0 2 1 9 .5 3 5 .6 8 G asoil O ptim o
-1 7 3 .0 0 6 .3 0 1 1 .2 5 1 5 .5 3 0 .0 0 5 .6 8 Avtur
-1 7 0 .7 1 1 7 .9 9 2 7 .3 1 9 .1 0 1 5 .0 1 5 .6 8 Kerosene
-1 1 8 .8 7 1 7 .9 9 1 9 .0 2 1 .5 4 0 .0 0 5 .6 8 Fuel O il
-1 1 6 .8 4 1 7 .9 9 1 8 .6 9 1 .3 5 0 .0 0 5 .6 8 Fuel O il EG P-C ( Inter. y No Interconectado)
-1 1 6 .8 4 1 7 .9 9 1 8 .6 9 1 .3 5 0 .0 0 0 .0 0 Fuel O il EG P-T ( Inter. y No Interconectado)
-1 3 4 .3 8 1 7 .9 9 2 1 .5 0 1 .5 4 0 .0 0 5 .6 8 Fuel O il 1% Azufre (FO 6, 1% S)
-1 3 2 .3 4 1 7 .9 9 2 1 .1 7 1 .3 5 0 .0 0 5 .6 8 Fuel O il 1% Azufre (FO 6, 1% S) EG P-C ( Inter. y No Interconectado)
-1 3 2 .3 4 1 7 .9 9 2 1 .1 7 1 .3 5 0 .0 0 0 .0 0 74.00 11.84 Fuel O il 1% Azufre (FO 6, 1% S) EG P-T ( Inter. y No Interconectado)
-TIPO *PRECIO IM PUESTOS M A R G E N E S COM ISION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA TRANSPORTE COM BUSTIBLE IM PORTACION AD-VALOREM
-REFORM A FISCAL
-16%
-G a s L icua d o d e P e tró le o (G L P ) ** 8 7 .0 8 0 .0 
-
-#### es/2019/04-abril/AVISO_DE_PRECIOS_COMBUS._13_AL_19_DE_ABR._DE_2019.pdf 64609 3154
-República Dominicana
-Ministerio de Industria, Comercio y Mipymes
-Santo Domingo, Distrito Nacional
-“AÑO DE LA INNOVACIÓN Y LA COMPETITIVIDAD”
-AVISO
-El Ministerio de Industria, Comercio y Mipymes conforme a lo indicado en el Art. 8 de la Ley
-de Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y derivados
-del petróleo, dispone mediante el presente aviso los precios oficiales de los combustibles que
-regirán a partir de la 00:00 hora del día sábado 13 al 19 de Abril de 2019.
-TIPO *PRECIO IMPUESTOS MARGENES DE COMERCIALIZACION PRECIO AJUSTE PRECIO VARIACION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA COMISION OFICIAL POR OFICIAL AUM/ (DISM.)
-COMBUSTIBLE IMPORTACION AD-VALOREM TRANSPORTE (RD$/GL) RESOL NO. A PAGAR (RD$/GL.)
-REFORMA FISCAL 201-14 POR EL
-16% PUBLICO
-AVTUR 6.5% (RD$/GL.)
-Gasolina Premium 110.66 71.85 17.70 13.92 21.99 5.68 241.80 (2.80) 239.00 0.00
-Gasolina Regular 108.19 63.83 17.31 12.60 20.19 5.68 227.80 (3.10) 224.70 0.00
-Gasoil Regular 104.01 28.06 16.64 10.97 16.64 5.68 182.00 (1.80) 180.20 0.00
-Gasoil Regular EGP-C (No Interconectado) 102.26 28.06 16.36 5.24 0.00 5.68 157.60 0.00 157.60 0.00
-Gasoil Regular EGP-T (No Interconectado) 102.26 28.06 16.36 5.24 0.00 0.00 151.92 0.00 151.92 0.00
-Gasoil Regular EGP-C (Interconectado) 102.26 28.06 16.36 5.24 0.00 5.68 157.60 0.00 157.60 0.00
-Gasoil Regular EGP-T (Interconectado) 102.26 28.06 16.36 5.24 0.00 0.00 151.92 0.00 151.92 0.00
-Gasoil Optimo 109.54 34.53 17.53 11.10 16.72 5.68 195.10 (1.90) 193.20 0.00
-Avtur 108.16 6.30 7.03 15.53 0.00 5.68 142.70 0.00 142.70 0.00
-Kerosene 106.57 17.99 17.05 9.10 15.01 5.68 171.40 (1.80) 169.60 0.00
-Fuel Oil 83.75 17.99 13.40 1.54 0.00 5.68 122.36 0.00 122.36 0.00
-Fuel Oil EGP-C (No Interconectado) 82.40 17.99 13.18 1.35 0.00 5.68 120.60 0.00 120.60 0.00
-Fuel Oil EGP-T (No Interconectado) 82.40 17.99 13.18 1.35 0.00 0.00 114.92 0.00 114.92 0.00
-Fuel Oil EGP-C (Interconectado) 82.40 17.99 13.18 1.35 0.00 5.68 120.60 0.00 120.60 0.00
-Fuel Oil EGP-T (Interconectado) 82.40 17.99 13.18 1.35 0.00 0.00 114.92 0.00 114.92 0.00
-TIPO *PRECIO IMPUESTOS M A R G E N E S COMISION PRECIO AJUSTE COMISION PRECIO OFICIAL VARIACION
-DE PARIDAD LEY 112-00 LEY 495-06 DISTRIBUIDOR DETALLISTA TRANSPORTE OFICIAL POR OPERATIVA A PAGAR AUM/ (DISM.)
-COMBUSTIBLE IMPORTACION AD-VALOREM (RD$/GL) RESOL NO. BONOGAS POR EL (RD$/GL.)
-REFORMA FISCAL 201-14 PUBLICO
-16% (RD$/GL.)
-Gas Licuado de Petróleo (GLP) ** 66.19 0.00 10.59 7.95 11.89 5.68 102.30 0.00
-
-#### ustibles/2015/AVISO-COMBUSTIBLES-del 5 al 11 de Septiembre de 2015.pdf 59740 3560
-República Dominicana
-Ministerio de Industria y Comercio
-Santo Domingo, Distrito Nacional
-“AÑO DE LA ATENCION INTEGRAL A LA PRIMERA INFANCIA”
-AVISO
-El Ministerio de Industria y Comercio conforme a lo indicado en el Art. 8 de la Ley de
-Hidrocarburos No. 112-00 que establece un impuesto a los combustibles fósiles y derivados del
-petróleo, dispone mediante el presente aviso los precios oficiales de los combustibles que
-regirán a partir de las 00:00 horas del día sábado 5 de Septiembre de 2015.
-TIPO *PRECIO IMPUESTOS MARGENES DE COMERCIALIZACION PRECIO AJUSTE PRECIO VARIACION
-DE PARIDAD LEY 112-00 LEY 557-05 LEY 495-06 DISTRIBUIDOR DETALLISTA COMISION OFICIAL POR OFICIAL AUM/ (DISM.)
-COMBUSTIBLE IMPORTACION AD-VALOREM TRANSPORTE (RD$/GL) RESOL NO. A PAGAR (RD$/GL.)
-REFORMA FISCAL 201-14 POR EL
-16% PUBLICO
-AVTUR 6.5% (RD$/GL.)
-Gasolina Premium 77,01 71,10 0,00 12,32 13,92 21,17 4,68 200,20 (3,10) 197,10 (5,20)
-Gasolina Regular 71,36 63,16 0,00 11,42 12,60 19,18 4,68 182,40 (3,20) 179,20 (5,20)
-Gasoil Regular 73,10 27,77 0,00 11,70 10,97 16,18 4,68 144,40 (1,50) 142,90 2,10
-Gasoil Regular EGP-C (No Interconectado) 72,35 0,00 7,73 11,58 5,24 0,00 4,68 101,58 0,00 101,58 2,61
-Gasoil Regular EGP-T (No Interconectado) 72,35 0,00 7,73 11,58 5,24 0,00 0,00 96,90 0,00 96,90 2,61
-Gasoil Regular EGP-C (Interconectado) 72,35 0,00 0,00 0,00 5,24 0,00 4,68 82,27 0,00 82,27 2,25
-Gasoil Regular EGP-T (Interconectado) 72,35 0,00 0,00 0,00 5,24 0,00 0,00 77,59 0,00 77,59 2,25
-Gasoil Premium 73,30 34,17 0,00 11,73 11,10 17,42 4,68 152,40 (1,60) 150,80 1,90
-Gasoil Premium EGP-C 72,35 34,17 0,00 11,58 5,50 0,00 4,68 128,28 0,00 128,28 2,61
-Gasoil Premium EGP-T 72,35 34,17 0,00 11,58 5,50 0,00 0,00 123,60 0,00 123,60 2,61
-Gasoil Optimo 81,96 34,17 0,00 13,12 11,10 18,57 4,68 163,60 (1,50) 162,10 2,20
-Avtur 68,88 6,23 0,00 4,48 14,13 0,00 4,68 98,40 0,00 98,40 2,70
-Kerosene 67,96 17,80 0,00 10,87 9,10 14,89 4,68 125,30 (1,50) 123,80 2,30
-Fuel Oil 45,94 17,80 0,00 7,35 1,54 0,00 4,68 77,31 0,00 77,31 2,80
-Fuel Oil EGP-C (No Interconectado) 44,97 0,00 0,00 7,20 1,35 0,00 4,68 58,20 0,00 58,20 2,86
-Fuel Oil EGP-T (No Interconectado) 44,97 0,00 0,00 7,20 1,35 0,00 0,00 53,52 0,00 53,52 2,86
-Fuel Oil EGP-C (Interconectado) 44,97 0,00 0,00 0,00 1,35 0,00 4,68 51,00 0,00 51,00 2,46
-Fuel Oil EGP-T (Interconectado) 44,97 0,00 0,00 0,00 1,35 0,00 0,00 46,32 0,00 46,32 2,46
-TIPO *PRECIO IMPUESTOS M A R G E N E S COMISION PRECIO AJUSTE COMISION PRECIO OFICIAL VARIACION
-DE PARIDAD LEY 112-00 LEY 
+Gas Licuado de Petróleo (GLP) ** 84.58 0.00 13.53 11.71 17.90 6.68
+Precio de Venta del GLP al Público en las Envasadoras
+Cilindros de 100 Libras (25.00 Gls. Max.)***
+Cilindros de 50 Libras (12.50 Gls. Max.)
+Cilindros de 25 Libras (6.25 Gls. Max.)
+Cilindros de 15 Libras (3.75 Gls. Max.)
+Tasa de Cambio Promedio-Mercado Bancario, aplicada para todos los combustibles
+Factor de Conversión correspondiente (Gls / Ton. M etric.) = 502.94
+PRECIO
+OFICIAL
+(RD$/GL)
+363.30
+322.60
+274.40
+357.51
+350.83
+321.90
+358.66
+407.60
+195.87
+193.33
+186.65
+232.64
+230.09
+223.41
+PRECIO
+OFICIAL (RD$/GL)
+134.40
+AJUSTE
+POR
+RESOL NO.
+201-14
+(5.20)
+(5.10)
+(3.60)
+0.00
+0.00
+(3.80)
+0.00
+(4.90)
+0.00
+0.00
+0.00
+0.00
+0.00
+0.00
+AJUSTE
+POR RESOL NO.
+201-14
+0.00
+VARIACION
+AUM/ (DISM.)
+(RD$/GL.) PRECIO OFICIAL A PAGAR
+POR EL PUBLICO (RD$/GL)
+358.10 0.00
+317.50 0.00
+270.80 0.00
+357.51 (2.39)
+350.83 (2.39)
+318.10 0.00
+358.66 6.18
+402.70 6.90
+195.87 3.79
+193.33 3.80
+186.65 3.80
+232.64 3.74
+230.09 3.74
+223.41 3.74
+VARIACION
+AUM/ (DISM.) PRECIO OFICIAL BONOGAS (RD$/GL.) A PAGAR POR
+EL PUBLICO
+(RD$/GL)
+0.80 135.20 0.00
+3,380.07
+1,690.04
+845.02
+507.01
+RD$61.69
+[('8', 519, 171), ('(4)', 201, 210), ('(11)', 178, 224), ('(24)', 132, 250), ('(30)', 258, 250), ('(23)', 213, 546), ('207.85', 207, 314), ('71.85', 241, 314), ('33.26', 275, 314), ('16.59', 313, 314), ('27.07', 344, 314), ('6.68', 376, 314), ('179.68', 207, 321), ('63.83', 241, 321), ('28.75', 275, 321), ('16.59', 313, 321), ('27.07', 344, 321), ('6.68', 376, 321), ('173.82', 207, 328), ('28.06', 241, 328), ('27.81', 275, 328), ('14.28', 313, 328), ('23.75', 344, 328), ('6.68', 376, 328), ('273.73', 207, 335), ('28.06', 241, 335), ('43.80', 275, 335), ('5.24', 314, 335), ('0.00', 345, 335), ('6.68', 376, 335), ('273.73', 207, 342), ('28.06', 241, 342), ('43.80', 275, 342), ('5.24', 314, 342), ('0.00', 345, 342), ('0.00', 376, 342), ('208.74', 207, 349), ('34.53', 241, 349), ('33.40', 275, 349), ('14.52', 313, 349), ('24.03', 344, 349), ('6.68', 376, 349), ('310.00', 207, 356), ('6.30', 242, 356), ('20.15', 275, 356), ('15.53', 313, 356), ('0.00', 345, 356), ('6.68', 376, 356), ('307.60', 207, 363), ('17.99', 241, 363), ('49.22', 275, 363), ('9.10', 314, 363), ('17.01', 344, 363), ('6.68', 376, 363), ('146.26', 207, 370), ('17.99', 241, 370), ('23.40', 275, 370), ('1.54', 314, 370), ('0.00', 345, 370), ('6.68', 376, 370), ('144.23', 207, 376), ('17.99', 241, 376), ('23.08', 275, 376), ('1.35', 314, 376), ('0.00', 345, 376), ('6.68', 376, 376), ('144.23', 207, 383), ('17.99', 241, 383), ('23.08', 275, 383), ('1.35', 314, 383), ('0.00', 345, 383), ('0.00', 376, 383), ('177.96', 207, 390), ('17.99', 241, 390), ('28.47', 275, 390), ('1.54', 314, 390), ('0.00', 345, 390), ('6.68', 376, 390), ('175.92', 207, 397), ('17.99', 241, 397)]
