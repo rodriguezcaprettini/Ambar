@@ -1,9 +1,10 @@
 import requests,re
 H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0"}
-r=requests.get("https://www.feller-rate.com/clasificacion-riesgo/10172/banco-multiple-ademi-s-a",headers=H,timeout=40);t=r.text
-print(sorted(set(re.findall(r'["\']([^"\' ]*\.php[^"\' ]*)',t))))
-print(sorted(set(re.findall(r'(?:url|href|src)\s*[:=]\s*["\']([^"\']+)',t)))[-60:])
-i=t.find("Clasificaci",t.find("<body"));
-for k in ["informe","Informe","AA","Fecha","10172"]:
-  for m in list(re.finditer(k,t))[:4]:print(k,"::",re.sub(r'\s+',' ',t[m.start()-200:m.start()+250]))
-pf=re.search(r'<form name="form_pag".*?</form>',t,re.S);print(pf.group(0)[:800] if pf else "")
+s=requests.Session();s.headers.update(H)
+t=s.get("https://www.feller-rate.com/clasificacion-riesgo/10172/banco-multiple-ademi-s-a",timeout=40).text
+i=t.find('id="cont_estudios"');print(re.sub(r'\s+',' ',t[i:i+2500]))
+r=s.get("https://www.feller-rate.com/clasificacion-reporte/20560_banco-multiple-ademi-sa",timeout=40,allow_redirects=True)
+print("REP",r.status_code,r.url,r.headers.get("content-type"),len(r.content),r.content[:8])
+t=s.get("https://www.feller-rate.com/clasificacion-area/do/16",timeout=40).text
+f=re.search(r'<form name="form_pag".*?</form>',t,re.S).group(0);print(f[:1500])
+print(re.findall(r'form_pag[^;]{0,200}',t)[:6])
