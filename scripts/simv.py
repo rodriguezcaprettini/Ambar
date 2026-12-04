@@ -43,6 +43,53 @@ def periodo(a, m):
     return f"{int(float(a))}-{mm:02d}" if mm else None
 
 
+def serie(sid, n, u, lv, D):
+    P = sorted(p for p, x in D.items() if x is not None)
+    if not P: return None
+    y, m = map(int, P[0].split("-")); v = []
+    while f"{y}-{m:02d}" <= P[-1]:
+        x = D.get(f"{y}-{m:02d}"); v.append(None if x is None else round(x, 2)); m += 1
+        if m > 12: m = 1; y += 1
+    return {"id": sid[:64], "n": n, "u": u, "lv": lv, "p0": P[0], "v": v}
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "_", sin(t)).strip("_")[:40]
+
+
+def grupos(out):
+    """Series nuevas para CREAR, el buscador y los tableros (no existen en otras secciones de la terminal)."""
+    G = []
+    def grupo(gid, n, S, df=None):
+        S = [x for x in S if x]
+        if S: G.append({"id": gid, "n": n, "f": "m", "series": S, "dm": "niv", "meds": ["niv", "yoy", "pop"], "def": df or [S[0]["id"]], **({"busca": 1} if len(S) > 30 else {})})
+    for k, gid, base in (("cust_emi", "cus", "Saldo en custodia por clasificación de emisor"), ("cust_ins", "cui", "Saldo en custodia por tipo de instrumento")):
+        T = out.get(k)
+        if not T: continue
+        for j, (suf, u, nom) in enumerate((("dop", "MM DOP", "valores en pesos"), ("usd", "MM USD", "valores en dólares"), ("tot", "MM DOP", "total expresado en pesos"))):
+            D = {}
+            for r in T["rows"]:
+                x = r[2 + (2 if suf == "tot" else j)]
+                if x is not None: D.setdefault(r[1], {})[r[0]] = D.get(r[1], {}).get(r[0], 0) + x / 1e6
+            tot = {}
+            for c, d in D.items():
+                for p, x in d.items(): tot[p] = tot.get(p, 0) + x
+            S = [serie(f"{gid}_{suf}_total", "Total en custodia", u, 0, tot)] + [serie(f"{gid}_{suf}_{slug(c)}", c, u, 1, d) for c, d in sorted(D.items(), key=lambda kv: -max(kv[1].values() or [0]))]
+            grupo(f"{gid}_{suf}", f"{base}, {nom} ({u})", S)
+    # colocaciones de renta fija por emisor (monto nominal colocado en el mes)
+    for mon in ("DOP", "USD"):
+        D = {}
+        for p, e, siv, isin, m, x, ag in out.get("rf", []):
+            if m == mon: D.setdefault(e, {})[p] = D.get(e, {}).get(p, 0) + x / 1e6
+        if not D: continue
+        tot = {}
+        for d in D.values():
+            for p, x in d.items(): tot[p] = tot.get(p, 0) + x
+        S = [serie(f"col_{mon.lower()}_total", "Total colocado", f"MM {mon}", 0, tot)] + [serie(f"col_{mon.lower()}_{slug(e)}", e.title(), f"MM {mon}", 1, d) for e, d in sorted(D.items(), key=lambda kv: -sum(kv[1].values()))]
+        grupo(f"col_{mon.lower()}", f"Colocaciones de renta fija por emisor en {mon} (MM {mon})", S)
+    return G
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     os.makedirs("data/out", exist_ok=True)
@@ -78,6 +125,8 @@ def main():
         out[k] = {"cols": cols, "rows": [[periodo(r[0], r[1]), str(r[2] or "").strip()] + [float(x) if isinstance(x, (int, float)) else None for x in r[3:3 + len(cols)]]
                                          for r in R if periodo(r[0], r[1])]}
         print("SIMV:", k, len(out[k]["rows"]), "filas ·", cols)
+    out["grupos"] = grupos(out)
+    print("SIMV: grupos", [(g["id"], len(g["series"])) for g in out["grupos"]])
     # perfil oficial de vencimientos de los valores del Banco Central (BCRD, semanal, por tipo de instrumento)
     try:
         import pandas as pd
