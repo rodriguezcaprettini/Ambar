@@ -1,41 +1,77 @@
-Activos                                                 [2630805, 2688063, 2749660, 2781966, 2715644, 2762753]
-Cartera de créditos                                     [1294386, 1323986, 1340303, 1354041, 1356246, 1379791]
-Inversiones                                             [818509, 823128, 877096, 731690, 702303, 686863]
-Efectivo y equivalentes de efectivo                     [0, 0, 0, 562686, 523510, 561513]
-Fondos disponibles                                      [392117, 409002, 401461, 0, 0, 0]
-Otros activos                                           [50214, 55973, 55566, 57100, 55888, 56757]
-Propiedades, muebles y equipos, neto                    [0, 0, 0, 45067, 45117, 45145]
-Propiedad, muebles y equipos                            [44769, 44802, 45243, 0, 0, 0]
-Participaciones en otras sociedades                     [0, 0, 0, 21166, 21413, 21783]
-Inversiones en acciones                                 [20713, 21141, 21647, 0, 0, 0]
-Cuentas por cobrar                                      [8118, 7752, 6040, 7360, 7381, 7204]
-Bienes recibidos en recuperación de crédito, neto       [0, 0, 0, 1755, 1832, 1725]
-Bienes recibidos en recuperaciòn de créditos            [1506, 1749, 1770, 0, 0, 0]
-Derivados y contratos de compraventa al contado         [0, 0, 0, 572, 1533, 1482]
-Deudores por aceptaciones                               [472, 530, 533, 529, 421, 491]
-Derechos en fideicomiso                                 [0, 0, 0, 0, 0, 0]
-Créditos por préstamo de valores                        [0, 0, 0, 0, 0, 0]
-Fondos interbancarios                                   [0, 0, 0, 0, 0, 0]
-Pasivos                                                 [2335940, 2393271, 2451691, 2460364, 2403371, 2451173]
-Depósitos del público                                   [0, 0, 0, 1789210, 1761032, 1777943]
-Obligaciones con el público                             [1495708, 1531461, 1574021, 0, 0, 0]
-Valores en Circulación                                  [449391, 462030, 453897, 0, 0, 0]
-Depósitos de entidades financieras del país y del exter [0, 0, 0, 152867, 140261, 136388]
-Fondos tomados a préstamo                               [135826, 132196, 150508, 184673, 179704, 178586]
-Otros pasivos                                           [63764, 70246, 57712, 64350, 64250, 69002]
-Depósitos de instituciones financieras del paìs y del e [88986, 97627, 110336, 0, 0, 0]
-Obligaciones asimilables de capital                     [0, 0, 0, 74004, 72368, 72658]
-Obigaciones subordinadas                                [66414, 66460, 73334, 0, 0, 0]
-Obligaciones por pactos de recompra de títulos          [35379, 32721, 31351, 0, 0, 0]
-Valores en circulación                                  [0, 0, 0, 194082, 181944, 213119]
-Derivados y contratos compraventa al contado            [0, 0, 0, 649, 3391, 2987]
-Aceptaciones en circulación                             [472, 530, 533, 529, 421, 491]
-Fondos Interbancarios                                   [0, 0, 0, 0, 0, 0]
-Obligaciones por préstamo de valores                    [0, 0, 0, 0, 0, 0]
-Patrimonio                                              [294865, 294792, 297969, 321602, 312273, 311579]
-Patrimonio neto                                         [294865, 294792, 297969, 321602, 312273, 311579]
-Cuentas Contingentes                                    [311583, 314175, 326385, 0, 0, 0]
-Cuentas Contingentes                                    [311583, 314175, 326385, 0, 0, 0]
-Cuentas de Orden                                        [7794349, 8051713, 8150941, 0, 0, 0]
-Cuentas de Orden                                        [7794349, 8051713, 8150941, 0, 0, 0]
-cap total [2091118, 2138253, 2136159, 2083237]
+200 102540
+['Banco Central de la República Dominicana']
+/a/d/2532-sector-externo
+/a/d/2533-sector-real
+/a/d/2534-precios
+/a/d/2535-sector-fiscal
+/a/d/2536-sector-monetario-y-financiero
+/a/d/2537-sector-turismo
+/a/d/2538-mercado-cambiario
+/a/d/2540-mercado-de-trabajo-enft-con-poblacion-ajustada-por-zona-y-regiones
+/a/d/2541-encuesta-continua-encft
+/a/d/2544-fondo-de-contingencia
+/a/d/2546-aspectos-conceptuales
+/a/d/2549-sistema-de-interconexion-de-pagos-sipa
+/a/d/2553-servicios-al-publico
+/a/d/2554-descripcion
+/a/d/2555-organigrama
+/a/d/2556-junta-monetaria
+/a/d/2557-miembros-jm
+/a/d/2558-historia
+/a/d/2559-funciones-principales
+/a/d/2561-sobre-el-gobernador
+/a/d/2562-principales-funcionarios
+/a/d/2563-gobernadores
+/a/d/2564-balance-general
+/a/d/2565-estados-financieros
+/a/d/2566-estados-financieros-del-fondo-de-contingencia-y-del-fondo-de-consolidacion-bancaria
+/a/d/2568-contacto-bcrd
+/a/d/2569-leyes-decretos-y-disposiciones-afines
+/a/d/2570-leyes-en-proceso
+/a/d/2571-reglamentos-vigentes
+/a/d/2572-reglamentos-en-proceso
+/a/d/2573-instructivos
+/a/d/2574-inicio
+/a/d/2598
+/a/d/2639-entidades-financieras
+/a/d/2646-portada
+/a/d/2652-descripcion
+/a/d/2665-descripcion
+/a/d/2705-certificados-de-inversion-a-plazo-fijo
+/a/d/2707-certificados-de-inversion-con-rendicion-anticipada
+/a/d/2708-letras-del-banco-central
+/a/d/2711-notas-del-banco-central
+/a/d/2713-certificados-de-inversion-de-largo-plazo-del-banco-central
+/a/d/2714-facilidades-permanentes-de-contraccion-y-expansion-monetaria-a-plazo-de-un-dia
+/a/d/2715-certificados-de-inversion-especial
+/a/d/2717-compra-de-valores
+/a/d/2720-desmaterializacion-de-valores
+/a/d/2721-memorias
+/a/d/2724-preguntas-frecuentes
+/a/d/3897-publicaciones
+/a/d/4000-planificacion-estrategica
+/a/d/4028-estructura-organica
+/a/d/4211-informe-de-estabilidad-financiera
+/a/d/4796-engih-2018
+/a/d/5004-estadisticas-sipard
+/a/d/5058-reportes-y-articulos-periodicos
+/a/d/5696-sprics
+/a/d/6519-codigo-global-de-conducta-del-mercado-cambiario
+https://bancentral.gov.do//a/d/2568
+https://bancentral.gov.do/a/d/3892
+https://bancentral.gov.do/a/d/3894
+https://bancentral.gov.do/a/d/3895
+https://cdn.bancentral.gov.do/documents/FO-13-227-V3.pdf?v=20260610
+https://cdn.bancentral.gov.do/documents/Requisitos_Para_Invertir.pdf
+https://cdn.bancentral.gov.do/documents/certificados_inversion_ti.xls
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/Reporto-Plazos-BCRD.xlsx
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/certificados_form_recolocacion.pdf
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/inversion_form.pdf
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/valores_circulacion.xlsx
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/valores_circulacion_serie_historica.xls
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/valores_inversionistas_tipodeplazos.xlsx
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/valores_promedio_plazos.xlsx
+https://cdn.bancentral.gov.do/documents/instrumentos-de-inversion/instrumentos-operaciones-de-mercado-abierto/documents/valores_vencimientos.xls
+https://cdn.bancentral.gov.do/documents/politica_calidad.pdf
+https://www.bancentral.gov.do/a/d/2568
+equiv="X-UA-Compatible" content="IE=edge"> Banco Central de la República Dominicana .main-container { max-width: 940px; margin-left: auto; margin-right: auto; } img { max-width: 100%; } .tabbed-pane { padding-top: 12px; } .html-widget { margin-bottom: 20px; } button.code-folding-btn:focus { outline: none; } summary { display: list-item; } pre code { padding: 0; } .tabset-dropdown > .nav-tabs { display: inline-table; max-height: 500px; min-height: 44px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; } .tabset-dropdown > .nav-tabs > li.active:before { content: ""; font-family: 'Glyphicons Halflings'; display: inline-block; padding: 10px; border-right: 1px solid #ddd; } .tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before { content: "&#xe258;"; border: none; } .tabset-dropdown > .nav-tabs.nav-tabs-open:before { content: ""; font-family: 'Glyphicons Halflings'; display: inline-block; padding: 10px; border-right: 1px solid #ddd; } .tabset-dropdown > .nav-tabs > li.active { display: block; } .tabset-dropdown > .nav-tabs > li > a, .tabset-dropdown > .nav-tabs > li > a:focus, .tabset-dropdown > .nav-tabs > li > a:hover { border: none; display: inline-block; border-radius: 4px; background-color: transparent; } .tabset-dropdown > .nav-tabs.nav-tabs-open > li { display: block; float: none; } .tabset-dropdown > .nav-tabs > li { display: none; 
