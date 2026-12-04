@@ -1,43 +1,104 @@
-[]
-api/article/getarticle?articleId=2598-subasta 403 <!DOCTYPE html>
-<html>
-<head>
-    <title>Web App - Unavailable</title>
-    <style type="text/css">
-        html {
-            height: 100%;
-            width: 100%;
-        }
+/home/runner/.local/lib/python3.14/site-packages/openpyxl/reader/workbook.py:118: UserWarning: Print area cannot be set to Defined name: Historico!$A:$C.
+  warn(f"Print area cannot be set to Defined name: {defn.value}.")
 
-        #feature {
-            width: 960px;
-            margin: 95px auto 0 auto;
-            overflow: auto;
-api/Article/GetArticle/2598-subasta 403 <!DOCTYPE html>
-<html>
-<head>
-    <title>Web App - Unavailable</title>
-    <style type="text/css">
-        html {
-            height: 100%;
-            width: 100%;
-        }
+===== certificados_inversion_ti.xls 200 33280
+-- Tasas BC  64
+   ['Tasas de Interés de Certificados de Inversión del Banco Central de la República Dominicana 1990-2009']
+   ['(En % Anual)']
+   ['Certificados de Inversión - Redención Anticipada', 'Plazo Fijo Sin Redención Anticipada']
+   ['Fecha', 'Plazos']
+   ['15 días', '30 días', '60 días', '90 días', '120 días', '180 días', '365 días', '18 meses', '24 meses']
+   ['Abril 1990', 36.0]
+   ['Julio ', 30.0]
+   ['Enero 1991', 24.0]
+   ['Marzo ', 38.0]
+  ... [['Nota: *A partir de esta fecha se suspendieron de manera transitoria las nuevas inversiones y recolocaciones de certificados de inversión a plazo fijo, a excepción de las renovaciones automática de los'], ['certificados de inversión con redención anticipada.']]
 
-        #feature {
-            width: 960px;
-            margin: 95px auto 0 auto;
-            overflow: auto;
-api/articles/2598-subasta 403 <!DOCTYPE html>
-<html>
-<head>
-    <title>Web App - Unavailable</title>
-    <style type="text/css">
-        html {
-            height: 100%;
-            width: 100%;
-        }
+===== Reporto-Plazos-BCRD.xlsx 200 89132
+-- Historico 1627
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['HISTORICO REPOS A PLAZOS']
+   ['AL 04 DE DICIEMBRE DEL 2026']
+   ['Fecha de Operación', 'Plazo en días', 'Balance Vigente']
+   [7, 14, 21, 28, 56]
+   [datetime.datetime(2022, 3, 23, 0, 0), 0, 0, 0, 700.7, 0, 700.7]
+   [datetime.datetime(2022, 3, 30, 0, 0), 0, 0, 0, 284.048274017, 0, 984.7482740170001]
+   [datetime.datetime(2022, 3, 31, 0, 0), 0, 0, 152.756327993095, 0, 0, 1137.5046020100951]
+   [datetime.datetime(2022, 4, 1, 0, 0), 0, 0, 707.7417332727, 0, 0, 1845.2463352827951]
+  ... [[datetime.datetime(2026, 12, 3, 0, 0), 0, 0, 0, 0, 0, 0], [datetime.datetime(2026, 12, 4, 0, 0), 0, 0, 0, 0, 0, 0]]
 
-        #feature {
-            width: 960px;
-            margin: 95px auto 0 auto;
-            overflow: auto;
+===== valores_circulacion.xlsx 200 33287
+-- Val. por Inversionistas  31
+   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
+   ['VALORES EN CIRCULACION DEL BANCO CENTRAL POR TIPO DE INVERSIONISTA']
+   ['VALORES EN CIRCULACION DE LOS BANCOS MULTIPLES POR TIPO DE EMISION Y DEPOSITOS REMUNERADOS DE CORTO PLAZO']
+   ['3 de Diciembre del 2026']
+   ['(En millones de RD$)']
+   ['Dic. 29', 'Dic. 3', 'Variación Absoluta Dic. 3 - Dic. 2025']
+   ['TIPO DE INVERSIONISTA', 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+  ... [['1/ A partir del 2008, se incluye una partida de inversiones del Fondo de Jubilaciones del Banco Central, que se presentaba de manera separada.'], ['2/ A partir de Febrero 2016, se incluye una partida de las inversiones de los Puestos de Bolsa de manera separada.']]
+
+===== valores_circulacion_serie_historica.xls 200 1344000
+-- Val. por Inversionistas 25
+   ['BANCO CENTRAL DE LA REPÚBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['SUBDIRECCIÓN DE MERCADO ABIERTO Y DE CAPITALES']
+   ['VALORES EN CIRCULACION DEL BANCO CENTRAL POR TIPO DE INVERSIONISTA']
+   ['2004-2013']
+   ['(En millones de RD$)']
+   ['TIPO DE INVERSIONISTA', 2004.0, 2005.0, 2006.0, 2007.0, 2008.0, 2009.0, 2010.0, 2011.0]
+   ['Diciembre', 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre', 'Diciembre']
+   ['Bancos Múltiples', 25336.873777859997, 25972.062773859998, 16694.840473360007, 15075.54505801001, 12142.421263320004, 22390.98452599, 44213.65349904055, 52974.97040366087]
+  ... [[' 1) La presentación de los Valores en Circulación fue modificada conforme al Manual de Estadísticas Monetarias y Financieras del Fondo Monetario Internacional (FMI), el cual excluye de los valores los Depósitos Remunerados de Corto Plazo (overnight)'], ['1/ A partir del 2008, se incluye una partida de inversiones del Fondo de Jubilaciones del Banco Central, que se presentaba de manera separada.']]
+
+===== valores_inversionistas_tipodeplazos.xlsx 200 33006
+-- Plazo Colocacion 30
+   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA', 2807.50798067]
+   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES', 854323.88911914]
+   [857131.39709981]
+   ['VALORES EN CIRCULACION POR TIPO DE INVERSIONISTA Y PLAZO DE COLOCACION']
+   [datetime.datetime(2026, 12, 3, 0, 0)]
+   ['(En millones de RD$)']
+   ['Plazo de colocación', 'Bancos Múltiples', 'AA y PP', 'Otras Instituciones Financieras*', 'Puestos de Bolsa ', 'Público en General**', 'Fondos de Pensiones ', 'Total', 'Participación en el Total']
+   ['1 mes', 0, 0, 0, 0, 3.0365296099999997, 0, 3.0365296099999997, 3.4954808696990967e-06]
+  ... [[' 2) Reclasificación de partidas por negociaciones de títulos valores en el mercado secundario.'], ['Fuente: CEVALDOM, Depósito Centralizado de Valores']]
+-- Plazo Residual 33
+   ['BANCO CENTRAL DE LA REPUBLICA DOMINICANA']
+   ['DEPARTAMENTO DE REGULACION Y ESTABILIDAD FINANCIERA']
+   ['SUBDIRECCION DE MERCADO ABIERTO Y DE CAPITALES']
+   ['VALORES EN CIRCULACION POR INVERSIONISTAS Y POR PLAZO RESIDUAL']
+   [datetime.datetime(2026, 12, 3, 0, 0)]
+   ['(En millones de RD$)']
+   ['Plazo Residual', 'Bancos Múltiples', 'AA y P', 'Otras Instituciones Financieras*', 'Puestos de Bolsa ', 'Público en General**', 'Fondos de Pensiones ', 'Total', 'Participación en el Total']
+   ['1 Mes', 122126.44, 4386.83, 1406.02, 3299.75, 19954.71493344, 8086.7, 159260.45493344002, 0.18333161372314585]
+   ['2 Mes', 0, 0, 0, 0, 0, 0, 0]
+  ... [[' 2) Reclasificación de partidas por negociaciones de títulos valores en el mercado secundario.'], ['Fuente: CEVALDOM, Depósito Centralizado de Valores']]
+
+===== valores_promedio_plazos.xlsx 200 168800
+-- Total Duración  1162
+   ['Plazo Promedio de Vencimiento de los Instrumentos de Inversión del Banco Central ']
+   ['2008-2026']
+   ['(En meses)']
+   ['Año', 'Fecha', 'Plazo Promedio ']
+   [2004, '13 de Agosto 2004', 4.04942766469404]
+   ['30 de Septiembre', 7.8]
+   ['22 de Octubre', 7.6]
+   [29, 7.843533618767839]
+   ['5 de Noviembre', 7.815573586589086]
+  ... [['A partir de mayo de 2008 el Banco Central presenta el plazo-promedio de vencimientos de Instrumentos de Inversión de forma consolidada.'], [' ']]
+
+===== valores_vencimientos.xls 200 580096
+-- INTERNET 116
+   ['VENCIMIENTOS SEMANALES VALORES DEL BANCO CENTRAL ']
+   ['Al 27 de Noviembre 2026']
+   ['(En RD$)']
+   ['Año', 'No.', 'Desde             (Lunes)', 'Hasta       (Domingo)', 'Certificados de Inversión y otros Certificados', 'Certificados de Inversión Especial', 'Notas', 'Letras', 'TOTAL']
+   [2026.0, 49.0, 46356.0, 46362.0, 6957334.379990234, 6957334.379990234]
+   [50.0, 46363.0, 46369.0, 8863215.850006104, 99999600000.0, 100008463215.85]
+   [51.0, 46370.0, 46376.0, 11393607.559999999, 11393607.559999999]
+   [52.0, 46377.0, 46383.0, 9858993.96, 9858993.96]
+   [2027.0, 1.0, 46384.0, 46390.0, 12227065.080000002, 12227065.080000002]
+  ... [['TOTAL GENERAL', 8728138280.849998, 73000000.0, 844686558577.5, 3649624439.59, 857137321297.9403], ['Nota: Este programa de vencimiento está elaborado de acuerdo al balance de valores en circulación al 27/11/2026 por lo que está sujeto a cambio en función a las renovaciones, redenciones y colocaciones nuevas.']]
