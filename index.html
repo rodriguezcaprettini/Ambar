@@ -2818,7 +2818,7 @@ function emrPag(E){const b=$("emrb");if(!b||!E)return;const hoy=D.fecha,fx=Array
  <div class=pn><h2>${tr("Historial de emisiones")}</h2><div class=ctl>${seg("emrt",[["vig","Vigentes"],["ven","Vencidos"],["todos","Todos"]],S.t)}</div><div id=emrtab></div></div>
  <div class=pn><h2>${tr("Actividad en bolsa")} <small class=src>· ${tr("monto transado y operaciones por mes")}</small></h2><div class=chartbox style="height:240px"><canvas id=emract></canvas></div></div>
  <div id=emrnw></div>`;
- segBind("emrmon",v=>{S.mon=v;emrPag(E)});segBind("emrt",v=>{S.t=v;emrPag(E)});
+ if(hayNoc)segBind("emrmon",v=>{S.mon=v;emrPag(E)});segBind("emrt",v=>{S.t=v;emrPag(E)});
  // tabla de emisiones
  const F=(S.t=="vig"?vig:S.t=="ven"?ven:T).sort((a,b)=>(a.ve||"9")<(b.ve||"9")?-1:1),TT={F:tr("Fija"),V:tr("Variable")};
  $("emrtab").innerHTML=F.length?tbl([tr("Título"),"ISIN",tr("Moneda"),tr("Tasa %"),tr("Tipo de tasa"),tr("Emisión"),tr("Vencimiento"),tr("Monto emitido (MM)"),tr("Estado"),tr("Último precio"),tr("Rend. %"),tr("Operaciones")],
