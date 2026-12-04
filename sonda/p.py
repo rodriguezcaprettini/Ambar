@@ -10,12 +10,13 @@ print([h for h,_ in L if "ParqueVehicular" in h])
 import dgii_cuadros as dc
 orig=dc.leer_libro
 def ll(wb,ed,pub,D,meta):
-  if ed>=2024:
+  print("LIBRO",ed,[ws.title for ws in wb.worksheets][:40])
+  if ed>=2025:
     for ws in wb.worksheets:
       try:
         for q in dc.cuadros(ws):
           t=" | ".join(q["tits"])
-          if "carga" in dc.sin(t):print("ED",ed,ws.title,"::",t[:200],"::",q["cols"][:4],"::",q["filas"][:3])
+          print("ED",ed,ws.title,"::",t[:200],"::",q["cols"][:4],"::",q["filas"][:3])
       except Exception as e:print("ERR",ws.title,e)
   return orig(wb,ed,pub,D,meta)
 dc.leer_libro=ll
