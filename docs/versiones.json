@@ -262,5 +262,13 @@
   "rama": "respaldo-2026-12-04-1",
   "fecha": "2026-12-04",
   "resumen": "Nueva sección SER con todas las series (incluida la BVRD: secundario, primario, por emisor y por puesto), medidas, período arrastrable y EDITAR hacia CREAR; HELP con áreas y tarjetas por función; EMR más compacto y arrastrable con fichas al pasar el mouse; DGII con Europeos continuo, Total primero y avisos de datos faltantes; caché local de datos y robots de banca y noticias más livianos (menos egress); modo noche corregido (buscador, fotos, bandera, tarjetas, sin parpadeo); anuncios de SER, CREAR, EMR y HELP."
+ },
+ {
+  "version": "33",
+  "nombre": "v2026.12.04-2",
+  "commit": "9cade23",
+  "rama": "respaldo-2026-12-04-2",
+  "fecha": "2026-12-04",
+  "resumen": "Chat sin conversaciones de usuarios eliminados y sin error al abrir conversaciones cuyo otro usuario ya no existe."
  }
 ]
