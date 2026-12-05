@@ -22,18 +22,19 @@ def sin(s):
 # Partidas: clave → expresiones del rótulo (sin tildes, minúsculas). Se toma la primera línea que coincida.
 P_COM = {
     "act": [r"^total (de )?activos?$", r"^activos? totales?$", r"^total activo$"],
-    "ac": [r"^total (de )?activos? corrientes?$", r"^activos? corrientes?,? total$"],
+    "pyp": [r"^total (de )?pasivos? y patrimonio( de los accionistas| neto)?$"],
+    "ac": [r"^total (de )?activos? corrientes?$", r"^activos? corrientes?,? total$", r"^total (de )?activo corriente$"],
     "pas": [r"^total (de )?pasivos?$", r"^pasivos? totales?$", r"^total pasivo$"],
-    "pc": [r"^total (de )?pasivos? corrientes?$"],
+    "pc": [r"^total (de )?pasivos? corrientes?$", r"^total (de )?pasivo corriente$"],
     "pat": [r"^total (de )?patrimonio( neto)?$", r"^patrimonio,? total$", r"^total patrimonio de los accionistas$"],
     "efe": [r"^efectivo y equivalentes de efectivo$", r"^efectivo y equivalentes?$"],
-    "inv": [r"^inventarios?$"],
-    "ing": [r"^ingresos por contratos con clientes$", r"^ventas netas$", r"^ingresos (operacionales|por ventas)$", r"^ventas$"],
-    "cv": [r"^costos? de (los )?productos vendidos$", r"^costos? de ventas$"],
+    "inv": [r"^(total (de )?)?inventarios?( netos?)?$"],
+    "ing": [r"^ingresos por contratos con clientes$", r"^ventas netas$", r"^ingresos (operacionales|por ventas)$", r"^ventas$", r"^ingresos de actividades ordinarias$"],
+    "cv": [r"^costos? de (los )?productos vendidos$", r"^costos? de ventas?$"],
     "ub": [r"^margen bruto$", r"^utilidad bruta$", r"^ganancia bruta$"],
     "uo": [r"^utilidad (en|de) operaci[oa]n(es)?$", r"^resultado operacional( neto)?$", r"^utilidad operativa$", r"^resultado de operaci[oa]n$"],
     "gi": [r"^gastos? por intereses$", r"^gastos financieros$"],
-    "un": [r"^utilidad neta( del (periodo|ejercicio))?$", r"^resultado (neto )?del (periodo|ejercicio)$", r"^ganancia neta( del periodo)?$", r"^resultados? del ejercicio$"],
+    "un": [r"^utilidad neta( del (periodo|ejercicio))?$", r"^resultado (neto )?del (periodo|ejercicio)$", r"^ganancia neta( del periodo)?$", r"^resultados? del ejercicio$", r"^utilidades? (neta )?del periodo$", r"^ganancia neta del (ano|periodo|ejercicio)$"],
 }
 # Puestos de bolsa: ingresos y resultados con su propia nomenclatura (plan de cuentas de la SIMV)
 P_PB = {
@@ -73,6 +74,7 @@ def partidas(txt, esquema):
     R, F = {}, {}
     lineas = [x for x in txt.splitlines() if x.strip()]
     for i, l in enumerate(lineas):
+        if "pat" in R and re.match(r"^\s*(\d\s+)?estados? de flujos? de efectivo\s*$", sin(l)): break   # el flujo repite rótulos (inventarios…)
         rot, vals = fila(l)
         if rot is None or not vals: continue
         if not rot and i:                                                # rótulo en la línea de arriba
@@ -95,6 +97,13 @@ def texto(pdf, max_pag=12):
         for pg in p.pages[:max_pag]:
             out.append(pg.extract_text() or "")
     return out
+
+def ocr(pdf, max_pag=8):
+    """Estados escaneados (imagen): reconocimiento óptico con Tesseract en español. Solo se publica si las cuentas cuadran."""
+    import pytesseract
+    from pdf2image import convert_from_bytes
+    imgs = convert_from_bytes(pdf, dpi=300, first_page=1, last_page=max_pag)
+    return [pytesseract.image_to_string(im, lang="spa", config="--psm 6") for im in imgs]
 
 def ratios(x, meses, pb=False):
     g = lambda k: x.get(k)
@@ -139,33 +148,38 @@ CFG = {
     # Parval: estados semestrales (junio) y auditados (diciembre)
     "PARVA": {"n": "Parallax Valores", "doc": r"semestral|auditad", "no": r"notas estados|resumid|interinos", "pb": True},
     # Alpha: estados trimestrales completos (unificados)
+    "AOCISA": {"n": "César Iglesias", "doc": r"estados? financieros|financial statements|eeff|\bef\b", "no": r"memoria|informe|acta|hecho|calificacion|prospecto", "pb": False},
     "ALPHA": {"n": "Alpha Inversiones", "doc": r"unificad|trimestral|semestral|completo", "no": r"flujo|patrimonio|integrales|sivem|activos|pasivos", "pb": True},
 }
 
-def procesa(S, cod, cfg, docs, maxp=10):
+def procesa(S, cod, cfg, docs, cache, maxp=10):
     vistos, out, log = set(), [], []
     for d in docs:
         if d["c"] != "fin": continue
         t, u = d["t"], d["u"]
         if not re.search(cfg["doc"], sin(t + " " + u)) or re.search(cfg["no"], sin(t + " " + u)): continue
         p = periodo_de(t, u)
-        if not p or p in vistos or p < "2019": continue
+        if not p or p in vistos or p < "2019" or p[5:7] not in ("03", "06", "09", "12"): continue
+        if u in cache: out.append(cache[u]); vistos.add(p); continue
         try: pdf = descarga(S, u)
         except Exception as e: log.append(f"{p}: no se pudo bajar ({type(e).__name__})"); continue
         try: pags = texto(pdf)
         except Exception as e: log.append(f"{p}: PDF ilegible"); continue
-        txt = "\n".join(pags)
-        if len(txt) < 400: log.append(f"{p}: PDF escaneado sin texto"); continue
+        txt = "\n".join(pags); via = "texto"
+        if len(txt) < 400:
+            try: txt = "\n".join(ocr(pdf)); via = "ocr"
+            except Exception as e: log.append(f"{p}: PDF escaneado y el OCR falló ({type(e).__name__})"); continue
         esq = dict(P_COM); 
         if cfg["pb"]: esq.update(P_PB)
         x, F = partidas(txt, esq)
-        if x.get("pat") is None and x.get("act") is not None and x.get("pas") is not None:
-            pass
+        if x.get("act") is None and x.get("pyp") is not None: x["act"] = x["pyp"]; F["act"] = F["pyp"]
         ok = all(x.get(k) is not None for k in ("act", "pas", "pat")) and abs(x["act"] - x["pas"] - x["pat"]) <= 0.005 * abs(x["act"])
         if not ok:
             log.append(f"{p}: no cuadra o faltan partidas ({ {k: x.get(k) for k in ('act','pas','pat')} })"); continue
         meses = int(p[5:7])
-        out.append({"p": p, "t": t[:120], "u": u, "x": x, "f": F, "r": ratios(x, meses, cfg["pb"]), "meses": meses})
+        esc = 1000 if abs(x["act"]) < 5e8 else 1                       # estados en miles de RD$ → a pesos
+        x = {k: v * esc for k, v in x.items() if k != "pyp"}
+        out.append({"p": p, "t": t[:120], "u": u, "x": x, "f": {k: v for k, v in F.items() if k != "pyp"}, "r": ratios(x, meses, cfg["pb"]), "meses": meses, "via": via, "esc": esc})
         vistos.add(p)
         if len(out) >= maxp: break
     out.sort(key=lambda z: z["p"], reverse=True)
@@ -184,11 +198,17 @@ def main():
     if not supa.bajar_archivo("emdocs.json.gz", "data/emdocs.json.gz"): raise SystemExit("No hay emdocs.json.gz")
     E = json.loads(gzip.decompress(open("data/emdocs.json.gz", "rb").read()))["ents"]
     S = requests.Session(); S.headers.update(UA)
+    cache = {}
+    if supa.bajar_archivo("ratios_emisores.json.gz", "data/rat_prev.json.gz") and "--forzar" not in sys.argv:
+        try:
+            for e in json.loads(gzip.decompress(open("data/rat_prev.json.gz", "rb").read()))["ents"].values():
+                for z in e.get("per", []): cache[z["u"]] = z
+        except Exception: pass
     R = {}
     for cod, cfg in CFG.items():
         if pedidos and cod not in pedidos: continue
         docs = sorted(E.get(cod, {}).get("docs", []), key=lambda d: d.get("d") or "", reverse=True)
-        per, log = procesa(S, cod, cfg, docs)
+        per, log = procesa(S, cod, cfg, docs, cache)
         R[cod] = {"n": cfg["n"], "pb": cfg["pb"], "per": per, "log": log[:20]}
         print(f"{cod:9} {len(per)} periodos ·", [p["p"] for p in per], "· descartados:", len(log))
         for l in log[:8]: print("    ", l)
