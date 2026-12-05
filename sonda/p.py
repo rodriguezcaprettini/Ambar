@@ -1,16 +1,28 @@
 import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests"]);sys.path.append(site.getusersitepackages())
-import requests,re,html,urllib.parse as U
+import requests,re,html,urllib.parse as U,json
 S=requests.Session();S.headers["User-Agent"]="Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"
-for u in ["https://cesariglesias.com/accionistas/","https://fideicomisorica.com/documentos/","https://www.promerica.com.do/quienes-somos/publicaciones-institucionales/estados-financieros/","https://bonanzabanco.com.do/estados-auditados/","https://www.alpha.com.do/","https://www.alpha.com.do/media/esfjorzg/estado-de-situacion-financiera-pasivos-diciembre-2025signed.pdf","https://parval.com.do/","https://parval.com.do/wp-content/uploads/2026/08/Estados-Financieros-y-Notas-semestrales-al-30.06.2026.pdf"]:
-    try: r=S.get(u,timeout=40)
-    except Exception as e: print("##",u,"ERR",e);continue
-    ct=r.headers.get("content-type","");t=r.text if "html" in ct else ""
-    print("##",u,r.status_code,ct[:30],len(r.content),"CF" if ("Just a moment" in t or "cf-chl" in t) else "")
-    if t:
-        L=[(U.urljoin(r.url,html.unescape(h)),re.sub(r"<[^>]+>|\s+"," ",x).strip()[:70]) for h,x in re.findall(r'<a[^>]+href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>',t,re.S|re.I)]
-        docs=[l for l in L if re.search(r"\.(pdf|xlsx?)(\?|$)",l[0],re.I)];print(" docs",len(docs))
-        for d in docs[:25]: print("  D",d[0][:150],"|",d[1])
-        pag=[l for l in L if re.search(r"financ|estado|inversion|accionist|document|transpar|publicac|media",l[0]+l[1],re.I) and not re.search(r"\.(pdf|xlsx?)",l[0],re.I)]
-        for p in pag[:20]: print("  P",p[0][:120],"|",p[1])
-        # enlaces a pdf en scripts/json (sitios con JS)
-        js=set(re.findall(r'https?:[^"\'\s<>]+\.pdf',t));print(" pdf en código:",len(js));[print("  J",x[:150]) for x in list(js)[:10]]
+def g(u):
+    try: r=S.get(u,timeout=40);return r
+    except Exception as e: print("ERR",u,e)
+for u in ["https://www.alpha.com.do/sitemap.xml","https://www.alpha.com.do/sitemap","https://www.alpha.com.do/robots.txt","https://parval.com.do/wp-sitemap.xml","https://parval.com.do/sitemap_index.xml"]:
+    r=g(u)
+    if not r: continue
+    print("##",u,r.status_code,len(r.text));locs=re.findall(r"<loc>([^<]+)</loc>",r.text)
+    print(" ",len(locs),[l for l in locs if re.search(r"financ|estado|informac|inversion|transpar|regulat|publicac|document|nosotros|sitemap",l,re.I)][:40])
+    if "robots" in u: print(r.text[:500])
+r=g("https://parval.com.do/wp-json/wp/v2/media?search=estados%20financieros&per_page=100&_fields=source_url,title,date")
+if r is not None:
+    print("## wp media",r.status_code)
+    try:
+        for m in r.json(): print("  M",m["date"][:10],m["source_url"][:150])
+    except Exception as e: print(r.text[:300])
+r=g("https://parval.com.do/wp-json/wp/v2/pages?search=financ&per_page=50&_fields=link,title")
+if r is not None:
+    print("## wp pages",r.status_code)
+    try: [print("  P",m["link"],m["title"]["rendered"]) for m in r.json()]
+    except Exception: print(r.text[:200])
+for u in ["https://www.alpha.com.do/nosotros","https://www.alpha.com.do/sobre-nosotros","https://www.alpha.com.do/informacion-financiera","https://www.alpha.com.do/estados-financieros","https://www.alpha.com.do/transparencia"]:
+    r=g(u)
+    if r is None: continue
+    t=r.text;docs=set(U.urljoin(r.url,h) for h in re.findall(r'href=["\']([^"\']+\.pdf)',t,re.I));print("##",u,r.status_code,len(docs));[print("  D",d[:150]) for d in list(docs)[:30]]
+    print("  links:",[h for h in set(re.findall(r'href=["\'](/[^"\'#]+)',t)) if not h.startswith("/media")][:60])
