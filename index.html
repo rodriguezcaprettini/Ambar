@@ -173,10 +173,14 @@ html,body{height:100%}
 .ci kbd{font:600 11px var(--mono);min-width:86px;padding:2px 6px;border-radius:3px;background:#14233b;color:#fff;text-align:center}.ci kbd.tit{background:#fdf3e1;color:#8a5a10}
 .ci span{color:#0a1628;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cmdbar nav{display:flex;flex:1;overflow-x:auto}
-#cmdbar nav{scrollbar-width:none;position:relative}#cmdbar nav::-webkit-scrollbar{display:none}
+#cmdbar nav{position:relative}
+@supports (-moz-appearance:none){#cmdbar nav{scrollbar-width:thin;scrollbar-color:rgba(199,134,31,.45) transparent}}
+#cmdbar nav::-webkit-scrollbar{height:4px;background:transparent}#cmdbar nav::-webkit-scrollbar-track{background:transparent}
+#cmdbar nav::-webkit-scrollbar-thumb{background:rgba(199,134,31,.4);border-radius:4px}#cmdbar nav:hover::-webkit-scrollbar-thumb{background:rgba(199,134,31,.85)}
+#cmdbar nav::-webkit-scrollbar-button{display:none;width:0;height:0}
 .navar{flex:none;width:22px;border:none;background:#0f1c30;color:var(--gold);font:700 15px var(--sans);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:color .15s,background .15s}
 .navar:hover:not(:disabled){background:var(--gold);color:#0f1c30}.navar:disabled{color:#ffffff26;cursor:default}.navar[hidden]{display:none}
-#cmdbar nav button{display:flex;align-items:center;gap:7px;padding:0 13px!important;border:none!important;border-right:1px solid #ffffff12!important;border-radius:0;background:transparent;color:#eef2f8!important;font:500 12.5px var(--sans)!important;white-space:nowrap;border-bottom:2px solid transparent!important}
+#cmdbar nav button{display:flex;align-items:center;gap:5px;padding:0 9px!important;border:none!important;border-right:1px solid #ffffff12!important;border-radius:0;background:transparent;color:#eef2f8!important;font:500 12.5px var(--sans)!important;white-space:nowrap;border-bottom:2px solid transparent!important}
 #cmdbar nav button kbd{font:600 10.5px var(--mono);color:var(--gold);letter-spacing:.5px}
 #cmdbar nav button:hover{background:#ffffff0d;color:#fff!important}
 #cmdbar nav button.on{background:#14233b;color:#fff!important;border-bottom:2px solid var(--gold)!important}
