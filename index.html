@@ -3345,7 +3345,7 @@ function vvHoy(){const b=$("srb"),IN=SR.inmob,FO=IN?.foto;if(!b||!FO)return;cons
  const cab=[tr("Lugar"),tr("Anuncios"),tr("Apto. venta (USD)"),"USD/m²",tr("Alquiler apto. (USD/mes)"),tr("Rend. bruto")];
  const TN={Apartments:"Apartamentos",Houses:"Casas",Land:"Solares",Commercial:"Comercial"},DN=n=>n.replace(/^Studio$/,tr("Estudio")).replace(/(\d\+?) bedrooms?/,"$1 hab.");
  b.innerHTML=`<h2>${tr("Mercado inmobiliario hoy")} <small class=src>· ${tr("foto del")} ${fd(FO.fecha)} · ${lk(MK,"TuLugar")}</small></h2>
- <div class=chartbox style="height:230px"><canvas id=vvhcv></canvas></div>
+ <div class="chartbox cajno" style="height:230px"><canvas id=vvhcv></canvas></div>
  <h3 class=vvh3>${tr("Ciudades")}</h3><div class="tscroll noplg">${tbl(cab,R.map(x=>fila(x,MK+"/"+x.slug)))}</div>
  <h3 class=vvh3>${tr("Barrios")} <small class=src>· ${tr("con precio por m² publicado")}</small></h3><div class="tscroll noplg">${tbl([tr("Barrio"),tr("Ciudad")].concat(cab.slice(1)),BA.map(x=>{const r=fila(x,MK+"/"+x.cslug+"/"+x.slug);return[r[0],esc(x.ciudad)].concat(r.slice(1))}))}</div>
  <div class="emrg noplg"><div><h3 class=vvh3>${tr("Por tipo de propiedad")}</h3>${tbl([tr("Tipo"),tr("Anuncios"),tr("Venta mediana (USD)"),"USD/m²"],(FO.tipos||[]).map(x=>[tr(TN[x.n]||x.n),u(x.anun),us(x.venta),u(x.m2)]))}</div>
