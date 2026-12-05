@@ -334,5 +334,13 @@
   "rama": "respaldo-2026-12-05-2",
   "fecha": "2026-12-04",
   "resumen": "Más modos en las gráficas (variación absoluta y %, aceleración, base 100 y promedio móvil, con horizonte en menú) en toda la terminal; vista compacta; Configuración propia con la versión; buscador en Editar paneles; cerrar sesión con confirmación; tableros predeterminados de 4 paneles; tope del archivo de noticias en 2004."
+ },
+ {
+  "version": "42",
+  "nombre": "v2026.12.05-3",
+  "commit": "3021e40",
+  "rama": "respaldo-2026-12-05-3",
+  "fecha": "2026-12-04",
+  "resumen": "FX: nueva subsección Tasa mayorista (Plataforma Cambiaria BCRD) con volumen diario; la terminal se ajusta sola al tamaño de la pantalla; el buscador de arriba encuentra emisores y abre su ficha en EMR; arreglos de MKT desde HELP, botones de modo y traducciones."
  }
 ]
