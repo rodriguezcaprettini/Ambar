@@ -1,5 +1,5 @@
 """
-Índice de series para la barra de búsqueda de BCO y DGA.
+Índice de series para la barra de búsqueda de MACRO, BCO y DGA.
 Guarda en la raíz del repositorio (lo sirve GitHub Pages, no Supabase) los nombres de las series de los
 archivos que la terminal no baja hasta que hacen falta: así la barra busca en ellos sin descargarlos.
 Uso: python scripts/indice_series.py        -> escribe indice_series.json
@@ -9,7 +9,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import supa
 
 ARCH = {"banca": "banca.json.gz", "bancae": "banca_ent.json.gz", "bancad": "banca_det.json.gz",
-        "bancai": "banca_ind.json.gz", "adu": "aduanas.json.gz", "adud": "aduanas_det.json.gz"}
+        "bancai": "banca_ind.json.gz", "adu": "aduanas.json.gz", "adud": "aduanas_det.json.gz",
+        # MACRO: la barra de arriba busca en todos los sectores sin bajar los que no se han abierto
+        "real": "sreal.json.gz", "fiscal": "fiscal.json.gz", "externo": "externo.json.gz", "monet": "monetario.json.gz",
+        "turismo": "turismo.json.gz", "trabajo": "trabajo.json.gz", "pagos": "pagos.json.gz"}
 
 def main():
     out = {}

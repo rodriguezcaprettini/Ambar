@@ -319,6 +319,15 @@ def letras_pdf(b, nombre=""):
     return {"f": fecha.isoformat(), "conv": conv, "x": X, "tot": tot}
 
 
+VER = 2  # al subirla, monetario.py rehace los títulos del BC aunque el Banco Central no haya publicado nada nuevo
+
+
+def pct(v):
+    """El Excel guarda el rendimiento como fracción (0.1069 = 10.69%); en unas pocas filas viene dividido otra vez entre 100."""
+    v *= 100
+    return v * 100 if 0 < v < 1 else v
+
+
 def notas_hist():
     """Histórico oficial de resultados de las subastas de notas (2008–hoy), un renglón por emisión y subasta."""
     for _, R in filas("sh"):
@@ -339,7 +348,7 @@ def notas_hist():
             if not isinstance(isin, str) or not isinstance(f, datetime.datetime): continue
             v = at(jv); va = num(at(jva))
             x = {"isin": isin.strip(), "venc": v.date().isoformat() if isinstance(v, datetime.datetime) else str(v or ""), "dias": int(num(at(jd)) or 0),
-                 "rec": (num(at(jvr)) or 0) / 1e6, "adj": (va or 0) / 1e6, "pc": num(at(jpc)), "rp": (num(at(jrp)) * 100) if num(at(jrp)) is not None and va else None,
+                 "rec": (num(at(jvr)) or 0) / 1e6, "adj": (va or 0) / 1e6, "pc": num(at(jpc)), "rp": pct(num(at(jrp))) if num(at(jrp)) is not None and va else None,
                  "rc": None, "ro": None, "des": not va}
             k = f.date().isoformat()
             H.setdefault(k, {"f": k, "conv": [], "x": [], "tot": {}})["x"].append(x)

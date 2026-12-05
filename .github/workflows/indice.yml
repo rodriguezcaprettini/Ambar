@@ -1,4 +1,4 @@
-# Índice de series para la barra de búsqueda (BCO y DGA). Una vez por semana; solo guarda si cambió.
+# Índice de series para la barra de búsqueda (MACRO, BCO y DGA). Una vez por semana; solo guarda si cambió.
 name: Índice de series
 on:
   schedule: [{ cron: "17 9 * * 1" }]

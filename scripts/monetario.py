@@ -157,7 +157,7 @@ def main():
         for u in bc_omab.ARCH.values():
             try: ahora[u.rsplit("/", 1)[-1]] = requests.head(u, params={"v": time.time_ns()}, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
             except Exception: ahora[u.rsplit("/", 1)[-1]] = None
-        if prev and all(ahora.get(f) and ahora[f] == prev.get(f) for f in list(ARCH.values()) + ["balance_general.pdf"] + [u.rsplit("/", 1)[-1] for u in bc_omab.ARCH.values()]) and "--forzar" not in sys.argv:
+        if prev and prev.get("_ver") == bc_omab.VER and all(ahora.get(f) and ahora[f] == prev.get(f) for f in list(ARCH.values()) + ["balance_general.pdf"] + [u.rsplit("/", 1)[-1] for u in bc_omab.ARCH.values()]) and "--forzar" not in sys.argv:
             print("Sector monetario: ningún archivo cambió en el Banco Central."); return
     G = []
     def intenta(k, fn):
@@ -199,6 +199,7 @@ def main():
             json.dump(HS, open("data/bcrd_subastas.json", "w"), ensure_ascii=False); supa.subir_archivo("data/bcrd_subastas.json", "estado/bcrd_subastas.json")
         if subir:
             for u in bc_omab.ARCH.values(): MOD[u.rsplit("/", 1)[-1]] = ahora.get(u.rsplit("/", 1)[-1])
+            MOD["_ver"] = bc_omab.VER
     except Exception as e:
         print("Títulos valores del Banco Central: no se pudieron leer", e)
     for g in G:
