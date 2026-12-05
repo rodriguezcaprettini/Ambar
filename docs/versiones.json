@@ -366,5 +366,13 @@
   "rama": "respaldo-2026-12-05-6",
   "fecha": "2026-12-04",
   "resumen": "Estados financieros de César Iglesias, Fideicomiso Rica, Alpha y Parval (EMR) y de Promerica y Bonanza (BCO); noticias de todos los bancos en Fichas por entidad; bibliotecas sin series escondidas; menú sin parpadeo."
+ },
+ {
+  "version": "46",
+  "nombre": "v2026.12.05-7",
+  "commit": "f0ca1dd",
+  "rama": "respaldo-2026-12-05-7",
+  "fecha": "2026-12-04",
+  "resumen": "Ratios financieros de César Iglesias, Rica, Parval y Alpha en EMR (partidas, fórmulas y PDF fuente; OCR para estados escaneados); la barra universal encuentra estados financieros; barra de secciones con desplazamiento fino ámbar."
  }
 ]
