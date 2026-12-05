@@ -1078,7 +1078,7 @@ try{if(localStorage.getItem("ambar-dens")!="0")document.body.classList.add("dens
 // Configuración de la terminal (no es el editor de paneles)
 function cfgAbrir(){let ov=$("mktov");if(!ov){ov=document.createElement("div");ov.id="mktov";document.body.appendChild(ov)}
  const draw=()=>{const dn=document.body.classList.contains("dens"),row=(t,d,btn)=>`<div class=cfgrow><span><b>${t}</b><small>${d}</small></span>${btn}</div>`;
-  ov.innerHTML=`<div class="mkbox cfgbox"><div class=mkhd><h2>${tr("Configuración")}</h2><span class="cnt cfgver">ÁMBAR · ${AMBARV}</span></div><div style="padding:6px 18px 4px">
+  ov.innerHTML=`<div class="mkbox cfgbox"><div class=mkhd><h2>${tr("Configuración")}</h2><span class="cnt cfgver">ÁMBAR · ${AMBARV}</span><button id=cfgx title="${tr("Cerrar")}" style="margin-left:12px;background:none;border:0;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:0 4px">×</button></div><div style="padding:6px 18px 4px">
   ${row(tr("Versión de la terminal"),tr("La que estás usando ahora. Las novedades de cada versión están en la guía de uso."),`<span class=cfgver>${AMBARV.replace("VERSIÓN",tr("Versión"))}</span>`)}
   ${row(tr("Vista compacta"),tr("Reduce márgenes y ajusta la gráfica al alto de la pantalla para hacer menos scroll."),seg("cfgdn",[["1","Compacta"],["0","Amplia"]],dn?"1":"0"))}
   ${row(tr("Ajuste a la pantalla"),tr("En pantallas más pequeñas reduce toda la terminal en proporción para que quepa igual que en una grande.")+" "+tr("Escala actual")+": "+Math.round(UIZ*100)+"%",seg("cfgft",[["1","Automático"],["0","Desactivado"]],(()=>{try{return localStorage.getItem("ambar-fit")=="0"?"0":"1"}catch(e){return "1"}})()))}
@@ -1091,7 +1091,7 @@ function cfgAbrir(){let ov=$("mktov");if(!ov){ov=document.createElement("div");o
   </div><div class=mkfoot><span class=cnt></span><button class="selb pri" id=cfgok>${tr("Cerrar")}</button></div></div>`;
   segBind("cfgdn",v=>{document.body.classList.toggle("dens",v=="1");try{localStorage.setItem("ambar-dens",v)}catch(e){}draw();try{show(location.hash.slice(1)||"mercado")}catch(e){}});
   segBind("cfgft",v=>{try{localStorage.setItem("ambar-fit",v)}catch(e){}uiAjusta();draw();try{show(location.hash.slice(1)||"mercado")}catch(e){}});segBind("cfglg",v=>{setLang(v);draw()});segBind("cfgtm",v=>{const t=$("tema");if(t&&t.checked!=(v=="1"))t.click();draw()});
-  $("cfgpn").onclick=()=>{ov.remove();go("mercado");setTimeout(()=>mktEdit("tab"),150)};$("cfgok").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};if(typeof tAll=="function")tAll(ov)};
+  $("cfgpn").onclick=()=>{ov.remove();go("mercado");setTimeout(()=>mktEdit("tab"),150)};$("cfgok").onclick=()=>ov.remove();$("cfgx").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};if(typeof tAll=="function")tAll(ov)};
  draw()}
 function mktEdit(cat){MKG=null;MKGQ="";const p=mktPref(),all=Object.keys(MKT_NOM),en=k=>p.cols.some(c=>c.includes(k)),macK=id=>Object.keys(p.gr||{}).find(k=>p.gr[k]&&p.gr[k].mac==id&&en(k));
  let ov=$("mktov");if(!ov){ov=document.createElement("div");ov.id="mktov";document.body.appendChild(ov)}
