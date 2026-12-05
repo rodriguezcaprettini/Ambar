@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 HOY = dt.datetime.now(ZoneInfo("America/Santo_Domingo")).date().isoformat()
 POR_FUENTE = 300   # titulares recientes por fuente en el estado del robot (el archivo completo vive en la tabla de Supabase)
-DESDE = "1990-01-01"  # el archivo histórico llega hasta donde lo permita cada medio
+DESDE = "2004-01-01"  # tope del archivo histórico: no se guardan noticias anteriores a 2004 (cuida el tamaño de la base de datos)
 CAT = {"finanzas": "Finanzas", "negocios": "Negocios", "energia": "Energía", "consumo": "Consumo",
        "empleo": "Empleo", "economia": "Economía", "opinion": "Opinión", "banca": "Banca",
        "noticias-nacionales": "Nacionales", "mercado-de-valores": "Mercado de valores",
