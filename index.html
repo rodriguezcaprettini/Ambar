@@ -173,7 +173,7 @@ html,body{height:100%}
 .ci kbd{font:600 11px var(--mono);min-width:86px;padding:2px 6px;border-radius:3px;background:#14233b;color:#fff;text-align:center}.ci kbd.tit{background:#fdf3e1;color:#8a5a10}
 .ci span{color:#0a1628;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cmdbar nav{display:flex;flex:1;overflow-x:auto}
-#cmdbar nav{scrollbar-width:thin;scrollbar-color:rgba(199,134,31,.45) transparent}
+@supports (-moz-appearance:none){#cmdbar nav{scrollbar-width:thin;scrollbar-color:rgba(199,134,31,.45) transparent}}
 #cmdbar nav::-webkit-scrollbar{height:4px;background:transparent}
 #cmdbar nav::-webkit-scrollbar-track{background:transparent}
 #cmdbar nav::-webkit-scrollbar-thumb{background:rgba(199,134,31,.4);border-radius:4px}
