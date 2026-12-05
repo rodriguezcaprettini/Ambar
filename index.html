@@ -2723,7 +2723,7 @@ function mbBar(el,id,src,pick,ds){if(!el||el.querySelector(":scope>.mbq"))return
  const run=()=>{MBQ[id]=i.value;nav();const t=mbTok(i.value);if(!t.length){r.hidden=true;H=[];return}
   H=[];const vis=new Set();SRC().forEach(([c,g,gt,sec])=>{const G=mbGrupo(c,g),base=sinAc(tr(gt)+" "+gt+" "+tr(sec||"")).toLowerCase();if(!G){if(mbOk(t,base))H.push({c,g,gt,sec,s:null,n:tr(gt),k:3});return}
    if(mbOk(t,base)&&!vis.has(c+"|"+g)){vis.add(c+"|"+g);H.push({c,g,gt,sec,s:null,n:tr(gt),k:3,gr:1})}
-   G.series.forEach(s=>{const n=sinAc(s.n+" "+tr(s.n)).toLowerCase(),key=c+"|"+g+"|"+s.n;if(vis.has(key)||!mbOk(t,n+" "+base))return;vis.add(key);H.push({c,g,gt,sec,s:s.id,n:tr(s.n),u:s.u,f:G.f,k:mbOk(t,n)?2:1})})});
+   G.series.forEach(s=>{const n=sinAc(s.n+" "+tr(s.n)).toLowerCase(),key=c+"|"+gt+"|"+(sec||"")+"|"+s.n;if(vis.has(key)||!mbOk(t,n+" "+base))return;vis.add(key);H.push({c,g,gt,sec,s:s.id,n:tr(s.n),u:s.u,f:G.f,k:mbOk(t,n)?2:1})})});
   H.sort((a,b)=>b.k-a.k);const tot=H.filter(h=>!h.gr).length,ng=H.filter(h=>h.gr).length;H=H.slice(0,80);sel=0;
   r.innerHTML=H.length?`<div class=mbh>${ng?f(ng,0)+" "+tr(ng==1?"tema":"temas")+" · ":""}${f(tot,0)} ${tr(tot==1?"serie":"series")}${H.length<tot+ng?" · "+tr("se muestran las primeras 80"):""} · ${tr("Enter abre la primera")}</div>`+H.map((h,j)=>`<a data-j=${j}><b>${h.gr?"▸ ":""}${esc(h.n)}</b><small>${h.gr?tr("Ver todo el tema"):esc(tr(h.gt))}${h.sec?" · "+esc(tr(h.sec)):""}${h.u?" · "+esc(tr(h.u)):""}${h.f&&SERF[h.f]?" · "+tr(SERF[h.f]):""}</small></a>`).join(""):`<div class=mbh>${tr("No hay series que coincidan en esta sección. Prueba con otras palabras o búscala en SER (todas las series de la terminal).")}</div>`;r.hidden=false;pinta()};
  const ir=h=>{r.hidden=true;i.blur();pick(h.c,h.g,h.s)};
