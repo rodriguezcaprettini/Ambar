@@ -318,5 +318,13 @@
   "rama": "respaldo-2026-12-04-8",
   "fecha": "2026-12-04",
   "resumen": "EMR del Banco Central en pestañas, con subastas de letras y notas en una sola gráfica (montos en barras, rendimientos en líneas); barra de búsqueda única arriba de MACRO que busca en todos los sectores; búsqueda con índice en GitHub Pages, sin gasto de Supabase."
+ },
+ {
+  "version": "40",
+  "nombre": "v2026.12.05-1",
+  "commit": "391aa07",
+  "rama": "respaldo-2026-12-05-1",
+  "fecha": "2026-12-04",
+  "resumen": "Barra de búsqueda de series en FX: busca en referencia, promedio compra/venta, sondeo, otras monedas y volumen, y abre la subsección con la serie elegida."
  }
 ]
