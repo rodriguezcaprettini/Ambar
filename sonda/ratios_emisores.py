@@ -111,7 +111,7 @@ def ratios(x, meses, pb=False):
     an = 12 / meses if meses else None
     R = {}
     R["liq"] = d(g("ac"), g("pc"))
-    R["acida"] = d((g("ac") - (g("inv") or 0)) if g("ac") is not None else None, g("pc"))
+    R["acida"] = d(g("ac") - g("inv"), g("pc")) if g("ac") is not None and g("inv") is not None else None
     R["end"] = d(g("pas"), g("act"))
     R["dpat"] = d(g("pas"), g("pat"))
     R["apal"] = d(g("act"), g("pat"))
@@ -132,6 +132,10 @@ def periodo_de(t, u):
         return f"{y}-{int(m.group(2)):02d}"
     m = re.search(r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\D{0,12}(20\d{2})", s)
     if m: return f"{m.group(2)}-{MES[m.group(1)]:02d}"
+    if "semestre" in s or "semestral" in s:
+        y = re.search(r"\b(20\d{2})\b", s)
+        if y and re.search(r"\b(primer|1er)\b", s): return f"{y.group(1)}-06"
+        if y and re.search(r"\b(segundo|2do)\b", s): return f"{y.group(1)}-12"
     tri = {"1er": 3, "primer": 3, "2do": 6, "segundo": 6, "3er": 9, "tercer": 9, "4to": 12, "cuarto": 12, "ene mar": 3, "abr jun": 6, "jul sep": 9, "jul sept": 9, "oct dic": 12}
     y = re.search(r"\b(20\d{2})\b", s)
     for k, mm in tri.items():
