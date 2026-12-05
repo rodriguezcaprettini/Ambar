@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.05-1</title>
+<title>Ámbar · Guía de uso · v2026.12.05-2</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 40 · v2026.12.05-1<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 41 · v2026.12.05-2<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,11 +257,25 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (40 · v2026.12.05-1)</h2><h2 data-l="en">11. What's new (40 · v2026.12.05-1)</h2>
+<h2 data-l="es">11. Novedades de esta versión (41 · v2026.12.05-2)</h2><h2 data-l="en">11. What's new (41 · v2026.12.05-2)</h2>
 <div data-l="es"><ul>
-<li><b>Barra de búsqueda en FX:</b> arriba de las subsecciones de Divisas puedes escribir o describir la serie que buscas (ej. "euro", "volumen agentes", "eur transferencia venta"). Busca en Referencia, Promedio compra/venta, Sondeo, Otras monedas y Volumen, y abre la subsección ya configurada con la serie elegida.</li></ul></div>
+<li><b>Más modos en las gráficas:</b> en "Mostrar" puedes elegir Nivel, Variación absoluta, Variación %, Aceleración, Base 100 y Promedio móvil. Al pasar el ratón por un modo se abre el menú para elegir contra qué comparar (diaria o mensual, 3M, 6M, 9M, YTD, anual) o la ventana del promedio (3M a 5A). Debajo de la gráfica se explica el cálculo. Funciona en MACRO (incluida Inflación), FX, BCO, DGA, DGII, HAC, PEN, MICM, VIV, SER y CREAR.</li>
+<li><b>Vista compacta:</b> menos márgenes y la gráfica ajustada al alto de la pantalla, para hacer menos scroll. Se cambia en Configuración.</li>
+<li><b>Configuración:</b> el botón abre su propio menú con la versión de la terminal, vista compacta o amplia, idioma, tema, zona horaria y accesos a Editar paneles, tus gráficas y esta guía.</li>
+<li><b>Editar paneles con buscador:</b> la barra de arriba encuentra paneles armados, series y tus gráficas guardadas; una serie se agrega al tablero como gráfica.</li>
+<li><b>Tableros nuevos de 4 paneles:</b> los tableros predeterminados empiezan con cuatro paneles; puedes agregar más.</li>
+<li><b>Cerrar sesión:</b> el botón es rojo y pide confirmación.</li>
+<li><b>Banco Central en EMR:</b> los saldos en dólares que la SIMV reporta solo en meses aislados se tratan como error de la fuente (con nota) y las monedas sin datos no se grafican.</li>
+<li><b>Cifras más legibles:</b> el cero ya no lleva marca interior, para que no se confunda con un 8.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>Search bar in FX:</b> above the FX subsections you can type or describe the series you want (e.g. "euro", "volume exchange agents"). It searches Reference, Average buy/sell, Survey, Other currencies and Volume, and opens the subsection already set to the chosen series.</li></ul></div>
+<li><b>More chart modes:</b> under "Show" you can pick Level, Absolute change, % change, Acceleration, Base 100 and Moving average. Hover a mode to choose what to compare against (daily or monthly, 3M, 6M, 9M, YTD, annual) or the averaging window (3M to 5Y). The calculation is explained below the chart. Available in MACRO (including Inflation), FX, BCO, DGA, DGII, HAC, PEN, MICM, VIV, SER and CREAR.</li>
+<li><b>Compact view:</b> tighter margins and a chart sized to the screen height, for less scrolling. Switch it in Settings.</li>
+<li><b>Settings:</b> the button opens its own menu with the terminal version, compact or roomy view, language, theme, time zone and shortcuts to Edit panels, your charts and this guide.</li>
+<li><b>Edit panels with search:</b> the top bar finds ready-made panels, series and your saved charts; a series is added to the dashboard as a chart.</li>
+<li><b>New dashboards with 4 panels:</b> default dashboards start with four panels; you can add more.</li>
+<li><b>Log out:</b> the button is red and asks for confirmation.</li>
+<li><b>Central Bank in EMR:</b> dollar balances that SIMV reports only in isolated months are treated as a source error (with a note), and currencies with no data are not charted.</li>
+<li><b>Clearer figures:</b> the zero no longer has an inner mark, so it is not mistaken for an 8.</li></ul></div>
 </section>
 </main>
 </div>

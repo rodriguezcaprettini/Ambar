@@ -326,5 +326,13 @@
   "rama": "respaldo-2026-12-05-1",
   "fecha": "2026-12-04",
   "resumen": "Barra de búsqueda de series en FX: busca en referencia, promedio compra/venta, sondeo, otras monedas y volumen, y abre la subsección con la serie elegida."
+ },
+ {
+  "version": "41",
+  "nombre": "v2026.12.05-2",
+  "commit": "c9f2a77",
+  "rama": "respaldo-2026-12-05-2",
+  "fecha": "2026-12-04",
+  "resumen": "Más modos en las gráficas (variación absoluta y %, aceleración, base 100 y promedio móvil, con horizonte en menú) en toda la terminal; vista compacta; Configuración propia con la versión; buscador en Editar paneles; cerrar sesión con confirmación; tableros predeterminados de 4 paneles; tope del archivo de noticias en 2004."
  }
 ]
