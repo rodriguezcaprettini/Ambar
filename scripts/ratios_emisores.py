@@ -100,6 +100,10 @@ def texto(pdf, max_pag=12):
 
 def ocr(pdf, max_pag=8):
     """Estados escaneados (imagen): reconocimiento óptico con Tesseract en español. Solo se publica si las cuentas cuadran."""
+    import shutil, subprocess
+    if not shutil.which("tesseract"):                                   # se instala solo cuando hace falta (no en cada corrida)
+        subprocess.run("sudo apt-get -qq update && sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-spa poppler-utils", shell=True, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pytesseract", "pdf2image"], check=True)
     import pytesseract
     from pdf2image import convert_from_bytes
     imgs = convert_from_bytes(pdf, dpi=300, first_page=1, last_page=max_pag)

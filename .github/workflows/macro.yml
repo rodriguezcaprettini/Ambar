@@ -78,10 +78,7 @@ jobs:
       - name: Ratios financieros de emisores no bancarios (una vez al día; OCR para estados escaneados)
         continue-on-error: true
         timeout-minutes: 20
-        run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-spa poppler-utils >/dev/null
-          pip install -q pytesseract pdf2image
-          python scripts/ratios_emisores.py
+        run: python scripts/ratios_emisores.py
       - name: Índice del contenido de los archivos del Banco Central
         continue-on-error: true
         run: python scripts/indice_archivos.py
