@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ámbar · Guía de uso · v2026.12.05-4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--tx);background:var(--fondo)}
+header{background:var(--nav);color:#fff;padding:22px 40px;display:flex;align-items:center;gap:18px}
+header .logo{font:800 30px Inter,sans-serif;letter-spacing:.5px}
+header .tag{color:var(--oro);font:700 12px ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}
+header .ver{margin-left:auto;font:12px ui-monospace,monospace;opacity:.85;text-align:right}
+header button{background:transparent;border:1px solid #fff6;color:#fff;border-radius:4px;padding:3px 9px;cursor:pointer;font-weight:600}
+header button.on{background:var(--oro);border-color:var(--oro)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1280px;margin:0 auto;padding:28px 40px 80px}
+nav{position:sticky;top:20px;align-self:start;background:#fff;border:1px solid var(--ln);border-radius:8px;padding:14px 16px;font-size:13.5px}
+nav b{display:block;font:700 11px ui-monospace,monospace;letter-spacing:1px;color:var(--oro);margin:6px 0 8px;text-transform:uppercase}
+nav a{display:block;color:var(--tx);text-decoration:none;padding:3px 0;font-weight:500}
+nav a:hover{color:var(--oro)}
+section{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:22px 28px;margin-bottom:18px}
+h2{margin:0 0 12px;font-size:19px;border-left:3px solid var(--oro);padding-left:10px}
+h3{font-size:15.5px;margin:18px 0 6px}
+code,kbd{font:600 12.5px ui-monospace,monospace;background:#eef2f8;border:1px solid var(--ln);border-radius:4px;padding:1px 6px}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--ln);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#eef2f8;font:700 12px ui-monospace,monospace;letter-spacing:.4px}
+td:first-child{white-space:nowrap;font-weight:700}
+.nota{background:#fff7e8;border-left:3px solid var(--oro);padding:9px 12px;border-radius:4px;margin:10px 0}
+ul{padding-left:20px}li{margin:3px 0}
+footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
+[data-l=en]{display:none}body.en [data-l=es]{display:none}body.en [data-l=en]{display:revert}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 43 · v2026.12.05-4<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
+</header>
+<div class="wrap">
+<nav>
+ <b data-l="es">Contenido</b><b data-l="en">Contents</b>
+ <a href="#inicio"><span data-l="es">1. Primeros pasos</span><span data-l="en">1. Getting started</span></a>
+ <a href="#pantalla"><span data-l="es">2. La pantalla</span><span data-l="en">2. The screen</span></a>
+ <a href="#funciones"><span data-l="es">3. Funciones (pestañas)</span><span data-l="en">3. Functions (tabs)</span></a>
+ <a href="#graficas"><span data-l="es">4. Gráficas y series</span><span data-l="en">4. Charts and series</span></a>
+ <a href="#tablas"><span data-l="es">5. Tablas</span><span data-l="en">5. Tables</span></a>
+ <a href="#tableros"><span data-l="es">6. Tableros (dashboards)</span><span data-l="en">6. Dashboards</span></a>
+ <a href="#crear"><span data-l="es">7. CREAR y buscador</span><span data-l="en">7. CREATE and search</span></a>
+ <a href="#biblio"><span data-l="es">8. Bibliotecas</span><span data-l="en">8. Libraries</span></a>
+ <a href="#datos"><span data-l="es">9. De dónde salen los datos</span><span data-l="en">9. Where the data comes from</span></a>
+ <a href="#atajos"><span data-l="es">10. Atajos</span><span data-l="en">10. Shortcuts</span></a>
+ <a href="#novedades"><span data-l="es">11. Novedades de esta versión</span><span data-l="en">11. What's new</span></a>
+</nav>
+<main>
+
+<section id="inicio">
+<h2 data-l="es">1. Primeros pasos</h2><h2 data-l="en">1. Getting started</h2>
+<div data-l="es">
+<p>Ámbar es una terminal de escritorio (pensada para computadora, no para teléfono). Entra con tu correo y contraseña. La primera vez, la terminal te pregunta tu zona horaria; los datos siempre se fechan en hora de República Dominicana y el reloj de RD aparece en la barra de abajo.</p>
+<ul><li><b>Idioma:</b> botones <code>ES</code> / <code>EN</code> arriba a la derecha. Toda la terminal cambia de idioma, incluidos los nombres de las series.</li>
+<li><b>Configuración:</b> zona horaria, perfil y contraseña.</li>
+<li><b>Fechas:</b> siempre en formato DD-MMM-AAAA (03-DIC-2026) y los meses MMM-AAAA (DIC-2026). Las cajas de fecha se escriben o se eligen con el calendario.</li></ul>
+</div>
+<div data-l="en">
+<p>Ámbar is a desktop terminal (built for computers, not phones). Sign in with your email and password. The first time, it asks for your time zone; data is always dated in Dominican Republic time and the DR clock is shown in the bottom bar.</p>
+<ul><li><b>Language:</b> <code>ES</code> / <code>EN</code> buttons at top right. The whole terminal switches, including series names.</li>
+<li><b>Settings:</b> time zone, profile and password.</li>
+<li><b>Dates:</b> always DD-MMM-YYYY (03-DEC-2026); months MMM-YYYY. Date boxes can be typed or picked from the calendar.</li></ul>
+</div>
+</section>
+
+<section id="pantalla">
+<h2 data-l="es">2. La pantalla</h2><h2 data-l="en">2. The screen</h2>
+<div data-l="es"><table>
+<tr><th>Zona</th><th>Para qué sirve</th></tr>
+<tr><td>Buscador (arriba a la izquierda)</td><td>Escribe un título, emisor, función o noticia y pulsa <code>Ir</code> o Enter. También acepta códigos de función (<code>FX</code>, <code>DGII</code>…).</td></tr>
+<tr><td>Barra de funciones</td><td>Las pestañas de cada sección (MKT, RF, FX, MACRO…). Ver la sección 3.</td></tr>
+<tr><td>Cinta de precios</td><td>Últimas operaciones de la bolsa con su variación. La fecha de la izquierda elige la sesión; con <kbd>Esc</kbd> vuelves a la más reciente.</td></tr>
+<tr><td>Indicadores (tarjetas de color)</td><td>Cifras clave de la sección. Verde = mejora, rojo = empeora (en lo que sube y es malo, como intereses o morosidad, subir es rojo).</td></tr>
+<tr><td>Barra de abajo</td><td>Sesiones disponibles, último cierre y el reloj de RD. A la derecha, avisos de novedades y el chat.</td></tr>
+</table>
+<p class="nota">Todo enlace «Ver más» lleva a otra parte de la terminal y allí aparece un botón <b>Volver</b> para regresar a donde estabas.</p></div>
+<div data-l="en"><table>
+<tr><th>Area</th><th>What it does</th></tr>
+<tr><td>Search (top left)</td><td>Type a security, issuer, function or news headline and press <code>Go</code> or Enter. Function codes (<code>FX</code>, <code>DGII</code>…) work too.</td></tr>
+<tr><td>Function bar</td><td>Tabs for each section (MKT, RF, FX, MACRO…). See section 3.</td></tr>
+<tr><td>Price tape</td><td>Latest stock exchange trades and changes. The date on the left picks the session; <kbd>Esc</kbd> returns to the latest.</td></tr>
+<tr><td>Indicator cards</td><td>Key figures. Green = better, red = worse (where higher is bad, such as interest or delinquency, higher is red).</td></tr>
+<tr><td>Bottom bar</td><td>Available sessions, last close and the DR clock. On the right, news alerts and chat.</td></tr>
+</table>
+<p class="nota">Every "See more" link takes you elsewhere in the terminal and shows a <b>Back</b> button to return.</p></div>
+</section>
+
+<section id="funciones">
+<h2 data-l="es">3. Funciones (pestañas)</h2><h2 data-l="en">3. Functions (tabs)</h2>
+<div data-l="es"><table>
+<tr><th>Código</th><th>Sección y contenido</th></tr>
+<tr><td>MKT</td><td>Mercado: resumen de la sesión de la bolsa (BVRD), divisas, curva soberana, publicaciones recientes y noticias. Es la pantalla principal y admite tableros propios.</td></tr>
+<tr><td>RF</td><td>Renta fija: bonos, precios, rendimientos y curva.</td></tr>
+<tr><td>FND</td><td>Fondos de inversión y fideicomisos.</td></tr>
+<tr><td>EMI</td><td>Emisiones registradas.</td></tr>
+<tr><td>SER</td><td>Series: catálogo de todas las series por categoría, con frecuencia, último dato, publicador, próxima actualización estimada, gráfica arrastrable, tabla, medidas (valor, variaciones, acumulados) y botón EDITAR que abre CREAR. Incluye la BVRD (mercado secundario y primario, por emisor y por puesto). Escribe HELP en el buscador para ver todas las funciones.</td></tr>
+<tr><td>EMR</td><td>Emisores: una página por emisor con operaciones, nocional en circulación (DOP, USD y total a la tasa de referencia del BCRD), perfil de vencimientos, custodia y colocaciones (SIMV), historial de emisiones (clic para abrir cada título), calificaciones, documentos por categoría y, para bancos, datos financieros e indicadores de crédito (SB). Cada gráfica tiene su propio período.</td></tr>
+<tr><td>OPS</td><td>Operaciones de la bolsa.</td></tr>
+<tr><td>PDB</td><td>Puestos de bolsa.</td></tr>
+<tr><td>FX</td><td>Divisas del Banco Central: referencia, promedio compra/venta, sondeo, otras monedas, volatilidad, derivados y volumen. Puede verse USD/DOP o DOP/USD.</td></tr>
+<tr><td>MACRO</td><td>Banco Central: inflación, sector real, fiscal, externo, monetario y financiero (incluye el <b>balance del Banco Central</b>), turismo, trabajo, sistemas de pago y publicaciones.</td></tr>
+<tr><td>VIV</td><td>Vivienda (MIVHED).</td></tr>
+<tr><td>BCO</td><td>Banca (Superintendencia de Bancos): cartera, depósitos, morosidad, solvencia; fichas por entidad; biblioteca con estados financieros de cada banco.</td></tr>
+<tr><td>DGA</td><td>Aduanas: importaciones, exportaciones, recaudación y estudios.</td></tr>
+<tr><td>DGII</td><td>Impuestos Internos: recaudación por impuesto, ITBIS, alcoholes y tabaco, hidrocarburos, parque vehicular (incluido el boletín anual por marca y origen) y biblioteca.</td></tr>
+<tr><td>HAC</td><td>Finanzas públicas (Hacienda y DIGEPRES): ingresos, gastos, resultado y financiamiento.</td></tr>
+<tr><td>PEN</td><td>Pensiones (SIPEN): afiliados, cotizantes, patrimonio, rentabilidad y cartera de los fondos por emisor, instrumento y fondo.</td></tr>
+<tr><td>NEWS</td><td>Noticias económicas de los medios dominicanos.</td></tr>
+<tr><td>PORT</td><td>Portafolio: tus posiciones y su análisis.</td></tr>
+</table></div>
+<div data-l="en"><table>
+<tr><th>Code</th><th>Section and content</th></tr>
+<tr><td>MKT</td><td>Market: stock exchange (BVRD) session summary, FX, sovereign curve, recent publications and news. Main screen; supports custom dashboards.</td></tr>
+<tr><td>RF</td><td>Fixed income: bonds, prices, yields and curve.</td></tr>
+<tr><td>FND</td><td>Investment funds and trusts.</td></tr>
+<tr><td>EMI</td><td>Registered issues.</td></tr>
+<tr><td>SER</td><td>Series: catalog of every series by category, with frequency, latest data, publisher, estimated next update, draggable chart, table, measures (value, changes, cumulative) and an EDIT button that opens CREATE. Includes the BVRD (secondary and primary market, by issuer and by broker). Type HELP in the search box to see every function.</td></tr>
+<tr><td>EMR</td><td>Issuers: one page per issuer with trades, notional outstanding (DOP, USD and total at the BCRD reference rate), maturity profile, custody and placements (SIMV), issuance history (click to open each security), ratings, documents by category and, for banks, financial highlights and credit ratios (SB). Each chart has its own period.</td></tr>
+<tr><td>OPS</td><td>Exchange trades.</td></tr>
+<tr><td>PDB</td><td>Brokerage firms.</td></tr>
+<tr><td>FX</td><td>Central Bank FX: reference, buy/sell average, survey, other currencies, volatility, derivatives and volume. USD/DOP or DOP/USD.</td></tr>
+<tr><td>MACRO</td><td>Central Bank: inflation, real, fiscal, external, monetary and financial sector (including the <b>Central Bank balance sheet</b>), tourism, labor, payments and publications.</td></tr>
+<tr><td>VIV</td><td>Housing (MIVHED).</td></tr>
+<tr><td>BCO</td><td>Banking (Superintendency of Banks): loans, deposits, delinquency, solvency; entity profiles; library with each bank's financial statements.</td></tr>
+<tr><td>DGA</td><td>Customs: imports, exports, revenue and studies.</td></tr>
+<tr><td>DGII</td><td>Internal Revenue: revenue by tax, VAT, alcohol and tobacco, fuels, vehicle fleet (including the annual bulletin by brand and origin) and library.</td></tr>
+<tr><td>HAC</td><td>Public finance (Finance Ministry and DIGEPRES): revenue, spending, balance and financing.</td></tr>
+<tr><td>PEN</td><td>Pensions (SIPEN): members, contributors, assets, returns and fund portfolio by issuer, instrument and fund.</td></tr>
+<tr><td>NEWS</td><td>Economic news from Dominican media.</td></tr>
+<tr><td>PORT</td><td>Portfolio: your positions and analysis.</td></tr>
+</table></div>
+</section>
+
+<section id="graficas">
+<h2 data-l="es">4. Gráficas y series</h2><h2 data-l="en">4. Charts and series</h2>
+<div data-l="es">
+<h3>Elegir series</h3>
+<ul><li>A la izquierda de cada gráfica está la lista de series. Marca las que quieras comparar: <b>hasta 12 por gráfica</b>.</li>
+<li><b>Marcar todas</b> marca las que se ven en la lista (si escribiste en el buscador o abriste una rama, solo esas). <b>Marcar solo las principales</b> marca las series que agrupan a otras (totales y subtotales).</li>
+<li><kbd>Mayús</kbd> + clic marca o desmarca un tramo de la lista.</li>
+<li>Las flechas ▸ abren o cierran las ramas; «Expandir todo / Contraer» lo hace con todas.</li></ul>
+<h3>Mostrar y graficar</h3>
+<ul><li><b>Mostrar:</b> nivel, cambio vs. año anterior, cambio vs. periodo anterior, acumulado en el año, últimos 12 meses (según la serie).</li>
+<li><b>Gráfica:</b> línea, barras, área o proporción.</li>
+<li><b>Rango:</b> 6M, YTD, 1A, 3A, 5A, 10A, TODO o PERSONALIZADO con fechas. También puedes arrastrar la gráfica para moverte en el tiempo.</li>
+<li>La <b>cajita</b> sobre la gráfica muestra el nombre completo de cada serie, su último dato y su variación; la variación se calcula desde la fecha que eliges en «Var. desde». Clic en una fila de la cajita oculta o muestra esa serie.</li>
+<li><b>Herramientas</b> y el botón <b>⋯</b>: descargar imagen o Excel, compartir, guardar la gráfica.</li>
+<li>«Ver en …» abre la serie en su sección de origen.</li></ul>
+</div>
+<div data-l="en">
+<h3>Choosing series</h3>
+<ul><li>The series list sits left of each chart. Tick the ones to compare: <b>up to 12 per chart</b>.</li>
+<li><b>Tick all</b> ticks what is visible in the list (if you filtered or opened a branch, only those). <b>Tick only the main ones</b> ticks series that group others (totals and subtotals).</li>
+<li><kbd>Shift</kbd> + click ticks or unticks a range.</li>
+<li>▸ arrows open or close branches; "Expand all / Collapse" does all.</li></ul>
+<h3>Display and chart type</h3>
+<ul><li><b>Show:</b> level, change vs. previous year, change vs. previous period, year-to-date, last 12 months (depending on the series).</li>
+<li><b>Chart:</b> line, bars, area or share.</li>
+<li><b>Range:</b> 6M, YTD, 1Y, 3Y, 5Y, 10Y, ALL or CUSTOM. You can also drag the chart through time.</li>
+<li>The <b>box</b> over the chart shows each series' full name, last value and change since the "Chg. since" date. Click a row to hide/show the series.</li>
+<li><b>Tools</b> and <b>⋯</b>: download image or Excel, share, save the chart.</li>
+<li>"View in …" opens the series in its home section.</li></ul>
+</div>
+</section>
+
+<section id="tablas">
+<h2 data-l="es">5. Tablas</h2><h2 data-l="en">5. Tables</h2>
+<div data-l="es"><ul>
+<li>Bajo cada gráfica hay una tabla plegada: <b>Ver tabla / Ocultar tabla</b>, con el número de filas.</li>
+<li>Al abrirla aparece <b>Desde … hasta … · Todo</b>: el rango de la tabla es independiente del de la gráfica (empieza igual que la gráfica).</li>
+<li>Las tablas largas se desplazan dentro de su ventana y la fila de títulos queda fija arriba.</li>
+<li>Clic en el título de una columna para ordenar; el botón ⋯ de la tabla descarga a Excel.</li></ul></div>
+<div data-l="en"><ul>
+<li>Under each chart is a folded table: <b>Show table / Hide table</b>, with its row count.</li>
+<li>Opening it shows <b>From … to … · All</b>: the table range is independent from the chart (it starts with the chart's range).</li>
+<li>Long tables scroll inside their window with the header row fixed.</li>
+<li>Click a column title to sort; the table's ⋯ button exports to Excel.</li></ul></div>
+</section>
+
+<section id="tableros">
+<h2 data-l="es">6. Tableros (dashboards)</h2><h2 data-l="en">6. Dashboards</h2>
+<div data-l="es"><ul>
+<li>En MKT, las pestañas <b>PRINCIPAL, RENTA FIJA, MACRO, DASHBOARD</b> y las tuyas (<b>+ Nuevo</b>) son tableros de paneles.</li>
+<li><b>Editar paneles</b>: elige qué muestra cada panel (cualquier serie de la terminal, divisas, curva, noticias…). <b>Duplicar</b> copia un tablero; <b>Ocultar</b> pliega los indicadores; <b>Borrar</b> elimina el tablero.</li>
+<li>Arrastra los bordes entre paneles para cambiar su tamaño.</li>
+<li>Las fechas arriba a la derecha comparan la sesión elegida contra otra («03-DIC-2026 vs. 02-DIC-2026»).</li>
+<li>La gráfica de divisas termina sola en el último tipo de cambio publicado.</li></ul></div>
+<div data-l="en"><ul>
+<li>In MKT, the <b>MAIN, FIXED INCOME, MACRO, DASHBOARD</b> tabs and your own (<b>+ New</b>) are panel dashboards.</li>
+<li><b>Edit panels</b>: choose what each panel shows (any series, FX, curve, news…). <b>Duplicate</b> copies a dashboard; <b>Hide</b> folds the indicators; <b>Delete</b> removes it.</li>
+<li>Drag the borders between panels to resize them.</li>
+<li>The dates at top right compare the chosen session against another one.</li>
+<li>The FX chart automatically ends at the latest published rate.</li></ul></div>
+</section>
+
+<section id="crear">
+<h2 data-l="es">7. CREAR y buscador de series</h2><h2 data-l="en">7. CREATE and series search</h2>
+<div data-l="es"><ul>
+<li>Escribe <code>CREAR</code> en el buscador (o usa el botón de la barra de abajo) para armar una gráfica o tabla desde cero con <b>cualquier serie de la terminal</b>: bolsa, divisas, Banco Central, bancos, aduanas, DGII, Hacienda, pensiones y vivienda.</li>
+<li>Puedes combinar series de secciones distintas, elegir medida (nivel, variación…), guardar el resultado en «Mis gráficas y tablas», exportarlo a Excel y compartirlo.</li></ul></div>
+<div data-l="en"><ul>
+<li>Type <code>CREAR</code> in search (or use the bottom bar button) to build a chart or table from scratch with <b>any series in the terminal</b>.</li>
+<li>Combine series from different sections, pick a measure, save to "My charts and tables", export to Excel and share.</li></ul></div>
+</section>
+
+<section id="biblio">
+<h2 data-l="es">8. Bibliotecas</h2><h2 data-l="en">8. Libraries</h2>
+<div data-l="es"><ul>
+<li>Cada sección tiene una <b>Biblioteca</b> con los documentos oficiales (Excel, PDF) ordenados en estantes por tema; cada documento tiene un botón por año o periodo.</li>
+<li>En BCO y PEN, «<b>Estados financieros por entidad</b>»: escribe para filtrar la entidad a la izquierda y verás sus estados por tipo (auditados, trimestrales, mensuales, memorias), con su origen (Superintendencia o sitio de la entidad).</li></ul></div>
+<div data-l="en"><ul>
+<li>Each section has a <b>Library</b> with official documents (Excel, PDF) on topic shelves, with one button per year or period.</li>
+<li>In BCO and PEN, "<b>Financial statements by entity</b>": type to filter the entity and see its statements by type (audited, quarterly, monthly, annual reports) with their source.</li></ul></div>
+</section>
+
+<section id="datos">
+<h2 data-l="es">9. De dónde salen los datos</h2><h2 data-l="en">9. Where the data comes from</h2>
+<div data-l="es"><p>Ámbar solo usa datos publicados oficialmente por cada institución y nunca evade sus controles de acceso. Robots automáticos revisan las fuentes durante el día; cada sección indica su fuente y la fecha de actualización al pie. Las cifras preliminares pueden ser rectificadas por la institución.</p>
+<table><tr><th>Fuente</th><th>Frecuencia aproximada de revisión</th></tr>
+<tr><td>BVRD (bolsa)</td><td>Boletín diario de la sesión.</td></tr>
+<tr><td>Banco Central</td><td>Divisas en días hábiles de 4:00 PM a 12:00 AM (hora RD); resto de series y publicaciones cada hora.</td></tr>
+<tr><td>Superintendencia de Bancos</td><td>Cada hora (historia por entidad avanzando por trimestres).</td></tr>
+<tr><td>DGA, DGII, Hacienda, SIPEN</td><td>Cada 3–6 horas, solo cuando cambian sus archivos.</td></tr>
+<tr><td>Estados financieros de bancos</td><td>Una vez al día.</td></tr>
+<tr><td>Noticias</td><td>Varias veces por hora.</td></tr></table></div>
+<div data-l="en"><p>Ámbar only uses data officially published by each institution and never bypasses access controls. Robots check the sources during the day; each section shows its source and last update. Preliminary figures may be revised by the institution.</p>
+<table><tr><th>Source</th><th>Approximate check frequency</th></tr>
+<tr><td>BVRD (exchange)</td><td>Daily session bulletin.</td></tr>
+<tr><td>Central Bank</td><td>FX on business days 4:00 PM–12:00 AM (DR time); other series and publications hourly.</td></tr>
+<tr><td>Superintendency of Banks</td><td>Hourly (entity history advancing by quarters).</td></tr>
+<tr><td>DGA, DGII, Finance Ministry, SIPEN</td><td>Every 3–6 hours, only when their files change.</td></tr>
+<tr><td>Bank financial statements</td><td>Once a day.</td></tr>
+<tr><td>News</td><td>Several times an hour.</td></tr></table></div>
+</section>
+
+<section id="atajos">
+<h2 data-l="es">10. Atajos</h2><h2 data-l="en">10. Shortcuts</h2>
+<div data-l="es"><table><tr><th>Atajo</th><th>Acción</th></tr>
+<tr><td>Código + Enter</td><td>En el buscador: <code>FX</code>, <code>MACRO</code>, <code>DGII</code>, <code>PEN</code>… abre esa función; <code>CREAR</code> abre el creador de gráficas.</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Vuelve a la sesión más reciente o cierra la ventana abierta.</td></tr>
+<tr><td><kbd>Mayús</kbd> + clic</td><td>Marca un tramo de series en la lista.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>R</kbd></td><td>Recarga la terminal con la versión más nueva.</td></tr></table></div>
+<div data-l="en"><table><tr><th>Shortcut</th><th>Action</th></tr>
+<tr><td>Code + Enter</td><td>In search: <code>FX</code>, <code>MACRO</code>, <code>DGII</code>, <code>PEN</code>… opens that function; <code>CREAR</code> opens the chart builder.</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Back to the latest session or closes the open window.</td></tr>
+<tr><td><kbd>Shift</kbd> + click</td><td>Ticks a range of series.</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Reloads the newest version of the terminal.</td></tr></table></div>
+</section>
+
+<section id="novedades">
+<h2 data-l="es">11. Novedades de esta versión (43 · v2026.12.05-4)</h2><h2 data-l="en">11. What's new (43 · v2026.12.05-4)</h2>
+<div data-l="es"><ul>
+<li><b>Pantallas pequeñas:</b> la terminal se reduce como máximo al 80%, la barra de secciones mantiene su tamaño, las gráficas se dibujan nítidas y la página del Banco Central en EMR muestra las tres gráficas en una fila igual que en una pantalla grande.</li>
+<li><b>Inflación con lista de series:</b> en General, Grupos, Transables, Regiones y Quintiles puedes marcar o desmarcar cada serie, igual que en Artículos.</li>
+<li><b>Buscadores en blanco:</b> todos los buscadores y filtros tienen fondo blanco, también en modo noche. Al buscar un emisor arriba, su ficha sale primero y resaltada, y debajo sus títulos con precio.</li>
+<li><b>Inglés:</b> los nombres de cuentas e indicadores de BCO están traducidos con términos financieros; cuando un nombre oficial no tiene traducción se muestra en español en vez de una mezcla.</li>
+<li><b>Arreglos:</b> los rangos 1M, 3M, 6M… de FX e Inflación vuelven a funcionar; el botón ≡ de las gráficas ya no tapa las series; la × de Configuración está arriba a la derecha; las gráficas guardadas desde la página de un emisor llevan su código en el título.</li>
+<li><b>VIV:</b> se quitó "Familias beneficiadas", que repetía las soluciones habitacionales (en los cuadros del MIVHED cada solución es una familia).</li></ul></div>
+<div data-l="en"><ul>
+<li><b>Small screens:</b> the terminal scales down to 80% at most, the section bar keeps its size, charts render sharp and the Central Bank page in EMR shows its three charts in one row, as on a large screen.</li>
+<li><b>Inflation series list:</b> in General, Groups, Tradables, Regions and Quintiles you can tick or untick each series, as in Items.</li>
+<li><b>White search boxes:</b> every search box and filter has a white background, also in night mode. Searching an issuer at the top shows its profile first, highlighted, and its securities with price below.</li>
+<li><b>English:</b> BCO account and ratio names are translated with financial terms; when an official name has no translation it is shown in Spanish instead of a mix.</li>
+<li><b>Fixes:</b> the 1M, 3M, 6M… ranges in FX and Inflation work again; the ≡ chart button no longer covers the series; the Settings × is at the top right; charts saved from an issuer page carry its code in the title.</li>
+<li><b>VIV:</b> "Families assisted" was removed because it repeated housing solutions (in MIVHED tables each solution is one family).</li></ul></div>
+</section>
+</main>
+</div>
+<footer>Ámbar · <span data-l="es">Terminal financiera para la República Dominicana · prototipo no comercial</span><span data-l="en">Financial terminal for the Dominican Republic · non-commercial prototype</span></footer>
+</body>
+</html>

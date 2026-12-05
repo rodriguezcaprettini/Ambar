@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.05-3</title>
+<title>Ámbar · Guía de uso · v2026.12.05-4</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 42 · v2026.12.05-3<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 43 · v2026.12.05-4<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,19 +257,21 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (42 · v2026.12.05-3)</h2><h2 data-l="en">11. What's new (42 · v2026.12.05-3)</h2>
+<h2 data-l="es">11. Novedades de esta versión (43 · v2026.12.05-4)</h2><h2 data-l="en">11. What's new (43 · v2026.12.05-4)</h2>
 <div data-l="es"><ul>
-<li><b>FX · Tasa mayorista:</b> nueva subsección, la primera de Divisas (<code>FX MAY</code>). Muestra la tasa de cambio mayorista de la Plataforma Cambiaria BCRD, compra y venta con cortes a la 1 P.M. y a las 4 P.M., diaria desde octubre de 2019, y el volumen diario de compras y ventas de la plataforma desde agosto de 2026. Las series están también en SER y CREAR.</li>
-<li><b>La terminal se ajusta a la pantalla:</b> en pantallas más pequeñas toda la terminal se reduce en proporción para verse igual de compacta que en una grande. Se puede desactivar en Configuración → Ajuste a la pantalla.</li>
-<li><b>Emisores en el buscador:</b> al escribir un emisor arriba (ej. "cesar iglesias") aparecen sus títulos con precio y su ficha de emisor en EMR. La búsqueda ya no depende de los acentos.</li>
-<li><b>Arreglos:</b> al abrir MKT desde HELP las métricas ya no se alargan; los botones de modo de las gráficas son más finos; traducciones de ministerios corregidas.</li>
-<li><b>Noticias:</b> el archivo histórico no guarda noticias anteriores a noviembre de 2003.</li></ul></div>
+<li><b>Pantallas pequeñas:</b> la terminal se reduce como máximo al 80%, la barra de secciones mantiene su tamaño, las gráficas se dibujan nítidas y la página del Banco Central en EMR muestra las tres gráficas en una fila igual que en una pantalla grande.</li>
+<li><b>Inflación con lista de series:</b> en General, Grupos, Transables, Regiones y Quintiles puedes marcar o desmarcar cada serie, igual que en Artículos.</li>
+<li><b>Buscadores en blanco:</b> todos los buscadores y filtros tienen fondo blanco, también en modo noche. Al buscar un emisor arriba, su ficha sale primero y resaltada, y debajo sus títulos con precio.</li>
+<li><b>Inglés:</b> los nombres de cuentas e indicadores de BCO están traducidos con términos financieros; cuando un nombre oficial no tiene traducción se muestra en español en vez de una mezcla.</li>
+<li><b>Arreglos:</b> los rangos 1M, 3M, 6M… de FX e Inflación vuelven a funcionar; el botón ≡ de las gráficas ya no tapa las series; la × de Configuración está arriba a la derecha; las gráficas guardadas desde la página de un emisor llevan su código en el título.</li>
+<li><b>VIV:</b> se quitó "Familias beneficiadas", que repetía las soluciones habitacionales (en los cuadros del MIVHED cada solución es una familia).</li></ul></div>
 <div data-l="en"><ul>
-<li><b>FX · Wholesale rate:</b> new subsection, first in FX (<code>FX MAY</code>). It shows the wholesale exchange rate of the BCRD FX Platform, buy and sell at the 1 P.M. and 4 P.M. cut-offs, daily since October 2019, and the platform's daily purchase and sale volume since August 2026. The series are also in SER and CREAR.</li>
-<li><b>The terminal fits the screen:</b> on smaller screens the whole terminal scales down so it looks as compact as on a large one. You can turn it off in Settings → Fit to screen.</li>
-<li><b>Issuers in search:</b> typing an issuer at the top (e.g. "cesar iglesias") shows its securities with price and its issuer profile in EMR. Search no longer depends on accents.</li>
-<li><b>Fixes:</b> opening MKT from HELP no longer stretches the metrics; chart mode buttons are slimmer; ministry translations corrected.</li>
-<li><b>News:</b> the historical archive does not keep news older than November 2003.</li></ul></div>
+<li><b>Small screens:</b> the terminal scales down to 80% at most, the section bar keeps its size, charts render sharp and the Central Bank page in EMR shows its three charts in one row, as on a large screen.</li>
+<li><b>Inflation series list:</b> in General, Groups, Tradables, Regions and Quintiles you can tick or untick each series, as in Items.</li>
+<li><b>White search boxes:</b> every search box and filter has a white background, also in night mode. Searching an issuer at the top shows its profile first, highlighted, and its securities with price below.</li>
+<li><b>English:</b> BCO account and ratio names are translated with financial terms; when an official name has no translation it is shown in Spanish instead of a mix.</li>
+<li><b>Fixes:</b> the 1M, 3M, 6M… ranges in FX and Inflation work again; the ≡ chart button no longer covers the series; the Settings × is at the top right; charts saved from an issuer page carry its code in the title.</li>
+<li><b>VIV:</b> "Families assisted" was removed because it repeated housing solutions (in MIVHED tables each solution is one family).</li></ul></div>
 </section>
 </main>
 </div>

@@ -342,5 +342,13 @@
   "rama": "respaldo-2026-12-05-3",
   "fecha": "2026-12-04",
   "resumen": "FX: nueva subsección Tasa mayorista (Plataforma Cambiaria BCRD) con volumen diario; la terminal se ajusta sola al tamaño de la pantalla; el buscador de arriba encuentra emisores y abre su ficha en EMR; arreglos de MKT desde HELP, botones de modo y traducciones."
+ },
+ {
+  "version": "43",
+  "nombre": "v2026.12.05-4",
+  "commit": "4c7c6fe",
+  "rama": "respaldo-2026-12-05-4",
+  "fecha": "2026-12-04",
+  "resumen": "Arreglos de pantallas pequeñas (gráficas completas en EMR, nitidez, barra de secciones), buscadores blancos, lista de series en Inflación, traducción financiera sin mezclas, rangos de FX e Inflación, emisor primero en el buscador, títulos de paneles con el emisor; VIV sin la serie repetida de familias beneficiadas."
  }
 ]
