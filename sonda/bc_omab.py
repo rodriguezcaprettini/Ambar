@@ -347,6 +347,18 @@ def notas_hist():
     return {}
 
 
+def validar(r):
+    """Los PDF viejos a veces salen con columnas corridas: se aceptan las filas solo si cuadran con los totales."""
+    t, X = r.get("tot") or {}, r["x"]
+    adj = sum(x["adj"] for x in X)
+    ok_t = t.get("adj") is not None and t.get("rec") is not None and t["adj"] <= t["rec"] * 1.01 + 0.01 and (t.get("rp") is None or 0 < t["rp"] < 30)
+    ok_x = all(x["adj"] <= x["rec"] + 0.01 for x in X) and all(x["rp"] is None or 0 < x["rp"] < 30 for x in X) and \
+        (not ok_t or abs(adj - t["adj"]) <= max(1.0, 0.02 * t["adj"]))
+    if ok_x: return r
+    if ok_t: return {**r, "x": [], "solo_tot": 1}
+    return None
+
+
 def historial(prev, tope):
     """Completa el historial: notas desde el Excel oficial; letras leyendo cada PDF archivado (una vez)."""
     import time
@@ -367,6 +379,7 @@ def historial(prev, tope):
             rq = requests.get(B + nom, headers=UA, timeout=60)
             r = letras_pdf(rq.content, nom) if rq.status_code == 200 and rq.content[:4] == b"%PDF" else None
         except Exception as e: r = None; print("Letras", nom, e)
+        if r: r = validar(r)
         if r and r["f"] not in H.setdefault("Letras", {}): H["Letras"][r["f"]] = r
         H.setdefault("_letras_pdf", []).append(nom); hechos.add(nom); n += 1
     print("Subastas de letras leídas del archivo:", n, "· total letras:", len(H.get("Letras", {})), "· notas:", len(H.get("Notas", {})))
@@ -446,7 +459,9 @@ def subastas(prev):
         M, Y = {}, {}
         for f, r in S_.items():
             conv = sum(m for _, m in r["conv"]) if r["conv"] else None
-            rec = sum(x["rec"] for x in r["x"]); adj = sum(x["adj"] for x in r["x"])
+            t_ = r.get("tot") or {}
+            rec = sum(x["rec"] for x in r["x"]) if r["x"] else t_.get("rec"); adj = sum(x["adj"] for x in r["x"]) if r["x"] else t_.get("adj")
+            if rec is None: continue
             if conv: M.setdefault("Monto convocado", {})[f] = conv
             M.setdefault("Ofertas recibidas", {})[f] = rec
             M.setdefault("Monto adjudicado", {})[f] = adj
