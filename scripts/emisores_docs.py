@@ -26,15 +26,19 @@ CFG = {
     "CMD": ["https://consorciominerodominicano.com/", "https://www.cmd.com.do/"],
     "ACEST": ["https://estrella.com.do/inversionistas/", "https://estrella.com.do/"],
     "INGEST": ["https://estrella.com.do/inversionistas/", "https://estrella.com.do/"],
-    "PARVA": ["https://www.parval.com.do/"],
-    "ALPHA": ["https://www.alpha.com.do/"],
+    # Parval guarda sus estados en la biblioteca de medios de WordPress (consulta pública de su propio sitio)
+    "PARVA": ["wpmedia:https://parval.com.do|estados financieros", "https://parval.com.do/"],
+    # Alpha publica sus estados mensuales, trimestrales y auditados en la página «Nosotros»
+    "ALPHA": ["https://www.alpha.com.do/nosotros/", "https://www.alpha.com.do/"],
+    "AOCISA": ["https://cesariglesias.com/accionistas/"],
+    "VF1RIC01": ["https://fideicomisorica.com/documentos/"],
     "CCI": ["https://cci.com.do/", "https://www.ccipuestodebolsa.com/"],
     "BCARIBE": ["https://www.bancocaribe.com.do/nosotros/estados-financieros", "https://www.bancocaribe.com.do/nosotros/hechosrelevantes", "https://www.bancocaribe.com.do/nosotros/gobierno-corporativo"],
     "BANESCO": ["https://www.banesco.com.do/nosotros/informes/", "https://www.banesco.com.do/normativo-regulatorio/", "https://www.banesco.com.do/nosotros/gobiernocorporativo/"],
     "BLAFISE": ["https://www.lafise.com/blrd/acerca-de-lafise/estados-financieros/"],
     "BFSA": ["https://banfondesa.com.do/nosotros/hechos-relevantes/", "https://banfondesa.com.do/"],
     "APAP": ["https://www.apap.com.do/estados-financieros/estados-financieros/", "https://www.apap.com.do/acerca-apap/marco-gobierno-corporativo/"],
-    "BPROMER": ["https://www.promerica.com.do/quienes-somos/gobierno-corporativo/", "https://www.promerica.com.do/"],
+    "BPROMER": ["https://www.promerica.com.do/quienes-somos/publicaciones-institucionales/estados-financieros/", "https://www.promerica.com.do/quienes-somos/gobierno-corporativo/", "https://www.promerica.com.do/"],
     "BSANTACR": ["https://bsc.com.do/"],
     "BRESERVA": ["https://www.banreservas.com/"],
     "BBHD": ["https://www.bhd.com.do/"],
@@ -114,6 +118,21 @@ def emisor(c):
         u, n = cola.pop(0)
         if u in vistos: continue
         vistos.add(u)
+        if u.startswith("wpmedia:"):
+            b, q = u[8:].split("|", 1)
+            for pg in range(1, 6):
+                try: r = S.get(f"{b}/wp-json/wp/v2/media", params={"search": q, "per_page": 100, "page": pg, "_fields": "source_url,title,date"}, timeout=30)
+                except Exception as e: est.append(f"{b} media: {type(e).__name__}"); break
+                if r.status_code != 200: break
+                try: J = r.json()
+                except Exception: break
+                for m in J:
+                    h = m.get("source_url") or ""
+                    if DOC.search(h) and h not in docs:
+                        docs[h] = {"t": html.unescape((m.get("title") or {}).get("rendered") or "") or U.unquote(h.rsplit("/", 1)[-1]), "u": h}
+                if len(J) < 100: break
+            base = base or dom(b)
+            continue
         try: r = S.get(u, timeout=30)
         except Exception as e: est.append(f"{u}: {type(e).__name__}"); continue
         t = r.text if "html" in (r.headers.get("content-type") or "") else ""

@@ -23,7 +23,7 @@ MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6
 SITIOS = {
     "BANRESERVAS": "https://www.banreservas.com", "POPULAR": "https://popularenlinea.com", "BHD": "https://www.bhd.com.do",
     "APAP": "https://www.apap.com.do", "SANTA CRUZ": "https://www.bsc.com.do", "SCOTIABANK": "https://www.scotiabank.com.do",
-    "CIBAO": "https://www.cibao.com.do", "PROMERICA": "https://www.promerica.com.do", "CARIBE": "https://www.bancocaribe.com.do",
+    "CIBAO": "https://www.cibao.com.do", "PROMERICA": "https://www.promerica.com.do/quienes-somos/publicaciones-institucionales/estados-financieros/", "CARIBE": "https://www.bancocaribe.com.do",
     "BANESCO": "https://www.banesco.com.do", "LA NACIONAL": "https://www.alnap.com.do", "BDI": "https://www.bdi.com.do",
     "BLH": "https://www.blh.com.do", "LAFISE": "https://www.lafise.com/blrd", "VIMENCA": "https://www.bancovimenca.com",
     "ADEMI": "https://www.bancoademi.com.do", "CITIBANK": "https://www.citibank.com/icg/sa/latam/dominicanrepublic",
@@ -34,7 +34,7 @@ SITIOS = {
     "CONFISA": "https://www.confisa.com.do", "BANCO BACC": "https://www.bacc.do", "MAGUANA": "https://www.amaguana.com.do",
     "ATLANTICO": "https://www.bancoatlantico.com.do", "FIHOGAR": "https://www.fihogar.com.do", "BANCOTUI": "https://www.bancotui.com.do",
     "LEASCONFISA": "https://www.leasconfisa.com.do", "GRUFICORP": "https://www.gruficorp.com.do", "OPTIMA": "https://www.bancooptima.com.do",
-    "BONANZA": "https://www.bancobonanza.com.do", "COFACI": "https://www.cofaci.com.do", "NORPRESA": "https://www.norpresa.com.do",
+    "BONANZA": "https://bonanzabanco.com.do/estados-auditados/", "COFACI": "https://www.cofaci.com.do", "NORPRESA": "https://www.norpresa.com.do",
 }
 CLAVE_PAG = re.compile(r"estados?[\s_-]*financier|informaci[oó]n[\s_-]*financier|transparencia|inversionista|gobierno[\s_-]*corporativo|"
                        r"informes?[\s_-]*(anual|financier)|memoria|publicaciones|reportes?[\s_-]*financier|financial", re.I)
