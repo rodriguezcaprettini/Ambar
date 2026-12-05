@@ -41,7 +41,11 @@ jobs:
       - name: Sistemas de pago (SIPARD)
         continue-on-error: true
         run: python scripts/pagos.py
-      - name: Viviendas y edificaciones (MIVHED)
+      - name: Mercado inmobiliario (TuLugar, una foto al día)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/tulugar.py
+      - name: Viviendas y edificaciones (MIVHED) + mercado inmobiliario
         continue-on-error: true
         run: python scripts/viviendas.py
       - name: Aduanas (importaciones, exportaciones, recaudación, informes y estudios)
