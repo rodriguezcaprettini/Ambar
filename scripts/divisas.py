@@ -195,6 +195,24 @@ def main():
         fx["vol"][mon] = {"rows": filas, "desv": de, "vol": vo}
     # 6) Mercado de derivados financieros (dólar)
     fx["der"] = diaria(next(iter(bajar("TASA_DOLAR_MERCADO_DERIVADOS.xls").values())))
+    # 6b) Plataforma Cambiaria BCRD (https://www.bancentral.gov.do/a/d/6518-plataforma-cambiaria-bcrd):
+    #     tasa mayorista con cortes de 1 P.M. y 4 P.M. (compra y venta) y volúmenes diarios de compra y venta
+    def plataforma(f, n, d):
+        out = []
+        for r in next(iter(bajar(f).values())).itertuples(index=False):
+            r = list(r); fe = r[0]
+            if isinstance(fe, str) and fe.strip()[:1].isdigit():
+                fe = pd.to_datetime(fe.strip(), dayfirst=True, errors="coerce")
+            if not hasattr(fe, "strftime") or pd.isna(fe): continue
+            v = [num(x, d) for x in r[1:1 + n]]
+            if any(x is not None for x in v): out.append([fe.strftime("%Y-%m-%d")] + v)
+        return sorted(out, key=lambda x: x[0])
+    try:
+        fx["may"] = plataforma("TASA_DOLAR_MAYORISTA_MC.xlsx", 4, 4)
+        fx["mayvol"] = [[r[0]] + [None if x is None else round(x / 1e6, 3) for x in r[1:]] for r in plataforma("VOLUMENES_USD_PLATAFORMA_MC.xlsx", 2, 2)]
+        print("Plataforma cambiaria:", len(fx["may"]), "días de tasa mayorista,", len(fx["mayvol"]), "de volumen")
+    except Exception as e:
+        print("plataforma cambiaria:", e)
     # 7) Volumen de operaciones cambiarias (US$ millones, mensual)
     df = bajar("Operaciones_us.xls")
     m = next(v for k, v in df.items() if "mensual" in sin(k))
