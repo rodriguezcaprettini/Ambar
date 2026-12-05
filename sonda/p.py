@@ -1,10 +1,19 @@
-import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","openpyxl","xlrd","pdfplumber"]);sys.path.append(site.getusersitepackages())
-sys.path.insert(0,"sonda");import indice_series,contextlib,io,json
-b=io.StringIO()
-with contextlib.redirect_stdout(b):
-    indice_series.main()
-    try:
-        import bc_omab;H=bc_omab.notas_hist();raros={k:v for k,v in H.items() if any((x.get("rp") is not None and x["rp"]<3) or (x.get("rc") is not None and x["rc"]<3) for x in v["x"])}
-    except Exception as e: raros={"error":str(e)}
-print(json.dumps({"raros":raros},ensure_ascii=False,default=str))
-print(open("indice_series.json",encoding="utf-8").read())
+import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests"]);sys.path.append(site.getusersitepackages())
+sys.path.insert(0,"sonda");import supa,gzip,json
+d=json.loads(gzip.decompress(supa.pedir("GET",f"object/authenticated/{supa.BUCKET}/monetario.json.gz").content))
+print(d.get("actualizado"))
+for g in d["grupos"]:
+    if g["id"]=="sub_not_r":
+        for s in g["series"]:
+            p=s.get("p") or []
+            for f in ("2017-05-10","2017-07-18"):
+                if f in p: print(s["n"],f,s["v"][p.index(f)])
+            print(s["n"],"min",min(s["v"]))
+for k in ("banca.json.gz","banca_ent.json.gz"):
+    b=json.loads(gzip.decompress(supa.pedir("GET",f"object/authenticated/{supa.BUCKET}/{k}").content));print(k,b.get("actualizado"))
+    for g in b["grupos"]:
+        if g["id"] in ("bal","ent_dep"):
+            for s in g["series"]:
+                if g["id"]=="ent_dep" or "público" in s["n"].lower() or "publico" in s["n"].lower():
+                    print(g["id"],s["n"][:40],s.get("p0") or (s.get("p") or ["?"])[0]);
+                    if g["id"]=="ent_dep": break
