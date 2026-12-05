@@ -3295,7 +3295,7 @@ async function aduTab(){const el=$("mcb");if(!el)return;const aqui=()=>location.
  segBind("ads",v=>{const S2=ADSECS.find(x=>x[0]==v);ADSEL={c:S2[1][0][0],g:S2[1][0][1]};aduTab()});
  srNavBind("srg",v=>{const[c,g]=v.split("|");ADSEL={c,g};aduTab()});mbBar(el,"adu",ADSECS.flatMap(([n,L])=>L.filter(x=>x[1]!="arch").map(x=>[x[0],x[1],x[2],n])),(c,g,sd)=>{srUsar(c);if(sd)SRS.sel[g]=[sd];ADSEL={c,g};aduTab()},["adu","adud"]);
  ADSEL={c:it[0],g:it[1]};srUsar(it[0]);if(it[1]=="arch"){srArch();return}SRS.g=it[1];srVista()}
-const VVNAV=[["viv_sol","Soluciones habitacionales","Viviendas reparadas, construidas nuevas y pisos de tierra cambiados por cemento"],["viv_fam","Familias beneficiadas","Familias atendidas por cada programa"],["viv_per","Personas favorecidas","Personas que viven en las viviendas atendidas"],["arch","Archivos","Todos los Excel y PDF del MIVHED"]];
+const VVNAV=[["viv_sol","Soluciones habitacionales","Viviendas reparadas, construidas nuevas y pisos de tierra cambiados por cemento"],["viv_per","Personas favorecidas","Personas que viven en las viviendas atendidas"],["arch","Archivos","Todos los Excel y PDF del MIVHED"]];
 function vivTab(){const m=$("main");m.innerHTML=`<div class=pn style="padding:8px 14px;margin-bottom:8px"><h2 style="margin:0">${tr("Viviendas y edificaciones")} <small class=src>· ${tr("Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED)")}</small></h2></div><div id=mcb></div>`;setTimeout(vvTab,0)}
 async function vvTab(){srUsar("viv");const el=$("mcb");if(!el)return;const aqui=()=>location.hash.slice(1).split(":")[0]=="viv"&&$("mcb");
  if(!SR){el.innerHTML=`<p class=src>${tr("Cargando…")}</p>`;const r=await srCargar();if(!aqui())return;

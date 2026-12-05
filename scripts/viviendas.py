@@ -25,7 +25,7 @@ ITEMS = [("rep", "Viviendas reparadas"), ("nue", "Viviendas construidas nuevas")
          ("mej", "Mejoramiento de viviendas (subtotal)"), ("pis", "Pisos de tierra cambiados por pisos de cemento"),
          ("tot", "Total general")]
 MEDIDAS = [("sol", "Soluciones habitacionales terminadas", "unidades"),
-           ("fam", "Familias beneficiadas", "unidades"),
+           # «Familias beneficiadas» no se publica como serie: en los cuadros del MIVHED cada solución es una familia
            ("per", "Personas favorecidas", "personas")]
 
 
@@ -132,7 +132,7 @@ def main():
     NOTAS = sorted(set(NOTAS))
     G = []
     for mid, mnom, u in MEDIDAS:
-        j = [m[0] for m in MEDIDAS].index(mid)
+        j = {"sol": 0, "fam": 1, "per": 2}[mid]  # columna del cuadro (soluciones, familias, personas)
         S = []
         for k, n in ITEMS:
             v = [D[q][0].get(k, [None] * 3)[j] for q in P]
