@@ -350,5 +350,13 @@
   "rama": "respaldo-2026-12-05-4",
   "fecha": "2026-12-04",
   "resumen": "Arreglos de pantallas pequeñas (gráficas completas en EMR, nitidez, barra de secciones), buscadores blancos, lista de series en Inflación, traducción financiera sin mezclas, rangos de FX e Inflación, emisor primero en el buscador, títulos de paneles con el emisor; VIV sin la serie repetida de familias beneficiadas."
+ },
+ {
+  "version": "44",
+  "nombre": "v2026.12.05-5",
+  "commit": "c5e9c5b",
+  "rama": "respaldo-2026-12-05-5",
+  "fecha": "2026-12-04",
+  "resumen": "Arreglo del filtro de los menús de la izquierda (p. ej. Fichas por entidad en BCO)."
  }
 ]
