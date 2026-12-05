@@ -302,5 +302,13 @@
   "rama": "respaldo-2026-12-04-6",
   "fecha": "2026-12-04",
   "resumen": "Nueva sección MICM (combustibles, estructura del precio 2008–2026, gas natural, alimentos, mipymes y biblioteca de 2,101 documentos); frecuencia semanal en todo el sistema de series; BCO continuo desde 2012 a través del manual contable de 2022."
+ },
+ {
+  "version": "38",
+  "nombre": "v2026.12.04-7",
+  "commit": "213ead2",
+  "rama": "respaldo-2026-12-04-7",
+  "fecha": "2026-12-04",
+  "resumen": "Títulos del Banco Central en EMR (valores en circulación desde 2004, repos, vencimientos y subastas: notas 2008–2026 y letras 2011–2026); MACRO monetario ordenado por temas; barra para buscar o describir series en todas las secciones."
  }
 ]
