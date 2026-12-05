@@ -1,7 +1,10 @@
-import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests"]);sys.path.append(site.getusersitepackages())
-sys.path.insert(0,"sonda");import supa,gzip,json
-d=json.loads(gzip.decompress(supa.pedir("GET",f"object/authenticated/{supa.BUCKET}/emdocs.json.gz").content))
-for k in ("AOCISA","VF1RIC01","PARVA","ALPHA"):
-    D=[x for x in d["ents"][k]["docs"] if x["c"]=="fin"]
-    print("####",k,len(D))
-    for x in D[:45]: print(" ",x["d"],"|",x["t"][:90],"|",x["u"].rsplit("/",1)[-1][:70])
+import subprocess,sys,site;subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","pdfplumber"]);sys.path.append(site.getusersitepackages())
+import os,gzip,json
+env=dict(os.environ,PYTHONPATH=site.getusersitepackages())
+r=subprocess.run([sys.executable,"sonda/ratios_emisores.py","--no-subir"],capture_output=True,text=True,env=env,timeout=1500)
+print(r.stdout[-6000:]);print(r.stderr[-2500:])
+d=json.loads(gzip.decompress(open("data/out/ratios_emisores.json.gz","rb").read()))
+for k,z in d["ents"].items():
+    for p in z["per"][:3]:
+        print("##",k,p["p"],p["t"][:50]);print("  x",{a:round(b/1e6,1) for a,b in p["x"].items()});print("  r",p["r"])
+        for a,b in p["f"].items(): print("    ",a,"←",b)
