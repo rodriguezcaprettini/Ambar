@@ -666,6 +666,8 @@ body.dens .srlay{gap:10px}body.dens .srwrap{gap:10px;margin-top:4px}body.dens .s
 function navPaso(d){const n=$("nav"),B=[...n.children],x=n.scrollLeft,w=n.clientWidth;let t;
  if(d>0){const b=B.find(b=>b.offsetLeft+b.offsetWidth>x+w+1);t=b?b.offsetLeft+b.offsetWidth-w:n.scrollWidth}else{const b=[...B].reverse().find(b=>b.offsetLeft<x-1);t=b?b.offsetLeft:0}
  n.scrollTo({left:t,behavior:"smooth"})}
+function navVer(){const n=$("nav"),b=n&&n.querySelector("button.on");if(!b)return;const x=n.scrollLeft,w=n.clientWidth;   // la sección abierta siempre queda a la vista
+ if(b.offsetLeft<x)n.scrollLeft=Math.max(0,b.offsetLeft-24);else if(b.offsetLeft+b.offsetWidth>x+w)n.scrollLeft=b.offsetLeft+b.offsetWidth-w+24}
 function navEst(){const n=$("nav"),l=$("navl"),r=$("navr");if(!n||!l)return;const sobra=n.scrollWidth>n.clientWidth+1;l.hidden=r.hidden=!sobra;l.disabled=n.scrollLeft<=1;r.disabled=n.scrollLeft+n.clientWidth>=n.scrollWidth-1}
 
 // caché local de los archivos de datos (IndexedDB): solo se descarga un archivo cuando cambió en Supabase.
@@ -770,7 +772,7 @@ function vmPoner(){const m=$("main");if(!m)return;const k=location.hash.slice(1)
 function grVolverPoner(){const m=$("main");if(!m)return;vmPoner();const k=location.hash.slice(1)||"mercado";if(!window.GRV||k=="graficas"){if(k=="graficas")window.GRV=0;m.querySelector(".grvb")?.remove();return}if(m.querySelector(".grvb"))return;const old=m.querySelector(":scope>.bk,:scope>.mkbar>.bk");if(old)old.remove();const b=document.createElement("button");b.className="bk grvb";b.textContent="← "+tr("Volver a Mis gráficas y tablas");b.onclick=()=>go("graficas");(m.querySelector(":scope>.mkbar")||m).prepend(b)}
 function show(k){_show(k);grVolverPoner();setTimeout(()=>{ntBar(k);grBarra();if(window.WTACT)setTimeout(wtAplicar,200);wtBarra();if(!window.__wtgo&&wtActual())wtGuardar();if(window.GRACT)setTimeout(grActAplicar,250);xlBtns();reSort();fpCount();if(LANG=="en"&&typeof trTitulares=="function")trTitulares($("main"))},0)}
 function _show(k){kill();document.querySelector(".lcard")?.remove();document.querySelector(".cflp")?.remove();if(typeof CTIP!="undefined"&&CTIP){CTIP.remove();CTIP=null;CPIN=false}window.scrollTo(0,0);const base=k.startsWith("det-")?"mercado":k.startsWith("t-")?(BYI[k.slice(2)]?.mercado=="renta_variable"?"rv":"rf"):k.startsWith("ser-")?"macro":k;
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k==base));const m=$("main");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k==base));navVer();const m=$("main");
  $("main").className=k=="mercado"?"dash":"";$("main").style.removeProperty("grid-template-rows");
  if(NTEMA[k]&&NTAB[k])return newsTema(k);
  if(k.startsWith("det-"))return detail(k.slice(4));
