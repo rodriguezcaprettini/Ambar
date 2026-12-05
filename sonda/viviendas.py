@@ -164,8 +164,17 @@ def main():
     if INM:
         G = INM.get("grupos", []) + G
         print("Mercado inmobiliario (TuLugar):", len(INM.get("grupos", [])), "grupos · foto", INM.get("foto", {}).get("fecha"))
+    # Costos de construcción (ICDV de la ONE, Excel publicado por ACOPROVI)
+    ICDV_U = None
+    try:
+        import icdv
+        GI, ICDV_U = icdv.grupos()
+        G = G + GI if not INM else INM.get("grupos", []) + GI + G[len(INM.get("grupos", [])):]
+        print("ICDV:", len(GI), "grupos ·", GI[0]["series"][0]["p"][0], "→", GI[0]["series"][0]["p"][-1])
+    except Exception as e: print("ICDV no disponible:", e)
     M = {"fuente": "Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) · Estadísticas institucionales",
          "titulo": "Vivienda e inmobiliario", "grupos": G, "archivos": A, "notas": NOTAS}
+    if ICDV_U: M["icdv_url"] = ICDV_U
     if INM:
         M["inmob"] = {k: INM.get(k) for k in ("fuente", "url", "metodologia", "actualizado", "foto", "hist")}
     M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "inm": (INM or {}).get("actualizado")}, sort_keys=True).encode()).hexdigest()
