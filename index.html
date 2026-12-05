@@ -2669,10 +2669,10 @@ const MCVNAV=[["gen","General y subyacente","Inflación total y núcleo, mes a m
 const MCVIS=[["gen","General y subyacente"],["grp","Grupos"],["tnt","Transables y no transables"],["reg","Regiones"],["qui","Quintiles de ingreso"],["art","Artículos"],["arch","Archivos"]];
 const MCCOL=["#14233b","#e09a2c","#4a7fb5","#c62828","#2e7d32","#6a1b9a","#8fb3d9","#b06f12","#0a1628","#e3b35f","#00838f","#ad1457"];
 let MCSOLO=null;// series que se pueden marcar en cada vista de Inflación y las que salen marcadas al abrirla
-const MCSEL={};
+const MCISEL={};
 function mcOpc(){return ({gen:["gen","sub"],grp:["gen",...MC.grupos],tnt:["gen","tra","ntra"],reg:["gen","r1","r2","r3","r4"],qui:["gen","q1","q2","q3","q4","q5"]}[MCV]||["gen"]).filter(k=>MC.series[k])}
 function mcDef(){return MCV=="grp"?MC.grupos.filter(k=>MC.series[k]):mcOpc()}
-function mcSeries(){if(MCSOLO){if(MC.series[MCSOLO])MCSEL[MCV]=[MCSOLO];MCSOLO=null}const O=mcOpc(),s=(MCSEL[MCV]||[]).filter(k=>O.includes(k));return s.length?s:mcDef()}
+function mcSeries(){if(MCSOLO){if(MC.series[MCSOLO])MCISEL[MCV]=[MCSOLO];MCSOLO=null}const O=mcOpc(),s=(MCISEL[MCV]||[]).filter(k=>O.includes(k));return s.length?s:mcDef()}
 function mcLista(){if(MCV=="art"||MCV=="arch")return "";const O=mcOpc(),sel=mcSeries(),todo=O.every(k=>sel.includes(k)),nv=(MCVNAV.find(x=>x[0]==MCV)||["",""])[1];
  return `<div class=srlist><div class=srlh>${esc(tr(nv))}</div><label class="chk srlt"><input type=checkbox id=mctodas ${todo?"checked":""}> <b>${tr(todo?"Desmarcar todas":"Marcar todas")}</b></label>${O.map(k=>`<label class="chk srli lv${k=="gen"&&O.length>2?0:1}"><input type=checkbox data-s="${k}" ${sel.includes(k)?"checked":""}> <span>${esc(tr(MC.nombres[k]||k))}</span></label>`).join("")}<p class=src>${tr("Marca las series que quieres comparar.")}</p></div>`}
 function mcListaBind(){const L=document.querySelector("#mcb .srlist");if(!L)return;
