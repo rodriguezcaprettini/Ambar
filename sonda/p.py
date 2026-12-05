@@ -1,11 +1,7 @@
-import subprocess,sys,site,gzip,json
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","pdfplumber"]);sys.path.append(site.getusersitepackages())
-sys.argv=["x","--no-subir","--forzar","ALPHA","PARVA"]
+import subprocess,sys,site
+subprocess.run("sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-spa poppler-utils >/dev/null",shell=True)
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","pdfplumber","pytesseract","pdf2image"]);sys.path.append(site.getusersitepackages())
+sys.argv=["x","--forzar"]
 sys.path.insert(0,"scripts"); sys.path.insert(0,"sonda")
 import ratios_emisores as R
 R.main()
-o=json.loads(gzip.decompress(open("data/out/ratios_emisores.json.gz","rb").read()))
-for c,e in o["ents"].items():
-    for z in e["per"][:4]:
-        print(c,z["p"],z["t"][:60]); 
-        for k,v in z["f"].items(): print("    ",k,"|",v)
