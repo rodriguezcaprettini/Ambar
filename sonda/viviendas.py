@@ -154,30 +154,18 @@ def main():
         A.append({"g": "Estadísticas institucionales " + (q[:4] if q else ""), "t": (tq + " · " if tq else "") + t,
                   "p": tq, "u": u, "x": x})
     A.sort(key=lambda a: (a["g"], a["p"]), reverse=True)
-    # Mercado inmobiliario (TuLugar): lo arma scripts/tulugar.py y aquí se une a la sección
-    INM = None
-    if subir and supa.bajar_archivo("inmob.json.gz", "data/inmob.json.gz"):
-        try: INM = json.loads(gzip.decompress(open("data/inmob.json.gz", "rb").read()))
-        except Exception as e: print("inmob.json ilegible", e)
-    elif not subir and os.path.exists("data/out/inmob.json.gz"):
-        INM = json.loads(gzip.decompress(open("data/out/inmob.json.gz", "rb").read()))
-    if INM:
-        G = INM.get("grupos", []) + G
-        print("Mercado inmobiliario (TuLugar):", len(INM.get("grupos", [])), "grupos · foto", INM.get("foto", {}).get("fecha"))
     # Costos de construcción (ICDV de la ONE, Excel publicado por ACOPROVI)
     ICDV_U = None
     try:
         import icdv
         GI, ICDV_U = icdv.grupos()
-        G = G + GI if not INM else INM.get("grupos", []) + GI + G[len(INM.get("grupos", [])):]
+        G = GI + G
         print("ICDV:", len(GI), "grupos ·", GI[0]["series"][0]["p"][0], "→", GI[0]["series"][0]["p"][-1])
     except Exception as e: print("ICDV no disponible:", e)
     M = {"fuente": "Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) · Estadísticas institucionales",
          "titulo": "Vivienda e inmobiliario", "grupos": G, "archivos": A, "notas": NOTAS}
     if ICDV_U: M["icdv_url"] = ICDV_U
-    if INM:
-        M["inmob"] = {k: INM.get(k) for k in ("fuente", "url", "metodologia", "actualizado", "foto", "hist")}
-    M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "inm": (INM or {}).get("actualizado")}, sort_keys=True).encode()).hexdigest()
+    M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "icdv": ICDV_U}, sort_keys=True).encode()).hexdigest()
     M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
     crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
