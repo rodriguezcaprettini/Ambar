@@ -358,5 +358,13 @@
   "rama": "respaldo-2026-12-05-5",
   "fecha": "2026-12-04",
   "resumen": "Arreglo del filtro de los menús de la izquierda (p. ej. Fichas por entidad en BCO)."
+ },
+ {
+  "version": "45",
+  "nombre": "v2026.12.05-6",
+  "commit": "bca29d9",
+  "rama": "respaldo-2026-12-05-6",
+  "fecha": "2026-12-04",
+  "resumen": "Estados financieros de César Iglesias, Fideicomiso Rica, Alpha y Parval (EMR) y de Promerica y Bonanza (BCO); noticias de todos los bancos en Fichas por entidad; bibliotecas sin series escondidas; menú sin parpadeo."
  }
 ]
