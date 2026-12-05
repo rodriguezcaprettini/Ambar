@@ -310,5 +310,13 @@
   "rama": "respaldo-2026-12-04-7",
   "fecha": "2026-12-04",
   "resumen": "Títulos del Banco Central en EMR (valores en circulación desde 2004, repos, vencimientos y subastas: notas 2008–2026 y letras 2011–2026); MACRO monetario ordenado por temas; barra para buscar o describir series en todas las secciones."
+ },
+ {
+  "version": "39",
+  "nombre": "v2026.12.04-8",
+  "commit": "7236042",
+  "rama": "respaldo-2026-12-04-8",
+  "fecha": "2026-12-04",
+  "resumen": "EMR del Banco Central en pestañas, con subastas de letras y notas en una sola gráfica (montos en barras, rendimientos en líneas); barra de búsqueda única arriba de MACRO que busca en todos los sectores; búsqueda con índice en GitHub Pages, sin gasto de Supabase."
  }
 ]

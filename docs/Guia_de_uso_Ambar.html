@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.04-7</title>
+<title>Ámbar · Guía de uso · v2026.12.04-8</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 38 · v2026.12.04-7<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 39 · v2026.12.04-8<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,17 +257,19 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (38 · v2026.12.04-7)</h2><h2 data-l="en">11. What's new (38 · v2026.12.04-7)</h2>
+<h2 data-l="es">11. Novedades de esta versión (39 · v2026.12.04-8)</h2><h2 data-l="en">11. What's new (39 · v2026.12.04-8)</h2>
 <div data-l="es"><ul>
-<li><b>Títulos del Banco Central en EMR:</b> en la página del Banco Central (escribe <code>EMR</code> y elige BCRD) están los valores en circulación por tipo de inversionista desde 2004, el plazo promedio, los vencimientos semanales, los repos diarios, las tasas de certificados 1990–2009 y las subastas.</li>
-<li><b>Historial de subastas del BC:</b> notas desde 2008 y letras desde 2011, con convocado, recibido, adjudicado y rendimientos de corte y promedio por plazo; arriba de la gráfica, el detalle de la última subasta emisión por emisión.</li>
-<li><b>MACRO monetario ordenado:</b> el menú se agrupa en política monetaria, dinero y crédito, tasas de interés y documentos.</li>
-<li><b>Barra de búsqueda en cada sección:</b> arriba de MACRO, BCO, DGA, PEN, MICM, HAC, DGII y VIV puedes escribir o describir la serie que buscas (ej. "tasa pasiva un año", "depósitos popular"); la lista muestra las series de todas las subsecciones y el menú de la izquierda se filtra. Enter abre la primera.</li></ul></div>
+<li><b>Banco Central en EMR, sin scroll:</b> la página del BCRD se divide en pestañas: Resumen, Títulos y subastas, Historial de emisiones y Noticias.</li>
+<li><b>Subastas en una sola gráfica:</b> en las subastas de letras y de notas, los montos (convocado, recibido, adjudicado) van en barras y los rendimientos en líneas, con dos ejes. La última subasta aparece debajo, emisión por emisión.</li>
+<li><b>Una sola barra de búsqueda en MACRO:</b> está arriba de los sectores y busca en todos (inflación, real, fiscal, externo, monetario, turismo, trabajo y pagos). Al elegir una serie se abre su sector y su tema con la serie marcada.</li>
+<li><b>Búsqueda en BCO y DGA sin descargar datos:</b> la barra usa un índice de nombres de series que se actualiza cada semana.</li>
+<li><b>Corrección:</b> rendimiento de dos subastas de notas de 2017 (10-MAY y 18-JUL), que en el Excel del Banco Central venía dividido entre 100.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>Central Bank securities in EMR:</b> on the Central Bank page (type <code>EMR</code> and pick BCRD): outstanding securities by investor type since 2004, average term, weekly maturities, daily repos, 1990–2009 certificate rates and auctions.</li>
-<li><b>Central Bank auction history:</b> notes since 2008 and bills since 2011, with amount offered, bids received, amount awarded and cut-off and weighted yields by term; the latest auction is detailed issue by issue above the chart.</li>
-<li><b>MACRO monetary reorganized:</b> the menu is grouped into monetary policy, money and credit, interest rates and documents.</li>
-<li><b>Search bar in every section:</b> at the top of MACRO, BCO, DGA, PEN, MICM, HAC, DGII and VIV you can type or describe the series you want (e.g. "one-year deposit rate"); the list shows series from every subsection and the left menu filters. Enter opens the first one.</li></ul></div>
+<li><b>Central Bank in EMR, no scrolling:</b> the BCRD page is split into tabs: Summary, Securities and auctions, Issuance history and News.</li>
+<li><b>Auctions in one chart:</b> for bill and note auctions, amounts (offered, received, awarded) are bars and yields are lines, on two axes. The latest auction is listed below, issue by issue.</li>
+<li><b>One search bar in MACRO:</b> it sits above the sectors and searches all of them (inflation, real, fiscal, external, monetary, tourism, labor and payments). Picking a series opens its sector and topic with the series selected.</li>
+<li><b>Search in BCO and DGA without downloading data:</b> the bar uses an index of series names refreshed weekly.</li>
+<li><b>Fix:</b> yield of two 2017 note auctions (10-MAY and 18-JUL), which came divided by 100 in the Central Bank's Excel.</li></ul></div>
 </section>
 </main>
 </div>
