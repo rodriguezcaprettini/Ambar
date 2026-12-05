@@ -50,7 +50,7 @@ def tabla(soup, cab):
                 td = tr.find_all("td")
                 if not td: continue
                 a = tr.find("a", href=True)
-                out.append(([" ".join(c.get_text().split()) for c in td], a["href"] if a else None))
+                out.append(([" ".join(c.get_text(" ").split()) for c in td], a["href"] if a else None))
             return h, out
     return None, []
 
@@ -60,7 +60,7 @@ def lugares(html, base):
     L = []
     for c, href in F:
         if len(c) < 8: continue
-        n = re.sub(r"View\s*→$", "", c[1]).strip()
+        n = re.sub(r"\s*View\s*→$", "", c[1]).strip()
         slug = href.rstrip("/").rsplit("/", 1)[-1] if href and href.startswith(base) else None
         L.append({"n": n, "slug": slug, "anun": num(c[2]), "venta": num(c[3]), "m2": num(c[4]), "alq": num(c[7])})
     return L
@@ -70,7 +70,7 @@ def tipos(html):
     T = []
     _, F = tabla(soup, "Type")
     for c, _h in F:
-        T.append({"n": re.sub(r"View\s*→$", "", c[0]).strip(), "anun": num(re.sub(r"\d+%$", "", c[1])), "venta": num(c[2]), "m2": num(c[3])})
+        T.append({"n": re.sub(r"\s*View\s*→$", "", c[0]).strip(), "anun": num(re.sub(r"\s*\d+%$", "", c[1])), "venta": num(c[2]), "m2": num(c[3])})
     D = {}
     for k in ("Apartments", "Houses"):
         _, F = tabla(soup, k)
@@ -157,7 +157,7 @@ def main():
          grupo("ocu", "Alquiler corto plazo: ocupación mediana (%)", "%", "median_occupancy_pct", STR, meds=("niv",)),
          grupo("ing", "Alquiler corto plazo: ingreso mensual mediano (USD)", "USD", "median_monthly_revenue_usd", STR)]
     # por tipo de propiedad y habitaciones (país)
-    TN = {"apartment": "Apartamentos", "house": "Casas", "land": "Solares", "commercial": "Comercial"}
+    TN = {"apartment": "Apartamentos", "house": "Casas", "land": "Solares", "commercial": "Comercial", "residential": "Residencial (aptos. y casas)"}
     BN = {"": "todos", "studio": "estudio", "1br": "1 hab.", "2br": "2 hab.", "3br": "3 hab.", "4br": "4 hab.", "5plus": "5+ hab."}
     def gtipo(gid, nom, u, lt, col):
         D = {}
