@@ -189,9 +189,9 @@ def listado():
                 print("No se pudo leer la lista", c, q, e); continue
             n = 0
             for m in re.finditer(r'href="[^"]*download=(\d+)[^"]*"', t):
-                ctx = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "\x01", t[max(0, m.start() - 1500):m.start()])))
+                ctx = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "\x01", t[max(0, m.start() - 1500):t.rfind("<", 0, m.start())])))
                 tit = [x.strip() for x in ctx.split("\x01") if x.strip() and x.strip().lower() != "descargar"]
-                tit = re.sub(r"\.pdf$", "", tit[-1]) if tit else ""
+                tit = limpio(re.sub(r"\.pdf$", "", tit[-1]).replace("índices de precios vencidos", "")) if tit else ""
                 n += 1
                 if m.group(1) not in D: D[m.group(1)] = {"cat": c, "tit": tit}
             if n < 20: break
