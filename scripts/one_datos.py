@@ -307,8 +307,12 @@ def g_nacimientos():
     for v in R.values():
         for p, x in v.items(): tot[p] = tot.get(p, 0) + x
     S = [serie("nac_t", "Total del país", "nacimientos", 0, tot)] + [serie(f"nac_{slug(pr)}", pr, "nacimientos", 1, v) for pr, v in sorted(R.items())]
-    return [grupo("nac", "Nacimientos registrados por provincia de registro (anual)", "a", S, ["niv", "yoy"], "nac",
-                  "Nacimientos inscritos en el registro civil en cada año, que pueden incluir declaraciones tardías. El total del país es la suma de las provincias.")]
+    nota = "Nacimientos inscritos en el registro civil en cada año, que pueden incluir declaraciones tardías. El total del país es la suma de las provincias."
+    k = sorted(tot)
+    if len(k) > 1 and tot[k[-1]] < tot[k[-2]] * 0.8:
+        nota += (f" El total de {k[-1][:4]} es {(1 - tot[k[-1]] / tot[k[-2]]) * 100:.0f}% menor que el de {k[-2][:4]}; "
+                 "la ONE no indica si ese año está completo, así que conviene tomarlo con cautela.")
+    return [grupo("nac", "Nacimientos registrados por provincia de registro (anual)", "a", S, ["niv", "yoy"], "nac", nota)]
 
 
 def g_homicidios():
