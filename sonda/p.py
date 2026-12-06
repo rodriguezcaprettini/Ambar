@@ -1,16 +1,22 @@
-import subprocess,sys,site,re,json,gzip
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","beautifulsoup4"]);sys.path.append(site.getusersitepackages())
-sys.path.insert(0,"scripts")
-import supa,requests
-from bs4 import BeautifulSoup
-supa.bajar_archivo("viviendas.json.gz","/tmp/v.gz");M=json.loads(gzip.decompress(open("/tmp/v.gz","rb").read()))
-G={g["id"]:g for g in M["grupos"]}
-a=G["viv_sol"]["series"];b=G["viv_per"]["series"]
-for x,y in zip(a,b):
-    print(x["n"][:30],[ (p,vx,vy,round(vy/vx,3) if vx else None) for p,vx,vy in zip(x["p"],x["v"],y["v"])][::3])
-S=requests.Session();S.headers.update({"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"})
-for u in ["https://acoprovi.org/buscar-icdv/","https://acoprovi.org/?s=icdv"]:
-    r=S.get(u,timeout=40);b=BeautifulSoup(r.text,"html.parser");print("##",r.status_code,u)
-    L=[(" ".join(a.get_text().split())[:70],a["href"]) for a in b.find_all("a",href=True) if re.search(r"\.(xlsx?|pdf)|icdv",a["href"]+a.get_text(),re.I)]
-    print(len(L));[print("   ",t,"|",h[:140]) for t,h in L[:30]]
-    for f in b.find_all(["form","select"])[:4]: print("  FORM",str(f)[:500])
+import subprocess,sys,site,re,json
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests","xlrd"]);sys.path.append(site.getusersitepackages())
+sys.path.insert(0,"sonda")
+import icdv,requests
+G,u=icdv.grupos()
+D={}
+for g in G[1:]:
+    for s in g["series"]: D.setdefault(s["n"],{})[g["id"]]=s["v"]
+for n,d in D.items():
+    ks=list(d);same=all(d[k]==d[ks[0]] for k in ks);mx=max(max(abs((a or 0)-(b or 0)) for a,b in zip(d[k],d[ks[0]])) for k in ks)
+    print(f"{n[:60]:60} tipos={','.join(k[5:] for k in ks):12} igual={same} difmax={mx:.2f}")
+S=requests.Session();S.headers.update(icdv.UA)
+for q in ["icdv","ICDV","reporte-icdv","indice","costos"]:
+    L=[];pg=1
+    while pg<6:
+        r=S.get(f"https://acoprovi.org/wp-json/wp/v2/media?search={q}&per_page=100&page={pg}",timeout=40)
+        if r.status_code!=200: print("media",q,r.status_code,r.text[:120]);break
+        J=r.json()
+        if not J: break
+        L+= [(m.get("date","")[:10],m.get("source_url"),m.get("mime_type")) for m in J];pg+=1
+    print("## media",q,len(L))
+    for x in sorted(set(L))[-60:]: print("   ",x)
