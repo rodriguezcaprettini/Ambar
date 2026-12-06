@@ -422,5 +422,13 @@
   "rama": "respaldo-2026-12-06-6",
   "fecha": "2026-12-04",
   "resumen": "La pantalla de entrada acredita el prototipo a Sebastián Rodríguez Caprettini y Ramón Tarragó Fernández (también en inglés)."
+ },
+ {
+  "version": "53",
+  "nombre": "v2026.12.06-7",
+  "commit": "e4b845e",
+  "rama": "respaldo-2026-12-06-7",
+  "fecha": "2026-12-04",
+  "resumen": "Estadísticas abiertas de la ONE (datos.gob.do): nueva pestaña MACRO · Estadísticas ONE con población, pobreza, servicios básicos, analfabetismo, matrícula, nacimientos, homicidios, choques mortales, áreas protegidas, incendios forestales y elecciones presidenciales; generación eléctrica en Sector real, pasajeros aéreos en Turismo y afiliados al SDSS en Pensiones. Robot con controles de consistencia y notas sobre cada problema de los datos."
  }
 ]
