@@ -374,5 +374,13 @@
   "rama": "respaldo-2026-12-05-7",
   "fecha": "2026-12-04",
   "resumen": "Ratios financieros de César Iglesias, Rica, Parval y Alpha en EMR (partidas, fórmulas y PDF fuente; OCR para estados escaneados); la barra universal encuentra estados financieros; barra de secciones con desplazamiento fino ámbar."
+ },
+ {
+  "version": "47",
+  "nombre": "v2026.12.06-1",
+  "commit": "9019109",
+  "rama": "respaldo-2026-12-06-1",
+  "fecha": "2026-12-04",
+  "resumen": "VIV pasa a Inmobiliario con el ICDV de la ONE (costos de construcción por tipo de vivienda y grupo de costo, mensual desde 2010); barra de secciones con flechas que abren la sección anterior o siguiente y barra de desplazamiento ámbar."
  }
 ]
