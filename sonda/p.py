@@ -2,7 +2,7 @@ import sys, subprocess, os, site
 subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","requests"],check=False)
 sys.path.append(site.getusersitepackages()); os.chdir(os.path.dirname(os.path.abspath(__file__)))
 sys.argv=["one_datos.py","--no-subir"]; sys.path.insert(0,".")
-import one_datos, json
+import one_datos, json; T=one_datos.tablas(); print([(r) for r in T["matr"]["filas"] if "2022" in str(r[2])])
 one_datos.main()
 M=json.load(open("data/out/one.json"))
 for g in M["grupos"]:

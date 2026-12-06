@@ -40,6 +40,23 @@ CONJ = {
     "inc": "superficie-afectada-por-incendios-forestales",
     "pobr": "tasa-de-pobreza-monetaria-general-y-extrema-por-regiones-de-desarrollo",
 }
+# enlace directo al Excel de cada conjunto (el último conocido), por si el portal no responde y no hay copia guardada
+RESPALDO = {
+    "serv": "https://descargas.one.gob.do/download/OGTIC/Indicadores_de_Acceso_a_Servicios_Basicos_como_Electricidad_y_Saneamiento_2025.xlsx",
+    "choq": "https://descargas.one.gob.do/download/OGTIC/Distribuccion_Absoluta_y_Porcencutal_de_los_Choques_Registrados_que_Causaron_Muertes_por_Ano_segun_Vehiculos_Involucrados_2007_2025.xlsx",
+    "sdss": "https://descargas.one.gob.do/download/OGTIC/Poblacion_Afiliada_al_Sistema_Dominicano_de_Seguridad_Social_SDSS_2003_2025.xlsx",
+    "analf": "https://descargas.one.gob.do/download/OGTIC/Tasa_de_Analfabetismo_de_la_Poblacion_de_15_anos_y_mas_2000_2025.xlsx",
+    "homi": "https://descargas.one.gob.do/download/OGTIC/Numero_de_Homicidios_Ocurridos_y_Registrados_por_Ano_y_Sexo_2009_2025.xlsx",
+    "pob": "https://descargas.one.gob.do/download/OGTIC/Estimaciones_y_Proyecciones_de_la_Poblacion_Total_segun_Sexo_y_Grupos_Quinquenales_de_Edad_1950_2100.xlsx",
+    "nac": "https://descargas.one.gob.do/download/OGTIC/Nacimiento_Registrados_por_Ano_de_Registro_segun_Provincia_de_Registro_2001_2025.xlsx",
+    "matr": "https://descargas.one.gob.do/download/OGTIC/Cantidad_de_Estudiantes_Matriculados_a_Inicio_del_Ano_Escolar_por_Sexo_segun_Nivel_y_Grado_2009_2025.xlsx",
+    "elec": "https://descargas.one.gob.do/download/OGTIC/Numero_de_Votos_Validos_Obtenidos_en_las_Elecciones_Presidenciales_por_Partido_Politico_y_Alianza_segun_Provincia_y_Exterior_ONE_2016_2020_y_2024.xlsx",
+    "pas": "https://descargas.one.gob.do/download/OGTIC/Llegada_de_Pasajeros_Vía_Aérea_por_Año_y_Sexo_1999-2025.xlsx",
+    "ener": "https://descargas.one.gob.do/download/OGTIC/Generación_de_Energía_en_República_Dominicana_2001-2025.xlsx",
+    "areas": "https://descargas.one.gob.do/download/OGTIC/Areas_Protegidas_en_Republica_Dominicana_2007-2024.xlsx",
+    "inc": "https://descargas.one.gob.do/download/OGTIC/Superficie_Afectada_por_Incendios_Forestales_1972-2024.xlsx",
+    "pobr": "https://descargas.one.gob.do/download/OGTIC/Tasa_de_Pobreza_Monetaria_General_y_Extrema_por_Regiones_de_Desarrollo_2000-2024.xlsx",
+}
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 _T = None
 
@@ -67,6 +84,27 @@ def url_ok(u):
     return urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(urllib.parse.unquote(p.path)), p.query, p.fragment))
 
 
+def pedir(u, **kw):
+    """GET con tres intentos: el portal responde a veces con 502 o se demora."""
+    for i in range(3):
+        try:
+            r = requests.get(u, headers=UA, timeout=90, **kw)
+            if r.status_code < 500: r.raise_for_status(); return r
+            err = f"HTTP {r.status_code}"
+        except requests.RequestException as e:
+            err = e
+            if getattr(e, "response", None) is not None and e.response.status_code < 500: raise
+        time.sleep(5 * (i + 1) ** 2)
+    raise RuntimeError(err)
+
+
+def leer_excel(u):
+    b = pedir(url_ok(u))
+    wb = openpyxl.load_workbook(io.BytesIO(b.content), read_only=True, data_only=True)
+    return [[c if isinstance(c, (int, float)) or c is None else str(c) for c in row] for row in wb.worksheets[0].iter_rows(values_only=True)
+            if any(c not in (None, "") for c in row)]
+
+
 def _supa():
     if "--no-subir" in sys.argv or not os.environ.get("SUPABASE_URL"): return None
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -89,29 +127,28 @@ def tablas():
     T = {"_v": VER}
     for k, nom in CONJ.items():
         try:
-            r = requests.get(API + "package_show", params={"id": nom}, headers=UA, timeout=60)
-            r.raise_for_status()
-            P = r.json()["result"]
+            P = pedir(API + "package_show", params={"id": nom}).json()["result"]
         except Exception as e:
-            print(f"{k}: el portal no respondió ({e}); se usa la copia guardada")
-            if k in prev: T[k] = prev[k]
+            if k in prev:
+                print(f"{k}: el portal no respondió ({e}); se usa la copia guardada"); T[k] = prev[k]; continue
+            print(f"{k}: el portal no respondió ({e}); se baja el Excel por el enlace conocido")
+            try:
+                T[k] = {"mod": None, "titulo": nom.replace("-", " ").capitalize(), "url": RESPALDO[k], "pagina": PORTAL + nom,
+                        "archivos": [{"f": "XLSX", "u": RESPALDO[k]}], "filas": leer_excel(RESPALDO[k])}
+            except Exception as e2: print(f"{k}: tampoco se pudo bajar el Excel ({e2})")
             continue
         res = P.get("resources", [])
         x = next((q for q in res if (q.get("format") or "").upper() == "XLSX"), None)
         A = [{"f": (q.get("format") or "").upper(), "u": q.get("url")} for q in res if q.get("url")]
         if not x:
-            print(f"{k}: el conjunto no tiene Excel"); continue
+            print(f"{k}: el conjunto no tiene Excel")
+            if k in prev: T[k] = prev[k]
+            continue
         if k in prev and prev[k].get("mod") == P.get("metadata_modified") and prev[k].get("url") == x["url"] and "--forzar" not in sys.argv:
             T[k] = prev[k]; continue
         try:
-            b = requests.get(url_ok(x["url"]), headers=UA, timeout=120)
-            b.raise_for_status()
-            wb = openpyxl.load_workbook(io.BytesIO(b.content), read_only=True, data_only=True)
-            ws = wb.worksheets[0]
-            F = [[c if isinstance(c, (int, float)) or c is None else str(c) for c in row] for row in ws.iter_rows(values_only=True)
-                 if any(c not in (None, "") for c in row)]
-            T[k] = {"mod": P.get("metadata_modified"), "titulo": limpio(P.get("title")), "url": x["url"], "pagina": PORTAL + nom,
-                    "archivos": A, "filas": F}
+            F = leer_excel(x["url"])
+            T[k] = {"mod": P.get("metadata_modified"), "titulo": limpio(P.get("title")), "url": x["url"], "pagina": PORTAL + nom, "archivos": A, "filas": F}
             print(f"{k}: bajado ({len(F)} filas, modificado {P.get('metadata_modified', '')[:10]})")
         except Exception as e:
             print(f"{k}: no se pudo bajar el Excel ({e})")
@@ -139,8 +176,13 @@ def serie(sid, n, u, lv, pts, dec=0):
 
 
 def grupo(gid, n, f, S, meds, k, nota="", dm="niv", defs=None):
-    S = [s for s in S if s]
+    S, vistos = [s for s in S if s], set()
     if not S: return None
+    for s in S:  # ids únicos dentro del grupo
+        b, i = s["id"], 2
+        while s["id"] in vistos: s["id"] = f"{b}_{i}"; i += 1
+        vistos.add(s["id"])
+    if defs: defs = [d for d in defs if d in vistos] or None
     T = tablas()
     return {"id": gid, "n": n, "f": f, "series": S, "meds": meds, "dm": dm, "def": defs or [S[0]["id"]],
             "fte": FTE + " · " + T[k]["titulo"], "url": T[k]["pagina"], **({"nota": nota} if nota else {})}
@@ -233,7 +275,8 @@ def g_matricula():
     for y, L in sorted(por.items()):
         if len(L) % 7 or len(L) < 14: malos.append(y); continue
         b = [L[i:i + 7] for i in range(0, len(L), 7)]
-        if any(abs(b[0][j][1] - sum(x[j][1] for x in b[1:])) > 0.5 for j in range(7)): malos.append(y); continue
+        if any(abs(b[0][j][1] - sum(x[j][1] for x in b[1:])) > 0.5 for j in range(7)):
+            malos.append((y, [(b[0][j][0], b[0][j][1], sum(x[j][1] for x in b[1:])) for j in range(7) if abs(b[0][j][1] - sum(x[j][1] for x in b[1:])) > 0.5])); continue
         for n, v in b[0]: R.setdefault("Inicial" if n.lower().startswith("inicial") else n, {})[P(y)] = v
     if malos: print("Matrícula: años sin bloques verificables:", malos)
     tot = {}
@@ -280,7 +323,8 @@ def g_choques():
     def primero(c):
         c = re.sub(r"\s*/\s*ciclomotor y otros$", "", c)
         c = re.split(r"/|-otros$| y otros$", c)[0].strip()
-        return "Motocicleta, ciclomotor (passola)" if c.lower().startswith("motocicleta") else c
+        if c.lower().startswith("motocicleta"): return "Motocicleta, ciclomotor (passola)"
+        return {"Automóvil": "Automóvil (carro)"}.get(c, c)
     tot, prim, orden = {}, {}, []
     for c, v in R.items():
         f = primero(c)
