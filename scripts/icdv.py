@@ -17,6 +17,8 @@ TIPOS = [("u1", "Unifamiliar de un nivel"), ("u2", "Unifamiliar de dos niveles")
          ("m4", "Multifamiliar de cuatro niveles"), ("m8", "Multifamiliar de ocho o más niveles")]
 FTE = "Oficina Nacional de Estadística (ONE) · ICDV, publicado por ACOPROVI"
 
+NOTA_G = "Así lo publica la ONE: la mano de obra se mueve por escalones porque sigue tarifas que se ajustan cada cierto tiempo (entre ajustes el índice queda igual durante meses o años), y algunos materiales y subcontratos pasan meses sin cambio de precio. El detalle por grupo figura en el archivo como «índice en etapa de prueba». No se muestran los grupos que nunca han cambiado."
+
 def sin(s):
     return " ".join(unicodedata.normalize("NFD", str(s or "")).encode("ascii", "ignore").decode().lower().split())
 
@@ -71,6 +73,7 @@ def por_grupo(sh):
         if not n or n.startswith("(") or sin(n).startswith(("nota", "fuente")): continue
         v = [num(row[c]) if c < len(row) else None for c, _ in cols]
         if sum(x is not None for x in v) < len(v) * 0.5: continue
+        if len({x for x in v if x is not None}) <= 1: continue             # nunca cambia (p. ej. «Sobre costo salarial», siempre 100): no aporta
         F.append((n, [round(x, 2) if x is not None else None for x in v]))
     return P, F
 
@@ -92,7 +95,7 @@ def grupos():
         Ss = [{"id": f"icdv_{k}_" + re.sub(r"[^a-z0-9]+", "_", sin(g)).strip("_"), "n": g.replace("M/O", "Mano de obra ·"), "u": "índice",
                "lv": 0, "p": Pg, "v": v} for g, v in F]
         G.append({"id": f"icdv_{k}", "n": f"ICDV por grupo de costo · {n} (índice)", "f": "m", "series": Ss,
-                  "meds": ["niv", "yoy", "pop"], "dm": "niv", "def": [s["id"] for s in Ss[:4]], "fte": FTE, "url": SITIO, "nota": nota})
+                  "meds": ["niv", "yoy", "pop"], "dm": "niv", "def": [s["id"] for s in Ss[:4]], "fte": FTE, "url": SITIO, "nota": nota + " " + NOTA_G})
     return G, u
 
 if __name__ == "__main__":
