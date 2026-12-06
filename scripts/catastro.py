@@ -97,7 +97,7 @@ def parsea(pags, mun0=""):
             if m and len(l) < 80 and "rd$" not in s and not re.search(r"\d{2,}", l):
                 sector = limpio(m.group(1)).title(); cod = ""; modo = "P"; pend = []; ult_par = ""; continue
             if re.match(r"^parajes?\s*:?", s) and len(l) < 60: modo = "P"; pend = []; continue
-            m = re.match(r"^zona\s+(urbana|rural|sub-?urbana|tur[ií]stica|costera|industrial)\b", l, re.I)
+            m = re.match(r"^zona\s+(urbana|rural|sub-?urbana|tur[ií]stica|costera)\b", l, re.I)
             if m and len(l) < 60:
                 zona = ("Zona " + m.group(1)).capitalize(); modo = "S"; pend = []; continue
             m = re.match(r"^c[oó]digo\s*(?:no\.?|n[uú]m\.?)?\s*:?\s*([\d-]+)\s*(.*)$", l, re.I)
