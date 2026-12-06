@@ -310,6 +310,19 @@ def indicadores():
     return [ga, gq, go]
 
 
+
+def one(claves, fns):
+    """Grupos de la ONE (datos.gob.do) que se publican en esta sección, y su firma para saber si cambiaron."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import one_datos
+        G = [g for f in fns for g in getattr(one_datos, f)()]
+        return G, one_datos.huella(claves)
+    except Exception as e:
+        print("Datos de la ONE no disponibles:", e)
+        return [], None
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     A = lista("2537-sector-turismo")
@@ -326,6 +339,7 @@ def main():
         for f in CLAVE + [n for n in URL if re.search(r"(2026|mensual)", n)]:
             try: ahora[f] = requests.head(URL[f], params={"v": time.time_ns()}, headers=UA, timeout=30, allow_redirects=True).headers.get("last-modified")
             except Exception: ahora[f] = None
+        GONE, ahora["_one"] = one(["pas"], ["g_pasajeros"])
         if prev and all(ahora.get(f) and ahora[f] == prev.get(f) for f in ahora) and "--forzar" not in sys.argv:
             print("Sector turismo: ningún archivo cambió en el Banco Central."); return
     G = []
@@ -345,6 +359,9 @@ def main():
         print(g["id"], g["f"], len(g["series"]), "series", (s0["p"][0] + " → " + s0["p"][-1]) if s0 else "")
         for s in g["series"][:40]: print("   ", "  " * s["lv"], s["id"], "|", s["n"][:70], "|", s["u"], "|", s["p"][-1], s["v"][-1])
     if not G: raise SystemExit("No se pudo leer ningún archivo del sector turismo.")
+    if not subir: GONE, _ = one(["pas"], ["g_pasajeros"])
+    else: MOD["_one"] = ahora.get("_one")
+    G += GONE  # llegada de pasajeros por residencia, nacionalidad y sexo (ONE, anual)
     M = {"fuente": "Banco Central de la República Dominicana · Sector turismo (con datos del Ministerio de Turismo, Dirección General de Migración, Autoridad Portuaria y ASONAHORES)",
          "titulo": "Sector turismo", "grupos": G, "archivos": A}
     M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A}, sort_keys=True).encode()).hexdigest()

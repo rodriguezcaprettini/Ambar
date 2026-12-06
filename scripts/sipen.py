@@ -337,6 +337,19 @@ def enlaces(txt):
     return out
 
 
+
+def one(claves, fns):
+    """Grupos de la ONE (datos.gob.do) que se publican en esta sección, y su firma para saber si cambiaron."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import one_datos
+        G = [g for f in fns for g in getattr(one_datos, f)()]
+        return G, one_datos.huella(claves)
+    except Exception as e:
+        print("Datos de la ONE no disponibles:", e)
+        return [], None
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     if subir:
@@ -400,7 +413,8 @@ def main():
     for y, t, h in libros:
         A.append({"g": f"Fondos de pensiones · {y}", "t": t, "p": str(y), "y": str(y), "yk": str(y), "u": h, "x": "xlsx"})
     print("Previsional:", len(Lprev), "· libros de fondos:", len(libros), "· biblioteca:", len(A))
-    huella = hashlib.sha1(json.dumps([VER, sorted(Lprev), sorted(libros), sorted(a["u"] for a in A)]).encode()).hexdigest()
+    GONE, HONE = one(["sdss"], ["g_sdss"])
+    huella = hashlib.sha1(json.dumps([VER, sorted(Lprev), sorted(libros), sorted(a["u"] for a in A), HONE]).encode()).hexdigest()
     if subir:
         open("data/sipen_ult.txt", "w").write(datetime.datetime.now(datetime.timezone.utc).isoformat() + f"|{VER}")
         supa.subir_archivo("data/sipen_ult.txt", "estado/sipen_ult.txt")
@@ -414,6 +428,7 @@ def main():
             import traceback; traceback.print_exc(); print("Falló", f.__name__, e)
     if not G: raise SystemExit("No se pudo leer ninguna serie de la SIPEN.")
     ult = max(fin(g["series"][0]) for g in G if g["series"])
+    G += GONE  # afiliados al SDSS por régimen (ONE, anual); no cuenta para el último periodo de la SIPEN
     A.sort(key=lambda a: (a["g"], a["yk"], a["t"]), reverse=True)
     M = {"fuente": "Superintendencia de Pensiones (SIPEN) · Estadísticas", "titulo": "Pensiones", "ver": VER, "compacto": 1,
          "grupos": G, "archivos": A, "ultimo": ult}

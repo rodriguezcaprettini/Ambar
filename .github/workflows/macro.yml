@@ -20,6 +20,9 @@ jobs:
       - run: pip install requests pandas openpyxl xlrd beautifulsoup4 pypdf pdfplumber
       - name: Descargar y preparar datos macro
         run: python scripts/macro.py
+      - name: Estadísticas ONE (datos.gob.do) · también alimenta Sector real, Turismo y Pensiones
+        continue-on-error: true
+        run: python scripts/one_datos.py
       - name: Sector real (PIB, IMAE y cuentas nacionales)
         continue-on-error: true
         run: python scripts/sector_real.py

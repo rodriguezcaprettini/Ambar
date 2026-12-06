@@ -166,6 +166,19 @@ def fechas_servidor():
     return out
 
 
+
+def one(claves, fns):
+    """Grupos de la ONE (datos.gob.do) que se publican en esta sección, y su firma para saber si cambiaron."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import one_datos
+        G = [g for f in fns for g in getattr(one_datos, f)()]
+        return G, one_datos.huella(claves)
+    except Exception as e:
+        print("Datos de la ONE no disponibles:", e)
+        return [], None
+
+
 def main():
     subir = "--no-subir" not in sys.argv
     if subir:
@@ -176,7 +189,8 @@ def main():
             try: previas = json.load(open("data/sreal_mod.json"))
             except Exception: previas = {}
         ahora = fechas_servidor()
-        if previas.get("_v") == "2" and all(ahora.get(f) and ahora.get(f) == previas.get(f) for f in ARCH) and "--forzar" not in sys.argv:
+        GONE, HONE = one(["ener"], ["g_energia"])
+        if previas.get("_v") == "2" and all(ahora.get(f) and ahora.get(f) == previas.get(f) for f in ARCH) and previas.get("_one") == HONE and "--forzar" not in sys.argv:
             print("Sector real: ningún archivo cambió en el Banco Central."); return
     G = []
     # IMAE mensual: original, desestacionalizado, tendencia-ciclo
@@ -226,6 +240,8 @@ def main():
         if s: S.append(s)
     G.append({"id": "fbkf", "n": "Formación bruta de capital fijo", "f": "a", "series": S})
 
+    if not subir: GONE, HONE = one(["ener"], ["g_energia"])
+    G += GONE  # generación eléctrica por tecnología (ONE)
     M = {"fuente": "Banco Central de la República Dominicana · Sector real (cuentas nacionales, año de referencia 2018)", "grupos": G}
     try: M["archivos"] = archivos()
     except Exception as e: print("No se pudo leer la lista de archivos:", e); M["archivos"] = []
@@ -242,7 +258,7 @@ def main():
     open(OUT + ".gz", "wb").write(gzip.compress(crudo, 9))
     print("sreal.json", len(crudo) // 1024, "KB · comprimido", os.path.getsize(OUT + ".gz") // 1024, "KB")
     if not subir: return
-    json.dump({**MOD, "_v": "2"}, open("data/sreal_mod.json", "w"))
+    json.dump({**MOD, "_v": "2", "_one": HONE}, open("data/sreal_mod.json", "w"))
     supa.subir_archivo("data/sreal_mod.json", "estado/sreal_mod.json")
     anterior = None
     if supa.bajar_archivo("estado/sreal_hash.txt", "data/sreal_hash.txt"): anterior = open("data/sreal_hash.txt").read().strip()
