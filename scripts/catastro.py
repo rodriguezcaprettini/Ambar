@@ -62,7 +62,8 @@ def parsea(pags, mun0=""):
     F, diag = [], {"rd": 0, "leidas": 0, "sin_nombre": 0, "dudosas": 0}
     mun, zona, cod, sector, modo, pend, via = mun0, "", "", "", "", [], ""
     ult_par = ""
-    espera_valor = None  # fila que espera su número (RD$ y valor en líneas separadas)
+    espera = []  # filas que esperan su número (RD$ y valor en líneas separadas, a veces en tanda)
+    mun_cont = False
     def emite(cat, nom, v, dud, tramo=""):
         nom = limpio(nom)
         f = {"mun": mun, "zona": zona, "cod": cod, "sector": sector, "cat": cat, "nom": nom, "tramo": limpio(tramo), "v": v, "dud": bool(dud)}
@@ -77,15 +78,18 @@ def parsea(pags, mun0=""):
             s = sin(l)
             if re.search(r"r\s?d\s?\$", s): diag["rd"] += 1
             # valor suelto esperado
-            if espera_valor is not None:
+            if mun_cont:
+                mun_cont = False
+                if len(l) < 40 and "rd$" not in s and not re.match(r"^(zona|c[oó]digo|sector|secci[oó]n)\b", s): mun = limpio(mun + " " + l).title(); continue
+            if espera:
                 m = re.fullmatch(NUM, l)
                 if m:
-                    v, d = valor(m.group(1)); espera_valor["v"] = v; espera_valor["dud"] = espera_valor["dud"] or d; espera_valor = None; continue
-                if re.fullmatch(r"R\s?D\s?\$", l, re.I): continue
+                    e = espera.pop(0); v, d = valor(m.group(1)); e["v"] = v; e["dud"] = e["dud"] or d; e.pop("_esp", None); continue
             # contexto
             m = re.match(r"^(?:municipio|mun\.)\s+(?:de\s+)?(.+?)(?:\s*[-–]\s*(zona .+))?$", l, re.I)
             if m and len(l) < 80 and not re.search(r"\d{3}", l):
-                mun = limpio(m.group(1)).title(); zona = limpio(m.group(2) or "").capitalize(); cod = sector = ""; modo = ""; pend = []; continue
+                mun = limpio(m.group(1)).title(); zona = limpio(m.group(2) or "").capitalize(); cod = sector = ""; modo = ""; pend = []
+                mun_cont = bool(re.search(r"\b(de|del|los|las|la|san|santa|hato|villa)$", sin(mun))); continue
             m = re.match(r"^(distrito municipal|d\.\s?m\.)\s+(?:de\s+)?(.+)$", l, re.I)
             if m and len(l) < 80 and "rd$" not in s:
                 zona = "D. M. " + limpio(m.group(2)).title(); cod = sector = ""; modo = "S"; pend = []; continue
@@ -112,15 +116,15 @@ def parsea(pags, mun0=""):
                 tgt = next((f for f in reversed(F) if f["cat"] == "S" and f["sector"] == sector and f.get("_esp")), None)
                 if tgt is not None:
                     if m.group(1): tgt["v"], d = valor(m.group(1)); tgt["dud"] = tgt["dud"] or d; tgt.pop("_esp", None)
-                    else: espera_valor = tgt
+                    else: espera.append(tgt)
                 continue
-            if re.match(r"^comprende\b.*sub-?\s?sectores", s) or re.match(r"^sub-?sectores", s):
+            if re.match(r"^comprende\b.*sub-?\s?sector(es)?\b", s) or re.match(r"^sub-?sectores", s):
                 modo = "SS"; pend = []
-                r = re.sub(r"^.*?sub-?\s?sectores?\s*(de)?\s*:?", "", l, flags=re.I).strip()
+                r = re.sub(r"^.*?sub-?\s?sector(?:es)?\s*(de)?\s*:?", "", l, flags=re.I).strip()
                 if not r: continue
                 l = r; s = sin(l)
             elif re.match(r"^comprende\b.*sectores", s): modo = "S"; pend = []; continue
-            elif re.match(r"^v[ií]as?\s+principales", s): modo = "V"; pend = []; via = ""; continue
+            elif re.match(r"^v[ií]as?\s+principal(es)?\b", s): modo = "V"; pend = []; via = ""; continue
             elif re.match(r"^l[ií]mites?\b", s): modo = "L"; pend = []; continue
             if modo == "L":
                 if re.match(r"^(al\s+)?(norte|sur|este|oeste)\b", s) or "rd$" not in s: continue
@@ -136,13 +140,15 @@ def parsea(pags, mun0=""):
                 # «Valor Promedio» en una línea y «RD$ 4,000.00» en la siguiente
                 if not limpio(nom) and cat == "S":
                     tgt = next((f for f in reversed(F[-3:]) if f["cat"] == "S" and f.get("_esp")), None)
-                    if tgt is not None and num:
-                        tgt["v"], tgt["dud"] = v, d; tgt.pop("_esp", None); pend = []; continue
+                    if tgt is not None:
+                        if num: tgt["v"], tgt["dud"] = v, d; tgt.pop("_esp", None)
+                        elif not na and tgt not in espera: espera.append(tgt)
+                        pend = []; continue
                 # variantes de un paraje o sector: con frente a la carretera, interior, con playa…
                 if re.match(r"^(con frente|frente a|interior|con playa|con vista|primera l[ií]nea|segunda l[ií]nea|resto)\b", sin(nom)):
                     if pend: ult_par = limpio(pend[-1])
                     f = emite("T", ult_par, v, d, nom); pend = []
-                    if num is None and not (m.re is V_RD and m.group(3)): espera_valor = f
+                    if num is None and not (m.re is V_RD and m.group(3)): espera.append(f)
                     continue
                 if cat == "V":
                     if re.match(r"^(desde|de la|del|entre|hasta)\b", sin(nom)): f = emite("V", via or " ".join(pend), v, d, nom)
@@ -153,7 +159,7 @@ def parsea(pags, mun0=""):
                     if not limpio(nom) and pend: nom = pend.pop(0)      # nombres en una tanda y valores en otra: se emparejan en orden
                     else: pend = []
                     f = emite(cat, nom, v, d); ult_par = f["nom"]
-                if num is None and not na: espera_valor = f
+                if num is None and not na: espera.append(f)
                 if na: f["na"] = True
                 if cat == "V": pend = []
                 continue
@@ -191,9 +197,10 @@ def listado():
             for m in re.finditer(r'href="[^"]*download=(\d+)[^"]*"', t):
                 ctx = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "\x01", t[max(0, m.start() - 1500):t.rfind("<", 0, m.start())])))
                 tit = [x.strip() for x in ctx.split("\x01") if x.strip() and x.strip().lower() != "descargar"]
+                venc = bool(tit) and "vencido" in sin(tit[-1])
                 tit = limpio(re.sub(r"\.pdf$", "", tit[-1]).replace("índices de precios vencidos", "")) if tit else ""
                 n += 1
-                if m.group(1) not in D: D[m.group(1)] = {"cat": c, "tit": tit}
+                if m.group(1) not in D: D[m.group(1)] = {"cat": "venc" if venc and c == "vig" else c, "tit": tit}
             if n < 20: break
     for i, d in D.items():   # la página principal mezcla algunos vencidos con los vigentes
         if d["cat"] == "vig" and re.search(r"vencid", sin(d["tit"])): d["cat"] = "venc"
@@ -320,7 +327,10 @@ def construye(DOC, CSV):
         if not prov:
             print("Sin provincia:", i, d["tit"]); continue
         F, g = parsea(d["pags"], mun)
-        for f in F: f["prov"] = prov; f["mun"] = f["mun"] or mun or prov
+        for f in F:
+            f["prov"] = prov
+            if len(f["mun"]) <= 3 or (prov.startswith(f["mun"] + " ") and f["mun"] != prov): f["mun"] = ""   # nombre de municipio partido en dos líneas
+            f["mun"] = f["mun"] or mun or prov
         agrega({"id": i, "tit": d["tit"], "cat": d["cat"], "prov": prov, "anio": anio, "res": res, "url": url, "pags": len(d["pags"])}, F)
     # datos abiertos: se usa el consolidado (trae provincia y periodo) si existe; si no, los archivos sueltos
     cons = next((c for c in CSV.values() if sin(c["txt"].splitlines()[0]).startswith("provincia")), None)
@@ -333,6 +343,7 @@ def construye(DOC, CSV):
         for f in F: por.setdefault(f["prov"], []).append(f)
         for p, L in por.items():
             if not p: continue
+            for f in L: f["mun"] = f["mun"] or p
             agrega({"id": "csv-" + sin(p).replace(" ", "-"), "tit": f"Índice de precios {p} · datos abiertos 2015-2020", "cat": "csv", "prov": p, "anio": 2017, "res": "Periodo 2015-2020",
                     "url": A}, L)
     return docs, filas
