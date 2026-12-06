@@ -248,5 +248,10 @@
   "nom": "v2026.12.06-3",
   "ref": "origin/respaldo-2026-12-06-3",
   "etq": "respaldo-2026-12-06-3"
+ },
+ {
+  "nom": "v2026.12.06-4",
+  "ref": "origin/respaldo-2026-12-06-4",
+  "etq": "respaldo-2026-12-06-4"
  }
 ]

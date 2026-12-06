@@ -398,5 +398,13 @@
   "rama": "respaldo-2026-12-06-3",
   "fecha": "2026-12-04",
   "resumen": "Portafolio con libro de operaciones (buscador único, boleta, lotes FIFO) guardado en la cuenta, y valoración a fecha histórica; nueva pestaña CALC con préstamos e hipotecas, financiamiento de bonos, conversión de divisas y flujos fechados (VAN y TIR); duración corregida para bonos de cupón mensual."
+ },
+ {
+  "version": "50",
+  "nombre": "v2026.12.06-4",
+  "commit": "fab9e44",
+  "rama": "respaldo-2026-12-06-4",
+  "fecha": "2026-12-04",
+  "resumen": "Curva soberana rehecha: fecha propia, datos del día o último disponible, rendimientos en tasa efectiva anual, modos Observado, Spline y NSS con reglas de elegibilidad y controles de calidad (cobertura, RMSE, estabilidad, condición); cuando el ajuste no es defendible se muestran los puntos y el motivo. Detalle de exclusiones y Excel con observaciones, curvas y diagnóstico."
  }
 ]

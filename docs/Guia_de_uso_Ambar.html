@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.06-3</title>
+<title>Ámbar · Guía de uso · v2026.12.06-4</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 49 · v2026.12.06-3<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 50 · v2026.12.06-4<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,17 +257,15 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (49 · v2026.12.06-3)</h2><h2 data-l="en">11. What's new (49 · v2026.12.06-3)</h2>
+<h2 data-l="es">11. Novedades de esta versión (50 · v2026.12.06-4)</h2><h2 data-l="en">11. What's new (50 · v2026.12.06-4)</h2>
 <div data-l="es"><ul>
-<li><b>Portafolio · Operaciones:</b> un buscador único de bonos, cuotas de fondos, valores de fideicomiso y acciones (incluye vencidos), una boleta de compra o venta con precio limpio o sucio, interés corrido y monto a liquidar, y un libro que se guarda en tu cuenta. Tenencias por lotes FIFO; se rechazan las ventas en corto.</li>
-<li><b>Portafolio · Valoración:</b> a la fecha que elijas, con costo, valor de mercado, ganancia realizada y no realizada, cupones contractuales, fuente y fecha de cada precio, subtotales por moneda y consolidado en DOP; gráficas de valor de mercado y de rendimiento ponderado por tiempo. El constructor anterior queda en Simulación.</li>
-<li><b>Calculadoras (CALC):</b> préstamos e hipotecas con tabla de amortización; financiamiento de bonos (compra con pacto de reventa o venta con pacto de recompra), también accesible desde Portafolio → Simulación; conversión de divisas con las cotizaciones de compra y venta del Banco Central; y flujos fechados con VAN y TIR.</li>
-<li><b>Duración de bonos de cupón mensual:</b> la ficha, la curva y la simulación ya tratan como mensuales los bonos con código de frecuencia 03.</li></ul></div>
+<li><b>Curva soberana · datos:</b> la curva tiene su propia fecha y dos fuentes: «Del día» (solo operaciones de esa sesión) o «Último disp.» (la última operación de cada bono, con su antigüedad). Los rendimientos se muestran como tasa efectiva anual y el plazo como días reales ÷ 365; el valor original de la BVRD sigue en la tarjeta de cada punto.</li>
+<li><b>Curva soberana · modos:</b> Observado (solo puntos, con la opción de unirlos), Spline y NSS. Las curvas ajustadas usan una ancla por fecha de vencimiento y solo se dibujan si pasan los controles de cobertura, error, estabilidad y condición; si no, se ven los puntos y el motivo. Con los datos actuales es frecuente que no haya ajuste defendible.</li>
+<li><b>Curva soberana · detalle:</b> una línea de estado y el enlace «Detalle» separan los bonos sin observación, las exclusiones de datos, los filtros, los no elegibles para el ajuste y los que quedan fuera de la vista. El Excel trae observaciones, curvas ajustadas y diagnóstico.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>Portfolio · Trades:</b> a single search for bonds, fund units, trust securities and shares (matured ones included), a buy/sell ticket with clean or dirty price, accrued interest and settlement amount, and a ledger stored in your account. Holdings by FIFO lots; short sales are rejected.</li>
-<li><b>Portfolio · Valuation:</b> as of any date, with cost, market value, realized and unrealized gain, contractual coupons, source and date of each price, currency subtotals and DOP consolidation; charts of market value and time-weighted return. The previous builder now lives under Simulation.</li>
-<li><b>Calculators (CALC):</b> loans and mortgages with an amortization schedule; bond financing (buy/sell-back or sell/buy-back), also reachable from Portfolio → Simulation; FX conversion with the Central Bank’s bid and ask quotes; and dated cash flows with NPV and IRR.</li>
-<li><b>Duration of monthly-coupon bonds:</b> the security page, the curve and the simulation now treat bonds with frequency code 03 as monthly.</li></ul></div>
+<li><b>Sovereign curve · data:</b> the curve has its own date and two sources: “Same day” (only that session's trades) or “Latest avail.” (each bond's latest trade, with its age). Yields are shown as effective annual rates and tenor as actual days ÷ 365; the original BVRD value stays on each dot's card.</li>
+<li><b>Sovereign curve · modes:</b> Observed (dots only, optionally connected), Spline and NSS. Fitted curves use one anchor per maturity date and are drawn only if they pass the coverage, error, stability and conditioning checks; otherwise you see the dots and the reason. With current data a defensible fit is often unavailable.</li>
+<li><b>Sovereign curve · detail:</b> a status line and the “Detail” link separate bonds with no observation, data exclusions, filters, bonds not eligible for the fit and those outside the view. The Excel export includes observations, fitted curves and diagnostics.</li></ul></div>
 </section>
 </main>
 </div>
