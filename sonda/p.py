@@ -6,15 +6,21 @@ def get(u,t=90):
 def T(n,fn):
     try: out.append("== "+n+"\n"+str(fn()))
     except Exception as e: out.append("== "+n+" ERROR "+repr(e)[:300])
-def hdx(q):
-    j=json.loads(get("https://data.humdata.org/api/3/action/package_search?rows=15&q="+urllib.parse.quote(q)))
-    return "\n".join(f"{p['name']} | {p['title']} | {p.get('dataset_source')} | {p.get('license_title')} | "+",".join(sorted(set((r.get('format') or '') for r in p['resources']))) for p in j['result']['results'])
-for q in ["dominican republic barrios","barrios parajes","santo domingo neighbourhoods boundaries"]: T("hdx "+q,lambda q=q:hdx(q))
+def svc(u):
+    j=json.loads(get(u+"?f=json"));r=[str({k:j.get(k) for k in ["serviceDescription","copyrightText","description"]})[:600]]
+    for l in j.get("layers",[]):
+        m=json.loads(get(f"{u}/{l['id']}?f=json"));r.append(f"L{l['id']} {m.get('name')} {m.get('geometryType')} copy={m.get('copyrightText')} campos={[f['name'] for f in m.get('fields',[])]}")
+        c=json.loads(get(f"{u}/{l['id']}/query?where=1%3D1&returnCountOnly=true&f=json"));r.append("n="+str(c))
+        q=json.loads(get(f"{u}/{l['id']}/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=200&f=json"));r.append(str([a['attributes'] for a in q.get('features',[])][:3]));
+        txt=[k for k,v in q['features'][0]['attributes'].items() if isinstance(v,str)] if q.get('features') else []
+        for k in txt[:4]: r.append(k+": "+str(sorted(set(str(a['attributes'][k]) for a in q['features']))[:120]))
+    return "\n".join(r)
+for u in ["https://services5.arcgis.com/cwtlXn8AR4ZMjbwh/arcgis/rest/services/Sectores_Distrito_Nacional/FeatureServer","https://services.arcgis.com/JVkbD2To0Sha6Lzq/arcgis/rest/services/Sectores_DN/FeatureServer"]: T(u[-60:],lambda u=u:svc(u))
+def item(q):
+    j=json.loads(get("https://www.arcgis.com/sharing/rest/search?f=json&num=5&q="+urllib.parse.quote(q)));return "\n".join(str({k:r.get(k) for k in ["title","owner","snippet","accessInformation","licenseInfo","orgId","tags"]}) for r in j['results'])
+T("item1",lambda:item('title:"Sectores Distrito Nacional" owner:divisioncartografia'));T("item2",lambda:item('title:"Sectores DN" owner:Gdelrosario_GMT'))
 def agol(q):
-    j=json.loads(get("https://www.arcgis.com/sharing/rest/search?f=json&num=25&q="+urllib.parse.quote(q)))
-    return "\n".join(f"{r['title']} | {r['type']} | {r['owner']} | {r.get('access')} | {r.get('licenseInfo') and re.sub('<.*?>','',r['licenseInfo'])[:80]} | {r.get('url')}" for r in j['results'])
-for q in ['barrios parajes republica dominicana type:"Feature Service"','barrios "santo domingo" type:"Feature Service"','sectores "distrito nacional" type:"Feature Service"','barrios ONE dominicana 2010 type:"Feature Service"','barrios santiago caballeros type:"Feature Service"']: T("agol "+q,lambda q=q:agol(q))
-def caps(u):
-    x=get(u);n=re.findall(r"<(?:wfs:)?Name>(.*?)</(?:wfs:)?Name>",x);return str(len(n))+" "+str([a for a in n if re.search("barr|paraj|secc|sector|urb",a.lower())][:60])
-for u in ["https://geoportal.iderd.gob.do/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities","https://geoservicios.iderd.gob.do/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities","https://geoportal.one.gob.do/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities","https://geo.one.gob.do/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities","https://www.ign.gob.do/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities"]: T(u[:50],lambda u=u:caps(u))
+    j=json.loads(get("https://www.arcgis.com/sharing/rest/search?f=json&num=20&q="+urllib.parse.quote(q)))
+    return "\n".join(f"{r['title']} | {r['type']} | {r['owner']} | {r.get('url')}" for r in j['results'])
+for q in ['owner:divisioncartografia','barrios "santo domingo este" type:"Feature Service"','barrios santiago "republica dominicana" type:"Feature Service"','"barrios" "ONE" dominicana censo type:"Feature Service"','sectores "santo domingo" catastro type:"Feature Service"']: T("agol "+q,lambda q=q:agol(q))
 open("sonda/probe.txt","w").write("\n".join(out))
