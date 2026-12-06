@@ -3346,7 +3346,7 @@ async function vvTab(){srUsar("viv");const el=$("mcb");if(!el)return;const aqui=
  const G=SR.G,qL=p=>p?"T"+((+p.slice(5,7)-1)/3+1)+" "+p.slice(0,4):"",card=(t,v,c,sub)=>`<div class="srkc${c==null?"":c>0?" ksup":c<0?" ksdn":""}"><span>${t}</span><b>${v}</b><em>${sub}</em></div>`,k=[],pc=y=>y==null?"":(y>0?"+":"")+srFmt(y,"%");
  const kc=(g,id,t)=>{const s=G[g]?.series.find(x=>x.id==id);if(!s)return;const p=s.p.at(-1),y=srVal(s,p,"yoy",G[g]);k.push(card(tr(t)+" · "+qL(p),srFmt(s.v.at(-1),s.u),y,pc(y)+" "+tr("vs. un año antes")))};
  if(VVS=="icdv"){const s=G.icdv?.series.find(x=>x.id=="icdv_m8");if(s){const p=s.p.at(-1),y=srVal(s,p,"yoy",G.icdv);k.push(card(tr("Costo de construcción (ICDV)")+" · "+mL(p),f(s.v.at(-1),1),y==null?null:-y,pc(y)+" "+tr("vs. un año antes")+" · "+tr("multifamiliar 8+ niveles")))}} if(VVS=="mivhed")kc("viv_sol","viv_sol_tot","Soluciones habitacionales");
- if(SRS.fq&&!G[SRS.g+SRS.fq])SRS.fq="";const ok=g=>g=="arch"||(G[g]&&vvDe(g)==VVS),nav=VVNAV.filter(([g],i)=>g!="@"?ok(g):ok((VVNAV.slice(i+1).find(x=>x[0]=="@"||ok(x[0]))||["@"])[0]));if(!(G[SRS.g]&&vvDe(SRS.g)==VVS)&&SRS.g!="arch")SRS.g=nav.find(x=>x[0]!="@")[0];
+ if(SRS.fq&&!G[SRS.g+SRS.fq])SRS.fq="";const ok=g=>g=="arch"||(G[g]&&vvDe(g)==VVS),nav=VVNAV.filter(([g],i)=>g!="@"?ok(g):ok((VVNAV.slice(i+1).find(x=>x[0]=="@"||(x[0]!="arch"&&ok(x[0])))||["@"])[0]));if(!(G[SRS.g]&&vvDe(SRS.g)==VVS)&&SRS.g!="arch")SRS.g=nav.find(x=>x[0]!="@")[0];
  const nota="";
  el.innerHTML=`<div class=srk>${k.join("")}</div><div class=srlay>${srNav("srg",nav,SRS.g)}<div><div class=pn id=srb></div>${nota}</div></div>`;
  srNavBind("srg",v=>{SRS.g=v;if(!G[v+(SRS.fq||"")])SRS.fq="";vvTab()});mbMacro(el,"viv",nav,vvTab);if(SRS.g=="arch")srArch();else srVista()}
