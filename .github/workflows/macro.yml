@@ -47,6 +47,9 @@ jobs:
       - name: Viviendas (MIVHED) y costos de construcción (ICDV)
         continue-on-error: true
         run: python scripts/viviendas.py
+      - name: Catastro (índices de precios de terrenos por sector; se relee solo si cambia la lista de documentos)
+        continue-on-error: true
+        run: python scripts/catastro.py
       - name: Aduanas (importaciones, exportaciones, recaudación, informes y estudios)
         continue-on-error: true
         run: python scripts/aduanas.py
