@@ -42,6 +42,10 @@ jobs:
       - name: Subir a Supabase (almacenamiento privado)
         if: steps.chk.outputs.nuevo == 'true'
         run: python scripts/supa.py subir
+      - name: Series de plazo constante
+        if: steps.chk.outputs.nuevo == 'true'
+        continue-on-error: true   # serie derivada: si falla, el resto del robot sigue
+        run: python scripts/plazo_constante.py
       - name: Registrar publicaciones nuevas
         if: steps.chk.outputs.nuevo == 'true'
         continue-on-error: true

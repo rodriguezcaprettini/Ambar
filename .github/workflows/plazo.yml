@@ -1,0 +1,25 @@
+# Series de plazo constante: reconstruye la serie derivada a partir de las operaciones ya guardadas (no descarga nada de la BVRD).
+name: Plazo constante
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: datos
+jobs:
+  plazo:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests pandas openpyxl beautifulsoup4
+      - name: Traer estado desde Supabase
+        run: python scripts/supa.py bajar-estado
+      - name: Preparar datos (solo local, no se suben)
+        run: python scripts/build_data.py
+      - name: Series de plazo constante
+        run: python scripts/plazo_constante.py

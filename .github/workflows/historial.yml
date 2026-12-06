@@ -47,3 +47,6 @@ jobs:
         run: python scripts/build_data.py
       - name: Subir a Supabase (almacenamiento privado)
         run: python scripts/supa.py subir
+      - name: Series de plazo constante
+        continue-on-error: true
+        run: python scripts/plazo_constante.py
