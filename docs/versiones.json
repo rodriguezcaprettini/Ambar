@@ -414,5 +414,13 @@
   "rama": "respaldo-2026-12-06-5",
   "fecha": "2026-12-04",
   "resumen": "Nueva pestaña CMT con series de plazo constante: rendimiento diario de los bonos soberanos a 1, 2, 3, 5, 7 y 10 años (lineal, spline y NSS), precio sintético, detalle de anclas por sesión, diagnósticos aparte y Excel; el robot diario las recalcula y las series entran a SER y CREAR. Los menús laterales ajustan su alto al espacio visible para que siempre tengan scroll."
+ },
+ {
+  "version": "52",
+  "nombre": "v2026.12.06-6",
+  "commit": "1939b08",
+  "rama": "respaldo-2026-12-06-6",
+  "fecha": "2026-12-04",
+  "resumen": "La pantalla de entrada acredita el prototipo a Sebastián Rodríguez Caprettini y Ramón Tarragó Fernández (también en inglés)."
  }
 ]

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.06-5</title>
+<title>Ámbar · Guía de uso · v2026.12.06-6</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 51 · v2026.12.06-5<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 52 · v2026.12.06-6<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,17 +257,11 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (51 · v2026.12.06-5)</h2><h2 data-l="en">11. What's new (51 · v2026.12.06-5)</h2>
+<h2 data-l="es">11. Novedades de esta versión (52 · v2026.12.06-6)</h2><h2 data-l="en">11. What's new (52 · v2026.12.06-6)</h2>
 <div data-l="es"><ul>
-<li><b>Plazo constante (CMT):</b> pestaña nueva con el rendimiento diario de los bonos soberanos a plazos fijos de 1, 2, 3, 5, 7 y 10 años, por grupo (Hacienda DOP, Banco Central DOP, ambos juntos y Hacienda USD). Es un cálculo propio con las operaciones del día en la BVRD, no una referencia oficial: un valor solo se publica si cumple las reglas y los demás días quedan en blanco con su motivo.</li>
-<li><b>CMT · métodos y precio:</b> interpolación lineal por defecto, y Spline y NSS como métodos aparte. El precio sintético es el de un bono hipotético que nace cada día y vence exactamente al plazo. Los diagnósticos (mercado delgado, extrapolación) están apagados por defecto y nunca son producción.</li>
-<li><b>CMT · detalle:</b> al elegir una sesión se ven la fecha objetivo, las anclas usadas, el peso, las anclas del día y las operaciones no usadas. «Reglas y configuración» documenta cada convención; el Excel trae rendimientos, precios, estado y anclas. Las series también están en SER y CREAR (último valor publicado del mes).</li>
-<li><b>Menús laterales:</b> su alto se ajusta al espacio visible, así que las listas largas siempre se pueden recorrer con scroll.</li></ul></div>
+<li><b>Pantalla de entrada:</b> el prototipo aparece desarrollado por Sebastián Rodríguez Caprettini y Ramón Tarragó Fernández, también en la versión en inglés.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>Constant maturity (CMT):</b> new tab with daily sovereign bond yields at fixed tenors of 1, 2, 3, 5, 7 and 10 years, by group (Treasury DOP, Central Bank DOP, both pooled, and Treasury USD). It is Ámbar's own calculation from the day's BVRD trades, not an official benchmark: a value is published only if it meets the rules, and other days stay blank with their reason.</li>
-<li><b>CMT · methods and price:</b> linear interpolation by default, with Spline and NSS as separate methods. The synthetic price is that of a hypothetical bond born each day that matures exactly at the tenor. Diagnostics (thin market, extrapolation) are off by default and are never production.</li>
-<li><b>CMT · detail:</b> picking a session shows the target date, the anchors used, the weight, the day's anchors and the trades not used. “Rules and configuration” documents every convention; the Excel export includes yields, prices, status and anchors. The series are also in SER and CREAR (last published value of the month).</li>
-<li><b>Side menus:</b> their height adapts to the visible space, so long lists can always be scrolled.</li></ul></div>
+<li><b>Sign-in screen:</b> the prototype is credited to Sebastián Rodríguez Caprettini and Ramón Tarragó Fernández, in the English version as well.</li></ul></div>
 </section>
 </main>
 </div>
