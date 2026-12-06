@@ -3,4 +3,5 @@ subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-syste
 sys.path.insert(0,"scripts");sys.path.insert(0,"sonda")
 import warnings;warnings.filterwarnings("ignore")
 sys.argv=["x","--forzar"]
+import icdv;print(len(icdv.archivos()))
 import viviendas;viviendas.main()
