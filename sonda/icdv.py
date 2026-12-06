@@ -77,6 +77,29 @@ def por_grupo(sh):
         F.append((n, [round(x, 2) if x is not None else None for x in v]))
     return P, F
 
+# Organización de los grupos de costo (los nombres vienen tal cual del Excel; se limpian para mostrarlos)
+CATS = [("mo", "Mano de obra"), ("mg", "Materiales: obra gris"), ("mt", "Materiales: terminaciones"),
+        ("mi", "Materiales: instalaciones eléctricas y sanitarias"), ("eq", "Maquinaria, herramientas y combustibles"),
+        ("sub", "Subcontratos")]
+
+def categoria(n):
+    t = sin(n)
+    if t.startswith("m/o"): return "mo"
+    if t.startswith("sub-contrat") or t.startswith("sub contrat"): return "sub"
+    if re.search(r"maquinari|herramienta|combustible", t): return "eq"
+    if re.search(r"piso|ceramic|pintura|piedra|marmol", t): return "mt"
+    if re.search(r"electric|hidrosanit|tuberia|pvc|ascensor|generador", t): return "mi"
+    return "mg"
+
+def limpia(n):
+    t = re.sub(r"\s+", " ", n).strip()
+    t = re.sub(r"^M/O\s*", "", t)
+    t = re.sub(r"^(Materiales|Sub-?Contratos?)\s*-?\s*", "", t, flags=re.I)
+    t = re.sub(r"PVC2$", "PVC", t).replace("Piezas PVC", "piezas de PVC")
+    t = re.sub(r"^El[eé]ctricos?\s*-\s*", "Eléctricos: ", t)
+    t = re.sub(r"^Instalaciones Hidrosanitarias\s*-\s*", "Instalaciones hidrosanitarias: ", t)
+    return t[:1].upper() + t[1:].lower().replace("pvc", "PVC")
+
 def grupos():
     import xlrd
     S = requests.Session(); S.headers.update(UA)
@@ -89,16 +112,52 @@ def grupos():
     G = [{"id": "icdv", "n": "ICDV: costo directo de construcción de viviendas, por tipo (índice)", "f": "m",
           "series": [{"id": f"icdv_{k}", "n": n, "u": "índice", "lv": 0, "p": P, "v": V[i]} for i, (k, n) in enumerate(TIPOS)],
           "meds": ["niv", "yoy", "pop"], "dm": "yoy", "def": [f"icdv_{k}" for k, _ in TIPOS], "fte": FTE, "url": SITIO, "nota": nota}]
-    for (k, n), sh in zip(TIPOS, hojas[1:5]):
+    # Detalle por grupo de costo: un grupo por categoría y tipo de vivienda. El tipo multifamiliar de 8+ niveles
+    # (el más completo) es la vista base («icdv_mo»); los demás tipos son variantes («icdv_mo_u1», …).
+    for (k, tn), sh in zip(TIPOS, hojas[1:5]):
         Pg, F = por_grupo(sh)
         if not F: continue
-        Ss = [{"id": f"icdv_{k}_" + re.sub(r"[^a-z0-9]+", "_", sin(g)).strip("_"), "n": g.replace("M/O", "Mano de obra ·"), "u": "índice",
-               "lv": 0, "p": Pg, "v": v} for g, v in F]
-        G.append({"id": f"icdv_{k}", "n": f"ICDV por grupo de costo · {n} (índice)", "f": "m", "series": Ss,
-                  "meds": ["niv", "yoy", "pop"], "dm": "niv", "def": [s["id"] for s in Ss[:4]], "fte": FTE, "url": SITIO, "nota": nota + " " + NOTA_G})
+        suf = "" if k == "m8" else "_" + k
+        for c, cn in CATS:
+            Ss = [{"id": f"icdv_{c}{suf}_" + re.sub(r"[^a-z0-9]+", "_", sin(limpia(g))).strip("_"), "n": limpia(g), "u": "índice",
+                   "lv": 0, "p": Pg, "v": v} for g, v in F if categoria(g) == c]
+            if not Ss: continue
+            G.append({"id": f"icdv_{c}{suf}", "n": f"ICDV · {cn} · {tn} (índice)", "f": "m", "series": Ss, "tipo": tn,
+                      "meds": ["niv", "yoy", "pop"], "dm": "niv", "def": [s["id"] for s in Ss[:4]], "fte": FTE, "url": SITIO,
+                      "nota": nota + " " + NOTA_G})
     return G, u
+
+def archivos():
+    """Excel del ICDV publicados por ACOPROVI: el vigente (portada) y los que guarda su biblioteca de medios."""
+    S = requests.Session(); S.headers.update(UA)
+    vistos, A = set(), []
+    def add(u, fecha):
+        if u in vistos: return
+        vistos.add(u); nom = requests.utils.unquote(u.rsplit("/", 1)[-1])
+        x = nom.rsplit(".", 1)[-1].lower()
+        m = re.search(r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)\W*(20\d\d)", sin(nom.replace("-", " ")))
+        per = f"{m.group(1).capitalize()} {m.group(2)}" if m else fecha[:7]
+        A.append({"g": "Costos de construcción (ICDV) · ONE, publicado por ACOPROVI", "t": f"ICDV · {per} · índice general y por grupo de costo, cuatro tipos de vivienda",
+                  "p": per, "u": u, "x": x, "f": fecha})
+    try: add(enlace(S), "9999")
+    except Exception as e: print("ICDV vigente no disponible:", e)
+    for mt in ("application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/pdf"):
+        for pg in range(1, 6):
+            try:
+                r = S.get(f"{SITIO}wp-json/wp/v2/media?mime_type={mt}&per_page=100&page={pg}", timeout=40)
+                if r.status_code != 200: break
+                J = r.json()
+            except Exception: break
+            if not J: break
+            for m in J:
+                u = m.get("source_url") or ""
+                if re.search(r"icdv|costos?-directos", sin(u)): add(u, m.get("date", "")[:10])
+    A.sort(key=lambda a: a["f"], reverse=True)
+    for a in A: a.pop("f", None)
+    return A
 
 if __name__ == "__main__":
     G, u = grupos()
     print(u)
-    for g in G: print(g["id"], len(g["series"]), g["series"][0]["p"][0], "→", g["series"][0]["p"][-1], [(s["n"][:28], s["v"][-1]) for s in g["series"][:6]])
+    for g in G: print(g["id"], len(g["series"]), [s["n"] for s in g["series"]])
+    for a in archivos(): print(a)

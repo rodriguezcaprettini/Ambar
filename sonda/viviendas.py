@@ -24,9 +24,9 @@ MES = {"enero": 1, "abril": 4, "julio": 7, "octubre": 10, "ene": 1, "abr": 4, "j
 ITEMS = [("rep", "Viviendas reparadas"), ("nue", "Viviendas construidas nuevas"),
          ("mej", "Mejoramiento de viviendas (subtotal)"), ("pis", "Pisos de tierra cambiados por pisos de cemento"),
          ("tot", "Total general")]
-MEDIDAS = [("sol", "Soluciones habitacionales terminadas", "unidades"),
-           # «Familias beneficiadas» no se publica como serie: en los cuadros del MIVHED cada solución es una familia
-           ("per", "Personas favorecidas", "personas")]
+MEDIDAS = [("sol", "Soluciones habitacionales terminadas", "unidades")]
+# «Familias beneficiadas» y «Personas favorecidas» no se publican como series: en los cuadros del MIVHED cada
+# solución es una familia y las personas son siempre 3.17 por solución (una estimación, no un conteo)
 
 
 def sin(s):
@@ -160,10 +160,11 @@ def main():
         import icdv
         GI, ICDV_U = icdv.grupos()
         G = GI + G
+        A = icdv.archivos() + A
         print("ICDV:", len(GI), "grupos ·", GI[0]["series"][0]["p"][0], "→", GI[0]["series"][0]["p"][-1])
     except Exception as e: print("ICDV no disponible:", e)
     M = {"fuente": "Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) · Estadísticas institucionales",
-         "titulo": "Vivienda e inmobiliario", "grupos": G, "archivos": A, "notas": NOTAS}
+         "titulo": "Vivienda e inmobiliario", "grupos": G, "archivos": A, "notas": []}
     if ICDV_U: M["icdv_url"] = ICDV_U
     M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "icdv": ICDV_U}, sort_keys=True).encode()).hexdigest()
     M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
