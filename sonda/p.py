@@ -1,21 +1,26 @@
-import urllib.request, re, io, sys, subprocess, collections
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pypdf","pymupdf","pytesseract"],check=False)
-subprocess.run("sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa >/dev/null 2>&1",shell=True)
-import site; sys.path.append(site.getusersitepackages()); import pypdf
-B="https://www.catastro.gob.do/index.php/indice-de-precios"
-def get(i):
-    r=urllib.request.Request(B+"?download="+str(i), headers={"User-Agent":"Mozilla/5.0 (Ambar terminal; datos abiertos)"})
-    with urllib.request.urlopen(r, timeout=120) as f: return f.read()
-for i,n in [(29,"Tarifa 1988"),(30,"Decreto 329-98"),(31,"Resolución 001-03"),(28,"DN Res 01-05"),(27,"DN 2009")]:
-    b=get(i); r=pypdf.PdfReader(io.BytesIO(b)); T=[(p.extract_text() or "") for p in r.pages]
-    full="\n".join(T); print(f"\n##### {i} {n} | pág {len(T)} | {len(b)//1024} KB | chars {len(full)} | RD$ {len(re.findall('RD',full))} | CODIGO {len(re.findall(r'C[OÓ]DIGO',full))} | SECTOR {len(re.findall('SECTOR',full))}")
-    muni=collections.Counter(re.findall(r"(?:MUNICIPIO|PROVINCIA|Municipio|Provincia)\s+(?:DE\s+|de\s+)?([A-ZÁÉÍÓÚÑa-záéíóúñ ]{4,30})",full)).most_common(25); print("  lugares:",muni)
-    for k in (0,1,len(T)//2): print(f"  --p{k}:",T[k][:700].replace("\n"," ⏎ "))
-    if i in (29,30,31) and len(full)/max(1,len(T))<1500 or i==29:
+import urllib.request, urllib.parse, json, os, gzip
+def get(u,data=None,t=180):
+    r=urllib.request.Request(u,data=data,headers={"User-Agent":"Ambar terminal (datos abiertos; contacto en github.com/rodriguezcaprettini/Ambar)"})
+    with urllib.request.urlopen(r,timeout=t) as f: return f.read()
+os.makedirs("sonda/geo",exist_ok=True)
+try:
+    A=json.loads(get("https://www.geoboundaries.org/api/current/gbOpen/DOM/ALL/"))
+    for a in A:
+        print("GB",a.get("boundaryType"),a.get("admUnitCount"),a.get("boundaryYearRepresented"),a.get("boundaryLicense"),"|",a.get("boundarySource"),"|",a.get("simplifiedGeometryGeoJSON"))
         try:
-            import fitz, pytesseract; from PIL import Image
-            d=fitz.open(stream=b,filetype="pdf")
-            for k in (0,1,min(5,len(d)-1),len(d)//2):
-                pm=d[k].get_pixmap(dpi=200); im=Image.frombytes("RGB",(pm.width,pm.height),pm.samples)
-                tx=pytesseract.image_to_string(im,lang="spa"); print(f"  OCR p{k} ({len(tx)} chars):",tx[:1100].replace("\n"," ⏎ "))
-        except Exception as e: print("  OCR ERR",e)
+            b=get(a["simplifiedGeometryGeoJSON"]); g=json.loads(b); F=g["features"]
+            print("   bytes",len(b),"features",len(F),"props",list(F[0]["properties"].keys()),"nombres",[f["properties"].get("shapeName") for f in F[:12]])
+            open(f"sonda/geo/{a['boundaryType']}.geojson.gz","wb").write(gzip.compress(b,9))
+        except Exception as e: print("   ERR",e)
+except Exception as e: print("GB ERR",e)
+# OSM: barrios/sectores como puntos o polígonos
+q='[out:json][timeout:120];area["ISO3166-1"="DO"][admin_level=2]->.a;(node["place"~"suburb|neighbourhood|quarter"](area.a);way["place"~"suburb|neighbourhood|quarter"](area.a);relation["place"~"suburb|neighbourhood|quarter"](area.a);relation["boundary"="administrative"]["admin_level"~"9|10"](area.a););out tags center 20000;'
+for ep in ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]:
+    try:
+        b=get(ep,urllib.parse.urlencode({"data":q}).encode(),240); o=json.loads(b)["elements"]
+        import collections
+        print("OSM elementos",len(o),collections.Counter((e["type"],e["tags"].get("place") or "adm"+e["tags"].get("admin_level","")) for e in o))
+        print("  ejemplos",[(e["tags"].get("name"),e.get("lat") or e.get("center",{}).get("lat")) for e in o[:15]])
+        S=[[e["type"][0],e["tags"].get("name"),e["tags"].get("place") or "adm"+e["tags"].get("admin_level",""),round(e.get("lat") or e.get("center",{}).get("lat") or 0,5),round(e.get("lon") or e.get("center",{}).get("lon") or 0,5)] for e in o if e["tags"].get("name")]
+        open("sonda/geo/osm_barrios.json.gz","wb").write(gzip.compress(json.dumps(S,ensure_ascii=False,separators=(",",":")).encode(),9)); print("  guardados",len(S)); break
+    except Exception as e: print("OSM ERR",ep,e)
