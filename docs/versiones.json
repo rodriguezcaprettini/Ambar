@@ -382,5 +382,13 @@
   "rama": "respaldo-2026-12-06-1",
   "fecha": "2026-12-04",
   "resumen": "VIV pasa a Inmobiliario con el ICDV de la ONE (costos de construcción por tipo de vivienda y grupo de costo, mensual desde 2010); barra de secciones con flechas que abren la sección anterior o siguiente y barra de desplazamiento ámbar."
+ },
+ {
+  "version": "48",
+  "nombre": "v2026.12.06-2",
+  "commit": "b806cac",
+  "rama": "respaldo-2026-12-06-2",
+  "fecha": "2026-12-04",
+  "resumen": "Inmobiliario con dos pestañas (Costos de construcción · ICDV y Asistencia habitacional · MIVHED), cada una con sus series y archivos; ICDV organizado por grupo de costo con selector de tipo de vivienda; Excel, boletines e informes anuales del ICDV en Archivos; MIVHED queda con una sola serie (soluciones habitacionales)."
  }
 ]
