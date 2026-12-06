@@ -197,13 +197,10 @@ def listado():
             for m in re.finditer(r'href="[^"]*download=(\d+)[^"]*"', t):
                 ctx = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "\x01", t[max(0, m.start() - 1500):t.rfind("<", 0, m.start())])))
                 tit = [x.strip() for x in ctx.split("\x01") if x.strip() and x.strip().lower() != "descargar"]
-                venc = bool(tit) and "vencido" in sin(tit[-1])
                 tit = limpio(re.sub(r"\.pdf$", "", tit[-1]).replace("índices de precios vencidos", "")) if tit else ""
                 n += 1
-                if m.group(1) not in D: D[m.group(1)] = {"cat": "venc" if venc and c == "vig" else c, "tit": tit}
+                if m.group(1) not in D: D[m.group(1)] = {"cat": c, "tit": tit}
             if n < 20: break
-    for i, d in D.items():   # la página principal mezcla algunos vencidos con los vigentes
-        if d["cat"] == "vig" and re.search(r"vencid", sin(d["tit"])): d["cat"] = "venc"
     return D
 
 
@@ -393,7 +390,7 @@ def main():
     if cache:
         J = json.load(gzip.open(cache)); DOC, CSV = J["doc"], J["csv"]
         for d in DOC.values(): d["tit"] = limpio(re.sub(r"<a .*$", "", d["tit"]).replace("índices de precios vencidos", ""))
-        for i in ("89", "38"): DOC[i]["cat"] = "venc"
+        for i in ("89", "38"): DOC[i]["cat"] = "vig"   # el caché de prueba los traía mal clasificados
     else:
         DOC = listado()
         if not DOC: raise SystemExit("Catastro: no se pudo leer la lista de índices.")
