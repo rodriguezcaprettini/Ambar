@@ -390,5 +390,13 @@
   "rama": "respaldo-2026-12-06-2",
   "fecha": "2026-12-04",
   "resumen": "Inmobiliario con dos pestañas (Costos de construcción · ICDV y Asistencia habitacional · MIVHED), cada una con sus series y archivos; ICDV organizado por grupo de costo con selector de tipo de vivienda; Excel, boletines e informes anuales del ICDV en Archivos; MIVHED queda con una sola serie (soluciones habitacionales)."
+ },
+ {
+  "version": "49",
+  "nombre": "v2026.12.06-3",
+  "commit": "6788ece",
+  "rama": "respaldo-2026-12-06-3",
+  "fecha": "2026-12-04",
+  "resumen": "Portafolio con libro de operaciones (buscador único, boleta, lotes FIFO) guardado en la cuenta, y valoración a fecha histórica; nueva pestaña CALC con préstamos e hipotecas, financiamiento de bonos, conversión de divisas y flujos fechados (VAN y TIR); duración corregida para bonos de cupón mensual."
  }
 ]
