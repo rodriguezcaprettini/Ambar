@@ -1,0 +1,21 @@
+# Catastro: relee los índices de precios de terrenos a mano (el robot MACRO lo hace solo cuando cambia la lista).
+name: Catastro
+on:
+  workflow_dispatch:
+    inputs:
+      forzar: { description: "Releer aunque la lista no haya cambiado", type: boolean, default: true }
+permissions:
+  contents: read
+jobs:
+  catastro:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install requests pypdf
+      - run: python scripts/catastro.py ${{ inputs.forzar && '--forzar' || '' }}
