@@ -6,7 +6,7 @@ Constructores y Promotores de Viviendas) publica el Excel completo en https://ac
 tipo y el detalle por grupo de costo (mano de obra, materiales, herramientas y subcontratos).
 Este módulo lo lee y devuelve grupos de series para la sección VIV (lo llama viviendas.py).
 """
-import io, re, unicodedata
+import io, json, re, unicodedata
 import requests
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"}
@@ -154,6 +154,13 @@ def archivos():
                 if re.search(r"icdv|costos?-directos", sin(u)): add(u, m.get("date", "")[:10])
     A.sort(key=lambda a: a["f"], reverse=True)
     for a in A: a.pop("f", None)
+    # Boletines mensuales e informes anuales de la ONE: lista de enlaces mantenida a mano (scripts/icdv_boletines.json),
+    # porque one.gob.do bloquea robots; los enlaces se abren en el navegador del usuario
+    try:
+        import os
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icdv_boletines.json")
+        A += json.load(open(f, encoding="utf-8"))["archivos"]
+    except Exception as e: print("Boletines del ICDV no disponibles:", e)
     return A
 
 if __name__ == "__main__":
