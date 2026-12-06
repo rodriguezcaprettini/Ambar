@@ -104,3 +104,6 @@ on conflict (code) do nothing;
 -- DESACTIVAR UN CÓDIGO:
 --   update public.invite_codes set active = false where code = 'AMBAR-PRUEBA';
 -- =====================================================================
+
+-- Portafolio: libro de operaciones por usuario (migración ambar_prefs_portafolio, 2026-12-06)
+alter table public.ambar_prefs add column if not exists portafolio jsonb, add column if not exists portafolio_at timestamptz;
