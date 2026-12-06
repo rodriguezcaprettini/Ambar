@@ -667,11 +667,10 @@ body.dens .srlay{gap:10px}body.dens .srwrap{gap:10px;margin-top:4px}body.dens .s
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script id="appcode" type="text/plain">function navFlechas(){const n=$("nav");if(!n||$("navl"))return;const mk=(id,t,d)=>{const b=document.createElement("button");b.id=id;b.className="navar";b.textContent=t;b.title=tr(d==1?"Siguiente sección":"Sección anterior");b.onclick=()=>navPaso(d);return b};
  n.before(mk("navl","‹",-1));n.after(mk("navr","›",1));n.addEventListener("scroll",navEst,{passive:true});addEventListener("resize",navEst);setTimeout(navEst,50)}
-function navPaso(d){const n=$("nav"),B=[...n.children],x=n.scrollLeft;   // cada clic esconde (›) o muestra (‹) exactamente una sección
- const k=B.findIndex(b=>b.offsetLeft+b.offsetWidth>x+1),m=Math.max(0,Math.min(B.length-1,(k<0?0:k)+d));n.scrollLeft=Math.min(B[m].offsetLeft,n.scrollWidth-n.clientWidth);navEst()}
+function navPaso(d){const B=[...$("nav").children],k=B.findIndex(b=>b.classList.contains("on")),m=(k<0?0:k)+d;if(m<0||m>=B.length)return;B[m].click()}   // ‹ › abren la sección anterior o la siguiente
 function navVer(){const n=$("nav"),b=n&&n.querySelector("button.on");if(!b)return;const B=[...n.children],x=n.scrollLeft,w=n.clientWidth;   // la sección abierta siempre queda a la vista
  if(b.offsetLeft<x)n.scrollLeft=b.offsetLeft;else if(b.offsetLeft+b.offsetWidth>x+w){const c=B.find(q=>q.offsetLeft>=b.offsetLeft+b.offsetWidth-w);n.scrollLeft=c?c.offsetLeft:b.offsetLeft}}
-function navEst(){const n=$("nav"),l=$("navl"),r=$("navr");if(!n||!l)return;const sobra=n.scrollWidth>n.clientWidth+1;l.hidden=r.hidden=!sobra;l.disabled=n.scrollLeft<=1;r.disabled=n.scrollLeft+n.clientWidth>=n.scrollWidth-1}
+function navEst(){const n=$("nav"),l=$("navl"),r=$("navr");if(!n||!l)return;const B=[...n.children],k=B.findIndex(b=>b.classList.contains("on"));l.hidden=r.hidden=false;l.disabled=k<=0;r.disabled=k>=B.length-1}
 
 // caché local de los archivos de datos (IndexedDB): solo se descarga un archivo cuando cambió en Supabase.
 // Se compara la fecha de actualización de cada archivo (una consulta pequeña de la lista, como máximo una vez por minuto por carpeta).
@@ -775,7 +774,7 @@ function vmPoner(){const m=$("main");if(!m)return;const k=location.hash.slice(1)
 function grVolverPoner(){const m=$("main");if(!m)return;vmPoner();const k=location.hash.slice(1)||"mercado";if(!window.GRV||k=="graficas"){if(k=="graficas")window.GRV=0;m.querySelector(".grvb")?.remove();return}if(m.querySelector(".grvb"))return;const old=m.querySelector(":scope>.bk,:scope>.mkbar>.bk");if(old)old.remove();const b=document.createElement("button");b.className="bk grvb";b.textContent="← "+tr("Volver a Mis gráficas y tablas");b.onclick=()=>go("graficas");(m.querySelector(":scope>.mkbar")||m).prepend(b)}
 function show(k){_show(k);grVolverPoner();setTimeout(()=>{ntBar(k);grBarra();if(window.WTACT)setTimeout(wtAplicar,200);wtBarra();if(!window.__wtgo&&wtActual())wtGuardar();if(window.GRACT)setTimeout(grActAplicar,250);xlBtns();reSort();fpCount();if(LANG=="en"&&typeof trTitulares=="function")trTitulares($("main"))},0)}
 function _show(k){kill();document.querySelector(".lcard")?.remove();document.querySelector(".cflp")?.remove();if(typeof CTIP!="undefined"&&CTIP){CTIP.remove();CTIP=null;CPIN=false}window.scrollTo(0,0);const base=k.startsWith("det-")?"mercado":k.startsWith("t-")?(BYI[k.slice(2)]?.mercado=="renta_variable"?"rv":"rf"):k.startsWith("ser-")?"macro":k;
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k==base));navVer();const m=$("main");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.k==base));navVer();navEst();const m=$("main");
  $("main").className=k=="mercado"?"dash":"";$("main").style.removeProperty("grid-template-rows");
  if(NTEMA[k]&&NTAB[k])return newsTema(k);
  if(k.startsWith("det-"))return detail(k.slice(4));
