@@ -8,19 +8,21 @@ def cv(n):
     return re.sub(r"[^a-z0-9]+"," ",s).strip()
 EP=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 def over(q):
-    for k in range(5):
+    for k in range(2):
         for ep in EP:
             try:
                 r=urllib.request.Request(ep,data=urllib.parse.urlencode({"data":q}).encode(),headers={"User-Agent":"Ambar terminal (github.com/rodriguezcaprettini/Ambar)"})
-                with urllib.request.urlopen(r,timeout=240) as f: return json.loads(f.read())["elements"]
+                with urllib.request.urlopen(r,timeout=190) as f: return json.loads(f.read())["elements"]
             except Exception as e: err=str(e)[:80]
-        time.sleep(20+15*k)
+        time.sleep(15)
     raise RuntimeError(err)
 OUT={}
 for p,names in I["n"].items():
     if p not in I["b"] or not names: continue
     S=set(names); b=I["b"][p]
-    try: E=over(f'[out:json][timeout:200];way["highway"]["name"]({b[0]},{b[1]},{b[2]},{b[3]});out geom;')
+    toks=sorted({re.sub(r"[aeiou]",".",max(n.split(),key=len)) for n in names if len(max(n.split(),key=len))>=4})
+    rx="|".join(toks)
+    try: E=over(f'[out:json][timeout:170];way["highway"]["name"~"{rx}",i]({b[0]},{b[1]},{b[2]},{b[3]});out geom;')
     except Exception as e: print(p,"ERR",e); continue
     V={}
     for w in E:
