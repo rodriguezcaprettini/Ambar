@@ -1,10 +1,36 @@
-import subprocess,sys,site
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","requests"]);sys.path.append(site.getusersitepackages())
-import requests
-S=requests.Session();S.headers.update({"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Ambar/1.0 (+https://github.com/rodriguezcaprettini/Ambar)"})
-for u in ["https://www.one.gob.do/robots.txt","https://www.one.gob.do/sitemap.xml","https://www.one.gob.do/media/vcdbceg2/icdv-junio-2026.pdf","https://www.one.gob.do/publicaciones/2026/indice-de-costos-directos-de-la-construccion-de-viviendas-icdv-junio-2026/","https://www.one.gob.do/publicaciones?ID=5470","https://www.one.gob.do/rss","https://d3vyk2rpknl347.cloudfront.net/wp-content/uploads/2025/09/icdv-agosto-2025.pdf","https://d3vyk2rpknl347.cloudfront.net/"]:
-    try:
-        r=S.get(u,timeout=40);t=r.text if "pdf" not in r.headers.get("content-type","") else ""
-        print("##",r.status_code,r.headers.get("content-type"),len(r.content),r.headers.get("server"),"CF-chal" if ("Just a moment" in t[:5000] or "challenge-platform" in t[:20000]) else "",u)
-        if t and r.status_code==200: print("   ",t[:300].replace("\n"," "))
-    except Exception as e: print("ERR",u,type(e).__name__,str(e)[:100])
+import json, urllib.request, io, csv, sys, ssl
+B="https://datos.gob.do/api/3/action/"
+def get(u, raw=False):
+    r=urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0 (Ambar terminal; datos abiertos)"})
+    with urllib.request.urlopen(r, timeout=60) as f:
+        b=f.read(); return b if raw else json.loads(b)
+try:
+    o=get(B+"organization_show?id=oficina-nacional-de-estadistica&include_datasets=false")["result"]
+    print("ORG", o.get("package_count"), o.get("title"))
+except Exception as e: print("ORG ERR", e)
+try:
+    r=get(B+"package_search?fq=organization:oficina-nacional-de-estadistica&rows=200")["result"]
+    print("N", r["count"])
+    for p in r["results"]:
+        print("\n=== ", p["name"]); print("  titulo:", p["title"]); print("  modificado:", p.get("metadata_modified"), "| creado:", p.get("metadata_created"), "| licencia:", p.get("license_title"), "| frecuencia:", [x.get("value") for x in p.get("extras",[]) if "frec" in x.get("key","").lower() or "freq" in x.get("key","").lower()])
+        print("  notas:", (p.get("notes") or "")[:300].replace("\n"," "))
+        for res in p["resources"]:
+            print("  RES", res.get("format"), res.get("last_modified") or res.get("created"), res.get("url"))
+        c=[x for x in p["resources"] if (x.get("format") or "").upper()=="CSV"]
+        if c:
+            try:
+                b=get(c[0]["url"], raw=True)
+                for enc in ("utf-8-sig","latin-1"):
+                    try: t=b.decode(enc); break
+                    except: pass
+                L=t.splitlines(); print("  CSV bytes", len(b), "filas", len(L))
+                for l in L[:8]: print("    |", l[:220])
+                if len(L)>8: print("    ..."); [print("    |", l[:220]) for l in L[-3:]]
+            except Exception as e: print("  CSV ERR", e)
+except Exception as e: print("SEARCH ERR", e)
+# otras organizaciones con datos económicos/financieros
+try:
+    r=get(B+"organization_list?all_fields=true&limit=300")["result"]
+    print("\n\nORGANIZACIONES", len(r))
+    for x in sorted(r, key=lambda x:-x.get("package_count",0))[:60]: print(" ", x.get("package_count"), x["name"], "|", x.get("title"))
+except Exception as e: print("ORGLIST ERR", e)
