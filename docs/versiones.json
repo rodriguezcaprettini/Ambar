@@ -406,5 +406,13 @@
   "rama": "respaldo-2026-12-06-4",
   "fecha": "2026-12-04",
   "resumen": "Curva soberana rehecha: fecha propia, datos del día o último disponible, rendimientos en tasa efectiva anual, modos Observado, Spline y NSS con reglas de elegibilidad y controles de calidad (cobertura, RMSE, estabilidad, condición); cuando el ajuste no es defendible se muestran los puntos y el motivo. Detalle de exclusiones y Excel con observaciones, curvas y diagnóstico."
+ },
+ {
+  "version": "51",
+  "nombre": "v2026.12.06-5",
+  "commit": "eafcec9",
+  "rama": "respaldo-2026-12-06-5",
+  "fecha": "2026-12-04",
+  "resumen": "Nueva pestaña CMT con series de plazo constante: rendimiento diario de los bonos soberanos a 1, 2, 3, 5, 7 y 10 años (lineal, spline y NSS), precio sintético, detalle de anclas por sesión, diagnósticos aparte y Excel; el robot diario las recalcula y las series entran a SER y CREAR. Los menús laterales ajustan su alto al espacio visible para que siempre tengan scroll."
  }
 ]
