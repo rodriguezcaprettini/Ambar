@@ -1,42 +1,38 @@
-import urllib.request, re, io, sys, subprocess, zipfile
-subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","openpyxl","xlrd"],check=False)
+import urllib.request, re, io, sys, subprocess, html
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pypdf"],check=False)
 import site; sys.path.append(site.getusersitepackages())
-B="https://www.catastro.gob.do/transparencia/index.php/datos-abiertos/category/547-indice-de-precios"
+B="https://www.catastro.gob.do/index.php/indice-de-precios"
 def get(u):
     r=urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0 (Ambar terminal; datos abiertos)"})
-    with urllib.request.urlopen(r, timeout=60) as f: return f.status, dict(f.headers), f.read()
-L=[]
-for q in ["","?start=20","?start=40"]:
+    with urllib.request.urlopen(r, timeout=90) as f: return f.status, dict(f.headers), f.read()
+def lista(u):
+    s,h,b=get(u); t=b.decode("utf-8","replace"); L=[]
+    for m in re.finditer(r'<a[^>]+href="([^"]*download=(\d+)[^"]*)"[^>]*>(.*?)</a>',t,re.S):
+        i=m.start(); ctx=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",t[max(0,i-1500):i])))[-230:]
+        L.append((m.group(2),ctx))
+    cats=sorted(set(re.findall(r'href="(/index\.php/indice-de-precios/category/[^"#?]+)"',t)))
+    return L,cats
+ALL={}
+L,cats=lista(B); L2,_=lista(B+"?start=20")
+print("CATEGORIAS",cats)
+for i,c in L+L2:
+    if i not in ALL: ALL[i]=c; print(i,"|",c)
+for c in cats:
+    print("\n### ",c)
+    for q in ["","?start=20","?start=40"]:
+        try:
+            Lc,_=lista("https://www.catastro.gob.do"+c+q)
+            for i,cx in Lc:
+                if i not in ALL: ALL[i]=cx; print(i,"|",cx)
+        except Exception as e: print("ERR",e); break
+def ver(i,u=B):
     try:
-        s,h,b=get(B+q); t=b.decode("utf-8","replace")
-        if q=="": print("HTTP",s,h.get("Server"),len(t))
-        for m in re.finditer(r'href="([^"]*download=(\d+):([^"]*))"',t):
-            # título cercano
-            i=m.start(); ctx=re.sub(r"<[^>]+>"," ",t[max(0,i-900):i]); ctx=re.sub(r"\s+"," ",ctx)[-160:]
-            L.append((m.group(2),m.group(3),ctx))
-    except Exception as e: print("ERR pag",q,e)
-seen=set()
-for i,sl,c in L:
-    if i in seen: continue
-    seen.add(i); print(i,sl,"|",c)
-print("TOTAL",len(seen))
-ids=sorted(seen,key=int)
-for i in ids[:3]+ids[-2:]:
-    try:
-        s,h,b=get(B+"?download="+i+":x")
-        print("\n== id",i,s,h.get("Content-Type"),h.get("Content-Disposition"),len(b),b[:8])
-        if b[:2]==b"PK":
-            z=zipfile.ZipFile(io.BytesIO(b)); print("  zip:",z.namelist()[:6])
-            if any(n.startswith("xl/") for n in z.namelist()):
-                import openpyxl; wb=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
-                for ws in wb.worksheets[:3]:
-                    R=[r for r in ws.iter_rows(values_only=True) if any(c not in (None,"") for c in r)]; print("  hoja",ws.title,len(R))
-                    for r in R[:10]+R[-3:]: print("    ",r[:10])
-        elif b[:4]==b"%PDF": print("  PDF")
-        elif b[:8].startswith(b"\xd0\xcf"):
-            import xlrd; wb=xlrd.open_workbook(file_contents=b)
-            for sh in wb.sheets()[:3]:
-                print("  hoja",sh.name,sh.nrows)
-                for r in list(range(min(10,sh.nrows)))+list(range(max(0,sh.nrows-3),sh.nrows)): print("    ",sh.row_values(r)[:10])
-        else: print("  texto:",b[:600].decode("utf-8","replace"))
+        s,h,b=get(u+"?download="+i)
+        print("\n== id",i,h.get("Content-Type"),h.get("Content-Disposition"),len(b)//1024,"KB",b[:5])
+        if b[:4]==b"%PDF":
+            import pypdf; r=pypdf.PdfReader(io.BytesIO(b)); print("  páginas",len(r.pages))
+            for p in (0,1,2):
+                if p<len(r.pages):
+                    tx=r.pages[p].extract_text() or ""; print("  --p",p,"chars",len(tx)); print("   ",tx[:900].replace("\n"," ⏎ "))
     except Exception as e: print("ERR",i,e)
+for i in ["14","17","24","89"]: ver(i)
