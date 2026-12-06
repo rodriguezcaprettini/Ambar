@@ -1,38 +1,35 @@
-import urllib.request, re, io, sys, subprocess, html
+import urllib.request, re, io, sys, subprocess, html, json, collections
 subprocess.run([sys.executable,"-m","pip","install","-q","--user","--break-system-packages","pypdf"],check=False)
-import site; sys.path.append(site.getusersitepackages())
+import site; sys.path.append(site.getusersitepackages()); import pypdf
 B="https://www.catastro.gob.do/index.php/indice-de-precios"
 def get(u):
     r=urllib.request.Request(u, headers={"User-Agent":"Mozilla/5.0 (Ambar terminal; datos abiertos)"})
-    with urllib.request.urlopen(r, timeout=90) as f: return f.status, dict(f.headers), f.read()
-def lista(u):
-    s,h,b=get(u); t=b.decode("utf-8","replace"); L=[]
-    for m in re.finditer(r'<a[^>]+href="([^"]*download=(\d+)[^"]*)"[^>]*>(.*?)</a>',t,re.S):
-        i=m.start(); ctx=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",t[max(0,i-1500):i])))[-230:]
-        L.append((m.group(2),ctx))
-    cats=sorted(set(re.findall(r'href="(/index\.php/indice-de-precios/category/[^"#?]+)"',t)))
-    return L,cats
-ALL={}
-L,cats=lista(B); L2,_=lista(B+"?start=20")
-print("CATEGORIAS",cats)
-for i,c in L+L2:
-    if i not in ALL: ALL[i]=c; print(i,"|",c)
-for c in cats:
-    print("\n### ",c)
-    for q in ["","?start=20","?start=40"]:
+    with urllib.request.urlopen(r, timeout=120) as f: return f.read()
+IDS={"vig":[14,10,19,59,12,13,15,16,17,18,20,21,22,23,24,25,26,33,37,39,40,41,42,43,46,53,54,55,66,67,81,85,86,87],"venc":[89,38,99,100,101],"hist":[27,28,29],"tarifa":[11]}
+out=[]
+for grp,L in IDS.items():
+    for i in L:
         try:
-            Lc,_=lista("https://www.catastro.gob.do"+c+q)
-            for i,cx in Lc:
-                if i not in ALL: ALL[i]=cx; print(i,"|",cx)
-        except Exception as e: print("ERR",e); break
-def ver(i,u=B):
-    try:
-        s,h,b=get(u+"?download="+i)
-        print("\n== id",i,h.get("Content-Type"),h.get("Content-Disposition"),len(b)//1024,"KB",b[:5])
-        if b[:4]==b"%PDF":
-            import pypdf; r=pypdf.PdfReader(io.BytesIO(b)); print("  páginas",len(r.pages))
-            for p in (0,1,2):
-                if p<len(r.pages):
-                    tx=r.pages[p].extract_text() or ""; print("  --p",p,"chars",len(tx)); print("   ",tx[:900].replace("\n"," ⏎ "))
-    except Exception as e: print("ERR",i,e)
-for i in ["14","17","24","89"]: ver(i)
+            b=get(B+"?download="+str(i))
+            if b[:4]!=b"%PDF": print(grp,i,"NO PDF",b[:20]); continue
+            r=pypdf.PdfReader(io.BytesIO(b)); n=len(r.pages); T=[]
+            for p in r.pages:
+                try: T.append(p.extract_text() or "")
+                except Exception: T.append("")
+            full="\n".join(T); ch=len(full)
+            tit=re.sub(r"\s+"," "," ".join(T[:1]))[:90]
+            res=sorted(set(re.findall(r"[Rr]esoluci[oó]n\s*(?:[Nn]o\.?|N[úu]m\.?)?\s*(\d{1,3}\s*[-/]\s*\d{2,4})",full)))[:4]
+            anios=collections.Counter(re.findall(r"\b(20[0-2]\d|19[89]\d)\b",full)).most_common(4)
+            fmt="viejo" if len(re.findall(r"CODIGO\s+No",full))>3 else "nuevo" if re.search(r"C[oó]digo|CODIGO",full) else "?"
+            nrd=len(re.findall(r"RD\$",full)); nnum=len(re.findall(r"\b\d{1,3}(?:,\d{3})+(?:\.\d\d)?\b",full))
+            vac=sum(1 for t in T if len(t.strip())<40)
+            print(f"{grp} {i} | pág {n} | chars {ch} | vacías {vac} | fmt {fmt} | RD$ {nrd} | núm {nnum} | res {res} | años {anios} | {tit}")
+            out.append((grp,i,fmt,T))
+        except Exception as e: print(grp,i,"ERR",e)
+# muestras de páginas de datos
+def muestra(i,k=2):
+    for g,j,f,T in out:
+        if j==i:
+            c=[(len(re.findall(r"\d{1,3},\d{3}",t)),n) for n,t in enumerate(T)]; c.sort(reverse=True)
+            for _,n in c[:k]: print(f"\n--- id {i} fmt {f} pág {n}\n"+T[n][:1800])
+for i in (14,17,24,59,67,53,27,29,11,46): muestra(i,1)
