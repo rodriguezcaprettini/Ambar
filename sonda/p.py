@@ -1,15 +1,13 @@
-import json,urllib.request,urllib.parse,re,csv,io,collections,os
+import urllib.request,re,json,os
 os.makedirs("sonda/datos",exist_ok=True)
-def raw(u,t=90): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"}),timeout=t).read()
-for org in ["registro-inmobiliario","direccion-general-de-impuestos-internos-dgii","superintendencia-de-bancos-de-la-republica-dominicana","direccion-general-de-catastro-nacional"]:
+def raw(u,t=60):
+    r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"}),timeout=t);return r.status,r.headers.get("Content-Type"),r.read()
+def txt(h): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",h)))
+B="https://anda.one.gob.do/index.php"
+for u in [B+"/catalog/105",B+"/catalog/105/study-description",B+"/catalog/105/data-dictionary",B+"/catalog/105/get-microdata",B+"/catalog/105/related-materials",B+"/api/catalog/105?id_format=id",B+"/api/catalog/search?sk=edificaciones&ps=50",B+"/api/catalog/search?sk=ROE&ps=50",B+"/api/catalog/105/data_files?id_format=id",B+"/api/catalog/105/resources?id_format=id","https://anda.one.gob.do/robots.txt"]:
     try:
-        j=json.loads(raw(f"https://datos.gob.do/api/3/action/package_search?rows=200&fq=organization:{org}"));print("ORG",org,j['result']['count'])
-        for p in j['result']['results']: print("   ",p['name'][:60],"|",p['title'][:110],"|",p.get('metadata_modified','')[:10])
-    except Exception as e: print("ERR",org,repr(e)[:120])
-for n,u in [("rt","https://ri.gob.do/wp-content/uploads/Transparencia/DatosAbiertos/DA_Tramites_RT.csv")]:
-    try:
-        b=raw(u,120);open(f"sonda/datos/ri_{n}.csv","wb").write(b[:3000000]);t=b.decode("utf-8-sig","replace");d=";" if t[:2000].count(";")>t[:2000].count(",") else ","
-        R=list(csv.reader(io.StringIO(t),delimiter=d));print(n,"filas",len(R),R[0]);[print("  ",r) for r in R[1:4]]
-        for i,c in enumerate(R[0]):
-            v=[r[i] for r in R[1:] if len(r)>i];u2=collections.Counter(v);print("  ",i,c,len(u2),u2.most_common(25) if len(u2)<200 else (min(v),max(v)))
-    except Exception as e: print("ERR",n,repr(e)[:200])
+        s,c,b=raw(u);h=b.decode("utf-8","replace");print("==",u,s,c,len(b))
+        if "json" in (c or ""): print(h[:3500])
+        else:
+            print(txt(h)[:1800]);L=sorted(set(re.findall(r'href="([^"]+(?:download|\.pdf|\.xlsx?|\.csv|\.zip|\.sav|\.dta)[^"]*)"',h)));print("ENLACES",L[:40])
+    except Exception as e: print("== ERR",u,repr(e)[:160])
