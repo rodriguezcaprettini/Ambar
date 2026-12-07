@@ -18,7 +18,10 @@ try:
     subprocess.run([sys.executable,"-m","pip","install","-q","osmium"],check=True)
     import site,importlib;sys.path.append(site.getusersitepackages());importlib.invalidate_caches()
     import osmium
-    open("/tmp/rd.pbf","wb").write(get("https://download.geofabrik.de/central-america/haiti-and-domrep-latest.osm.pbf",t=900));print("pbf MB",os.path.getsize("/tmp/rd.pbf")//1e6)
+    for u in ["https://download.geofabrik.de/central-america/haiti-and-domrep-latest.osm.pbf","https://download.openstreetmap.fr/extracts/central-america/dominican_republic-latest.osm.pbf"]:
+        r=subprocess.run(["curl","-4","-sSL","--max-time","800","-A","Ambar-terminal/1.0","-o","/tmp/rd.pbf",u],capture_output=True,text=True);print(u[-50:],r.returncode,r.stderr[:150],os.path.getsize("/tmp/rd.pbf") if os.path.exists("/tmp/rd.pbf") else 0)
+        if r.returncode==0 and os.path.getsize("/tmp/rd.pbf")>5e6: break
+    print("pbf MB",os.path.getsize("/tmp/rd.pbf")//1e6)
     TG=("place","landuse","highway","building","amenity","leisure","shop","office","boundary","tourism","natural","railway","public_transport")
     class Hd(osmium.SimpleHandler):
         def tipo(s,t): return next((a+"="+t[a] for a in TG if a in t),"otro")
