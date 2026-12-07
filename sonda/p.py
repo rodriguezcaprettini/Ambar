@@ -1,13 +1,12 @@
-import urllib.request,re,json,os
+import urllib.request,os,subprocess
 os.makedirs("sonda/datos",exist_ok=True)
-def raw(u,t=60):
-    r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"}),timeout=t);return r.status,r.headers.get("Content-Type"),r.read()
-def txt(h): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",h)))
-B="https://anda.one.gob.do/index.php"
-for u in [B+"/catalog/105",B+"/catalog/105/study-description",B+"/catalog/105/data-dictionary",B+"/catalog/105/get-microdata",B+"/catalog/105/related-materials",B+"/api/catalog/105?id_format=id",B+"/api/catalog/search?sk=edificaciones&ps=50",B+"/api/catalog/search?sk=ROE&ps=50",B+"/api/catalog/105/data_files?id_format=id",B+"/api/catalog/105/resources?id_format=id","https://anda.one.gob.do/robots.txt"]:
+U="https://anda.one.gob.do/index.php/metadata/export/105/ddi"
+for ua in ["Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"]:
     try:
-        s,c,b=raw(u);h=b.decode("utf-8","replace");print("==",u,s,c,len(b))
-        if "json" in (c or ""): print(h[:3500])
-        else:
-            print(txt(h)[:1800]);L=sorted(set(re.findall(r'href="([^"]+(?:download|\.pdf|\.xlsx?|\.csv|\.zip|\.sav|\.dta)[^"]*)"',h)));print("ENLACES",L[:40])
-    except Exception as e: print("== ERR",u,repr(e)[:160])
+        r=urllib.request.urlopen(urllib.request.Request(U,headers={"User-Agent":ua,"Accept":"application/xml,text/xml,*/*"}),timeout=60);b=r.read();print("urllib",r.status,r.headers.get("Content-Type"),len(b));open("sonda/datos/roe105.xml","wb").write(b);print(b[:600])
+    except Exception as e:
+        print("urllib ERR",repr(e)[:150]);h=getattr(e,"headers",None)
+        if h: print({k:h.get(k) for k in ("Server","cf-mitigated","CF-RAY","Content-Type")})
+        try: print(e.read()[:400])
+        except Exception: pass
+r=subprocess.run(["curl","-sS","-o","/tmp/x.xml","-w","%{http_code} %{content_type} %{size_download}","-A","Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)",U],capture_output=True,text=True);print("curl",r.stdout,r.stderr[:200])
