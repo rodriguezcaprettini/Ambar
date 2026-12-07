@@ -18,7 +18,9 @@ GUARDADOS = os.path.join(BASE, "archivos")
 CHROME = [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
           r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
           os.path.join(os.environ.get("LOCALAPPDATA", ""), r"Google\Chrome\Application\chrome.exe")]
-FIRMAS = {".xlsx": b"PK", ".xlsm": b"PK", ".zip": b"PK", ".docx": b"PK", ".pdf": b"%PDF", ".xls": b"\xd0\xcf\x11\xe0", ".csv": None}
+# Firmas válidas por extensión (algunos ".xls" oficiales son en realidad .xlsx, por eso se aceptan ambas)
+FIRMAS = {".xlsx": (b"PK",), ".xlsm": (b"PK",), ".zip": (b"PK",), ".docx": (b"PK",), ".pdf": (b"%PDF",),
+          ".xls": (b"\xd0\xcf\x11\xe0", b"PK"), ".sav": (b"$FL2", b"$FL3"), ".csv": None}
 ESPERA_SEG = 180
 
 
@@ -61,7 +63,7 @@ def main():
 
     datos = open(archivo, "rb").read()
     firma = FIRMAS[ext.lower()]
-    if firma and not datos.startswith(firma):
+    if firma and not datos.startswith(firma):  # firma = tupla de prefijos válidos
         raise SystemExit(f"{os.path.basename(archivo)} no es un {ext} válido (¿página de bloqueo?). No se subió nada.")
     h = hashlib.sha256(datos).hexdigest()[:16]
     destino_nombre = f"{raiz}-{h}{ext}"
