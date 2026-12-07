@@ -1,10 +1,152 @@
-sonda/roe/2025-1_p64_h0.jpg 226646
-sonda/roe/2025-1_p64_h1.jpg 62188
-sonda/roe/2025-2_p67_h0.jpg 185529
-sonda/roe/2025-2_p67_h1.jpg 282556
-sonda/roe/2025-2_p68_h0.jpg 251594
-sonda/roe/2025-2_p68_h1.jpg 65049
-sonda/roe/2026-1_p68_h0.jpg 236320
-sonda/roe/2026-1_p68_h1.jpg 323749
-sonda/roe/2026-1_p69_h0.jpg 344820
-sonda/roe/2026-1_p69_h1.jpg 364821
+ROE 2022-2 {"hoja": "Base anonimizada ROE 2022-2", "filas": 5501, "sin_mun": 0, "sin_estado": 0, "sin_destino": 0, "cols": {"munn": "NOM_MUNI", "estado": "P201", "dest": "P603", "nueva": "POBRA", "estudio": "ESTUDIO", "m2t": "P608", "m2v": "P609", "uapto": "P701", "ucasa": "P801", "ofi": "Ofer_inm", "off": "Ofer_fut", "ven": "Edif_sep", "noc": "Edif_no_com", "sinf": "Sin_inf", "ofiu": "Oferta_inm_unid", "offu": "Oferta_fut_unid", "venu": "Edif_sep_unid"}}
+ROE 2026-1 {"hoja": "Base", "filas": 6682, "sin_mun": 0, "sin_estado": 0, "sin_destino": 60, "cols": {"prov": "pprovi", "munc": "pmunic", "munn": "nom_muni", "estado": "p201", "dest": "p603", "nueva": "pobra", "estudio": "estudio", "m2t": "p608", "m2v": "p609", "uapto": "p701", "ucasa": "p801"}}
+ROE 2023-1 {"hoja": "Base anonimizada ROE 2023-1", "filas": 7056, "sin_mun": 0, "sin_estado": 0, "sin_destino": 0, "cols": {"munn": "NOM_MUNI", "estado": "P201", "dest": "P603", "nueva": "POBRA", "estudio": "ESTUDIO", "m2t": "P608", "m2v": "P609", "uapto": "P701", "ucasa": "P801", "ofi": "Ofer_inm", "off": "Ofer_fut", "ven": "Edif_sep", "noc": "Edif_no_com", "sinf": "Sin_inf", "ofiu": "Oferta_inm_unid", "offu": "Oferta_fut_unid", "venu": "Edif_sep_unid", "precio": "Preciom2_APTO"}}
+ROE 2025-2 {"hoja": "Sheet1", "filas": 6981, "sin_mun": 0, "sin_estado": 0, "sin_destino": 0, "cols": {"prov": "PPROVI", "munc": "PMUNIC", "munn": "NOM_MUNI", "estado": "Estado de la obra", "dest": "Destino o uso de la obra (admite más de ", "nueva": "obra_nueva", "estudio": "ESTUDIO", "m2t": "p608_f", "m2v": "p609_f", "uapto": "Total de unidades de apartamentos", "ucasa": "Total de unidades de casas"}}
+ROE 2021-2 {"hoja": "Base final anonimizada ROE 2021", "filas": 4829, "sin_mun": 0, "sin_estado": 0, "sin_destino": 0, "cols": {"munc": "MUNI", "munn": "NOM_MUNI", "estado": "I4", "dest": "VI3", "nueva": "TIPOOID", "estudio": "ESTUDIO", "m2t": "VI8", "m2v": "VI9", "uapto": "VII1", "ucasa": "VIII1", "ofi": "Oferta_inm", "off": "Oferta_fut", "ven": "Edif_sep", "noc": "Edif_no_com", "sinf": "Sin_inf", "ofiu": "Oferta_inm_unid", "offu": "Oferta_fut_unid", "venu": "Edif_sep_unid"}}
+ROE 2022-1 {"hoja": "Base final anonimizada ROE 2022", "filas": 4913, "sin_mun": 0, "sin_estado": 0, "sin_destino": 0, "cols": {"munn": "NOM_MUNI", "estado": "P201", "dest": "P603", "estudio": "ESTUDIO", "m2t": "P608", "m2v": "P609", "uapto": "P701", "ucasa": "P801", "ofi": "Ofer_inm", "off": "Ofer_fut", "ven": "Edif_sep", "noc": "Edif_no_com", "sinf": "Sin_inf", "ofiu": "Oferta_inm_unid", "offu": "Oferta_fut_unid", "venu": "Edif_sep_unid", "precio": "Preciom2_APTO"}}
+ROE 2023-2 {"hoja": "Sheet1", "filas": 7015, "sin_mun": 0, "sin_estado": 0, "sin_destino": 161, "cols": {"prov": "PPROVI", "munc": "PMUNIC", "munn": "NOM_MUNI", "estado": "P201", "dest": "P603", "nueva": "obra_nueva", "estudio": "ESTUDIO", "m2t": "p608_final", "m2v": "p609_final", "uapto": "P701", "ucasa": "P801"}}
+ROE 2024-1 {"hoja": "Sheet1", "filas": 6855, "sin_mun": 0, "sin_estado": 0, "sin_destino": 101, "cols": {"prov": "pprovi", "munc": "pmunic", "munn": "nom_muni", "estado": "p201", "dest": "p603", "nueva": "pobra", "estudio": "estudio", "m2t": "p608_f", "m2v": "p609_f", "uapto": "p701", "ucasa": "p801"}}
+ROE 2025-1 {"hoja": "BD", "filas": 7619, "sin_mun": 0, "sin_estado": 0, "sin_destino": 234, "cols": {"prov": "PPROVI", "munc": "PMUNIC", "estado": "Estado de la obra", "dest": "Destino o uso de la obra (admite más de ", "estudio": "ESTUDIO", "m2t": "¿Cuántos metros cuadrados (m2) de constr", "m2v": "De esta área de construcción, ¿Cuántos m", "uapto": "Total de unidades de apartamentos", "ucasa": "Total de unidades de casas"}}
+{'ediciones': ['2021-2', '2022-1', '2022-2', '2023-1', '2023-2', '2024-1', '2025-1', '2025-2', '2026-1'], 'desde': '2021-2', 'hasta': '2026-1', 'precios': ['2023-2', '2024-1', '2025-1', '2025-2', '2026-1'], 'informes': 9}
+
+## roe_est ROE · Obras registradas por estado, Gran Santo Domingo (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Obras registradas                  [4829, 4913, 5501, 7056, 7015, 6855, 7619, 6981, 6682]
+    En ejecución                       [1906, 2174, 2532, 2715, 1422, 1385, 1490, 1424, 1292]
+    Paralizada                         [2807, 2588, 2832, 4192, 4043, 4218, 3958, 4231, 3994]
+    En plano                           [42, 40, 34, 71, 56, 95, 87, 73, 64]
+    Culminada                          [74, 111, 103, 78, 1182, 1015, 1835, 1009, 1006]
+    Abandonada                         [None, None, None, None, 267, 107, 234, 226, 284]
+    No localizada                      [None, None, None, None, 45, 35, 15, 18, 42]
+
+## roe_obr ROE · Obras en curso, por municipio (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [4755, 4802, 5398, 6978, 5521, 5698, 5535, 5728, 5350]
+    Santo Domingo de Guzmán            [1284, 1286, 1334, 1549, 876, 828, 772, 767, 738]
+    Santo Domingo Este                 [1735, 1549, 1626, 2367, 1883, 2069, 1936, 1937, 1806]
+    Santo Domingo Norte                [1067, 870, 934, 1077, 984, 931, 857, 922, 758]
+    Santo Domingo Oeste                [315, 218, 266, 393, 269, 340, 378, 373, 364]
+    Los Alcarrizos                     [354, 362, 426, 690, 685, 708, 691, 677, 700]
+    Boca Chica                         [None, 302, 476, 558, 537, 518, 520, 572, 531]
+    Pedro Brand                        [None, 94, 116, 141, 129, 169, 187, 243, 219]
+    San Antonio de Guerra              [None, 121, 220, 203, 158, 135, 194, 237, 234]
+
+## roe_nue ROE · Obras nuevas levantadas en la edición, por municipio (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [1245, 1600, 1548, 3072, 1153, 1387, 1692, 1320, 743]
+    Santo Domingo de Guzmán            [247, 325, 245, 483, 265, 185, 211, 170, 107]
+    Santo Domingo Este                 [633, 435, 508, 1236, 340, 587, 584, 423, 263]
+    Santo Domingo Norte                [287, 147, 232, 422, 199, 152, 242, 232, 76]
+    Santo Domingo Oeste                [28, 35, 111, 191, 48, 133, 166, 77, 54]
+    Los Alcarrizos                     [50, 138, 110, 413, 179, 176, 192, 153, 128]
+    Boca Chica                         [None, 303, 200, 190, 61, 71, 138, 108, 50]
+    Pedro Brand                        [None, 96, 36, 79, 33, 62, 70, 93, 33]
+    San Antonio de Guerra              [None, 121, 106, 58, 28, 21, 89, 64, 32]
+
+## roe_des ROE · Obras en curso por destino, Gran Santo Domingo (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Apartamentos                       [1570, 1995, 2380, 2870, 2046, 2168, 2192, 2163, 1768]
+    Casas                              [2501, 2239, 2385, 3261, 2760, 2780, 2621, 2748, 2843]
+    Comercio                           [193, 204, 214, 303, 304, 352, 317, 375, 334]
+    Oficinas                           [24, 17, 18, 27, 32, 34, 28, 30, 42]
+    Mixto                              [278, 188, 229, 275, 200, 186, 195, 222, 180]
+    Otros                              [189, 159, 172, 242, 179, 178, 182, 190, 183]
+
+## roe_m2 ROE · Metros cuadrados de construcción de las obras en curso, por municipio (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [8475938, 8897508, 14744980, 17852357, 6406248, 6064772, 6229361, 6477611, 7731935]
+    Santo Domingo de Guzmán            [5533754, 6272860, 6278400, 7767058, 2743156, 2526219, 2682490, 2788112, 3134839]
+    Santo Domingo Este                 [1419809, 1087878, 3815276, 4580737, 1696649, 1994130, 1521157, 1739909, 2252865]
+    Santo Domingo Norte                [333201, 527319, 2620978, 2767409, 938556, 471123, 847535, 962526, 1424437]
+    Santo Domingo Oeste                [897900, 203791, 318689, 707923, 355479, 382623, 350473, 313338, 338085]
+    Los Alcarrizos                     [291275, 301086, 358175, 456730, 230277, 244167, 262399, 200618, 204795]
+    Boca Chica                         [None, 75293, 110569, 192535, 180034, 183679, 301572, 194021, 175496]
+    Pedro Brand                        [None, 389286, 1202152, 1342422, 231974, 236566, 224988, 232307, 149967]
+    San Antonio de Guerra              [None, 39995, 40742, 37542, 30124, 26264, 38747, 46780, 51450]
+
+## roe_m2v ROE · Metros cuadrados vendibles de las obras en curso, por municipio (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [6754304, 6702164, 12190864, 14425548, 5292044, 5174673, 5204688, 5778868, 6840456]
+    Santo Domingo de Guzmán            [4558881, 4490124, 5075393, 5954292, 2287239, 2001678, 2165006, 2449199, 2711975]
+    Santo Domingo Este                 [848707, 879491, 3193220, 3817101, 1484494, 1760494, 1350566, 1592039, 2015468]
+    Santo Domingo Norte                [312374, 420886, 2202998, 2338106, 606748, 438475, 718249, 815422, 1252092]
+    Santo Domingo Oeste                [754352, 171976, 266798, 586856, 297879, 336185, 324385, 296144, 325153]
+    Los Alcarrizos                     [279990, 287919, 308470, 398173, 217106, 230005, 247868, 191374, 197307]
+    Boca Chica                         [None, 68627, 100296, 171671, 159926, 168780, 159395, 180215, 164716]
+    Pedro Brand                        [None, 362302, 1005549, 1123812, 209571, 213744, 202230, 210017, 124058]
+    San Antonio de Guerra              [None, 20837, 38140, 35536, 29082, 25312, 36989, 44458, 49687]
+
+## roe_uap ROE · Unidades de apartamentos en obras en curso, por municipio (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [49827, 53043, 137638, 138896, 44393, 39061, 38618, 41030, 56012]
+    Santo Domingo de Guzmán            [33739, 34327, 51024, 47452, 19535, 12605, 13274, 15197, 19001]
+    Santo Domingo Este                 [4382, 6072, 35289, 37461, 12104, 16155, 9345, 11570, 17276]
+    Santo Domingo Norte                [1182, 2821, 28587, 30123, 4698, 2225, 8364, 7332, 14082]
+    Santo Domingo Oeste                [7619, 1063, 2258, 4172, 2695, 2290, 1826, 1628, 2036]
+    Los Alcarrizos                     [2905, 3095, 3326, 3553, 1416, 1437, 1740, 963, 851]
+    Boca Chica                         [None, 449, 493, 1571, 1239, 1616, 1358, 1569, 1456]
+    Pedro Brand                        [None, 5130, 16491, 14450, 2576, 2607, 2528, 2533, 1105]
+    San Antonio de Guerra              [None, 86, 170, 114, 130, 126, 183, 238, 205]
+
+## roe_uca ROE · Unidades de casas en obras en curso, por municipio (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [2895, 3208, 3184, 4326, 3353, 2974, 2826, 3148, 3469]
+    Santo Domingo de Guzmán            [388, 603, 378, 357, 202, 187, 157, 202, 238]
+    Santo Domingo Este                 [1196, 1017, 1001, 1518, 1124, 1189, 1016, 1126, 1221]
+    Santo Domingo Norte                [845, 659, 663, 861, 759, 565, 555, 578, 486]
+    Santo Domingo Oeste                [190, 318, 303, 386, 307, 110, 137, 147, 210]
+    Los Alcarrizos                     [276, 275, 277, 516, 389, 405, 420, 398, 540]
+    Boca Chica                         [None, 212, 346, 433, 373, 326, 284, 342, 370]
+    Pedro Brand                        [None, 33, 48, 83, 83, 104, 127, 196, 216]
+    San Antonio de Guerra              [None, 91, 168, 172, 116, 88, 130, 159, 188]
+
+## roe_ofm ROE · Área vendible de las obras en curso según su condición de venta, Gran Santo Domingo (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Vendida, separada o reservada      [478432, 898609, 1717313, 1928395, None, None, None, None, None]
+    Oferta inmediata                   [851336, 782446, 538071, 897408, None, None, None, None, None]
+    Oferta futura                      [22346, 55438, 433372, 482460, None, None, None, None, None]
+    No comercializable (uso propio o a [1006339, 1057887, 1260586, 1817993, None, None, None, None, None]
+    Sin información                    [728807, 614306, 641504, 388551, None, None, None, None, None]
+
+## roe_ofu ROE · Unidades de las obras en curso según su condición de venta, Gran Santo Domingo (semestral)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Vendidas, separadas o reservadas   [4656, 7678, 18566, 19283, None, None, None, None, None]
+    Oferta inmediata                   [6991, 7041, 4976, 6381, None, None, None, None, None]
+    Oferta futura                      [190, 398, 5406, 6084, None, None, None, None, None]
+
+## roe_pmb ROE · Precio de oferta por m² de apartamentos calculado sobre la base, por municipio (2022-1 y 2023-1)
+    ['2021-10', '2022-04', '2022-10', '2023-04', '2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Gran Santo Domingo (municipios cub [None, 81107, None, 93560, None, None, None, None, None]
+    Santo Domingo de Guzmán            [None, 93571, None, 112451, None, None, None, None, None]
+    Santo Domingo Este                 [None, 55560, None, 61669, None, None, None, None, None]
+    Santo Domingo Norte                [None, 32485, None, 58883, None, None, None, None, None]
+    Santo Domingo Oeste                [None, 45695, None, 53075, None, None, None, None, None]
+    Los Alcarrizos                     [None, 45137, None, 53895, None, None, None, None, None]
+    Boca Chica                         [None, None, None, 62351, None, None, None, None, None]
+    Pedro Brand                        [None, None, None, 38673, None, None, None, None, None]
+    San Antonio de Guerra              [None, None, None, None, None, None, None, None, None]
+
+## roe_pmm ROE · Precio de oferta por m² de apartamentos, por municipio (semestral, informes de la ONE)
+    ['2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Promedio general (cuando el inform [None, 74880, None, 109381, 122699]
+    Santo Domingo de Guzmán            [102697, 127773, 109226, 132730, 148445]
+    Santo Domingo Este                 [59098, 67289, 62937, 75545, 80197]
+    Santo Domingo Norte                [37901, 46087, 83205, 75467, 71932]
+    Santo Domingo Oeste                [55944, None, 50970, 67584, 68237]
+    Los Alcarrizos                     [56098, None, None, 31738, 48418]
+    Boca Chica                         [39916, 91940, 66253, 84258, 119308]
+    Pedro Brand                        [47486, 47486, 34795, 58144, None]
+    San Antonio de Guerra              [None, None, None, None, None]
+
+## roe_pmr ROE · Precio de oferta por m² de apartamentos, por barrio (semestral, informes de la ONE)
+    ['2023-10', '2024-04', '2025-04', '2025-10', '2026-04']
+    Piantini                           [164101, 164863, 161449, 172377, 210026]
+    La Esperilla                       [123580, 134166, 166212, 154939, 159288]
+    Ensanche Naco                      [139467, 139015, 149038, 148926, 164134]
+    Renacimiento                       [104576, 124920, 136483, 162539, 139350]
+    Gascue                             [111660, 120895, 134400, 145139, 153997]
+    Los Cacicazgos                     [106551, 115502, 116599, 81079, 137160]
+    Alma Rosa                          [88390, 89539, 92037, 117440, 116584]
+    La Julia                           [None, 168745, 145870, 165457, 156891]
+    Mirador Norte                      [None, 116823, 117484, 78882, 157562]
+46 KB
