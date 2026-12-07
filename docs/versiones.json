@@ -438,5 +438,13 @@
   "rama": "respaldo-2026-12-06-8",
   "fecha": "2026-12-06",
   "resumen": "VIV · Valor del suelo (Catastro): índices de precios de terrenos de la DGCN leídos de sus PDF y datos abiertos, con ediciones de 1998 a la vigente. Mapa satelital por provincia, sector, subsector y vías, con los límites reales de los sectores del Distrito Nacional, filtro por rangos de valor y buscador de preguntas («metro más caro en Piantini»). Serie de tiempo por sector, comparativo por edición y calculadora de valor catastral (tarifa de construcción, terreno y ajuste por ICDV o porcentaje propio)."
+ },
+ {
+  "version": "55",
+  "nombre": "v2026.12.06-9",
+  "commit": "6ede37f",
+  "rama": "respaldo-2026-12-06-9",
+  "fecha": "2026-12-06",
+  "resumen": "VIV · Licencias de construcción (MIVHED, datos abiertos): licencias y metros cuadrados por mes, provincia y tipología, y licencias por sector en Valor del suelo. Mapa de Catastro: sectores y subsectores ubicados también con GeoNames y todo OpenStreetMap, fondo satelital o de calles, valores en DOP y USD con tasa a elegir, buscador que entiende «Santo Domingo» y avisa si cambia de zona, clic en tablas que lleva al mapa. Búsqueda general con las funciones primero; listas de series agrupadas; arreglo de un error en OPS."
  }
 ]

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.06-8</title>
+<title>Ámbar · Guía de uso · v2026.12.06-9</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 54 · v2026.12.06-8<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 55 · v2026.12.06-9<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,21 +257,23 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (54 · v2026.12.06-8)</h2><h2 data-l="en">11. What's new (54 · v2026.12.06-8)</h2>
+<h2 data-l="es">11. Novedades de esta versión (55 · v2026.12.06-9)</h2><h2 data-l="en">11. What's new (55 · v2026.12.06-9)</h2>
 <div data-l="es"><ul>
-<li><b>VIV · Valor del suelo (Catastro):</b> tercera pestaña de Inmobiliario con los índices de precios de terrenos de la Dirección General del Catastro Nacional, leídos de sus PDF y datos abiertos: valor catastral del m² por sector, subsector, vía y paraje en 31 provincias, con las ediciones de 1998, 2005, 2009, 2015–2020 y la vigente. Son valores catastrales oficiales, no precios de mercado.</li>
-<li><b>Mapa satelital:</b> país → provincia → sectores → subsectores → vías, con zoom y arrastre, ficha al pasar el mouse y un panel de rangos de RD$/m² que filtra mapa y tabla. En el Distrito Nacional los sectores se dibujan con sus límites reales (cartografía de Catastro); en el resto, con puntos de OpenStreetMap. Los subsectores sin referencia geográfica pública se listan bajo el mapa. Imagen: Sentinel-2 cloudless (10 m por píxel).</li>
-<li><b>Buscador de preguntas:</b> escribe «cuál es el metro más caro», «metro cuadrado más barato en Santiago», «calle más cara en Naco» o «mediana en La Romana»; la respuesta aparece en texto, marcada en el mapa y resaltada en la tabla. Sin lugar, responde para todo el país.</li>
-<li><b>Serie de tiempo y comparativo por edición:</b> al elegir un sector se ve su gráfica y su tabla por edición bajo la tabla de valores; más abajo, un cuadro compara todos los sectores de la provincia entre ediciones (solo donde Catastro tiene dos o más legibles).</li>
-<li><b>Calculadora de valor catastral:</b> área → tipo de construcción (sugerido por el área según la tarifa oficial, con cambio manual y definiciones) → materiales → terreno opcional (sector o subsector por búsqueda o por listas) → ajuste opcional por ICDV o por un porcentaje propio, con su aporte en una línea aparte. Es el valor con que Catastro tasa, no un presupuesto de obra.</li>
-<li><b>Otros:</b> las series por sector están en SER y CREAR; los botones de «Volver» llevan una sola flecha.</li></ul></div>
+<li><b>VIV · Licencias de construcción (MIVHED):</b> pestaña nueva con las licencias emitidas y los metros cuadrados licenciados cada mes, por provincia y por tipología, desde enero de 2022 (datos abiertos del Ministerio de Vivienda y Edificaciones). No se publica la «inversión total» del archivo porque es el área por una tarifa fija. En Valor del suelo, al elegir un sector se ven sus licencias por año (cruce por nombre de barrio).</li>
+<li><b>Mapa de Catastro:</b> muchos más sectores, subsectores y parajes ubicados, usando también GeoNames y todos los objetos con nombre de OpenStreetMap (validados por municipio o cercanía a su sector); punto lleno = barrio o paraje del mismo nombre, círculo hueco = posición aproximada. En el Distrito Nacional los subsectores ubicados muestran un área punteada aproximada. Fondo a elegir: Satélite o Calles. Rótulos que no se enciman y mapa de tamaño fijo.</li>
+<li><b>Moneda:</b> los valores vigentes se pueden ver en DOP, USD o ambas, con la tasa del BCRD que elijas (referencia, mayorista, entidades, agentes, sondeos; compra o venta) o una tasa propia. Las ediciones históricas quedan en pesos.</li>
+<li><b>Buscador del mapa:</b> entiende preguntas sin lugar («cuál es el metro más caro» = todo el país), «Santo Domingo» incluye el Distrito Nacional, y si no hay un sector con el nombre exacto en la zona pedida lo dice y ofrece los que lo contienen. El mapa se centra en la respuesta.</li>
+<li><b>Navegación:</b> clic en un sector lo encuadra en exclusiva; clic en un subsector o una vía de las tablas lleva el mapa a ese lugar; la serie de tiempo del sector va bajo la tabla de valores; el valor aparece junto al nombre.</li>
+<li><b>Calculadora de valor catastral:</b> sector o subsector por búsqueda o por listas, y ajuste opcional por ICDV o por un porcentaje propio con su aporte en una línea aparte.</li>
+<li><b>Búsqueda general:</b> las funciones que coinciden con lo escrito salen primero y en azul (VIV → Inmobiliario). <b>Series:</b> las listas con nombres «Grupo · Detalle» se agrupan bajo encabezados plegables y las de rótulos cortos van en dos columnas. <b>OPS:</b> corregido un error al salir de la sección antes de que terminara de cargar.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>VIV · Land value (Cadastre):</b> third Real-estate tab with the land price indices of the National Cadastre (DGCN), read from its PDFs and open data: cadastral value per m² by sector, subsector, street and hamlet in 31 provinces, with the 1998, 2005, 2009, 2015–2020 and current editions. These are official cadastral values, not market prices.</li>
-<li><b>Satellite map:</b> country → province → sectors → subsectors → streets, with zoom and pan, hover cards and a RD$/m² range panel that filters map and table. In the Distrito Nacional, sectors are drawn with their real boundaries (Cadastre cartography); elsewhere, with OpenStreetMap points. Subsectors with no public geographic reference are listed under the map. Imagery: Sentinel-2 cloudless (10 m per pixel).</li>
-<li><b>Question search:</b> type “most expensive metre”, “cheapest square metre in Santiago”, “most expensive street in Naco” or “median in La Romana”; the answer appears as text, marked on the map and highlighted in the table. With no place, it answers for the whole country.</li>
-<li><b>Time series and edition comparison:</b> picking a sector shows its chart and per-edition table under the values table; further down, a table compares all the province's sectors across editions (only where the Cadastre has two or more readable ones).</li>
-<li><b>Cadastral value calculator:</b> area → construction type (suggested by area per the official schedule, with manual override and definitions) → materials → optional land (sector or subsector by search or lists) → optional adjustment by ICDV or your own percentage, with its contribution on a separate line. It is the value the Cadastre appraises with, not a construction budget.</li>
-<li><b>Other:</b> sector series are available in SER and CREAR; “Back” buttons show a single arrow.</li></ul></div>
+<li><b>VIV · Building permits (MIVHED):</b> new tab with permits issued and permitted square metres each month, by province and building type, since January 2022 (Ministry of Housing open data). The file's “total investment” is not published because it is area times a fixed rate. In Land value, picking a sector shows its permits by year (matched by neighbourhood name).</li>
+<li><b>Cadastre map:</b> many more sectors, subsectors and hamlets located, also using GeoNames and every named OpenStreetMap object (validated by municipality or proximity to the sector); solid dot = neighbourhood or hamlet of the same name, hollow circle = approximate position. In the Distrito Nacional, located subsectors show an approximate dashed area. Background: Satellite or Streets. Non-overlapping labels and a fixed-size map.</li>
+<li><b>Currency:</b> current values can be shown in DOP, USD or both, with the BCRD rate you choose (reference, wholesale, banks, exchange agents, surveys; buy or sell) or your own rate. Historical editions stay in pesos.</li>
+<li><b>Map search:</b> understands questions without a place (“most expensive metre” = whole country), “Santo Domingo” includes the Distrito Nacional, and when no sector has the exact name in the requested area it says so and offers those containing it. The map centres on the answer.</li>
+<li><b>Navigation:</b> clicking a sector frames it exclusively; clicking a subsector or street in the tables takes the map there; the sector's time series sits under the values table; the value appears next to the name.</li>
+<li><b>Cadastral value calculator:</b> sector or subsector by search or lists, and an optional adjustment by ICDV or your own percentage with its contribution on a separate line.</li>
+<li><b>Global search:</b> matching functions come first, in blue (VIV → Real estate). <b>Series:</b> lists named “Group · Detail” are grouped under collapsible headers and short-label lists use two columns. <b>OPS:</b> fixed an error when leaving the section before it finished loading.</li></ul></div>
 </section>
 </main>
 </div>
