@@ -13,28 +13,10 @@ def pon(name,lon,lat,tipo):
     if not (-72.1<lon<-68.2 and 17.4<lat<20.0): return
     for k in claves(name):
         if k in K: H[k].add((tipo,round(lon,4),round(lat,4),name[:60]))
-# 1) GeoNames
-try:
-    z=zipfile.ZipFile(io.BytesIO(get("https://download.geonames.org/export/dump/DO.zip")));n=0
-    for l in z.read("DO.txt").decode("utf-8").split("\n"):
-        c=l.split("\t")
-        if len(c)<8: continue
-        n+=1
-        for nm in {c[1],c[2],*[a for a in c[3].split(",") if a]}: pon(nm,float(c[5]),float(c[4]),"gn:"+c[6]+"."+c[7])
-    print("geonames filas",n,"claves",len(H))
-except Exception as e: print("geonames ERROR",repr(e)[:200])
-# 2) Wikidata
-try:
-    q='SELECT ?l ?c WHERE {?i wdt:P17 wd:Q786; wdt:P625 ?c; rdfs:label ?l. FILTER(lang(?l)="es")}'
-    j=json.loads(get("https://query.wikidata.org/sparql?format=json&query="+urllib.parse.quote(q),t=120));n0=len(H)
-    for b in j["results"]["bindings"]:
-        m=re.match(r"Point\(([-\d.]+) ([-\d.]+)\)",b["c"]["value"])
-        if m: pon(b["l"]["value"],float(m.group(1)),float(m.group(2)),"wd")
-    print("wikidata",len(j["results"]["bindings"]),"claves",len(H)-n0)
-except Exception as e: print("wikidata ERROR",repr(e)[:200])
 # 3) OSM completo (Geofabrik) con todos los objetos con nombre
 try:
     subprocess.run([sys.executable,"-m","pip","install","-q","osmium"],check=True)
+    import site,importlib;sys.path.append(site.getusersitepackages());importlib.invalidate_caches()
     import osmium
     open("/tmp/rd.pbf","wb").write(get("https://download.geofabrik.de/central-america/haiti-and-domrep-latest.osm.pbf",t=900));print("pbf MB",os.path.getsize("/tmp/rd.pbf")//1e6)
     TG=("place","landuse","highway","building","amenity","leisure","shop","office","boundary","tourism","natural","railway","public_transport")
@@ -54,6 +36,6 @@ try:
     Hd().apply_file("/tmp/rd.pbf",locations=True)
     print("osm ok claves",len(H))
 except Exception as e: print("osm ERROR",repr(e)[:300])
-json.dump({k:sorted(v) for k,v in H.items()},open("sonda/datos/hits_rd.json","w"),ensure_ascii=False,separators=(",",":"))
-print("claves con candidato",len(H),"de",len(K),"registros",sum(len(v) for v in H.values()),"MB",os.path.getsize("sonda/datos/hits_rd.json")/1e6)
+json.dump({k:sorted(v) for k,v in H.items()},open("sonda/datos/hits_osm.json","w"),ensure_ascii=False,separators=(",",":"))
+print("claves con candidato",len(H),"de",len(K),"registros",sum(len(v) for v in H.values()),"MB",os.path.getsize("sonda/datos/hits_osm.json")/1e6)
 print(collections.Counter(t[0].split("=")[0] for v in H.values() for t in v).most_common(20))
