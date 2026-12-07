@@ -163,10 +163,20 @@ def main():
         A = icdv.archivos() + A
         print("ICDV:", len(GI), "grupos ·", GI[0]["series"][0]["p"][0], "→", GI[0]["series"][0]["p"][-1])
     except Exception as e: print("ICDV no disponible:", e)
+    # Licencias de construcción (MIVHED, datos abiertos)
+    LIC_SEC, LIC_INFO = [], None
+    try:
+        import licencias
+        GL, LIC_SEC, AL, LIC_INFO = licencias.grupos()
+        G = G + GL
+        A = A + AL
+        print("Licencias:", LIC_INFO, "·", len(LIC_SEC), "barrios")
+    except Exception as e: print("Licencias no disponibles:", e)
     M = {"fuente": "Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) · Estadísticas institucionales",
          "titulo": "Vivienda e inmobiliario", "grupos": G, "archivos": A, "notas": []}
     if ICDV_U: M["icdv_url"] = ICDV_U
-    M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "icdv": ICDV_U}, sort_keys=True).encode()).hexdigest()
+    if LIC_INFO: M["lic_sec"] = LIC_SEC; M["lic_info"] = LIC_INFO
+    M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "icdv": ICDV_U, "lic": LIC_SEC}, sort_keys=True).encode()).hexdigest()
     M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
     crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
