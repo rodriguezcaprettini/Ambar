@@ -1,5 +1,6 @@
 # Vigilante: si el boletín BVRD del día no llegó o no quedó definitivo, esta corrida FALLA
 # y GitHub envía un correo al dueño del repositorio. Lo lanza Supabase (pg_cron) a las 9:30 pm RD.
+# Segundo paso: avisa si las noticias anuncian resultados nuevos del ROE de la ONE.
 name: Vigilante del boletín
 on:
   workflow_dispatch:
@@ -24,3 +25,6 @@ jobs:
       - run: pip install requests
       - name: Revisar el boletín
         run: python scripts/vigilante.py "${{ inputs.fecha }}"
+      - name: Revisar el ROE (noticias de resultados y recordatorio de temporada)
+        if: always()
+        run: python scripts/vigilante_roe.py
