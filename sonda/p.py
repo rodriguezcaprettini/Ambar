@@ -3,28 +3,39 @@ subprocess.run([sys.executable,"-m","pip","install","-q","osmium","shapely","pys
 import site,importlib;sys.path.append(site.getusersitepackages());importlib.invalidate_caches()
 import requests
 UA={"User-Agent":"Ambar/1.0 (https://rodriguezcaprettini.github.io/Ambar/)"}
-# 1. HDX COD-AB / COD-EM
-for ds in ("cod-ab-dom","cod-em-dom"):
-    try:
-        j=requests.get(f"https://data.humdata.org/api/3/action/package_show?id={ds}",headers=UA,timeout=60).json()["result"]
-        print("##",ds,"|",j.get("license_title"),"|",j.get("dataset_source"),"|",(j.get("notes") or "")[:300].replace("\n"," "))
-        for r in j["resources"]: print("   R",r.get("name"),r.get("format"),r.get("size"),r.get("url"))
-        if ds=="cod-ab-dom":
-            import shapefile
-            for r in j["resources"]:
-                if (r.get("format") or "").upper() in("SHP","ZIPPED SHAPEFILE","ZIPPED SHAPEFILES") or r["url"].lower().endswith("shp.zip"):
-                    b=requests.get(r["url"],headers=UA,timeout=300).content;print("   bajado",len(b))
-                    z=zipfile.ZipFile(io.BytesIO(b));N=z.namelist();print("   ",N[:40])
-                    for n in N:
-                        if n.lower().endswith(".shp"):
-                            base=n[:-4]
-                            sf=shapefile.Reader(shp=io.BytesIO(z.read(n)),dbf=io.BytesIO(z.read(base+".dbf")),shx=io.BytesIO(z.read(base+".shx")),encoding="utf-8",encodingErrors="replace")
-                            F=[f[0] for f in sf.fields[1:]];print("   CAPA",n,len(sf),F[:30]);
-                            for rec in list(sf.iterRecords())[:3]: print("      ",dict(zip(F,rec)))
-                    break
-    except Exception as e: print("HDX err",ds,repr(e))
+# 1. ArcGIS: servicios de las organizaciones de Catastro y búsqueda pública
+def gj(u,**p):
+    p["f"]="json"
+    try: return requests.get(u,params=p,headers=UA,timeout=60).json()
+    except Exception as e: return {"err":repr(e)}
+for org in("JVkbD2To0Sha6Lzq","cwtlXn8AR4ZMjbwh"):
+    for host in("services","services5"):
+        j=gj(f"https://{host}.arcgis.com/{org}/arcgis/rest/services")
+        if j.get("services"):
+            print("## ORG",org,host,len(j["services"]))
+            for sv in j["services"]: print("   ",sv["name"],sv["type"])
+            break
+vis=set()
+for q in("barrios Republica Dominicana","barrios parajes ONE","sectores Santiago de los Caballeros","barrios Santo Domingo Este","sectores Santo Domingo","barrios_parajes","division territorial barrios dominicana","sub barrios Republica Dominicana","sectores catastro dominicana","barrios La Romana","barrios San Pedro de Macoris","barrios Puerto Plata","urbanizaciones Santo Domingo","unidades barriales","BP_ONE","barrios 2010 censo dominicana"):
+    j=gj("https://www.arcgis.com/sharing/rest/search",q=q+' type:"Feature Service"',num=40,bbox="-72.1,17.4,-68.2,20.0")
+    for it in j.get("results",[]):
+        if it["id"] in vis: continue
+        vis.add(it["id"])
+        t=(it.get("title") or "")+" "+" ".join(it.get("tags") or [])
+        if not re.search(r"barri|sector|paraje|urbaniz|ensanche|division|territor|catastr",t,re.I): continue
+        ex=it.get("extent") or []
+        print("IT",it["id"],"|",it.get("title"),"|",it.get("owner"),"|",it.get("access"),"|",it.get("licenseInfo") and re.sub("<[^>]+>","",it["licenseInfo"])[:80],"|",it.get("url"),"|",ex)
+        u=it.get("url")
+        if not u: continue
+        m=gj(u)
+        for ly in (m.get("layers") or [])[:8]:
+            c=gj(f"{u}/{ly['id']}/query",where="1=1",returnCountOnly="true")
+            d=gj(f"{u}/{ly['id']}")
+            print("     capa",ly["id"],ly.get("name"),d.get("geometryType"),"n=",c.get("count"),"campos:",[f["name"] for f in (d.get("fields") or [])][:14])
 # 2. OSM: límites administrativos nivel 9/10 y polígonos de barrios
-subprocess.run(["curl","-4","-sL","-o","/tmp/dr.pbf","https://download.geofabrik.de/central-america/haiti-and-domrep-latest.osm.pbf"],check=True)
+for u in ["https://download.openstreetmap.fr/extracts/central-america/dominican_republic-latest.osm.pbf","https://download.geofabrik.de/central-america/haiti-and-domrep-latest.osm.pbf"]:
+    r=subprocess.run(["curl","-4","-sSL","--max-time","800","-A","Ambar-terminal/1.0","-o","/tmp/dr.pbf",u],capture_output=True,text=True);print(u[-50:],r.returncode,r.stderr[:150])
+    if r.returncode==0 and os.path.exists("/tmp/dr.pbf") and os.path.getsize("/tmp/dr.pbf")>5e6: break
 print("pbf",os.path.getsize("/tmp/dr.pbf"))
 import osmium, shapely.wkb as W
 from shapely.geometry import mapping
@@ -54,5 +65,5 @@ class H(osmium.SimpleHandler):
 h=H();h.apply_file("/tmp/dr.pbf",locations=True,idx="flex_mem")
 print("OSM",dict(C))
 for k in sorted(set(o[0] for o in OUT)):
-    L=[o for o in OUT if o[0]==k];print(k,len(L),[ (o[1],o[2],o[3],o[4]) for o in L[:12]])
+    L=[o for o in OUT if o[0]==k];print(k,len(L),[ (o[1],o[2],o[3]) for o in L[:8]])
 open("sonda/osm_areas.json.gz","wb").write(gzip.compress(json.dumps(OUT,ensure_ascii=False,separators=(",",":")).encode(),9));print("gz",os.path.getsize("sonda/osm_areas.json.gz"))
