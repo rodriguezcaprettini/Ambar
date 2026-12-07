@@ -172,11 +172,21 @@ def main():
         A = A + AL
         print("Licencias:", LIC_INFO, "·", len(LIC_SEC), "barrios")
     except Exception as e: print("Licencias no disponibles:", e)
+    # Oferta de edificaciones (ROE de la ONE): bases de la bandeja de Supabase + precios transcritos de los informes
+    ROE_BAR, ROE_INFO = None, None
+    try:
+        import roe
+        GR, AR, ROE_INFO, ROE_BAR = roe.grupos(supa if subir else None)
+        G = G + GR
+        A = A + AR
+        print("ROE:", ROE_INFO)
+    except Exception as e: print("ROE no disponible:", e)
     M = {"fuente": "Ministerio de la Vivienda, Hábitat y Edificaciones (MIVHED) · Estadísticas institucionales",
          "titulo": "Vivienda e inmobiliario", "grupos": G, "archivos": A, "notas": []}
     if ICDV_U: M["icdv_url"] = ICDV_U
     if LIC_INFO: M["lic_sec"] = LIC_SEC; M["lic_info"] = LIC_INFO
-    M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "icdv": ICDV_U, "lic": LIC_SEC}, sort_keys=True).encode()).hexdigest()
+    if ROE_INFO: M["roe_bar"] = ROE_BAR; M["roe_info"] = ROE_INFO
+    M["hash"] = hashlib.sha1(json.dumps({"grupos": G, "a": A, "icdv": ICDV_U, "lic": LIC_SEC, "roe": ROE_BAR}, sort_keys=True).encode()).hexdigest()
     M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
     crudo = json.dumps(M, ensure_ascii=False, separators=(",", ":")).encode()
