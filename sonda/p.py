@@ -1,19 +1,12 @@
-import json,urllib.request,urllib.parse,re,csv,io,collections,os
-os.makedirs("sonda/datos",exist_ok=True)
-def raw(u): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"}),timeout=120).read()
-for org in ["ministerio-de-vivienda-y-edificaciones","ministerio-de-obras-publicas-y-comunicaciones-mopc"]:
+import json,urllib.request,urllib.parse,re
+def raw(u,t=90): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"}),timeout=t).read()
+j=json.loads(raw("https://datos.gob.do/api/3/action/package_search?rows=100&fq=organization:oficina-nacional-de-estadistica"))
+for p in j['result']['results']: print("ONE:",p['name'],"|",p['title'])
+for q in ["registro de oferta de edificaciones","ROE edificaciones","oferta de edificaciones","precio metro cuadrado","precio por metro cuadrado apartamentos","oferta inmobiliaria","viviendas en oferta","mercado inmobiliario","tasaciones","avaluos","transferencias inmobiliarias","precio vivienda"]:
     try:
-        j=json.loads(raw(f"https://datos.gob.do/api/3/action/package_search?rows=200&fq=organization:{org}"));print("ORG",org,j['result']['count'])
-        for p in j['result']['results']: print("   ",p['name'],"|",p['title'],"|",p.get('metadata_modified','')[:10])
-    except Exception as e: print("ERROR",org,repr(e)[:150])
-try:
-    b=raw("https://mivhed.gob.do/wp-content/uploads/2026/11/licencias-emitidas-2022-2026.csv");open("sonda/datos/licencias.csv","wb").write(b);print("csv bytes",len(b))
-    t=None
-    for enc in ("utf-8-sig","latin-1"):
-        try: t=b.decode(enc);break
-        except Exception: pass
-    print(t[:1500])
-    d=csv.Sniffer().sniff(t[:5000]);R=list(csv.reader(io.StringIO(t),d));print("filas",len(R),"cols",R[0])
-    for i,c in enumerate(R[0]):
-        vals=[r[i] for r in R[1:] if len(r)>i];u=collections.Counter(vals);print(i,c,"| distintos",len(u),"|",u.most_common(8) if len(u)<400 else (min(vals),max(vals),vals[:3]))
-except Exception as e: print("ERROR csv",repr(e)[:200])
+        r=json.loads(raw("https://datos.gob.do/api/3/action/package_search?rows=15&q="+urllib.parse.quote(q)))['result']
+        print("Q",q,r['count'],[ (p['title'][:70],(p.get('organization') or {}).get('name','')[:30]) for p in r['results'][:8]])
+    except Exception as e: print("ERR",q,repr(e)[:100])
+for u in ["https://www.one.gob.do/datos-y-estadisticas/temas/estadisticas-economicas/construccion/","https://www.one.gob.do/publicaciones/?ID=6"]:
+    try: print(u,len(raw(u,40)))
+    except Exception as e: print("ERR",u,repr(e)[:80])
