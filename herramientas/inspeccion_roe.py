@@ -1,41 +1,22 @@
-"""Temporal, solo lectura: describe las bases del ROE que están en incoming/one/roe/ (hojas, columnas, filas)."""
+"""Temporal, solo lectura: columnas de precio de las bases del ROE y su significado en el diccionario."""
 import io, os, re, sys
 import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 import supa
-
-CLAVE = re.compile(r"prec|valor|monto|area|área|m2|mts|metro|moneda|divisa|munic|sector|barrio|provin|estado|etapa|"
-                   r"destino|uso|tipo|unidad|habit|dorm|nivel|piso|oferta|vend|disp|fecha|edici|period|año|ano", re.I)
-
-r = supa.pedir("POST", f"object/list/{supa.BUCKET}", json={"prefix": "incoming/one/roe", "limit": 100},
-               extra={"content-type": "application/json"})
-objetos = sorted(o["name"] for o in r.json())
-print("ARCHIVOS:", len(objetos))
-for nombre in objetos:
+r = supa.pedir("POST", f"object/list/{supa.BUCKET}", json={"prefix": "incoming/one/roe", "limit": 100}, extra={"content-type": "application/json"})
+for nombre in sorted(o["name"] for o in r.json()):
     b = supa.pedir("GET", f"object/authenticated/{supa.BUCKET}/incoming/one/roe/{nombre}").content
     motor = "xlrd" if b[:4] == b"\xd0\xcf\x11\xe0" else "openpyxl"
-    print(f"\n=================== {nombre}  ({len(b):,} B, {motor})")
-    try:
-        hojas = pd.read_excel(io.BytesIO(b), sheet_name=None, header=None, engine=motor, dtype=str)
-    except Exception as e:
-        print("  ERROR leyendo:", type(e).__name__, e); continue
+    hojas = pd.read_excel(io.BytesIO(b), sheet_name=None, engine=motor)
+    if "diccionario" in nombre:
+        df = list(hojas.values())[0]
+        for _, f in df.iterrows():
+            t = " | ".join(str(x)[:90] for x in f.tolist()[:4] if str(x) != "nan")
+            if re.search(r"\bP(7|8|9|10)\d\d\b|precio|metro", t, re.I): print("DIC2|" + t)
+        continue
     for h, df in hojas.items():
-        df = df.dropna(how="all").dropna(axis=1, how="all")
-        print(f"--- hoja «{h}»: {len(df)} filas x {df.shape[1]} columnas")
-        if df.empty: continue
-        # fila de encabezados: la primera con muchas celdas de texto
-        fila = next((i for i in range(min(15, len(df))) if df.iloc[i].notna().sum() >= max(3, df.shape[1] * 0.6)), 0)
-        enc = [str(x).strip() for x in df.iloc[fila].tolist()]
-        print(f"  encabezado en fila {fila}: {len(enc)} columnas")
-        if "diccionario" in nombre.lower():
-            for i in range(len(df)):
-                v = [str(x)[:70] for x in df.iloc[i].tolist() if str(x) != "nan"]
-                if v: print("  DIC|" + " | ".join(v[:4]))
-            continue
-        print("  COLUMNAS:", " | ".join(enc[:400]))
-        datos = df.iloc[fila + 1:]
-        claves = [(j, c) for j, c in enumerate(enc) if CLAVE.search(c)]
-        for j, c in claves[:60]:
-            col = datos.iloc[:, j].dropna()
-            ej = ", ".join(sorted(set(col.astype(str).str[:25]))[:6])
-            print(f"  VAR|{c[:45]}|no vacíos {len(col)}|únicos {col.nunique()}|ej: {ej}")
+        cols = [c for c in df.columns if re.search(r"prec|^p9\d\d$|^p10\d\d$|^p7\d\d$|^p8\d\d$", str(c), re.I)]
+        for c in cols:
+            s = pd.to_numeric(df[c], errors="coerce").dropna(); s = s[s > 0]
+            ej = ", ".join(map(str, df[c].dropna().astype(str).unique()[:5]))
+            print(f"PREC|{nombre[:45]}|{h[:20]}|{c}|n>0 {len(s)}|min {s.min() if len(s) else '-'}|med {s.median() if len(s) else '-'}|max {s.max() if len(s) else '-'}|ej {ej[:90]}")
