@@ -430,5 +430,13 @@
   "rama": "respaldo-2026-12-06-7",
   "fecha": "2026-12-04",
   "resumen": "Estadísticas abiertas de la ONE (datos.gob.do): nueva pestaña MACRO · Estadísticas ONE con población, pobreza, servicios básicos, analfabetismo, matrícula, nacimientos, homicidios, choques mortales, áreas protegidas, incendios forestales y elecciones presidenciales; generación eléctrica en Sector real, pasajeros aéreos en Turismo y afiliados al SDSS en Pensiones. Robot con controles de consistencia y notas sobre cada problema de los datos."
+ },
+ {
+  "version": "54",
+  "nombre": "v2026.12.06-8",
+  "commit": "d09c78d",
+  "rama": "respaldo-2026-12-06-8",
+  "fecha": "2026-12-06",
+  "resumen": "VIV · Valor del suelo (Catastro): índices de precios de terrenos de la DGCN leídos de sus PDF y datos abiertos, con ediciones de 1998 a la vigente. Mapa satelital por provincia, sector, subsector y vías, con los límites reales de los sectores del Distrito Nacional, filtro por rangos de valor y buscador de preguntas («metro más caro en Piantini»). Serie de tiempo por sector, comparativo por edición y calculadora de valor catastral (tarifa de construcción, terreno y ajuste por ICDV o porcentaje propio)."
  }
 ]

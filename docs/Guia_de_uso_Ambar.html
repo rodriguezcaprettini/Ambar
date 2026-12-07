@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.06-7</title>
+<title>Ámbar · Guía de uso · v2026.12.06-8</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 53 · v2026.12.06-7<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 54 · v2026.12.06-8<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,15 +257,21 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (53 · v2026.12.06-7)</h2><h2 data-l="en">11. What's new (53 · v2026.12.06-7)</h2>
+<h2 data-l="es">11. Novedades de esta versión (54 · v2026.12.06-8)</h2><h2 data-l="en">11. What's new (54 · v2026.12.06-8)</h2>
 <div data-l="es"><ul>
-<li><b>MACRO · Estadísticas ONE:</b> pestaña nueva con los datos abiertos de la Oficina Nacional de Estadística (datos.gob.do): población por sexo y edad (estimaciones y proyecciones 1950–2100), pobreza monetaria por región, acceso a electricidad y agua potable, analfabetismo, matrícula escolar, nacimientos registrados, homicidios mensuales, choques mortales, áreas protegidas, incendios forestales y elecciones presidenciales. Incluye una biblioteca con la ficha de cada conjunto y sus archivos.</li>
-<li><b>ONE en otras secciones:</b> generación eléctrica por tecnología en Sector real, llegadas aéreas por residencia, nacionalidad y sexo en Turismo, y afiliados a la seguridad social por régimen en Pensiones. Todas las series están en SER, CREAR y la búsqueda.</li>
-<li><b>Calidad de los datos:</b> cada gráfica explica en una nota los problemas del archivo de la ONE y cómo se trataron (por ejemplo, el dato solar de 2025 que no cuadra con su porcentaje, o el último año de nacimientos, que podría estar incompleto).</li></ul></div>
+<li><b>VIV · Valor del suelo (Catastro):</b> tercera pestaña de Inmobiliario con los índices de precios de terrenos de la Dirección General del Catastro Nacional, leídos de sus PDF y datos abiertos: valor catastral del m² por sector, subsector, vía y paraje en 31 provincias, con las ediciones de 1998, 2005, 2009, 2015–2020 y la vigente. Son valores catastrales oficiales, no precios de mercado.</li>
+<li><b>Mapa satelital:</b> país → provincia → sectores → subsectores → vías, con zoom y arrastre, ficha al pasar el mouse y un panel de rangos de RD$/m² que filtra mapa y tabla. En el Distrito Nacional los sectores se dibujan con sus límites reales (cartografía de Catastro); en el resto, con puntos de OpenStreetMap. Los subsectores sin referencia geográfica pública se listan bajo el mapa. Imagen: Sentinel-2 cloudless (10 m por píxel).</li>
+<li><b>Buscador de preguntas:</b> escribe «cuál es el metro más caro», «metro cuadrado más barato en Santiago», «calle más cara en Naco» o «mediana en La Romana»; la respuesta aparece en texto, marcada en el mapa y resaltada en la tabla. Sin lugar, responde para todo el país.</li>
+<li><b>Serie de tiempo y comparativo por edición:</b> al elegir un sector se ve su gráfica y su tabla por edición bajo la tabla de valores; más abajo, un cuadro compara todos los sectores de la provincia entre ediciones (solo donde Catastro tiene dos o más legibles).</li>
+<li><b>Calculadora de valor catastral:</b> área → tipo de construcción (sugerido por el área según la tarifa oficial, con cambio manual y definiciones) → materiales → terreno opcional (sector o subsector por búsqueda o por listas) → ajuste opcional por ICDV o por un porcentaje propio, con su aporte en una línea aparte. Es el valor con que Catastro tasa, no un presupuesto de obra.</li>
+<li><b>Otros:</b> las series por sector están en SER y CREAR; los botones de «Volver» llevan una sola flecha.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>MACRO · ONE statistics:</b> new tab with the National Statistics Office open data (datos.gob.do): population by sex and age (estimates and projections 1950–2100), monetary poverty by region, access to electricity and drinking water, illiteracy, school enrollment, registered births, monthly homicides, fatal crashes, protected areas, forest fires and presidential elections. It includes a library with each dataset's page and files.</li>
-<li><b>ONE in other sections:</b> power generation by technology in Real sector, air arrivals by residence, nationality and sex in Tourism, and social security members by regime in Pensions. All series are in SER, CREAR and search.</li>
-<li><b>Data quality:</b> each chart explains in a note the problems in the ONE file and how they were handled (for example, the 2025 solar figure that does not match its share, or the latest year of births, which may be incomplete).</li></ul></div>
+<li><b>VIV · Land value (Cadastre):</b> third Real-estate tab with the land price indices of the National Cadastre (DGCN), read from its PDFs and open data: cadastral value per m² by sector, subsector, street and hamlet in 31 provinces, with the 1998, 2005, 2009, 2015–2020 and current editions. These are official cadastral values, not market prices.</li>
+<li><b>Satellite map:</b> country → province → sectors → subsectors → streets, with zoom and pan, hover cards and a RD$/m² range panel that filters map and table. In the Distrito Nacional, sectors are drawn with their real boundaries (Cadastre cartography); elsewhere, with OpenStreetMap points. Subsectors with no public geographic reference are listed under the map. Imagery: Sentinel-2 cloudless (10 m per pixel).</li>
+<li><b>Question search:</b> type “most expensive metre”, “cheapest square metre in Santiago”, “most expensive street in Naco” or “median in La Romana”; the answer appears as text, marked on the map and highlighted in the table. With no place, it answers for the whole country.</li>
+<li><b>Time series and edition comparison:</b> picking a sector shows its chart and per-edition table under the values table; further down, a table compares all the province's sectors across editions (only where the Cadastre has two or more readable ones).</li>
+<li><b>Cadastral value calculator:</b> area → construction type (suggested by area per the official schedule, with manual override and definitions) → materials → optional land (sector or subsector by search or lists) → optional adjustment by ICDV or your own percentage, with its contribution on a separate line. It is the value the Cadastre appraises with, not a construction budget.</li>
+<li><b>Other:</b> sector series are available in SER and CREAR; “Back” buttons show a single arrow.</li></ul></div>
 </section>
 </main>
 </div>
