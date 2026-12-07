@@ -1,32 +1,19 @@
-import json,urllib.request,urllib.parse,re
-def get(u):
-    return json.loads(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0"}),timeout=90).read())
-vis={}
-def ver(p,por):
-    if p['name'] in vis: return
-    vis[p['name']]=1
-    print(f"[{por}] {p['name']} | {p['title']} | org={(p.get('organization') or {}).get('name')} | mod={p.get('metadata_modified','')[:10]}")
-    for r in p['resources'][:6]: print("     ",r.get('format'),"|",(r.get('name') or '')[:70],"|",r['url'])
-for q in ["licencias","licencia de construcción","tasado","valor tasado","edificaciones","permisos de construcción","área de construcción","construcciones sector privado","tramitación de planos","planos aprobados","estadísticas de construcción","sector construcción","metros cuadrados construcción","viviendas licencias","obras privadas"]:
+import json,urllib.request,urllib.parse,re,csv,io,collections,os
+os.makedirs("sonda/datos",exist_ok=True)
+def raw(u): return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Ambar-terminal/1.0 (rodriguezcaprettini.github.io/Ambar)"}),timeout=120).read()
+for org in ["ministerio-de-vivienda-y-edificaciones","ministerio-de-obras-publicas-y-comunicaciones-mopc"]:
     try:
-        j=get("https://datos.gob.do/api/3/action/package_search?rows=40&q="+urllib.parse.quote(q))
-        for p in j['result']['results']:
-            t=(p['title']+" "+p['name']+" "+(p.get('notes') or '')).lower()
-            if re.search(r"licenci|tasad|edificac|construcc|plano|permiso de constr",t): ver(p,q)
-    except Exception as e: print("ERROR",q,repr(e)[:120])
-# todos los conjuntos de la ONE y de MOPC/MIVHED
-for org in ["oficina-nacional-de-estadistica","ministerio-de-obras-publicas-y-comunicaciones","mopc","ministerio-de-la-vivienda-habitat-y-edificaciones","mivhed","mived"]:
-    try:
-        st=0;n=0
-        while True:
-            j=get(f"https://datos.gob.do/api/3/action/package_search?rows=200&start={st}&fq=organization:{org}");R=j['result']['results'];n+=len(R)
-            for p in R:
-                t=(p['title']+" "+p['name']).lower()
-                if re.search(r"licenci|tasad|edificac|construcc|plano|permiso",t): ver(p,"org:"+org)
-            st+=200
-            if st>=j['result']['count']: break
-        print("org",org,"conjuntos",n)
-    except Exception as e: print("ERROR org",org,repr(e)[:120])
+        j=json.loads(raw(f"https://datos.gob.do/api/3/action/package_search?rows=200&fq=organization:{org}"));print("ORG",org,j['result']['count'])
+        for p in j['result']['results']: print("   ",p['name'],"|",p['title'],"|",p.get('metadata_modified','')[:10])
+    except Exception as e: print("ERROR",org,repr(e)[:150])
 try:
-    j=get("https://datos.gob.do/api/3/action/organization_list");print([o for o in j['result'] if re.search(r"obras|vivienda|edific|mopc|miv|estad",o)])
-except Exception as e: print("ERROR orgs",repr(e)[:120])
+    b=raw("https://mivhed.gob.do/wp-content/uploads/2026/11/licencias-emitidas-2022-2026.csv");open("sonda/datos/licencias.csv","wb").write(b);print("csv bytes",len(b))
+    t=None
+    for enc in ("utf-8-sig","latin-1"):
+        try: t=b.decode(enc);break
+        except Exception: pass
+    print(t[:1500])
+    d=csv.Sniffer().sniff(t[:5000]);R=list(csv.reader(io.StringIO(t),d));print("filas",len(R),"cols",R[0])
+    for i,c in enumerate(R[0]):
+        vals=[r[i] for r in R[1:] if len(r)>i];u=collections.Counter(vals);print(i,c,"| distintos",len(u),"|",u.most_common(8) if len(u)<400 else (min(vals),max(vals),vals[:3]))
+except Exception as e: print("ERROR csv",repr(e)[:200])
