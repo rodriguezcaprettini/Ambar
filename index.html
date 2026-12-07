@@ -1772,6 +1772,7 @@ function opsTab(){const m=$("main");
  let lim=300;
  const draw=()=>{const ms=D.meses.filter(x=>x>=RNG.d1.slice(0,7)&&x<=RNG.d2.slice(0,7));$("ot").textContent=tr("Cargando…");
   Promise.all(ms.map(x=>new Promise(ok=>loadMonth(x,ok)))).then(F=>{const R=[];let fail=0;F.forEach(O=>{if(!O){fail++;return}const c=Object.fromEntries(O.cols.map((k,i)=>[k,i]));O.rows.forEach(r=>{if(r[c.fecha]>=RNG.d1&&r[c.fecha]<=RNG.d2)R.push({f:r[c.fecha],id:r[c.id],ru:r[c.rueda],t:r[c.titulo],e:r[c.emisor],p:r[c.precio],y:r[c.rendimiento],m:r[c.monto],mo:r[c.moneda],md:r[c.monto_dop],fx:r[c.fuera]})})});
+   if(!$("oq")||!$("omk")||!$("omo")||!$("ofx"))return; // el usuario salió de OPS antes de que terminara la carga
    const q=$("oq").value.toLowerCase(),mk=$("omk").value,mo=$("omo").value,fx=$("ofx").checked;
    const L=R.filter(o=>(!mo||o.mo==mo)&&(!fx||o.fx)&&(!mk||(mk=="rf")==(BYT[String(o.t).trim()]?.mercado=="renta_fija"))&&(o.t+" "+o.e+" "+(emi[o.e]||"")).toLowerCase().includes(q)).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:String(b.id).localeCompare(String(a.id)));
    const tot=L.reduce((s,o)=>s+(o.md||0),0);$("ocnt").textContent=tr(`${L.length} operaciones · DOP ${f(tot/1e6,1)} MM`);
