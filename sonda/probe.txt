@@ -1,11 +1,10 @@
-sonda/roe/2023-2_p50.jpg (1105, 1430) 180211
-sonda/roe/2023-2_p51.jpg (1105, 1430) 159844
-sonda/roe/2024_p61.jpg (1105, 1430) 158513
-sonda/roe/2024_p62.jpg (1105, 1430) 168701
-sonda/roe/2025-1_p63.jpg (1105, 1430) 184681
-sonda/roe/2025-1_p64.jpg (1105, 1430) 119920
-sonda/roe/2025-2_p67.jpg (1105, 1430) 190163
-sonda/roe/2025-2_p68.jpg (1105, 1430) 127214
-sonda/roe/2026-1_p68.jpg (1105, 1430) 231067
-sonda/roe/2026-1_p69.jpg (1105, 1430) 287647
-sonda/roe/2026-1_p70.jpg (1105, 1430) 200542
+sonda/roe/2025-1_p64_h0.jpg 226646
+sonda/roe/2025-1_p64_h1.jpg 62188
+sonda/roe/2025-2_p67_h0.jpg 185529
+sonda/roe/2025-2_p67_h1.jpg 282556
+sonda/roe/2025-2_p68_h0.jpg 251594
+sonda/roe/2025-2_p68_h1.jpg 65049
+sonda/roe/2026-1_p68_h0.jpg 236320
+sonda/roe/2026-1_p68_h1.jpg 323749
+sonda/roe/2026-1_p69_h0.jpg 344820
+sonda/roe/2026-1_p69_h1.jpg 364821
