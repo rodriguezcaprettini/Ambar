@@ -1,351 +1,190 @@
-FLEX Santo Domingo | Santo Domingo Este | Autopista de Coronel Rafael T. Fernández Domínguez  ->  Avenida Coronel Rafael Tomás Fernández Domínguez (Santo Domingo)
-NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr
-NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr
-NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr. hasta la Carretera Mella
-TRAMO1 Santo Domingo | Santo Domingo Este | Avenida Charles de GaulleDesde la avenida Ecológica hasta la Carretera de Mendoza  ->  Avenida Charles de Gaulle
-NO Santo Domingo | Boca Chica | Avenida Entrada a la Villa Panamericana
-NO Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana
-NO Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana
-NO Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana
-NO Santo Domingo | Santo Domingo Este | Avenida Faro a Colón Avenida 25 de Febrero
-VECINA Santo Domingo | Santo Domingo Este | Avenida V Centenario  ->  Expreso V Centenario (Distrito Nacional)
-FLEX Santo Domingo | Santo Domingo Este | Avenida al Avenida V Centenario  ->  Expreso V Centenario (Distrito Nacional)
-FLEX Santo Domingo | Boca Chica | Carretera Brisa de Caucedo  ->  Calle Brisas de Caucedo (Santo Domingo)
-TRAMO0 Santo Domingo | Santo Domingo Este | Carretera Mella (Boulevard Pedro Lama)Desde la AV. San Vicente de Paúl hasta la Camino de Mandinga  ->  Carretera Mella
-NO Santo Domingo | Santo Domingo Este | Carretera Mella Avenida a la Pista
-NO Santo Domingo | Santo Domingo Norte | Carretera Río Ozama-La Javilla-Cruz Grande
-NO Santo Domingo | Boca Chica | Carretera a Puerto Caucedo
-NO Santo Domingo | Santo Domingo Norte | Desde La Av. Emma Balaguer hasta la carretera
-NO Santo Domingo | Santo Domingo Norte | Desde el arroyo Yaguasa hasta la avenida Sánchez
-NO Santo Domingo | Santo Domingo Norte | Desde el río Isabela hasta la avenida Mirador Norte
-NO Santo Domingo | Santo Domingo Norte | Desde la Av. Presidente Guzmán Hasta La Av. Emma Balaguer
-NO Santo Domingo | Santo Domingo Norte | Desde la avenida Mirador Norte hasta la avenida Presidente Guzmán
-NO Santo Domingo | Santo Domingo Norte | Desde la avenida Presidente Jacobo Majluta hasta el Arroyo Yaguasa
-NO Santo Domingo | Santo Domingo Norte | Desde la avenida Presidente Jacobo Majluta hasta la Av. Emma Balaguer
-NO Santo Domingo | Santo Domingo Norte | Desde la avenida Presidente. Jacobo Majluta hasta la entrada de Alto
-NO Santo Domingo | Santo Domingo Norte | Desde la avenida Pte. Jacobo Majluta hasta la avenida Principal
-NO Santo Domingo | Santo Domingo Norte | Desde la avenida Sánchez hasta el arroyo Yaguasa
-NO Santo Domingo | Boca Chica | La Ruta 66
-NO Santo Domingo | Los Alcarrizos | Mercasid
-NO Santo Domingo | Santo Domingo Norte | al norte:avenida hermanas mirabal
-FLEX Santo Domingo | Santo Domingo Norte | avenida konrad adenuaer  ->  Avenida Konrad Adenauer (Santo Domingo)
-NO Santo Domingo | Santo Domingo Norte | carretera rio ozama-la javilla-cruz grande
-NO Santo Domingo | Santo Domingo Norte | desde arroyo licey a carretera mata san juan
+CRUCES Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr [Desde la Avenida la Pista hasta la Carretera de Mendoza]  ->  Avenida Martín Luther King Junior  (candidatas 1, por nombre 1)
+NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr. hasta la Carretera Mella []
+CRUCES Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr [Desde la Avenida la Pista hasta la Carretera de Mendoza]  ->  Avenida Martín Luther King Junior  (candidatas 1, por nombre 1)
+CRUCES Santo Domingo | Boca Chica | La Ruta 66 [Desde la Autopista Las Américas hasta el Aeropuerto]  ->  Calle Cibao  (candidatas 1, por nombre 0)
+NO Santo Domingo | Boca Chica | Carretera a Puerto Caucedo [Desde la Aut. Las Américas hasta el Puerto Multimodal Caucedo]
+NO Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana [Desde la Aut. Las Américas hasta Naco Golf & Country Club]
+NO Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana [Desde la Aut. Las Américas hasta Naco Golf & Country Club]
+NO Santo Domingo | Los Alcarrizos | Mercasid []
 BASURA Sánchez Ramírez | Sánchez Ramírez | combustible a la salida hacia la cueva
-FLEX Monseñor Nouel | Bonao | Avenida La Hortensia  ->  Avenida de las Hortensias (Monseñor Nouel)
-BASURA Distrito Nacional | Distrito Nacional | 1,000.00
-BASURA Distrito Nacional | Distrito Nacional | 1,300.00
-BASURA Distrito Nacional | Distrito Nacional | 1,500.00
-BASURA Distrito Nacional | Distrito Nacional | 1,500.00
-BASURA Distrito Nacional | Distrito Nacional | 3,000.00
-BASURA Distrito Nacional | Distrito Nacional | 3,500.00
-BASURA Distrito Nacional | Distrito Nacional | 500.00
-FLEX Distrito Nacional | Distrito Nacional | ARZOBISPO NOEL  ->  Calle Arzobispo Nouel (Distrito Nacional)
-VECINA Distrito Nacional | Distrito Nacional | AUTOPISTA LAS AMERICAS  ->  Autopista Las Américas (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AUTOPISTA SAN ISIDRO  ->  Calle San Isidro (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AUTOPISTA SAN ISIDRO  ->  Calle San Isidro (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. CHARLES DE GAULLE  ->  Avenida Charles de Gaulle (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. DE LOS MARTIRES  ->  Avenida de los Mártires (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. DE LOS MARTIRES  ->  Avenida de los Mártires (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. DEL FARO  ->  Avenida Boulevard del Faro (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. DEL FARO  ->  Avenida Boulevard del Faro (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. ESTADOS UNIDOS  ->  Avenida Estados Unidos (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. ESTADOS UNIDOS  ->  Avenida Estados Unidos (Santo Domingo)
-FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy (Distrito Nacional)
-VECINA Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Autopista Las Américas (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Autopista Las Américas (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Autopista Las Américas (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Autopista Las Américas (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. PROL. CHARLES DE GAULLE  ->  Avenida Charles de Gaulle (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. SABANA LARGA  ->  Avenida Sabana Larga (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. SAN VICENTE DE PAUL  ->  Avenida San Vicente de Paúl (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | AVE. SAN VICENTE DE PAUL  ->  Avenida San Vicente de Paúl (Santo Domingo)
-NO Distrito Nacional | Distrito Nacional | Av. Núñez de Cáceres Defilló hasta la Av. Winston Churchill
-NO Distrito Nacional | Distrito Nacional | Avenida Abram Lincoln
-FLEX Distrito Nacional | Distrito Nacional | Avenida Francisco A. Caamaño (Avenida del Puerto)  ->  Calle Francisco Alberto Caamaño Deñó (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | Avenida Francisco. A. Caamaño (Avenida del Puerto)  ->  Calle Francisco Alberto Caamaño Deñó (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | Avenida Geoge Washington  ->  Avenida George Washington (Distrito Nacional)
-FLEX Distrito Nacional | Distrito Nacional | Avenida López de Vega  ->  Avenida Lope de Vega (Distrito Nacional)
-VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Calle Sol Poniente (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Calle Sol Poniente (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Calle Sol Poniente (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente (Coronel Juan María Lora Fernández)  ->  Calle Sol Poniente (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | Avenida de Los Mártires  ->  Avenida de los Mártires (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | Avenida de Los Mártires  ->  Avenida de los Mártires (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | Avenida de los Mártires  ->  Avenida de los Mártires (Santo Domingo)
-BASURA Distrito Nacional | Distrito Nacional | Blocks Granito Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Granito Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Hormigón Aluzín
-BASURA Distrito Nacional | Distrito Nacional | Blocks Madera Tejas Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Mosaicos Concreto Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Mármol Tejas/Concreto Vidrio-Metálica-Madera
-VECINA Distrito Nacional | Distrito Nacional | CALLE PEÑA BATTLE  ->  Peña Battle (Santo Domingo)
-NO Distrito Nacional | Distrito Nacional | CARRETERA A YAMASA
-NO Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO
-NO Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO
-NO Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO
-VECINA Distrito Nacional | Distrito Nacional | CARRETERA VILLA MELLA - LA VICTORIA  ->  Carretera Villa Mella - La Victoria (Santo Domingo)
-VECINA Distrito Nacional | Distrito Nacional | CHARLES DE GAULLE  ->  Avenida Charles de Gaulle (Santo Domingo)
-BASURA Distrito Nacional | Distrito Nacional | Cemento Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Concreto Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Tejas/Concreto Vidrio-Metálica
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Concreto Concreto (Parqueos)
-BASURA Distrito Nacional | Distrito Nacional | Concreto Concreto Parqueos
-NO Distrito Nacional | Distrito Nacional | Desde Av. Alma Mater hasta Av. Máximo Gómez
-NO Distrito Nacional | Distrito Nacional | Desde La Carretera La Isabela hasta la Autopista Duarte
-NO Distrito Nacional | Distrito Nacional | Desde La Carretera La Isabela hasta la Autopista Duarte
-NO Distrito Nacional | Distrito Nacional | Desde el Arroyo Manzano hasta Carretera La Isabela
-NO Distrito Nacional | Distrito Nacional | Desde el Arroyo Manzano hasta Carretera La Isabela
-NO Distrito Nacional | Distrito Nacional | Desde la Av. José Martí hasta la Calle Isabel la Católica
-NO Distrito Nacional | Distrito Nacional | Desde la Av. José Ortega y Gasset hasta la Av. Lope de Vega
-NO Distrito Nacional | Distrito Nacional | Desde la Av. Luis A. Tió (Camino Chiquito) hasta la Av. John F. Kennedy
-NO Distrito Nacional | Distrito Nacional | Desde la Av. Nicolás de Ovando hasta Av. Pedro Livio Cedeño
-NO Distrito Nacional | Distrito Nacional | Desde la Av. Nicolás de Ovando hasta la Av. Pedro Livio Cedeño
-NO Distrito Nacional | Distrito Nacional | Desde la Av. Padre Ignacio Ozmee hasta la Av. Luis Amiama Tió
-NO Distrito Nacional | Distrito Nacional | Desde la Av. Pedro Livio Cedeño hasta la Av. Lope de Vega
-NO Distrito Nacional | Distrito Nacional | Desde la Av. Pedro Livio Cedeño hasta la Av. Lope de Vega
-NO Distrito Nacional | Distrito Nacional | Desde la Av. de Los Mártires hasta Av. Juan Pablo Duarte
-NO Distrito Nacional | Distrito Nacional | Desde la Calle Dr. Fernando Arturo Defilló hasta la Av. Winston Churchill
-NO Distrito Nacional | Distrito Nacional | Desde la Calle José Martí hasta Calle Isabel La Católica
-NO Distrito Nacional | Distrito Nacional | Desde la Calle Progreso Madre Vieja hasta la Prolong.
-NO Distrito Nacional | Distrito Nacional | Desde la Calle Yolanda Guzmán hasta la Av. Nicolás de Ovando
-NO Distrito Nacional | Distrito Nacional | Desde la Calle Yolanda Guzmán hasta la Av. Nicolás de Ovando
-NO Distrito Nacional | Distrito Nacional | En Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito (I) Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito Concreto Viidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Granja En Blocks
-BASURA Distrito Nacional | Distrito Nacional | Hormigón Hormigón Concreto
-BASURA Distrito Nacional | Distrito Nacional | Hormigón Mármol Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Ladrillo Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Granito (I) Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Mosaicos Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Rústica Cemento Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera/Blocks Granito (I) Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera/Blocks Mosaicos Asbesto-Zinc Madera
-NO Distrito Nacional | Distrito Nacional | Metálica Hormigón Aluzín
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Tejas/Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Mármol Concreto Vidrio-Metálica-Madera
-VECINA Distrito Nacional | Distrito Nacional | PROL. AVE. CHARLES DE GAULLE  ->  Avenida Charles de Gaulle (Santo Domingo)
+BASURA Sánchez Ramírez | Sánchez Ramírez | combustible a la salida hacia la cueva
+BASURA Sánchez Ramírez | Villa La Mata | 
 BASURA Distrito Nacional | Distrito Nacional | RD
-NO Distrito Nacional | Distrito Nacional | Tabla de Palma Cemento Asbesto-Zinc Madera
-NO Distrito Nacional | Distrito Nacional | Tejamaní Cemento Zinc Madera
-NO Distrito Nacional | Distrito Nacional | Tierra Cana-Yagua Madera
-BASURA Distrito Nacional | Distrito Nacional | _________________________________________________________________________
-BASURA Distrito Nacional | Distrito Nacional | madera Madera Tejas Madera
-NO Espaillat | Moca | Bo. Guachupita
-NO Espaillat | Moca | Bo. Ley Lama
-NO Espaillat | Moca | Bo. Los Mangos
-NO Espaillat | Moca | Bo. Roque
-NO Espaillat | Moca | Bo. San Miguel
-FLEX Espaillat | Moca | Callejón de los Romitos  ->  Callejón de Romito (Espaillat)
-NO Espaillat | Espaillat | Carretera a Salcedo
-NO Espaillat | Moca | Carretera a Salcedo
-NO Espaillat | Moca | Centro del Pueblo
-NO Espaillat | Moca | Corozo Sur
-NO Espaillat | Moca | Don Bosco
-NO Espaillat | Moca | Habitacinal Los Maestro
-NO Espaillat | Moca | La Milagrosa
-NO Espaillat | Moca | Las Palmeras
-FLEX Espaillat | Moca | Lolita  ->  Calle La Lomita (Espaillat)
-NO Espaillat | Moca | Mejoramiento Social
-NO Espaillat | Moca | Res. Moronta
-NO Espaillat | Moca | Residencial Beverly Hills
-NO Espaillat | Moca | Residencial Caroli
-NO Espaillat | Moca | Residencial Eurípides
-NO Espaillat | Moca | Residencial Los Cáceres
-NO Espaillat | Moca | Residencial Perla
-NO Espaillat | Moca | Residencial Primavera
-NO Espaillat | Moca | Residencial Villa Montreal
-NO Espaillat | Moca | Residencial Villas del Caimito
-NO Espaillat | Moca | Residencial la Soledad
-NO Espaillat | Moca | Urb. Elsa Alexandra
-NO Espaillat | Moca | Urb. Graciela
-NO Espaillat | Moca | Urb. Jardín del Este
-NO Espaillat | Moca | Urb. Villas Hernández
-NO Espaillat | Moca | Urb. del Este
-NO Espaillat | Moca | Urb. Ámbar
-NO Espaillat | Moca | Villa Elsa
-NO Espaillat | Moca | Villa Esmeralda
-NO Espaillat | Moca | Villa Estela
-NO La Vega | La Vega | Avenida José M. Rodríguez
-NO La Vega | La Vega | Avenida José M. Rodríguez
-NO La Vega | La Vega | Bacui al Medio poblado
-NO La Vega | La Vega | Bacuí Adentro
-NO La Vega | Constanza | C/ Luperón
-NO La Vega | La Vega | C/ Luperón
-FLEX La Vega | Constanza | Calle Matilde Viña de Robioux  ->  Calle Matilde Viñas de Robiuox (La Vega)
-NO La Vega | La Vega | Colón poblado
-NO La Vega | La Vega | Doña Tulian
-NO La Vega | La Vega | El Algarrobo poblado
-NO La Vega | La Vega | El Caserío poblado
-NO La Vega | La Vega | El Pino poblado
-NO La Vega | La Vega | Guaco La Piñita
-NO La Vega | La Vega | Jamo Arriba o Jamo Afuera
-NO La Vega | La Vega | Jamo Jardeta
-NO La Vega | La Vega | Km. 7 (Las 7 ¨S¨)
-NO La Vega | La Vega | La Carmona
-NO La Vega | La Vega | La Estancia poblado
-NO La Vega | La Vega | La Lomita de Guaco Autopista Duarte
-FLEX La Vega | La Vega | La Sidra  ->  Carretera La Cidra (La Vega)
-NO La Vega | La Vega | Las Cinco Esquinas poblado
-NO La Vega | La Vega | Las Manaclitas
-NO La Vega | La Vega | Las Totumas o Los Tocones poblado
-NO La Vega | La Vega | Las Uvas poblado
-NO La Vega | La Vega | Los Guallos
-NO La Vega | La Vega | Los Guanábanos poblado
-NO La Vega | La Vega | Los Rieles
-NO La Vega | La Vega | Maguey poblado
-NO La Vega | La Vega | Matanzas poblado
-NO La Vega | La Vega | Palmarejo poblado
-NO La Vega | La Vega | Pozo del Bejuco
-NO La Vega | La Vega | Rancho Viejo poblado
-NO La Vega | La Vega | Rio Seco poblado
-NO La Vega | La Vega | SECCION BACUI ARRIBA poblado
-NO La Vega | La Vega | SECCION BAYACANES
-NO La Vega | La Vega | SECCION GUAREY poblado
-NO La Vega | La Vega | SECCION JAMO
-NO La Vega | La Vega | SECCION LAS CABUYAS
-NO La Vega | La Vega | SECCION SABANETA poblado
-NO La Vega | La Vega | Sabana de Los Jiménez poblado
-NO La Vega | La Vega | Sabaneta o El Puerto
-NO La Vega | La Vega | San Francisco
-FLEX La Vega | La Vega | Santo Cerros  ->  Camino Santo Cerro (La Vega)
-NO La Vega | La Vega | Villa Francisca I II
-NO La Vega | La Vega | Villa Tilapia
-NO La Vega | La Vega | poblado
-FLEX Santiago | Santiago De Los Caballeros | Av. Padre Emiliano Tardif (Av. Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-TRAMO0 Santiago | Santiago | Avenida Circunvalación Norte (en construcción)Desde el Río Jacagua hasta el Arroyo Gurabo  ->  Avenida Circunvalación Norte
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff (Santiago)
-NO Santiago | Santiago | Carretera a Hato
-FLEX Santiago | Santiago | Carretera a Matanzas  ->  Carretera Matanza (Santiago)
-FLEX Santiago | Santiago | Carretera a Matanzas  ->  Carretera Matanza (Santiago)
-NO Santiago | Santiago De Los Caballeros | Tardif (Av. Circunvalación)
-TRAMO0 Valverde | Valverde | Av. Estanislao Reyes hasta C/ Desiderio Arias  ->  Avenida Estanislao Reyes
-NO Valverde | Valverde | Carretera Amina-Guatapanal
-NO Valverde | Valverde | Desde Estación de Gasolina hasta el Puente
-NO Barahona | Barahona | Av. Antonio Méndez (Circunvalación)
-NO Barahona | Santa Cruz De Barahona | Av. Luis E. Del Monte
-NO Barahona | Santa Cruz De Barahona | Blanquizales Etapas II Y III
-NO Barahona | Santa Cruz De Barahona | Los Maestros II
-NO Barahona | Santa Cruz De Barahona | Urbanización Los Maestros
-NO Azua | Azua | Calle Sergio C. Vílchez
-NO Elías Piña | Comendador | Avenida Santa Teresa
-NO Elías Piña | Comendador | BO. CRISTO SALVADOR
-NO Elías Piña | Comendador | BO. EL PLAY
-NO Elías Piña | Comendador | BO. LA CARCEL
-NO Elías Piña | Comendador | BO. LA GALLERA
-NO Elías Piña | Comendador | BO. LAVADOR NORTE
-NO Elías Piña | Comendador | BO. LOS CERROS DEL CHIVO
-NO Elías Piña | Comendador | BO. LOS PAULINOS
-NO Elías Piña | Comendador | BO. VILLA PROGRESO
-FLEX Bahoruco | Neiba | Avenida Apolinar Perdomo  ->  Avenida Apolimar Perdomo (Bahoruco)
-NO Peravia | Peravia | Cabral
-NO Peravia | Peravia | Caribe
-NO Peravia | Peravia | Carretera Al Limonar
-FLEX Peravia | Peravia | Francisco A.Caamaño  ->  Calle Francisco Alberto Caamaño Deñó (Peravia)
-NO Peravia | Peravia | Guázuma
-NO San Juan | San Juan De La Maguana | CALLEJON LOS LUNA
-NO San Juan | San Juan De La Maguana | CORBANO SUR
-NO San Juan | San Juan De La Maguana | CRISTO REY
-NO San Juan | San Juan De La Maguana | CUEVA DE LA JAIBA
-FLEX San Juan | San Juan De La Maguana | Calle Gastón Fernández Deligne  ->  Gastón F. Deligne (San Juan)
-NO San Juan | San Juan De La Maguana | EL CEPILLO
-NO San Juan | San Juan De La Maguana | EL CORBANO NORTE
-NO San Juan | San Juan De La Maguana | EL REFUGIO
-NO San Juan | San Juan De La Maguana | ENSANCHE LA FE
-NO San Juan | San Juan De La Maguana | GUACHUPITA
-NO San Juan | San Juan De La Maguana | GUALEY
-NO San Juan | San Juan De La Maguana | GUALEY (centro)
-NO San Juan | San Juan De La Maguana | LA CARITA
-NO San Juan | San Juan De La Maguana | LA JABILLA
-NO San Juan | San Juan De La Maguana | LA LATA
-NO San Juan | San Juan De La Maguana | LA MESOPOTAMIA
-NO San Juan | San Juan De La Maguana | LA NAVAJA
-NO San Juan | San Juan De La Maguana | LA PICANTINA O JOSE FRANCISCO PEÑA GOMEZ
-NO San Juan | San Juan De La Maguana | LOS CARTONES
-NO San Juan | San Juan De La Maguana | LOS DAMNIFICADOS
-NO San Juan | San Juan De La Maguana | LOS GRINGOS
-NO San Juan | San Juan De La Maguana | LOS MAESTROS
-NO San Juan | San Juan De La Maguana | LOS MOJADOS
-NO San Juan | San Juan De La Maguana | LOS MULTI
-NO San Juan | San Juan De La Maguana | LOS RECIO
-NO San Juan | San Juan De La Maguana | LOS TRANSFORMADORES
-NO San Juan | San Juan De La Maguana | LUCERO O VILLA CHAVEZ
-NO San Juan | San Juan De La Maguana | LUCERO VIEJO II
-NO San Juan | San Juan De La Maguana | MANOGUAYABO
-NO San Juan | San Juan De La Maguana | MIRADOR NORTE
-NO San Juan | San Juan De La Maguana | NUEVO
-NO San Juan | San Juan De La Maguana | NUEVO ESPLENDOR
-NO San Juan | San Juan De La Maguana | QUIJA QUIETA
-NO San Juan | San Juan De La Maguana | RESIDENCIAL HOMERO
-NO San Juan | San Juan De La Maguana | SANTA CLARA
-NO San Juan | San Juan De La Maguana | URBANIZACIN MARRANZINI
-NO San Juan | San Juan De La Maguana | URBANIZACION ESTRELLA
-NO San Juan | San Juan De La Maguana | URBANIZACION VILLA REAL
-NO San Juan | San Juan De La Maguana | VILLA ALEXANDRA
-NO San Juan | San Juan De La Maguana | VILLA ESPERANZA
-NO San Juan | San Juan De La Maguana | VILLA FELICIA
-NO San Juan | San Juan De La Maguana | VILLA FLORES
-NO San Juan | San Juan De La Maguana | VILLA LIBERACION O CAMPO DE AVIACION
-NO San Juan | San Juan De La Maguana | VILLA OFELIA
-FLEX Hato Mayor | Hato Mayor | Calle Merchor Contin Alfau  ->  Calle Melchor Contín Alfau (Hato Mayor)
-NO Hato Mayor | Sabana De La Mar | Carretera a Miches Circunvalación
-NO Hato Mayor | Hato Mayor | Don Olivo
-NO La Altagracia | Higuey | Avenida Gastón Fernández Deligne
-FLEX La Altagracia | Higuey | Avenida Hermanos Trejos  ->  Hermanos Trejo (La Altagracia)
-NO La Altagracia | Higuey | Docoudray
-FLEX La Altagracia | Higuey | Humberto Docoudray  ->  Calle Humberto Ducoudray (La Altagracia)
-NO La Altagracia | Higuey | Verdad
-NO La Romana | La Romana | Carretera a Guaymate(Calle Eugenio Michell)
-NO Monte Plata | Bayaguana | C/ Mario Emilio Holmes
-NO Monte Plata | Monte Plata | CALLE 24 DE ABRIL
-NO Independencia | Duverge | SECCION: PUERTO ESCONDIDO VALOR EN
-FLEX San Pedro de Macorís | San Pedro de Macorís | Avenida Francisco A. Caamaño  ->  Avenida Francisco Alberto Caamaño Deñó (San Pedro de Macorís)
-NO San Pedro de Macorís | San Pedro de Macorís | Caamaño
-NO San Pedro de Macorís | San Pedro de Macorís | Carretera a Santa Fe
-NO San Pedro de Macorís | San Pedro de Macorís | Carretera a Santa Fe
-NO Monte Cristi | Villa Vasquez | Av. Libertad desde la C/ Patria Garcia hasta la C/ Beler
-NO Dajabón | Dajabón | Calle Pablo Reyes
-NO Duarte | San Francisco De Macoris | Avenida Manuel Aurelio Tavárez Justo
-NO Duarte | San Francisco De Macoris | Carretera a Tenares
-NO Duarte | San Francisco De Macoris | Carretera a Tenares
-NO María Trinidad Sánchez | Nagua | Av. Luis María King
-NO María Trinidad Sánchez | Nagua | Carretera a Cabrera
-NO María Trinidad Sánchez | Nagua | Carretera a Cabrera
-NO María Trinidad Sánchez | Nagua | Carretera a San Francisco de Macorís
-NO Hermanas Mirabal | Tenares | CALLE ANIBAL GARCIA
-NO Hermanas Mirabal | Salcedo | Carretera a Tenares
-FLEX Puerto Plata | Puerto Plata | Av. Manolo Tavares Justo  ->  Av. Manolo Tavárez Justo (Puerto Plata)
-NO Puerto Plata | Puerto Plata | Carretera a Sosúa
-NO Puerto Plata | Puerto Plata | Circulvalación Sur (Carretera a Sosúa)
-FLEX San Cristóbal | San Cristóbal | Calle Bernardo Alíes  ->  Calle Bernardo Aliez (San Cristóbal)
-FLEX San Cristóbal | San Cristóbal | Calle Bernardo Alíes  ->  Calle Bernardo Aliez (San Cristóbal)
-FLEX San Cristóbal | San Cristóbal | Calle Padre Bordón  ->  Calle Padre Borbón (San Cristóbal)
+CRUCES Distrito Nacional | Distrito Nacional | Avenida Abram Lincoln [Desde la Av. José Contreras hasta la Av. 27 de Febrero]  ->  Avenida Abraham Lincoln  (candidatas 7, por nombre 1)
+NO Distrito Nacional | Distrito Nacional | Av. Núñez de Cáceres Defilló hasta la Av. Winston Churchill []
+NO Espaillat | Moca | Carretera a Salcedo [Desde la entrada de Juan López hasta la entrada de Quebrada Honda]
+NO Espaillat | Moca | Centro del Pueblo []
+NO Espaillat | Moca | Bo. Los Mangos []
+NO Espaillat | Moca | Urb. Elsa Alexandra []
+NO Espaillat | Moca | Bo. San Miguel []
+NO Espaillat | Moca | Bo. Guachupita []
+NO Espaillat | Moca | Mejoramiento Social []
+NO Espaillat | Moca | Bo. Roque []
+NO Espaillat | Moca | Urb. del Este []
+NO Espaillat | Moca | Residencial Los Cáceres []
+NO Espaillat | Moca | Residencial Villa Montreal []
+NO Espaillat | Moca | Residencial Caroli []
+NO Espaillat | Moca | Villa Esmeralda []
+NO Espaillat | Moca | Residencial Eurípides []
+NO Espaillat | Moca | La Milagrosa []
+NO Espaillat | Moca | Habitacinal Los Maestro []
+NO Espaillat | Moca | Villa Estela []
+NO Espaillat | Moca | Don Bosco []
+NO Espaillat | Moca | Las Palmeras []
+NO Espaillat | Moca | Bo. Ley Lama []
+NO Espaillat | Moca | Res. Moronta []
+NO Espaillat | Moca | Residencial Primavera []
+NO Espaillat | Moca | Corozo Sur []
+NO Espaillat | Moca | Villa Elsa []
+NO Espaillat | Moca | Urb. Graciela []
+NO Espaillat | Moca | Residencial Villas del Caimito []
+NO Espaillat | Moca | Urb. Ámbar []
+NO Espaillat | Moca | Residencial la Soledad []
+NO Espaillat | Moca | Residencial Perla []
+NO Espaillat | Moca | Residencial Beverly Hills []
+NO Espaillat | Moca | Urb. Villas Hernández []
+NO Espaillat | Moca | Urb. Jardín del Este []
+NO La Vega | La Vega | Avenida José M. Rodríguez [Desde la Calle Duverge hasta la Calle Balilo Gómez]
+NO La Vega | La Vega | Villa Tilapia []
+NO La Vega | La Vega | Doña Tulian []
+NO La Vega | La Vega | Villa Francisca I II []
+NO La Vega | La Vega | SECCION BACUI ARRIBA poblado []
+NO La Vega | La Vega | Maguey poblado []
+NO La Vega | La Vega | Bacui al Medio poblado []
+NO La Vega | La Vega | Las Uvas poblado []
+NO La Vega | La Vega | Las Cinco Esquinas poblado []
+NO La Vega | La Vega | Sabana de Los Jiménez poblado []
+NO La Vega | La Vega | Bacuí Adentro []
+NO La Vega | La Vega | SECCION BACUI ARRIBA poblado []
+NO La Vega | La Vega | Maguey poblado []
+NO La Vega | La Vega | Bacui al Medio poblado []
+NO La Vega | La Vega | Las Uvas poblado []
+NO La Vega | La Vega | Las Cinco Esquinas poblado []
+NO La Vega | La Vega | Sabana de Los Jiménez poblado []
+NO La Vega | La Vega | Bacuí Adentro []
+NO La Vega | La Vega | SECCION BAYACANES []
+NO La Vega | La Vega | Guaco La Piñita []
+NO La Vega | La Vega | La Lomita de Guaco Autopista Duarte []
+NO La Vega | La Vega | Rio Seco poblado []
+NO La Vega | La Vega | San Francisco []
+NO La Vega | La Vega | Pozo del Bejuco []
+NO La Vega | La Vega | SECCION GUAREY poblado []
+NO La Vega | La Vega | Los Guanábanos poblado []
+NO La Vega | La Vega | SECCION JAMO []
+NO La Vega | La Vega | Los Rieles []
+NO La Vega | La Vega | Jamo Arriba o Jamo Afuera []
+NO La Vega | La Vega | Jamo Jardeta []
+NO La Vega | La Vega | La Carmona []
+NO La Vega | La Vega | SECCION LAS CABUYAS []
+NO La Vega | La Vega | Los Guallos []
+NO La Vega | La Vega | poblado []
+NO La Vega | La Vega | Las Totumas o Los Tocones poblado []
+NO La Vega | La Vega | Colón poblado []
+NO La Vega | La Vega | Km. 7 (Las 7 ¨S¨) []
+NO La Vega | La Vega | Las Manaclitas []
+NO La Vega | La Vega | El Algarrobo poblado []
+NO La Vega | La Vega | El Pino poblado []
+NO La Vega | La Vega | SECCION SABANETA poblado []
+NO La Vega | La Vega | Sabaneta o El Puerto []
+NO La Vega | La Vega | Matanzas poblado []
+NO La Vega | La Vega | Rancho Viejo poblado []
+NO La Vega | La Vega | El Caserío poblado []
+NO La Vega | La Vega | Palmarejo poblado []
+NO La Vega | La Vega | Maguey poblado []
+NO La Vega | La Vega | La Estancia poblado []
+CRUCES La Vega | Constanza | C/ Luperón [Desde la Gaston F. Deligne hasta Calle Libertad]  ->  Calle Gregorio Luperón  (candidatas 3, por nombre 1)
+NO Santiago | Santiago De Los Caballeros | Tardif (Av. Circunvalación) [Desde Av. Presidente Antonio Guzmán Fernández hasta Av. Padre Emiliano]
+NO Valverde | Valverde | Carretera Amina-Guatapanal [Desde el Canal Bogaert hasta el Club Gallístico]
+NO Barahona | Santa Cruz De Barahona | Av. Luis E. Del Monte [Desde La Av. Casandra Damirón Hasta La Av. Enriquillo]
+NO Barahona | Santa Cruz De Barahona | Urbanización Los Maestros []
+NO Barahona | Santa Cruz De Barahona | Urbanización Los Maestros []
+NO Barahona | Santa Cruz De Barahona | Los Maestros II []
+NO Barahona | Santa Cruz De Barahona | Blanquizales Etapas II Y III []
+NO Barahona | Barahona | Av. Antonio Méndez (Circunvalación) [Desde La Av. Antonio B. Subervi hasta La Av. Luperón]
+NO Azua | Azua | Calle Sergio C. Vílchez [Desde la Carretera Sánchez hasta la Calle Club de Leones]
+NO Elías Piña | Comendador | Avenida Santa Teresa [Desde la calle 27 de Febrero hasta la calle Colon]
+NO Elías Piña | Comendador | BO. CRISTO SALVADOR [Desde la calle Ramón Matías Mella hasta la avenida Santa Teresa]
+NO Elías Piña | Comendador | BO. LA GALLERA []
+NO Elías Piña | Comendador | BO. EL PLAY []
+NO Elías Piña | Comendador | BO. VILLA PROGRESO []
+NO Elías Piña | Comendador | BO. LAVADOR NORTE []
+NO Elías Piña | Comendador | BO. LOS CERROS DEL CHIVO []
+NO Elías Piña | Comendador | BO. LA CARCEL []
+NO Elías Piña | Comendador | BO. LOS PAULINOS []
+NO Peravia | Peravia | Guázuma []
+NO Peravia | Peravia | Cabral []
+NO Peravia | Peravia | Cabral []
+NO Peravia | Peravia | Caribe []
+NO Peravia | Peravia | Carretera Al Limonar []
+NO Peravia | Peravia | Carretera Al Limonar [Desde Carretera Sánchez hasta Fundación de Peravia]
+NO San Juan | San Juan De La Maguana | GUALEY (centro) []
+NO San Juan | San Juan De La Maguana | QUIJA QUIETA []
+NO San Juan | San Juan De La Maguana | LA JABILLA []
+NO San Juan | San Juan De La Maguana | LOS CARTONES []
+NO San Juan | San Juan De La Maguana | LA LATA []
+NO San Juan | San Juan De La Maguana | LOS DAMNIFICADOS []
+NO San Juan | San Juan De La Maguana | LA MESOPOTAMIA []
+NO San Juan | San Juan De La Maguana | GUACHUPITA []
+NO San Juan | San Juan De La Maguana | MANOGUAYABO []
+NO San Juan | San Juan De La Maguana | LOS RECIO []
+NO San Juan | San Juan De La Maguana | EL CORBANO NORTE []
+NO San Juan | San Juan De La Maguana | SANTA CLARA []
+NO San Juan | San Juan De La Maguana | EL CEPILLO []
+NO San Juan | San Juan De La Maguana | VILLA FLORES []
+NO San Juan | San Juan De La Maguana | LOS TRANSFORMADORES []
+NO San Juan | San Juan De La Maguana | LOS MOJADOS []
+NO San Juan | San Juan De La Maguana | NUEVO ESPLENDOR []
+NO San Juan | San Juan De La Maguana | LOS MAESTROS []
+NO San Juan | San Juan De La Maguana | LA CARITA []
+NO San Juan | San Juan De La Maguana | URBANIZACIN MARRANZINI []
+NO San Juan | San Juan De La Maguana | CORBANO SUR []
+NO San Juan | San Juan De La Maguana | CALLEJON LOS LUNA []
+NO San Juan | San Juan De La Maguana | NUEVO []
+NO San Juan | San Juan De La Maguana | LA PICANTINA O JOSE FRANCISCO PEÑA GOMEZ []
+NO San Juan | San Juan De La Maguana | EL REFUGIO []
+NO San Juan | San Juan De La Maguana | VILLA LIBERACION O CAMPO DE AVIACION []
+NO San Juan | San Juan De La Maguana | VILLA ESPERANZA []
+NO San Juan | San Juan De La Maguana | GUALEY []
+NO San Juan | San Juan De La Maguana | LOS MULTI []
+NO San Juan | San Juan De La Maguana | MIRADOR NORTE []
+NO San Juan | San Juan De La Maguana | ENSANCHE LA FE []
+NO San Juan | San Juan De La Maguana | VILLA FELICIA []
+NO San Juan | San Juan De La Maguana | LOS GRINGOS []
+NO San Juan | San Juan De La Maguana | VILLA OFELIA []
+NO San Juan | San Juan De La Maguana | RESIDENCIAL HOMERO []
+NO San Juan | San Juan De La Maguana | VILLA ALEXANDRA []
+NO San Juan | San Juan De La Maguana | URBANIZACION ESTRELLA []
+NO San Juan | San Juan De La Maguana | LUCERO O VILLA CHAVEZ []
+NO San Juan | San Juan De La Maguana | LUCERO VIEJO II []
+NO San Juan | San Juan De La Maguana | CRISTO REY []
+NO San Juan | San Juan De La Maguana | URBANIZACION VILLA REAL []
+NO San Juan | San Juan De La Maguana | LA NAVAJA []
+NO San Juan | San Juan De La Maguana | CUEVA DE LA JAIBA []
+BASURA El Seibo | El Seibo | 
+NO Hato Mayor | Hato Mayor | Don Olivo []
+NO Hato Mayor | Sabana De La Mar | Carretera a Miches Circunvalación []
+NO La Altagracia | Higuey | Docoudray []
+NO La Altagracia | Higuey | Verdad []
+NO La Altagracia | Higuey | Verdad []
+NO La Altagracia | Higuey | Avenida Gastón Fernández Deligne []
+NO La Romana | La Romana | Carretera a Guaymate(Calle Eugenio Michell) [Desde la Av. Padre Abreu hasta la Autovía del Este]
+NO Monte Plata | Monte Plata | CALLE 24 DE ABRIL [Desde la calle juan mejía hasta la Ave. Arzobispo Meriño (CODIA)]
+NO Monte Plata | Bayaguana | C/ Mario Emilio Holmes []
+NO Independencia | Duverge | SECCION: PUERTO ESCONDIDO VALOR EN []
+NO San Pedro de Macorís | San Pedro de Macorís | Caamaño []
+NO San Pedro de Macorís | San Pedro de Macorís | Carretera a Santa Fe [Desde Los Rieles hasta la Autopista Profesor Juan Bosch (Autovía del Este)]
+NO San Pedro de Macorís | San Pedro de Macorís | Carretera a Santa Fe [Desde Los Rieles hasta la Autopista Profesor Juan Bosch (Autovía del Este)]
+NO Monte Cristi | Villa Vasquez | Av. Libertad desde la C/ Patria Garcia hasta la C/ Beler []
+NO Dajabón | Dajabón | Calle Pablo Reyes [Desde la C/Beller hasta la C/Gastón Fernando Deligne]
+NO Duarte | San Francisco De Macoris | Avenida Manuel Aurelio Tavárez Justo [Desde la avenida Frank Grullón hasta La Sirena]
+CRUCES Duarte | San Francisco De Macoris | Carretera a Tenares [Desde la avenida Libertad hasta Arroyo Bijao]  ->  Tenares - San Francisco de Macorís  (candidatas 1, por nombre 1)
+NO Duarte | San Francisco De Macoris | Carretera a Tenares [Desde el Rio Jaya hasta el Arroyo Bijao]
+NO María Trinidad Sánchez | Nagua | Carretera a Cabrera [Desde la avenida el Progreso (Luis Manuel Gil) hasta el área de Laguna]
+NO María Trinidad Sánchez | Nagua | Av. Luis María King [Desde la avenida María Trinidad Sánchez hasta el río Nagua]
+NO María Trinidad Sánchez | Nagua | Carretera a San Francisco de Macorís [Desde la avenida María Trinidad Sánchez hasta la Coca Cola]
+NO María Trinidad Sánchez | Nagua | Carretera a Cabrera [Desde la urbanización Dr. Alfonso Alonzo hasta la avenida La Capitalista]
+NO Hermanas Mirabal | Salcedo | Carretera a Tenares []
+NO Hermanas Mirabal | Tenares | CALLE ANIBAL GARCIA [Desde la Carretera Duarte hasta la calle José Minervino]
+NO Hermanas Mirabal | Tenares | CALLE ANIBAL GARCIA [Desde la Carretera Duarte hasta la calle José minervino]
+NO Puerto Plata | Puerto Plata | Circulvalación Sur (Carretera a Sosúa) [Desde el Arroyo de Fu hasta el Rio Muñoz]
+NO Puerto Plata | Puerto Plata | Carretera a Sosúa [Desde el Arroyo de Burú hasta el Rio Muñoz]
