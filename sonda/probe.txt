@@ -1,4 +1,4 @@
 ral-america/dominican_republic-latest.osm.pbf 0 
-vías OSM con nombre 48519 provincias 32
-{'V': 1763, 'V_ok': 1393, 'V_flex': 62, 'V_no': 296, 'V_tramo': 11, 'V_tramo_rec': 0, 'sin_clave': 1}
-geo_vias MB 0.499996
+vías OSM con nombre 49996 provincias 32
+{'V': 1763, 'V_ok': 1412, 'V_flex': 43, 'V_no': 223, 'V_tramo': 4, 'V_tramo_rec': 1, 'V_ok_vecina': 30, 'basura': 51} {'ways': 49996, 'costa': 1477}
+geo_vias MB 0.530072
