@@ -8,7 +8,7 @@ def sin(s): return unicodedata.normalize("NFKD",str(s or "")).encode("ascii","ig
 RX=re.compile(r"\b(avenida|ave|av|calle|c/|carretera|carr|autopista|aut|autovia|prolongacion|prol|boulevard|bulevar|blvd|paseo|camino|callejon|via|expreso|marginal|de la|de los|de las|del|de|la|el|los|las|dr|doctor|gral|general|pte|presidente|ing|ingeniero|lic|prof|profesor|padre|monsenor|mons|san|santa|sto|santo)\b\.?")
 def via(n): return re.sub(r"[^a-z0-9]+"," ",RX.sub(" ",re.sub(r"\(.*?\)"," ",sin(n)))).strip()
 ESV=re.compile(r"^\s*(calle|c/|av\.?|ave\.?|avenida|carretera|carr\.?|autopista|autovia|camino|prolongacion|prol\.?|callejon|boulevard|bulevar|blvd|paseo|marginal)\b")
-G=json.load(open("sonda/geo_rd.json"));NOM=json.load(open("sonda/nombres.json"))
+G=json.load(open("sonda/geo_rd.json"));NOM=json.load(open("sonda/vias_in2.json"))
 def pol(rs):
     ps=[Polygon(r) for r in rs if len(r)>=4];ps=[q if q.is_valid else q.buffer(0) for q in ps]
     from shapely.ops import unary_union
@@ -19,15 +19,24 @@ for u in ["https://download.openstreetmap.fr/extracts/central-america/dominican_
     r=subprocess.run(["curl","-4","-sSL","--max-time","800","-A","Ambar-terminal/1.0","-o","/tmp/dr.pbf",u],capture_output=True,text=True);print(u[-45:],r.returncode,r.stderr[:120])
     if r.returncode==0 and os.path.exists("/tmp/dr.pbf") and os.path.getsize("/tmp/dr.pbf")>5e6: break
 OSM=collections.defaultdict(lambda:collections.defaultdict(list));ONM=collections.defaultdict(dict);C=collections.Counter()
+WAT=collections.defaultdict(list);UNN=[]
+def wkey(n): return re.sub(r"[^a-z0-9]+"," ",re.sub(r"\b(rio|arroyo|canal|canada|de|del|la|el|los|las)\b"," ",sin(n))).strip()
 class H(osmium.SimpleHandler):
     def way(self,w):
         t=w.tags
+        if "waterway" in t and t.get("name"):
+            try: pw=[(nd.lon,nd.lat) for nd in w.nodes if nd.location.valid()]
+            except Exception: return
+            if len(pw)>=2: WAT[wkey(t.get("name"))].append(pw)
+            return
         if "highway" not in t: return
         n=t.get("name") or t.get("official_name") or t.get("alt_name")
-        if not n: return
         try: pts=[(nd.lon,nd.lat) for nd in w.nodes if nd.location.valid()]
         except Exception: return
         if len(pts)<2: return
+        if not n:
+            if t.get("highway") in ("residential","unclassified","tertiary","secondary","primary","trunk","living_street","road"): UNN.append(pts)
+            return
         mid=Point(pts[len(pts)//2]);p=None
         for i in tp.query(mid):
             if PR[i][1].contains(mid): p=PR[i][0];break
@@ -145,6 +154,47 @@ class Ctx:
         return c[0][2]
 CT={p:Ctx(p) for p in set(list(NOM.keys())+list(OSM.keys()))}
 JUNK=re.compile(r"^(blocks?|cemento|granito|ceramica|mosaicos?|ladrillos?|hormigon|marmol|madera|concreto|granja|zinc|combustible)\b")
+
+from shapely.geometry import LineString, MultiLineString
+from shapely.ops import nearest_points
+def tkey(t): return re.sub(r"[^a-z0-9]+"," ",sin(t)).strip()
+def partram(t):
+    s=sin(t);s=re.sub(r"\bc/\s*","calle ",s);s=re.sub(r"\s+"," ",s).strip()
+    m=re.search(r"desde\s+(.*?)\s+hasta\s+(.*)$",s) or re.search(r"entre\s+(.*?)\s+y\s+(.*)$",s)
+    if not m: return None,None
+    lim=lambda x:re.sub(r"^(la|el|los|las)\s+","",re.sub(r"\(.*?\)"," ",x)).strip(" .,")
+    return lim(m.group(1)),lim(m.group(2))
+def mls(segs): return MultiLineString([LineString(x) for x in segs if len(x)>=2])
+def refer(c,name,g,evita=None):
+    """segmentos de la calle o del río que sirve de límite del tramo"""
+    if not name: return None,None
+    k=via(name)
+    if k:
+        q=k if k in c.O else c.flex(k,g)
+        if q and q!=evita:
+            X=c.enmun(q,g) or c.O[q]
+            if X: return X,q
+    if re.search(r"\b(rio|arroyo|canal|canada)\b",name):
+        w=wkey(name)
+        if w and w in WAT:
+            X=[x for x in WAT[w] if g is None or g.intersects(LineString(x))]
+            if X: return X,"~"+w
+    return None,None
+def recorta(X,py,pz):
+    T=pca_t([q_ for x in X for q_ in x]);a,b=sorted([T(py),T(pz)])
+    if b-a<=0.0002: return None
+    X2=[[q_ for q_ in x if a-0.00012<=T(q_)<=b+0.00012] for x in X];X2=[x for x in X2 if len(x)>=2]
+    return X2 or None
+TREE={}
+def arbol(p):
+    if p not in TREE:
+        G_=[];K_=[]
+        for k,segs in OSM.get(p,{}).items():
+            for x in segs:
+                if len(x)>=2: G_.append(LineString(x));K_.append(k)
+        TREE[p]=(STRtree(G_),G_,K_)
+    return TREE[p]
+UT=None
 OUT={};APR={};ST=collections.Counter();LOG=[]
 for p,D in NOM.items():
     R={};F={}
@@ -154,50 +204,79 @@ for p,D in NOM.items():
             z=simp(x)
             if json.dumps(z) not in vis: L.append(z);vis.add(json.dumps(z))
     orden=[p]+(["Santo Domingo"] if p=="Distrito Nacional" else ["Distrito Nacional"] if p=="Santo Domingo" else [])
-    for nom,mun,sec in D["V"]:
+    for nom,mun,sec,tramo in D["V"]:
         k=via(nom);ST["V"]+=1
         if not k or not re.search(r"[a-z]{3}",sin(nom)) or JUNK.match(sin(nom)): ST["basura"]+=1;LOG.append(f"BASURA {p} | {mun} | {nom}");continue
-        hecho=False
+        y,z=partram(tramo) if tramo else (None,None)
+        if not y:
+            pt=partes(nom)
+            if pt and pt[1] and pt[2]: y,z=pt[1],pt[2]
+        tk=tkey(tramo) if tramo else ""
+        base=None
         for pi,pp in enumerate(orden):
             c=CT[pp];g=munde(mun,pp) if pi==0 else None
             q=c.viejo(k) if pi==0 else (k if k in c.O else None)
-            if q:
-                ST["V_ok" if pi==0 else "V_ok_vecina"]+=1;pon(k,c.O[q]);hecho=True
-                if pi: F[k]=ONM[pp].get(q,q)+" · "+pp;LOG.append(f"VECINA {p} | {mun} | {nom}  ->  {ONM[pp].get(q,q)} ({pp})")
-                break
-        if hecho: continue
-        for pi,pp in enumerate(orden):
-            c=CT[pp];g=munde(mun,pp) if pi==0 else None
-            q=c.flex(k,g)
-            if q:
-                ST["V_flex"]+=1;pon(k,c.enmun(q,g));F[k]=ONM[pp].get(q,q);LOG.append(f"FLEX {p} | {mun} | {nom}  ->  {ONM[pp].get(q,q)} ({pp})");hecho=True;break
-        if hecho: continue
-        pt=partes(nom)
-        if pt and pt[0] and via(pt[0]):
-            kb=via(pt[0])
+            if q: base=(c,q,g,pp,"ok" if pi==0 else "vecina");break
+        if not base:
             for pi,pp in enumerate(orden):
                 c=CT[pp];g=munde(mun,pp) if pi==0 else None
-                qb=kb if kb in c.O else c.flex(kb,g)
-                if qb and not c.enmun(qb,g): qb=None
-                if not qb: continue
-                X=c.enmun(qb,g);rec=0
-                if pt[1] and pt[2]:
-                    ky,kz=via(pt[1]),via(pt[2])
-                    qy=(ky if ky in c.O else c.flex(ky,g)) if ky else None;qz=(kz if kz in c.O else c.flex(kz,g)) if kz else None
-                    if qy and qz and qy!=qb and qz!=qb:
-                        cy=cerca(X,c.enmun(qy,g) or c.O[qy]);cz=cerca(X,c.enmun(qz,g) or c.O[qz])
-                        if cy and cz and cy[0]<0.0006**2 and cz[0]<0.0006**2:
-                            T=pca_t([q_ for x in X for q_ in x]);a,b=sorted([T(cy[1]),T(cz[1])])
-                            if b-a>0.0002:
-                                X2=[[q_ for q_ in x if a-0.0001<=T(q_)<=b+0.0001] for x in X];X2=[x for x in X2 if len(x)>=2]
-                                if X2: X=X2;rec=1
-                ST["V_tramo"]+=1;ST["V_tramo_rec"]+=rec;pon(k,X);F[k]=ONM[pp].get(qb,qb)+(" · tramo recortado" if rec else " · calle completa")
-                LOG.append(f"TRAMO{rec} {p} | {mun} | {nom}  ->  {ONM[pp].get(qb,qb)}");hecho=True;break
+                q=c.flex(k,g)
+                if q: base=(c,q,g,pp,"flex");break
+        if not base:
+            pt=partes(nom)
+            if pt and pt[0] and via(pt[0]):
+                kb=via(pt[0])
+                for pi,pp in enumerate(orden):
+                    c=CT[pp];g=munde(mun,pp) if pi==0 else None
+                    qb=kb if kb in c.O else c.flex(kb,g)
+                    if qb and c.enmun(qb,g): base=(c,qb,g,pp,"tramo");break
+        if base:
+            c,q,g,pp,how=base;ST["V_"+how]+=1
+            X=c.O[q] if how in("ok","vecina") else (c.enmun(q,g) or c.O[q])
+            pon(k,X)
+            if how!="ok": F[k]=ONM[pp].get(q,q)+(" · "+pp if how=="vecina" else "")
+            if y and z and tk:
+                XM=c.enmun(q,g) or c.O[q]
+                Y,qy=refer(c,y,g,q);Z,qz=refer(c,z,g,q)
+                if Y and Z and qy!=qz:
+                    try:
+                        mx=mls(XM);a1=nearest_points(mx,mls(Y));a2=nearest_points(mx,mls(Z))
+                        if a1[0].distance(a1[1])<0.0007 and a2[0].distance(a2[1])<0.0007:
+                            X2=recorta(XM,(a1[0].x,a1[0].y),(a2[0].x,a2[0].y))
+                            if X2: pon(k+"|"+tk,X2);ST["tramo_recortado"]+=1
+                            else: ST["tramo_sin_largo"]+=1
+                        else: ST["tramo_cruce_lejos"]+=1
+                    except Exception as e: ST["tramo_err"]+=1
+                else: ST["tramo_sin_ref"]+=1
+            continue
+        # sin calle con ese nombre: se busca la calle (con otro nombre o sin nombre) que une sus dos cruces
+        hecho=False
+        if y and z:
+            c=CT[p];g=munde(mun,p)
+            Y,qy=refer(c,y,g);Z,qz=refer(c,z,g)
+            if Y and Z and qy!=qz:
+                try:
+                    tr_,G_,K_=arbol(p);by_=mls(Y).buffer(0.00035);bz_=mls(Z).buffer(0.00035)
+                    ky={K_[i] for i in tr_.query(by_) if G_[i].intersects(by_)};kz={K_[i] for i in tr_.query(bz_) if G_[i].intersects(bz_)}
+                    cand=[q for q in (ky&kz) if q not in (qy,qz) and (g is None or c.enmun(q,g))]
+                    A=set(k.split())
+                    fuerte=[q for q in cand if any(len(t)>=4 and any(lev1(t,u) for u in q.split() if len(u)>=4) for t in A)]
+                    pick=fuerte[0] if len(fuerte)==1 else (cand[0] if len(cand)==1 and not fuerte else None)
+                    if pick:
+                        XM=c.enmun(pick,g) or c.O[pick];mx=mls(XM);a1=nearest_points(mx,mls(Y));a2=nearest_points(mx,mls(Z))
+                        X2=recorta(XM,(a1[0].x,a1[0].y),(a2[0].x,a2[0].y))
+                        if X2:
+                            kk=k+"|"+tk if tk else k
+                            pon(kk,X2);F[kk]=ONM[p].get(pick,pick)+" · por sus cruces";ST["V_cruces"]+=1;hecho=True
+                            LOG.append(f"CRUCES {p} | {mun} | {nom} [{tramo}]  ->  {ONM[p].get(pick,pick)}  (candidatas {len(cand)}, por nombre {len(fuerte)})")
+                    else: ST["cruces_ambiguo" if cand else "cruces_sin_calle"]+=1
+                except Exception as e: ST["cruces_err"]+=1;LOG.append("ERR "+repr(e)[:120])
+            else: ST["no_sin_ref"]+=1
         if hecho: continue
-        ST["V_no"]+=1;LOG.append(f"NO {p} | {mun} | {nom}")
+        ST["V_no"]+=1;LOG.append(f"NO {p} | {mun} | {nom} [{tramo}]")
     OUT[p]=R
     if F: APR[p]=F
-print(dict(ST),dict(C))
+print(dict(ST),dict(C),"ríos",len(WAT),"sin nombre",len(UNN))
 OUT["_aprox"]=APR
 b=json.dumps(OUT,ensure_ascii=False,separators=(",",":"));print("geo_vias MB",len(b)/1e6)
 open("sonda/geo_vias.json.gz","wb").write(gzip.compress(b.encode(),9))
