@@ -1,0 +1,369 @@
+FLEX Santo Domingo | Santo Domingo Este | Autopista de Coronel Rafael T. Fernández Domínguez  ->  Avenida Coronel Rafael Tomás Fernández Domínguez
+NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr
+NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr
+NO Santo Domingo | Santo Domingo Este | Av. Martin Luther King Jr. hasta la Carretera Mella
+TRAMO0 Santo Domingo | Santo Domingo Este | Avenida Charles de GaulleDesde la avenida Ecológica hasta la Carretera de Mendoza  ->  Prolongación Avenida Ecológica
+NO Santo Domingo | Boca Chica | Avenida Entrada a la Villa Panamericana
+FLEX Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana  ->  Avenida Panamericana
+FLEX Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana  ->  Avenida Panamericana
+FLEX Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana  ->  Avenida Panamericana
+NO Santo Domingo | Santo Domingo Este | Avenida Faro a Colón Avenida 25 de Febrero
+NO Santo Domingo | Santo Domingo Este | Avenida V Centenario
+NO Santo Domingo | Santo Domingo Este | Avenida al Avenida V Centenario
+FLEX Santo Domingo | Boca Chica | Carretera Brisa de Caucedo  ->  Calle Brisas de Caucedo
+TRAMO0 Santo Domingo | Santo Domingo Este | Carretera Mella (Boulevard Pedro Lama)Desde la AV. San Vicente de Paúl hasta la Camino de Mandinga  ->  Carretera Mella
+FLEX Santo Domingo | Santo Domingo Este | Carretera Mella Avenida a la Pista  ->  Carretera Mella
+NO Santo Domingo | Santo Domingo Norte | Carretera Río Ozama-La Javilla-Cruz Grande
+FLEX Santo Domingo | Boca Chica | Carretera a Puerto Caucedo  ->  Carretera de Acceso al Puerto Multimodal Caucedo
+NO Santo Domingo | Santo Domingo Norte | Desde La Av. Emma Balaguer hasta la carretera
+NO Santo Domingo | Santo Domingo Norte | Desde el arroyo Yaguasa hasta la avenida Sánchez
+NO Santo Domingo | Santo Domingo Norte | Desde el río Isabela hasta la avenida Mirador Norte
+NO Santo Domingo | Santo Domingo Norte | Desde la Av. Presidente Guzmán Hasta La Av. Emma Balaguer
+NO Santo Domingo | Santo Domingo Norte | Desde la avenida Mirador Norte hasta la avenida Presidente Guzmán
+NO Santo Domingo | Santo Domingo Norte | Desde la avenida Presidente Jacobo Majluta hasta el Arroyo Yaguasa
+NO Santo Domingo | Santo Domingo Norte | Desde la avenida Presidente Jacobo Majluta hasta la Av. Emma Balaguer
+NO Santo Domingo | Santo Domingo Norte | Desde la avenida Presidente. Jacobo Majluta hasta la entrada de Alto
+NO Santo Domingo | Santo Domingo Norte | Desde la avenida Pte. Jacobo Majluta hasta la avenida Principal
+NO Santo Domingo | Santo Domingo Norte | Desde la avenida Sánchez hasta el arroyo Yaguasa
+NO Santo Domingo | Boca Chica | La Ruta 66
+NO Santo Domingo | Los Alcarrizos | Mercasid
+FLEX Santo Domingo | Santo Domingo Norte | al norte:avenida hermanas mirabal  ->  Calle Hermanas Mirabal
+FLEX Santo Domingo | Santo Domingo Norte | avenida konrad adenuaer  ->  Avenida Konrad Adenauer
+NO Santo Domingo | Santo Domingo Norte | carretera rio ozama-la javilla-cruz grande
+NO Santo Domingo | Santo Domingo Norte | desde arroyo licey a carretera mata san juan
+NO Sánchez Ramírez | Sánchez Ramírez | combustible a la salida hacia la cueva
+FLEX Monseñor Nouel | Bonao | Avenida La Hortensia  ->  Avenida de las Hortensias
+TRAMO0 Distrito Nacional | Distrito Nacional | 1,000.00  ->  Calle 1
+TRAMO0 Distrito Nacional | Distrito Nacional | 1,300.00  ->  Calle 1
+TRAMO0 Distrito Nacional | Distrito Nacional | 1,500.00  ->  Calle 1
+TRAMO0 Distrito Nacional | Distrito Nacional | 1,500.00  ->  Calle 1
+TRAMO0 Distrito Nacional | Distrito Nacional | 3,000.00  ->  Calle 3
+TRAMO0 Distrito Nacional | Distrito Nacional | 3,500.00  ->  Calle 3
+NO Distrito Nacional | Distrito Nacional | 500.00
+FLEX Distrito Nacional | Distrito Nacional | ARZOBISPO NOEL  ->  Calle Arzobispo Nouel
+FLEX Distrito Nacional | Distrito Nacional | AUTOPISTA LAS AMERICAS  ->  Calle Sol de América
+NO Distrito Nacional | Distrito Nacional | AUTOPISTA SAN ISIDRO
+NO Distrito Nacional | Distrito Nacional | AUTOPISTA SAN ISIDRO
+NO Distrito Nacional | Distrito Nacional | AVE. CHARLES DE GAULLE
+NO Distrito Nacional | Distrito Nacional | AVE. DE LOS MARTIRES
+NO Distrito Nacional | Distrito Nacional | AVE. DE LOS MARTIRES
+NO Distrito Nacional | Distrito Nacional | AVE. DEL FARO
+NO Distrito Nacional | Distrito Nacional | AVE. DEL FARO
+NO Distrito Nacional | Distrito Nacional | AVE. ESTADOS UNIDOS
+NO Distrito Nacional | Distrito Nacional | AVE. ESTADOS UNIDOS
+NO Distrito Nacional | Distrito Nacional | AVE. GEORGE WASHINGTON
+NO Distrito Nacional | Distrito Nacional | AVE. GEORGE WASHINGTON
+NO Distrito Nacional | Distrito Nacional | AVE. GEORGE WASHINGTON
+NO Distrito Nacional | Distrito Nacional | AVE. GEORGE WASHINGTON
+NO Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY
+NO Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY
+NO Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY
+NO Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY
+NO Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY
+NO Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY
+FLEX Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Calle Sol de América
+FLEX Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Calle Sol de América
+FLEX Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Calle Sol de América
+FLEX Distrito Nacional | Distrito Nacional | AVE. LAS AMERICAS  ->  Calle Sol de América
+NO Distrito Nacional | Distrito Nacional | AVE. PROL. CHARLES DE GAULLE
+NO Distrito Nacional | Distrito Nacional | AVE. SABANA LARGA
+NO Distrito Nacional | Distrito Nacional | AVE. SAN VICENTE DE PAUL
+NO Distrito Nacional | Distrito Nacional | AVE. SAN VICENTE DE PAUL
+NO Distrito Nacional | Distrito Nacional | AVENIDA GEORGE WASHINGTON
+TRAMO0 Distrito Nacional | Distrito Nacional | Av. Núñez de Cáceres Defilló hasta la Av. Winston Churchill  ->  Calle Doctor Defilló
+NO Distrito Nacional | Distrito Nacional | Avenida Abram Lincoln
+FLEX Distrito Nacional | Distrito Nacional | Avenida Francisco A. Caamaño (Avenida del Puerto)  ->  Calle Francisco Alberto Caamaño Deñó
+FLEX Distrito Nacional | Distrito Nacional | Avenida Francisco. A. Caamaño (Avenida del Puerto)  ->  Calle Francisco Alberto Caamaño Deñó
+NO Distrito Nacional | Distrito Nacional | Avenida Geoge Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington
+NO Distrito Nacional | Distrito Nacional | Avenida George Washington (Paseo Pte. Billini)
+FLEX Distrito Nacional | Distrito Nacional | Avenida López de Vega  ->  Avenida Lope de Vega
+NO Distrito Nacional | Distrito Nacional | Avenida Sol Poniente
+NO Distrito Nacional | Distrito Nacional | Avenida Sol Poniente
+NO Distrito Nacional | Distrito Nacional | Avenida Sol Poniente
+NO Distrito Nacional | Distrito Nacional | Avenida Sol Poniente (Coronel Juan María Lora Fernández)
+NO Distrito Nacional | Distrito Nacional | Avenida de Los Mártires
+NO Distrito Nacional | Distrito Nacional | Avenida de Los Mártires
+NO Distrito Nacional | Distrito Nacional | Avenida de los Mártires
+NO Distrito Nacional | Distrito Nacional | Bienvenido Diaz)
+NO Distrito Nacional | Distrito Nacional | Blocks Granito Concreto Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Blocks Granito Tejas/Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Blocks Hormigón Aluzín
+NO Distrito Nacional | Distrito Nacional | Blocks Madera Tejas Madera
+NO Distrito Nacional | Distrito Nacional | Blocks Mosaicos Concreto Madera
+NO Distrito Nacional | Distrito Nacional | Blocks Mármol Tejas/Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | CALLE PEÑA BATTLE
+NO Distrito Nacional | Distrito Nacional | CARRETERA A YAMASA
+NO Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO
+NO Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO
+NO Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO
+FLEX Distrito Nacional | Distrito Nacional | CARRETERA VILLA MELLA - LA VICTORIA  ->  Calle Vicente Noble
+NO Distrito Nacional | Distrito Nacional | CHARLES DE GAULLE
+NO Distrito Nacional | Distrito Nacional | Cemento Asbesto Madera
+NO Distrito Nacional | Distrito Nacional | Cemento Asbesto-Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Cemento Concreto Madera
+NO Distrito Nacional | Distrito Nacional | Cemento Concreto Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Cemento Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Cerámica Concreto Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Cerámica Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Cerámica Tejas/Concreto Vidrio-Metálica
+NO Distrito Nacional | Distrito Nacional | Cerámica Tejas/Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Concreto Concreto (Parqueos)
+FLEX Distrito Nacional | Distrito Nacional | Concreto Concreto Parqueos  ->  Calle Paseo del Parque
+NO Distrito Nacional | Distrito Nacional | Desde Av. Alma Mater hasta Av. Máximo Gómez
+NO Distrito Nacional | Distrito Nacional | Desde La Carretera La Isabela hasta la Autopista Duarte
+NO Distrito Nacional | Distrito Nacional | Desde La Carretera La Isabela hasta la Autopista Duarte
+NO Distrito Nacional | Distrito Nacional | Desde el Arroyo Manzano hasta Carretera La Isabela
+NO Distrito Nacional | Distrito Nacional | Desde el Arroyo Manzano hasta Carretera La Isabela
+NO Distrito Nacional | Distrito Nacional | Desde la Av. José Martí hasta la Calle Isabel la Católica
+NO Distrito Nacional | Distrito Nacional | Desde la Av. José Ortega y Gasset hasta la Av. Lope de Vega
+NO Distrito Nacional | Distrito Nacional | Desde la Av. Luis A. Tió (Camino Chiquito) hasta la Av. John F. Kennedy
+NO Distrito Nacional | Distrito Nacional | Desde la Av. Nicolás de Ovando hasta Av. Pedro Livio Cedeño
+NO Distrito Nacional | Distrito Nacional | Desde la Av. Nicolás de Ovando hasta la Av. Pedro Livio Cedeño
+NO Distrito Nacional | Distrito Nacional | Desde la Av. Padre Ignacio Ozmee hasta la Av. Luis Amiama Tió
+NO Distrito Nacional | Distrito Nacional | Desde la Av. Pedro Livio Cedeño hasta la Av. Lope de Vega
+NO Distrito Nacional | Distrito Nacional | Desde la Av. Pedro Livio Cedeño hasta la Av. Lope de Vega
+NO Distrito Nacional | Distrito Nacional | Desde la Av. de Los Mártires hasta Av. Juan Pablo Duarte
+NO Distrito Nacional | Distrito Nacional | Desde la Calle Dr. Fernando Arturo Defilló hasta la Av. Winston Churchill
+NO Distrito Nacional | Distrito Nacional | Desde la Calle José Martí hasta Calle Isabel La Católica
+NO Distrito Nacional | Distrito Nacional | Desde la Calle Progreso Madre Vieja hasta la Prolong.
+NO Distrito Nacional | Distrito Nacional | Desde la Calle Yolanda Guzmán hasta la Av. Nicolás de Ovando
+NO Distrito Nacional | Distrito Nacional | Desde la Calle Yolanda Guzmán hasta la Av. Nicolás de Ovando
+NO Distrito Nacional | Distrito Nacional | En Madera
+NO Distrito Nacional | Distrito Nacional | Granito (I) Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Granito Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Granito Concreto Viidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Granito Tejas/Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Granja En Blocks
+NO Distrito Nacional | Distrito Nacional | Hormigón Hormigón Concreto
+NO Distrito Nacional | Distrito Nacional | Hormigón Mármol Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Ladrillo Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Madera Asbesto Madera
+NO Distrito Nacional | Distrito Nacional | Madera Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Madera Granito (I) Asbesto Madera
+NO Distrito Nacional | Distrito Nacional | Madera Mosaicos Asbesto Madera
+NO Distrito Nacional | Distrito Nacional | Madera Rústica Cemento Asbesto-Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Madera Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Madera/Blocks Granito (I) Asbesto-Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Madera/Blocks Mosaicos Asbesto-Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Metálica Hormigón Aluzín
+NO Distrito Nacional | Distrito Nacional | Mosaicos Asbesto Madera
+NO Distrito Nacional | Distrito Nacional | Mosaicos Asbesto-Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Mosaicos Concreto Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Mosaicos Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Mosaicos Tejas/Concreto Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | Mosaicos Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Mármol Concreto Vidrio-Metálica-Madera
+NO Distrito Nacional | Distrito Nacional | PROL. AVE. CHARLES DE GAULLE
+NO Distrito Nacional | Distrito Nacional | RD
+NO Distrito Nacional | Distrito Nacional | Tabla de Palma Cemento Asbesto-Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Tejamaní Cemento Zinc Madera
+NO Distrito Nacional | Distrito Nacional | Tierra Cana-Yagua Madera
+NO Distrito Nacional | Distrito Nacional | madera Madera Tejas Madera
+NO Espaillat | Moca | Bo. Guachupita
+NO Espaillat | Moca | Bo. Ley Lama
+NO Espaillat | Moca | Bo. Los Mangos
+NO Espaillat | Moca | Bo. Roque
+NO Espaillat | Moca | Bo. San Miguel
+FLEX Espaillat | Moca | Callejón de los Romitos  ->  Callejón de Romito
+FLEX Espaillat | Espaillat | Carretera a Salcedo  ->  Calle Francisco Antonio Salcedo
+FLEX Espaillat | Moca | Carretera a Salcedo  ->  Calle Francisco Antonio Salcedo
+NO Espaillat | Moca | Centro del Pueblo
+NO Espaillat | Moca | Corozo Sur
+NO Espaillat | Moca | Don Bosco
+NO Espaillat | Moca | Habitacinal Los Maestro
+NO Espaillat | Moca | La Milagrosa
+FLEX Espaillat | Moca | Las Palmeras  ->  Entrada Las Palmas
+NO Espaillat | Moca | Lolita
+NO Espaillat | Moca | Mejoramiento Social
+NO Espaillat | Moca | Res. Moronta
+NO Espaillat | Moca | Residencial Beverly Hills
+NO Espaillat | Moca | Residencial Caroli
+NO Espaillat | Moca | Residencial Eurípides
+NO Espaillat | Moca | Residencial Los Cáceres
+NO Espaillat | Moca | Residencial Perla
+FLEX Espaillat | Moca | Residencial Primavera  ->  Calle Primera
+NO Espaillat | Moca | Residencial Villa Montreal
+NO Espaillat | Moca | Residencial Villas del Caimito
+NO Espaillat | Moca | Residencial la Soledad
+NO Espaillat | Moca | Urb. Elsa Alexandra
+NO Espaillat | Moca | Urb. Graciela
+NO Espaillat | Moca | Urb. Jardín del Este
+NO Espaillat | Moca | Urb. Villas Hernández
+NO Espaillat | Moca | Urb. del Este
+NO Espaillat | Moca | Urb. Ámbar
+NO Espaillat | Moca | Villa Elsa
+NO Espaillat | Moca | Villa Esmeralda
+NO Espaillat | Moca | Villa Estela
+FLEX La Vega | La Vega | Avenida José M. Rodríguez  ->  Calle José Martí
+FLEX La Vega | La Vega | Avenida José M. Rodríguez  ->  Calle José Martí
+NO La Vega | La Vega | Bacui al Medio poblado
+NO La Vega | La Vega | Bacuí Adentro
+NO La Vega | Constanza | C/ Luperón
+NO La Vega | La Vega | C/ Luperón
+FLEX La Vega | Constanza | Calle Matilde Viña de Robioux  ->  Calle Matilde Viñas de Robiuox
+NO La Vega | La Vega | Colón poblado
+NO La Vega | La Vega | Doña Tulian
+FLEX La Vega | La Vega | El Algarrobo poblado  ->  Calle Los Algarrobos
+NO La Vega | La Vega | El Caserío poblado
+FLEX La Vega | La Vega | El Pino poblado  ->  Calle Los Pinos
+NO La Vega | La Vega | Guaco La Piñita
+NO La Vega | La Vega | Jamo Arriba o Jamo Afuera
+NO La Vega | La Vega | Jamo Jardeta
+NO La Vega | La Vega | Km. 7 (Las 7 ¨S¨)
+NO La Vega | La Vega | La Carmona
+NO La Vega | La Vega | La Estancia poblado
+FLEX La Vega | La Vega | La Lomita de Guaco Autopista Duarte  ->  Autopista Duarte
+NO La Vega | La Vega | La Sidra
+NO La Vega | La Vega | Las Cinco Esquinas poblado
+NO La Vega | La Vega | Las Manaclitas
+NO La Vega | La Vega | Las Totumas o Los Tocones poblado
+NO La Vega | La Vega | Las Uvas poblado
+NO La Vega | La Vega | Los Guallos
+NO La Vega | La Vega | Los Guanábanos poblado
+NO La Vega | La Vega | Los Rieles
+FLEX La Vega | La Vega | Maguey poblado  ->  Calle Camagüey
+FLEX La Vega | La Vega | Matanzas poblado  ->  Callejón de Matanza
+NO La Vega | La Vega | Palmarejo poblado
+NO La Vega | La Vega | Pozo del Bejuco
+FLEX La Vega | La Vega | Rancho Viejo poblado  ->  Camino Ranchito
+NO La Vega | La Vega | Rio Seco poblado
+NO La Vega | La Vega | SECCION BACUI ARRIBA poblado
+NO La Vega | La Vega | SECCION BAYACANES
+NO La Vega | La Vega | SECCION GUAREY poblado
+NO La Vega | La Vega | SECCION JAMO
+NO La Vega | La Vega | SECCION LAS CABUYAS
+NO La Vega | La Vega | SECCION SABANETA poblado
+NO La Vega | La Vega | Sabana de Los Jiménez poblado
+NO La Vega | La Vega | Sabaneta o El Puerto
+FLEX La Vega | La Vega | San Francisco  ->  Calle Francisco del Rosario Sánchez
+FLEX La Vega | La Vega | Santo Cerros  ->  Camino Santo Cerro
+NO La Vega | La Vega | Villa Francisca I II
+NO La Vega | La Vega | Villa Tilapia
+NO La Vega | La Vega | poblado
+FLEX Santiago | Santiago De Los Caballeros | Av. Padre Emiliano Tardif (Av. Circunvalación)  ->  Calle Padre Emiliano Tardiff
+TRAMO0 Santiago | Santiago | Avenida Circunvalación Norte (en construcción)Desde el Río Jacagua hasta el Arroyo Gurabo  ->  Avenida Circunvalación Norte
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+FLEX Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+NO Santiago | Santiago | Carretera a Hato
+FLEX Santiago | Santiago | Carretera a Matanzas  ->  Carretera Matanza
+FLEX Santiago | Santiago | Carretera a Matanzas  ->  Carretera Matanza
+FLEX Santiago | Santiago De Los Caballeros | Tardif (Av. Circunvalación)  ->  Calle Padre Emiliano Tardiff
+TRAMO0 Valverde | Valverde | Av. Estanislao Reyes hasta C/ Desiderio Arias  ->  Avenida Estanislao Reyes
+NO Valverde | Valverde | Carretera Amina-Guatapanal
+NO Valverde | Valverde | Desde Estación de Gasolina hasta el Puente
+NO Barahona | Barahona | Av. Antonio Méndez (Circunvalación)
+NO Barahona | Santa Cruz De Barahona | Av. Luis E. Del Monte
+NO Barahona | Santa Cruz De Barahona | Blanquizales Etapas II Y III
+NO Barahona | Santa Cruz De Barahona | Los Maestros II
+NO Barahona | Santa Cruz De Barahona | Urbanización Los Maestros
+NO Azua | Azua | Calle Sergio C. Vílchez
+NO Elías Piña | Comendador | Avenida Santa Teresa
+NO Elías Piña | Comendador | BO. CRISTO SALVADOR
+NO Elías Piña | Comendador | BO. EL PLAY
+NO Elías Piña | Comendador | BO. LA CARCEL
+NO Elías Piña | Comendador | BO. LA GALLERA
+NO Elías Piña | Comendador | BO. LAVADOR NORTE
+NO Elías Piña | Comendador | BO. LOS CERROS DEL CHIVO
+NO Elías Piña | Comendador | BO. LOS PAULINOS
+NO Elías Piña | Comendador | BO. VILLA PROGRESO
+FLEX Bahoruco | Neiba | Avenida Apolinar Perdomo  ->  Avenida Apolimar Perdomo
+FLEX Peravia | Peravia | Cabral  ->  Calle Marcos A. Cabral
+NO Peravia | Peravia | Caribe
+NO Peravia | Peravia | Carretera Al Limonar
+FLEX Peravia | Peravia | Francisco A.Caamaño  ->  Calle Francisco Alberto Caamaño Deñó
+NO Peravia | Peravia | Guázuma
+NO San Juan | San Juan De La Maguana | CALLEJON LOS LUNA
+NO San Juan | San Juan De La Maguana | CORBANO SUR
+NO San Juan | San Juan De La Maguana | CRISTO REY
+NO San Juan | San Juan De La Maguana | CUEVA DE LA JAIBA
+FLEX San Juan | San Juan De La Maguana | Calle Gastón Fernández Deligne  ->  Gastón F. Deligne
+NO San Juan | San Juan De La Maguana | EL CEPILLO
+NO San Juan | San Juan De La Maguana | EL CORBANO NORTE
+NO San Juan | San Juan De La Maguana | EL REFUGIO
+NO San Juan | San Juan De La Maguana | ENSANCHE LA FE
+NO San Juan | San Juan De La Maguana | GUACHUPITA
+NO San Juan | San Juan De La Maguana | GUALEY
+NO San Juan | San Juan De La Maguana | GUALEY (centro)
+NO San Juan | San Juan De La Maguana | LA CARITA
+NO San Juan | San Juan De La Maguana | LA JABILLA
+NO San Juan | San Juan De La Maguana | LA LATA
+NO San Juan | San Juan De La Maguana | LA MESOPOTAMIA
+NO San Juan | San Juan De La Maguana | LA NAVAJA
+NO San Juan | San Juan De La Maguana | LA PICANTINA O JOSE FRANCISCO PEÑA GOMEZ
+NO San Juan | San Juan De La Maguana | LOS CARTONES
+NO San Juan | San Juan De La Maguana | LOS DAMNIFICADOS
+NO San Juan | San Juan De La Maguana | LOS GRINGOS
+NO San Juan | San Juan De La Maguana | LOS MAESTROS
+NO San Juan | San Juan De La Maguana | LOS MOJADOS
+NO San Juan | San Juan De La Maguana | LOS MULTI
+NO San Juan | San Juan De La Maguana | LOS RECIO
+NO San Juan | San Juan De La Maguana | LOS TRANSFORMADORES
+NO San Juan | San Juan De La Maguana | LUCERO O VILLA CHAVEZ
+NO San Juan | San Juan De La Maguana | LUCERO VIEJO II
+NO San Juan | San Juan De La Maguana | MANOGUAYABO
+NO San Juan | San Juan De La Maguana | MIRADOR NORTE
+NO San Juan | San Juan De La Maguana | NUEVO
+NO San Juan | San Juan De La Maguana | NUEVO ESPLENDOR
+NO San Juan | San Juan De La Maguana | QUIJA QUIETA
+NO San Juan | San Juan De La Maguana | RESIDENCIAL HOMERO
+NO San Juan | San Juan De La Maguana | SANTA CLARA
+NO San Juan | San Juan De La Maguana | URBANIZACIN MARRANZINI
+FLEX San Juan | San Juan De La Maguana | URBANIZACION ESTRELLA  ->  Estrelleta
+NO San Juan | San Juan De La Maguana | URBANIZACION VILLA REAL
+NO San Juan | San Juan De La Maguana | VILLA ALEXANDRA
+NO San Juan | San Juan De La Maguana | VILLA ESPERANZA
+NO San Juan | San Juan De La Maguana | VILLA FELICIA
+NO San Juan | San Juan De La Maguana | VILLA FLORES
+NO San Juan | San Juan De La Maguana | VILLA LIBERACION O CAMPO DE AVIACION
+NO San Juan | San Juan De La Maguana | VILLA OFELIA
+FLEX Hato Mayor | Hato Mayor | Calle Merchor Contin Alfau  ->  Calle Melchor Contín Alfau
+NO Hato Mayor | Sabana De La Mar | Carretera a Miches Circunvalación
+NO Hato Mayor | Hato Mayor | Don Olivo
+NO La Altagracia | Higuey | Avenida Gastón Fernández Deligne
+FLEX La Altagracia | Higuey | Avenida Hermanos Trejos  ->  Hermanos Trejo
+NO La Altagracia | Higuey | Docoudray
+FLEX La Altagracia | Higuey | Humberto Docoudray  ->  Calle Humberto Ducoudray
+NO La Altagracia | Higuey | Verdad
+NO La Romana | La Romana | Carretera a Guaymate(Calle Eugenio Michell)
+NO Monte Plata | Bayaguana | C/ Mario Emilio Holmes
+NO Monte Plata | Monte Plata | CALLE 24 DE ABRIL
+NO Independencia | Duverge | SECCION: PUERTO ESCONDIDO VALOR EN
+FLEX San Pedro de Macorís | San Pedro de Macorís | Avenida Francisco A. Caamaño  ->  Avenida Francisco Alberto Caamaño Deñó
+NO San Pedro de Macorís | San Pedro de Macorís | Avenida Gastón Fernando Deligne
+NO San Pedro de Macorís | San Pedro de Macorís | Caamaño
+NO San Pedro de Macorís | San Pedro de Macorís | Carretera a Santa Fe
+NO San Pedro de Macorís | San Pedro de Macorís | Carretera a Santa Fe
+NO Monte Cristi | Villa Vasquez | Av. Libertad desde la C/ Patria Garcia hasta la C/ Beler
+NO Dajabón | Dajabón | Calle Pablo Reyes
+NO Duarte | San Francisco De Macoris | Avenida Manuel Aurelio Tavárez Justo
+NO Duarte | San Francisco De Macoris | Carretera a Tenares
+NO Duarte | San Francisco De Macoris | Carretera a Tenares
+FLEX María Trinidad Sánchez | Nagua | Av. Luis María King  ->  Calle La Marina
+NO María Trinidad Sánchez | Nagua | Carretera a Cabrera
+NO María Trinidad Sánchez | Nagua | Carretera a Cabrera
+FLEX María Trinidad Sánchez | Nagua | Carretera a San Francisco de Macorís  ->  Calle Macorix
+NO Hermanas Mirabal | Tenares | CALLE ANIBAL GARCIA
+NO Hermanas Mirabal | Salcedo | Carretera a Tenares
+FLEX Puerto Plata | Puerto Plata | Av. Manolo Tavares Justo  ->  Av. Manolo Tavárez Justo
+NO Puerto Plata | Puerto Plata | Carretera a Sosúa
+FLEX Puerto Plata | Puerto Plata | Circulvalación Sur (Carretera a Sosúa)  ->  Vía de Circunvalación
+NO San Cristóbal | San Cristóbal | Calle Bernardo Alíes
+NO San Cristóbal | San Cristóbal | Calle Bernardo Alíes
+NO San Cristóbal | San Cristóbal | Calle Padre Bordón
