@@ -1,36 +1,58 @@
-ral-america/dominican_republic-latest.osm.pbf 0 
-vías OSM con nombre 48519 provincias 32
-Santo Domingo            vías Catastro 271 con calle OSM 238 claves 68
-Sánchez Ramírez          vías Catastro 14 con calle OSM 13 claves 7
-Monseñor Nouel           vías Catastro 8 con calle OSM 7 claves 3
-Distrito Nacional        vías Catastro 718 con calle OSM 580 claves 100
-Espaillat                vías Catastro 57 con calle OSM 22 claves 12
-La Vega                  vías Catastro 124 con calle OSM 78 claves 43
-Santiago                 vías Catastro 185 con calle OSM 171 claves 46
-Valverde                 vías Catastro 27 con calle OSM 24 claves 13
-Barahona                 vías Catastro 19 con calle OSM 14 claves 7
-Azua                     vías Catastro 14 con calle OSM 13 claves 7
-Elías Piña               vías Catastro 13 con calle OSM 4 claves 4
-Bahoruco                 vías Catastro 3 con calle OSM 2 claves 2
-Peravia                  vías Catastro 23 con calle OSM 18 claves 11
-Pedernales               vías Catastro 6 con calle OSM 6 claves 4
-San Juan                 vías Catastro 64 con calle OSM 20 claves 18
-San José de Ocoa         vías Catastro 6 con calle OSM 6 claves 6
-El Seibo                 vías Catastro 6 con calle OSM 6 claves 2
-Hato Mayor               vías Catastro 9 con calle OSM 6 claves 5
-La Altagracia            vías Catastro 10 con calle OSM 5 claves 5
-La Romana                vías Catastro 15 con calle OSM 14 claves 10
-Monte Plata              vías Catastro 10 con calle OSM 8 claves 6
-Independencia            vías Catastro 11 con calle OSM 10 claves 4
-San Pedro de Macorís     vías Catastro 28 con calle OSM 23 claves 13
-Monte Cristi             vías Catastro 2 con calle OSM 1 claves 1
-Samaná                   vías Catastro 2 con calle OSM 2 claves 2
-Dajabón                  vías Catastro 11 con calle OSM 10 claves 5
-Duarte                   vías Catastro 31 con calle OSM 28 claves 11
-María Trinidad Sánchez   vías Catastro 16 con calle OSM 12 claves 8
-Hermanas Mirabal         vías Catastro 10 con calle OSM 8 claves 6
-Puerto Plata             vías Catastro 18 con calle OSM 15 claves 5
-San Cristóbal            vías Catastro 32 con calle OSM 29 claves 15
-{'V': 1763, 'V_ok': 1393, 'O_calle': 55, 'O_ok': 35}
-geo_vias MB 0.457512
-gz MB 0.113922
+place rc 0  rows/s]
+Downloading: 44749 rows [00:00, 66035.02 rows/s]
+Downloading: 55104 rows [00:01, 72952.33 rows/s]
+Downloading: 65804 rows [00:01, 78325.38 rows/s]
+Downloading: 82778 rows [00:01, 86014.37 rows/s]
+Downloading: 92326 rows [00:01, 65148.29 rows/s]
+State saved to /tmp/ov_place.geojsonseq.state
+ 116010085
+division rc 0 
+Downloading: 0 rows [00:00, ? rows/s]
+Downloading: 1362 rows [00:00, 4198.18 rows/s]
+Downloading: 5493 rows [00:00, 14864.87 rows/s]
+State saved to /tmp/ov_division.geojsonseq.state
+ 6200899
+Overture en RD: {'place': 91014, 'division': 4771}
+{'SS': 1286, 'SS_ok': 104, 'SS_disperso': 4, 'S': 1971, 'S_ok': 66, 'P': 1285, 'P_ok': 31, 'S_disperso': 4}
+   ('Santo Domingo', 'SS', 'Res. Nuevo Sol Naciente', 'Santo Domingo Este', '→', 'Nuevo Sol Naciente', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Res. Sharae', 'Santo Domingo Este', '→', 'Residencial Sharae', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Res. El Faro', 'Santo Domingo Este', '→', 'Villa Faro', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Bo. La Tablita', 'Santo Domingo Este', '→', 'La Tablita', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Bo. La Isabelita', 'Santo Domingo Este', '→', 'Ens. Isabelita', '', 'Overture,meta', 3)
+   ('Santo Domingo', 'SS', 'Reparto Los 3 Ojos', 'Santo Domingo Este', '→', 'Los 3 Ojos.', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Pidoca', 'Santo Domingo Este', '→', 'Pidoca', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Bo. Cachón de la Rubia', 'Santo Domingo Este', '→', 'El Cachón de la Rubia', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Reparto Los 3 Ojos', 'Santo Domingo Este', '→', 'Los 3 Ojos.', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Ciudad Kolosal', 'Santo Domingo Este', '→', 'Residencial Ciudad Kolosal', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Urb. María Mercedes', 'Santo Domingo Este', '→', 'María Mercedes', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Urb. Reyoli', 'Santo Domingo Este', '→', 'Residencial Reyoli', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Res. Don Paco II', 'Santo Domingo Este', '→', 'Residencial Don Paco II', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'S', 'Los Prados de San Luis', 'Santo Domingo Este', '→', 'Urb. Los prados de san luis', '', 'Overture,meta', 3)
+   ('Santo Domingo', 'S', 'El Encantador', 'Santo Domingo Este', '→', 'Sector el encantador', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'S', 'El INVI', 'Santo Domingo Este', '→', 'Invi', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Bo. Norte', 'Santo Domingo Norte', '→', 'Villa del Norte', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Bo. Centro', 'Santo Domingo Norte', '→', 'El Centro', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Urb. Radiante', 'Santo Domingo Norte', '→', 'El Radiante', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'El Morro', 'Santo Domingo Norte', '→', 'El Morro', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Urb. Radiante', 'Santo Domingo Norte', '→', 'El Radiante', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Colinas del Ozama', 'Santo Domingo Norte', '→', 'Colinas del ozama', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Res. Claribel', 'Santo Domingo Norte', '→', 'Residencial Claribel', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'P', 'LICEY (PUEBLO)', 'Santo Domingo Norte', '→', 'El Licey', 'locality', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Bo. El Progreso', 'Boca Chica', '→', 'Barrio Progreso', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Villa Andrés', 'Boca Chica', '→', 'Andrés', 'locality', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Residencial Panamericana (Lado Oeste)', 'Boca Chica', '→', 'Villa Panamericana', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Bo. El Progreso', 'Boca Chica', '→', 'Barrio Progreso', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'P', 'VACACIONAL ISABELA', 'Pedro Brand', '→', 'Vacacional Isabela', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'S', 'VACACIONAL MATUA', 'Pedro Brand', '→', 'Vacacional Matúa', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'SS', 'Bo. Los Americanos', 'Los Alcarrizos', '→', 'Los Americanos (Los Ángeles)', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Bo. Los Americanos (Ángeles)', 'Los Alcarrizos', '→', 'Los Americanos (Los Ángeles)', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Bo. Lebroncito', 'Los Alcarrizos', '→', 'Barrio El Lebroncito', 'neighborhood', 'OpenStreetMap', 1)
+   ('Santo Domingo', 'SS', 'Zona Franca de Los Alcarrizos', 'Los Alcarrizos', '→', 'Zona franca Los Alcarrizos', '', 'Overture,meta', 1)
+   ('Santo Domingo', 'S', 'Reparto Samaría', 'Los Alcarrizos', '→', 'Reparto Samaria', '', 'Overture,meta', 1)
+   ('Monseñor Nouel', 'P', 'EL CARIBE (POBLADO)', 'Bonao', '→', 'Caribe', 'locality', 'OpenStreetMap', 1)
+   ('Monseñor Nouel', 'SS', 'URB. EL NUEVO LLAGAL', 'Maimon', '→', 'Nuevo Llagal', 'neighborhood', 'OpenStreetMap', 1)
+   ('Distrito Nacional', 'SS', 'Lomas de Arroyo Hondo', 'Distrito Nacional', '→', 'Lomas de Arroyo Hondo', 'neighborhood', 'OpenStreetMap', 1)
+   ('Distrito Nacional', 'SS', 'Los Arroyos', 'Distrito Nacional', '→', 'Los Arroyos', 'neighborhood', 'OpenStreetMap', 1)
+   ('Distrito Nacional', 'S', 'Puerto Isabela', 'Distrito Nacional', '→', 'Puerto Isabela', 'neighborhood', 'OpenStreetMap', 1)
+por tipo de fuente: [('place/Overture,meta', 111), ('division/OpenStreetMap', 90)]
+categorías: [('', 111), ('neighborhood', 63), ('locality', 24), ('region', 2), ('county', 1)]
