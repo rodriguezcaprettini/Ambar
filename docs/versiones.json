@@ -446,5 +446,13 @@
   "rama": "respaldo-2026-12-06-9",
   "fecha": "2026-12-06",
   "resumen": "VIV · Licencias de construcción (MIVHED, datos abiertos): licencias y metros cuadrados por mes, provincia y tipología, y licencias por sector en Valor del suelo. Mapa de Catastro: sectores y subsectores ubicados también con GeoNames y todo OpenStreetMap, fondo satelital o de calles, valores en DOP y USD con tasa a elegir, buscador que entiende «Santo Domingo» y avisa si cambia de zona, clic en tablas que lleva al mapa. Búsqueda general con las funciones primero; listas de series agrupadas; arreglo de un error en OPS."
+ },
+ {
+  "version": "56",
+  "nombre": "v2026.12.07-1",
+  "commit": "07e5f46",
+  "rama": "respaldo-2026-12-07-1",
+  "fecha": "2026-12-07",
+  "resumen": "VIV · Suelo y oferta: una sola subsección con el mapa de valor del suelo (Catastro), el mapa de precio de oferta (ROE de la ONE) y las series del ROE. ROE: precio de oferta por m² de apartamentos por barrio (5 ediciones, 2023-2 a 2026-1) y obras, metros cuadrados y unidades por municipio (9 ediciones). Mapa de oferta: la isla en gris y solo Santo Domingo activa, tabla y buscador que centran el barrio, gráfica y enlace a la página del informe. Mapa catastral: todos los sectores, subsectores, parajes y vías dibujados en todas las provincias (límites de la ONE donde existen; el resto por premisa, marcado con línea punteada), color propio por tipo de lugar en nombres y pestañas, tarjeta reducida y una sola barra de desplazamiento."
  }
 ]

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.06-9</title>
+<title>Ámbar · Guía de uso · v2026.12.07-1</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 55 · v2026.12.06-9<br><span data-l="es">Actualizada el 03-DIC-2026</span><span data-l="en">Updated 03-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 56 · v2026.12.07-1<br><span data-l="es">Actualizada el 07-DIC-2026</span><span data-l="en">Updated 07-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,23 +257,21 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (55 · v2026.12.06-9)</h2><h2 data-l="en">11. What's new (55 · v2026.12.06-9)</h2>
+<h2 data-l="es">11. Novedades de esta versión (56 · v2026.12.07-1)</h2><h2 data-l="en">11. What's new (56 · v2026.12.07-1)</h2>
 <div data-l="es"><ul>
-<li><b>VIV · Licencias de construcción (MIVHED):</b> pestaña nueva con las licencias emitidas y los metros cuadrados licenciados cada mes, por provincia y por tipología, desde enero de 2022 (datos abiertos del Ministerio de Vivienda y Edificaciones). No se publica la «inversión total» del archivo porque es el área por una tarifa fija. En Valor del suelo, al elegir un sector se ven sus licencias por año (cruce por nombre de barrio).</li>
-<li><b>Mapa de Catastro:</b> muchos más sectores, subsectores y parajes ubicados, usando también GeoNames y todos los objetos con nombre de OpenStreetMap (validados por municipio o cercanía a su sector); punto lleno = barrio o paraje del mismo nombre, círculo hueco = posición aproximada. En el Distrito Nacional los subsectores ubicados muestran un área punteada aproximada. Fondo a elegir: Satélite o Calles. Rótulos que no se enciman y mapa de tamaño fijo.</li>
-<li><b>Moneda:</b> los valores vigentes se pueden ver en DOP, USD o ambas, con la tasa del BCRD que elijas (referencia, mayorista, entidades, agentes, sondeos; compra o venta) o una tasa propia. Las ediciones históricas quedan en pesos.</li>
-<li><b>Buscador del mapa:</b> entiende preguntas sin lugar («cuál es el metro más caro» = todo el país), «Santo Domingo» incluye el Distrito Nacional, y si no hay un sector con el nombre exacto en la zona pedida lo dice y ofrece los que lo contienen. El mapa se centra en la respuesta.</li>
-<li><b>Navegación:</b> clic en un sector lo encuadra en exclusiva; clic en un subsector o una vía de las tablas lleva el mapa a ese lugar; la serie de tiempo del sector va bajo la tabla de valores; el valor aparece junto al nombre.</li>
-<li><b>Calculadora de valor catastral:</b> sector o subsector por búsqueda o por listas, y ajuste opcional por ICDV o por un porcentaje propio con su aporte en una línea aparte.</li>
-<li><b>Búsqueda general:</b> las funciones que coinciden con lo escrito salen primero y en azul (VIV → Inmobiliario). <b>Series:</b> las listas con nombres «Grupo · Detalle» se agrupan bajo encabezados plegables y las de rótulos cortos van en dos columnas. <b>OPS:</b> corregido un error al salir de la sección antes de que terminara de cargar.</li></ul></div>
+<li><b>VIV · Suelo y oferta:</b> una sola pestaña reúne el mapa de valor del suelo (Catastro), el mapa de precio de oferta (ROE), las series del ROE, la calculadora de construcción y los documentos de Catastro.</li>
+<li><b>ROE de la ONE (Registro de Oferta de Edificaciones):</b> precio de oferta por m² de apartamentos por barrio del Distrito Nacional y Santo Domingo en 5 ediciones (2023-2 a 2026-1; no hubo 2024-2), transcrito de los gráficos de los informes, con enlace a la página de cada cifra. Además, obras, metros cuadrados y unidades por municipio en 9 ediciones (2021-2 a 2026-1). Son precios de oferta, no de cierre; la serie tiene un cambio de escala en 2023-2 que no se empalma.</li>
+<li><b>Mapa de oferta · ROE:</b> la isla completa en gris y solo la provincia Santo Domingo (con el Distrito Nacional) activa. La tabla y el buscador centran el mapa en el barrio elegido y muestran su gráfica por edición.</li>
+<li><b>Mapa de valor del suelo:</b> todos los sectores, subsectores, parajes y vías de Catastro quedan dibujados en todas las provincias. Línea continua = límite publicado (Catastro en el Distrito Nacional; barrios y parajes de la ONE, DPA 2022, en el resto); línea discontinua = límite estimado; punteado fino = área o línea asignada por premisa, que no es su límite ni su recorrido real. La tarjeta al pasar el mouse lo indica.</li>
+<li><b>Colores por tipo de lugar:</b> sectores en ámbar, subsectores y parajes en verde, vías en azul; los nombres del mapa y las pestañas Sectores · Subsectores · Vías usan el mismo color. El sector abierto se marca con un contorno naranja.</li>
+<li><b>Otros:</b> fondo de calles por defecto (satélite opcional), mapas que se arrastran con el mouse, tarjetas reducidas a lo esencial, explicación del mapa plegada y una sola barra de desplazamiento en las tablas.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>VIV · Building permits (MIVHED):</b> new tab with permits issued and permitted square metres each month, by province and building type, since January 2022 (Ministry of Housing open data). The file's “total investment” is not published because it is area times a fixed rate. In Land value, picking a sector shows its permits by year (matched by neighbourhood name).</li>
-<li><b>Cadastre map:</b> many more sectors, subsectors and hamlets located, also using GeoNames and every named OpenStreetMap object (validated by municipality or proximity to the sector); solid dot = neighbourhood or hamlet of the same name, hollow circle = approximate position. In the Distrito Nacional, located subsectors show an approximate dashed area. Background: Satellite or Streets. Non-overlapping labels and a fixed-size map.</li>
-<li><b>Currency:</b> current values can be shown in DOP, USD or both, with the BCRD rate you choose (reference, wholesale, banks, exchange agents, surveys; buy or sell) or your own rate. Historical editions stay in pesos.</li>
-<li><b>Map search:</b> understands questions without a place (“most expensive metre” = whole country), “Santo Domingo” includes the Distrito Nacional, and when no sector has the exact name in the requested area it says so and offers those containing it. The map centres on the answer.</li>
-<li><b>Navigation:</b> clicking a sector frames it exclusively; clicking a subsector or street in the tables takes the map there; the sector's time series sits under the values table; the value appears next to the name.</li>
-<li><b>Cadastral value calculator:</b> sector or subsector by search or lists, and an optional adjustment by ICDV or your own percentage with its contribution on a separate line.</li>
-<li><b>Global search:</b> matching functions come first, in blue (VIV → Real estate). <b>Series:</b> lists named “Group · Detail” are grouped under collapsible headers and short-label lists use two columns. <b>OPS:</b> fixed an error when leaving the section before it finished loading.</li></ul></div>
+<li><b>VIV · Land and supply:</b> a single tab holds the land-value map (Cadastre), the asking-price map (ROE), the ROE series, the construction calculator and the Cadastre documents.</li>
+<li><b>ONE's ROE (Register of Building Supply):</b> asking price per m² of apartments by neighbourhood in the Distrito Nacional and Santo Domingo across 5 editions (2023-2 to 2026-1; there was no 2024-2), transcribed from the report charts, with a link to the page of each figure. Also works, square metres and units by municipality across 9 editions (2021-2 to 2026-1). These are asking prices, not closing prices; the series has a scale break at 2023-2 that is not spliced.</li>
+<li><b>Supply map · ROE:</b> the whole island in grey with only Santo Domingo province (and the Distrito Nacional) active. The table and the search box centre the map on the chosen neighbourhood and show its chart by edition.</li>
+<li><b>Land-value map:</b> every Cadastre sector, subsector, locality and road is drawn in every province. Solid line = published boundary (Cadastre in the Distrito Nacional; ONE neighbourhoods and localities, DPA 2022, elsewhere); dashed line = estimated boundary; fine dots = area or line assigned by assumption, which is neither its boundary nor its actual course. The hover card says which.</li>
+<li><b>Colours by place type:</b> sectors in amber, subsectors and localities in green, roads in blue; map names and the Sectors · Subsectors · Roads tabs use the same colour. The open sector is outlined in orange.</li>
+<li><b>Other:</b> streets background by default (satellite optional), maps draggable with the mouse, hover cards reduced to the essentials, map explanation folded and a single scrollbar in tables.</li></ul></div>
 </section>
 </main>
 </div>
