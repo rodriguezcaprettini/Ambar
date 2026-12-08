@@ -1,10 +1,36 @@
-2000
-4000
-6000
-8000
-10000
-12000
-fin 12585 {'objectIdFieldName': 'OBJECTID_1', 'uniqueIdField': {'name': 'OBJECTID_1', 'isSystemMaintained': True}, 'globalIdFieldName': 'GlobalID', 'geometryProperties': {'shapeAreaFieldName': 'Shape__Area', 's
-total 12585 urbanos 2653 vertices 509442
-gz MB 2.932883
-solo urbanos gz MB 0.296964 vertices 48351
+ral-america/dominican_republic-latest.osm.pbf 0 
+vías OSM con nombre 48519 provincias 32
+Santo Domingo            vías Catastro 271 con calle OSM 238 claves 68
+Sánchez Ramírez          vías Catastro 14 con calle OSM 13 claves 7
+Monseñor Nouel           vías Catastro 8 con calle OSM 7 claves 3
+Distrito Nacional        vías Catastro 718 con calle OSM 580 claves 100
+Espaillat                vías Catastro 57 con calle OSM 22 claves 12
+La Vega                  vías Catastro 124 con calle OSM 78 claves 43
+Santiago                 vías Catastro 185 con calle OSM 171 claves 46
+Valverde                 vías Catastro 27 con calle OSM 24 claves 13
+Barahona                 vías Catastro 19 con calle OSM 14 claves 7
+Azua                     vías Catastro 14 con calle OSM 13 claves 7
+Elías Piña               vías Catastro 13 con calle OSM 4 claves 4
+Bahoruco                 vías Catastro 3 con calle OSM 2 claves 2
+Peravia                  vías Catastro 23 con calle OSM 18 claves 11
+Pedernales               vías Catastro 6 con calle OSM 6 claves 4
+San Juan                 vías Catastro 64 con calle OSM 20 claves 18
+San José de Ocoa         vías Catastro 6 con calle OSM 6 claves 6
+El Seibo                 vías Catastro 6 con calle OSM 6 claves 2
+Hato Mayor               vías Catastro 9 con calle OSM 6 claves 5
+La Altagracia            vías Catastro 10 con calle OSM 5 claves 5
+La Romana                vías Catastro 15 con calle OSM 14 claves 10
+Monte Plata              vías Catastro 10 con calle OSM 8 claves 6
+Independencia            vías Catastro 11 con calle OSM 10 claves 4
+San Pedro de Macorís     vías Catastro 28 con calle OSM 23 claves 13
+Monte Cristi             vías Catastro 2 con calle OSM 1 claves 1
+Samaná                   vías Catastro 2 con calle OSM 2 claves 2
+Dajabón                  vías Catastro 11 con calle OSM 10 claves 5
+Duarte                   vías Catastro 31 con calle OSM 28 claves 11
+María Trinidad Sánchez   vías Catastro 16 con calle OSM 12 claves 8
+Hermanas Mirabal         vías Catastro 10 con calle OSM 8 claves 6
+Puerto Plata             vías Catastro 18 con calle OSM 15 claves 5
+San Cristóbal            vías Catastro 32 con calle OSM 29 claves 15
+{'V': 1763, 'V_ok': 1393, 'O_calle': 55, 'O_ok': 35}
+geo_vias MB 0.457512
+gz MB 0.113922
