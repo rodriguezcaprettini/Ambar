@@ -5,7 +5,7 @@ Premisas, en orden: (n) nombre parecido a un barrio o paraje de la ONE del mismo
 (p) el punto de referencia del sector (OpenStreetMap o GeoNames) cae dentro de un barrio o paraje de la ONE;
 (v) si varios sectores caen en el mismo barrio, se reparte entre ellos por cercanía (Voronoi).
 Los sectores sin ninguna referencia de ubicación no se dibujan.
-Entradas: /tmp/geo/one_bp.json.gz (capa de la ONE bajada por geo_sectores_one.py) y /tmp/geo/locs.json
+Entradas: herramientas/datos/one_bp.json.gz (capa de la ONE) y /tmp/geo/locs.json
 (ubicación de cada sector tal como la calcula el mapa: ctUbica + aproximaciones de geo_sectores.json).
 """
 import json,gzip,re,unicodedata,collections,math
@@ -13,7 +13,7 @@ from shapely.geometry import Polygon,MultiPolygon,Point,box
 from shapely.strtree import STRtree
 from shapely.ops import unary_union
 R='/home/claude/ambar-repo/'
-BP=json.load(gzip.open('/tmp/geo/one_bp.json.gz'))
+BP=json.load(gzip.open(R+'herramientas/datos/one_bp.json.gz'))
 GS=json.load(open(R+'geo_sectores.json'))
 LOC=json.load(open('/tmp/geo/locs.json'))
 def sin(s): return unicodedata.normalize("NFKD",str(s or "")).encode("ascii","ignore").decode().lower()

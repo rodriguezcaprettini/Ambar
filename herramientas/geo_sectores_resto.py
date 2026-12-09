@@ -2,10 +2,10 @@ import json,gzip,re,unicodedata,collections
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 R='/home/claude/ambar-repo/'
-exec(open('/tmp/cat/geoest.py').read().split("ST=collections.Counter()")[0].split("GS=json.load")[0])  # utilidades y BP
+exec(open('/home/claude/ambar-repo/herramientas/geo_sectores_estimados.py').read().split("ST=collections.Counter()")[0].split("GS=json.load")[0])  # utilidades y BP
 GS=json.load(open(R+'geo_sectores.json'));LOC=json.load(open('/tmp/geo/locs.json'))
 exec("def _dummy(): pass")
-src=open('/tmp/cat/geoest.py').read()
+src=open('/home/claude/ambar-repo/herramientas/geo_sectores_estimados.py').read()
 a=src.index("def sin(s)");b=src.index("ST=collections.Counter()")
 exec(src[a:b])
 RES={};n=0

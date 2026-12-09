@@ -25,7 +25,28 @@ def bajar():
             a=ft["attributes"];OUT.append([a["BP_COD"],(a["BP_NOM"] or "").strip(),a["BP_TIPO22"],(a["SEC_NOM"] or "").strip(),(a["DM_NOM"] or "").strip(),(a["MUN_NOM"] or "").strip(),(a["PROV_NOM"] or "").strip(),(ft.get("geometry") or {}).get("rings") or []])
         off+=len(F);time.sleep(.3)
     return OUT
-BP=bajar();print("barrios y parajes ONE:",len(BP))
+# copia local de la capa (herramientas/datos/one_bp.json.gz): si existe se usa; si no, se baja y se guarda
+LOCAL=R+"herramientas/datos/one_bp.json.gz"
+if os.path.exists(LOCAL): BP=json.load(gzip.open(LOCAL,"rt"))
+else:
+    BP=bajar();os.makedirs(os.path.dirname(LOCAL),exist_ok=True);gzip.open(LOCAL,"wt",encoding="utf-8").write(json.dumps(BP,ensure_ascii=False))
+print("barrios y parajes ONE:",len(BP))
+# municipios (geo_rd.json, de la propia ONE) para comprobar que el polígono cae en el municipio que dice Catastro
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
+RDM=json.load(open(R+'geo_rd.json'))["mun"]
+def _pol(rs):
+    ps=[Polygon(r) for r in rs if len(r)>=4];ps=[q if q.is_valid else q.buffer(0) for q in ps]
+    return unary_union(ps) if ps else None
+def _tk(n): return [w for w in re.sub(r"[^a-z0-9]+"," ",sin(n)).split() if len(w)>2 and w not in("del","las","los","de","la","el")]
+MUNG={}
+def mun_geo(mun,p):
+    k=(p,mun)
+    if k not in MUNG:
+        A=_tk(mun);c=[o for o in RDM if o["p"]==p and A and (lambda B:B and (all(w in B for w in A) or all(w in A for w in B)))(_tk(o["n"]+" "+o.get("a","")))]
+        c.sort(key=lambda o:(o.get("dm",0),abs(len(_tk(o["n"]))-len(A))))
+        MUNG[k]=_pol(c[0]["r"]) if c else None
+    return MUNG[k]
 M=json.load(open(R+'data/out/catastro.json'))
 GS=json.load(open(R+'geo_sectores.json'))
 PR=json.load(open(R+'scripts/datos/roe_precios.json'))
@@ -64,7 +85,11 @@ for p in sorted(S):
         m=[o for o in c if munok(mun,o[5]) or munok(mun,o[4])]
         q=0
         if not m:
-            if len(c)==1 and nomcnt[k]==1: m=c;q=1
+            # nombre único en la provincia: solo vale si el barrio queda dentro del municipio de Catastro o a menos de 2 km
+            if len(c)==1 and nomcnt[k]==1:
+                mg=mun_geo(mun,p);g=_pol(c[0][7])
+                if mg is not None and g is not None and mg.distance(g)*111>2: st["unico_fuera_de_su_municipio"]+=1;continue
+                m=c;q=1
             else: continue
         # varios barrios ONE con ese nombre en el municipio: el urbano y más grande en vértices
         m.sort(key=lambda o:(o[2]!=1,-sum(len(r) for r in o[7])))

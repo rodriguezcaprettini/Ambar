@@ -12,7 +12,7 @@ Lo que no se puede asociar con seguridad queda marcado como dudoso; los document
 Revisa la lista de documentos una vez por semana y solo vuelve a leer si cambió.
 Uso: python scripts/catastro.py [--no-subir] [--forzar] [--cache archivo.json.gz]
 """
-import csv, datetime, gzip, hashlib, html, io, json, os, re, statistics, sys, time, unicodedata
+import collections, csv, datetime, gzip, hashlib, html, io, json, os, re, statistics, sys, time, unicodedata
 import requests
 
 OUT = "data/out/catastro.json"
@@ -57,6 +57,13 @@ def valor(t):
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d{1,2})?", t): return float(t.split(",")[0].replace(".", "")), False  # 1.200,00
     d = re.sub(r"[.,]\d{2}$", "", t); d = re.sub(r"\D", "", d)
     return (float(d) if d else None), True
+NO_LUGAR = re.compile(r"^(promedio|valor( promedio)?|valor/m2|total|blocks?|cemento|granito|ceramica|mosaicos?|ladrillos?|hormigon|marmol|madera|concreto|zinc)\b")
+# municipio cabecera: en los índices provinciales la zona urbana de la capital va antes de cualquier encabezado de municipio
+CABECERA = {"Peravia": "Baní", "Valverde": "Mao", "Sánchez Ramírez": "Cotuí", "Duarte": "San Francisco De Macoris", "Espaillat": "Moca", "Hermanas Mirabal": "Salcedo",
+            "María Trinidad Sánchez": "Nagua", "Monseñor Nouel": "Bonao", "Independencia": "Jimaní", "Bahoruco": "Neiba", "Elías Piña": "Comendador", "La Altagracia": "Higuey",
+            "Santiago Rodríguez": "San Ignacio De Sabaneta", "Santiago": "Santiago De Los Caballeros", "San Juan": "San Juan De La Maguana", "Monte Cristi": "Monte Cristi"}
+
+
 def parsea(pags, mun0=""):
     """Lee las páginas de un índice de precios. Devuelve (filas, diag). fila = dict(mun, zona, cod, sector, cat S/SS/V, nom, tramo, v, dud)."""
     F, diag = [], {"rd": 0, "leidas": 0, "sin_nombre": 0, "dudosas": 0}
@@ -65,7 +72,13 @@ def parsea(pags, mun0=""):
     espera = []  # filas que esperan su número (RD$ y valor en líneas separadas, a veces en tanda)
     mun_cont = False
     def emite(cat, nom, v, dud, tramo=""):
-        nom = limpio(nom)
+        nom = limpio(re.sub(r"\s+valor(\s+promedio)?(\s+en\s+r\s?d\s?\$.*)?$", "", limpio(nom), flags=re.I))
+        # filas que no son un lugar: un número suelto, la palabra «promedio» o los materiales de la tarifa de construcción
+        if cat != "S" or nom:
+            sn = sin(nom)
+            if (nom and not re.search(r"[a-z]{3}", sn)) or NO_LUGAR.match(sn):
+                diag["descartadas"] = diag.get("descartadas", 0) + 1
+                return {"mun": mun, "cat": cat, "nom": nom, "v": v, "dud": True, "_fuera": True, "sector": sector}
         f = {"mun": mun, "zona": zona, "cod": cod, "sector": sector, "cat": cat, "nom": nom, "tramo": limpio(tramo), "v": v, "dud": bool(dud)}
         if not nom and cat != "S": diag["sin_nombre"] += 1; f["dud"] = True
         if f["dud"]: diag["dudosas"] += 1
@@ -86,10 +99,13 @@ def parsea(pags, mun0=""):
                 if m:
                     e = espera.pop(0); v, d = valor(m.group(1)); e["v"] = v; e["dud"] = e["dud"] or d; e.pop("_esp", None); continue
             # contexto
-            m = re.match(r"^(?:municipio|mun\.)\s+(?:de\s+)?(.+?)(?:\s*[-–]\s*(zona .+))?$", l, re.I)
+            # «Municipio de X», «Municipio: X», «Município de X, Provincia» o «MUNICIPIO» con el nombre en la línea siguiente
+            m = re.match(r"^(?:munic[ií]pio|mun\.)(?:\s*:\s*|\s+|$)(?:de\s+)?(.*?)(?:\s*[-–]\s*(zona .+))?$", l, re.I)
             if m and len(l) < 80 and not re.search(r"\d{3}", l):
-                mun = limpio(m.group(1)).title(); zona = limpio(m.group(2) or "").capitalize(); cod = sector = ""; modo = ""; pend = []
-                mun_cont = bool(re.search(r"\b(de|del|los|las|la|san|santa|hato|villa)$", sin(mun))); continue
+                nm = limpio(re.sub(r",.*$", "", m.group(1)))
+                if sin(nm) == "de": nm = ""
+                mun = nm.title(); zona = limpio(m.group(2) or "").capitalize(); cod = sector = ""; modo = ""; pend = []
+                mun_cont = not nm or bool(re.search(r"\b(de|del|los|las|la|san|santa|hato|villa)$", sin(mun))); continue
             m = re.match(r"^(distrito municipal|d\.\s?m\.)\s+(?:de\s+)?(.+)$", l, re.I)
             if m and len(l) < 80 and "rd$" not in s:
                 zona = "D. M. " + limpio(m.group(2)).title(); cod = sector = ""; modo = "S"; pend = []; continue
@@ -169,6 +185,7 @@ def parsea(pags, mun0=""):
                 else: via = limpio(l); pend = []
             elif modo in ("SS", "S", "P"):
                 if len(l) < 70 and not re.match(r"^(al\s+)?(norte|sur|este|oeste)\b", s): pend = (pend + [l])[-12:]
+    F = [f for f in F if not f.get("_fuera")]
     for f in F: f.pop("_esp", None)
     return F, diag
 
@@ -327,7 +344,9 @@ def construye(DOC, CSV):
         for f in F:
             f["prov"] = prov
             if len(f["mun"]) <= 3 or (prov.startswith(f["mun"] + " ") and f["mun"] != prov): f["mun"] = ""   # nombre de municipio partido en dos líneas
-            f["mun"] = f["mun"] or mun or prov
+            f["mun"] = re.sub(r"\s+(valor\b.*|zona\s+(rural|urbana))$", "", re.sub(r"\s*\(.*?\)\s*$", "", re.sub(r"^De\s+", "", f["mun"])), flags=re.I).strip()
+            if f["mun"] == prov and prov in CABECERA: f["mun"] = ""
+            f["mun"] = f["mun"] or mun or CABECERA.get(prov, prov)
         agrega({"id": i, "tit": d["tit"], "cat": d["cat"], "prov": prov, "anio": anio, "res": res, "url": url, "pags": len(d["pags"])}, F)
     # datos abiertos: se usa el consolidado (trae provincia y periodo) si existe; si no, los archivos sueltos
     cons = next((c for c in CSV.values() if sin(c["txt"].splitlines()[0]).startswith("provincia")), None)
@@ -340,9 +359,23 @@ def construye(DOC, CSV):
         for f in F: por.setdefault(f["prov"], []).append(f)
         for p, L in por.items():
             if not p: continue
-            for f in L: f["mun"] = f["mun"] or p
+            for f in L: f["mun"] = f["mun"] if f["mun"] and not (f["mun"] == p and p in CABECERA) else CABECERA.get(p, p)
             agrega({"id": "csv-" + sin(p).replace(" ", "-"), "tit": f"Índice de precios {p} · datos abiertos 2015-2020", "cat": "csv", "prov": p, "anio": 2017, "res": "Periodo 2015-2020",
                     "url": A}, L)
+    # un mismo municipio escrito con y sin tilde («Yamasa» y «Yamasá») queda con una sola forma: la que lleva tilde, o la más frecuente
+    var = {}
+    for f in filas:
+        if f.get("mun"): var.setdefault((docs[f["d"]]["prov"], sin(f["mun"])), collections.Counter())[f["mun"]] += 1
+    mejor = {k: max(c, key=lambda n: (sum(1 for ch in n if ord(ch) > 127), c[n])) for k, c in var.items()}
+    # nombre de municipio partido en dos líneas («Sabana» + «Grande de Palenque»): si es el comienzo de un solo municipio de la provincia, es ese
+    porp = {}
+    for (p, k), n in mejor.items(): porp.setdefault(p, []).append((k, n))
+    for p, L in porp.items():
+        for k, n in L:
+            c = [n2 for k2, n2 in L if k2 != k and k2.startswith(k + " ")]
+            if len(k.split()) == 1 and len(c) == 1 and sin(p) != k: mejor[(p, k)] = c[0]
+    for f in filas:
+        if f.get("mun"): f["mun"] = mejor[(docs[f["d"]]["prov"], sin(f["mun"]))]
     return docs, filas
 
 

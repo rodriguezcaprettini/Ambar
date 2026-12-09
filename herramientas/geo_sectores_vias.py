@@ -12,6 +12,11 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def sin(s): return unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
 RX = re.compile(r"\b(avenida|ave|av|calle|c/|carretera|carr|autopista|aut|autovia|prolongacion|prol|boulevard|bulevar|blvd|paseo|camino|callejon|via|expreso|marginal|de la|de los|de las|del|de|la|el|los|las|dr|doctor|gral|general|pte|presidente|ing|ingeniero|lic|prof|profesor|padre|monsenor|mons|san|santa|sto|santo)\b\.?")
 def via(n): return re.sub(r"[^a-z0-9]+", " ", RX.sub(" ", re.sub(r"\(.*?\)", " ", sin(n)))).strip()
+def viak(n):
+    """misma clave que usa el mapa (ctViaK): tipo de vía + nombre"""
+    x = sin(n).strip(); b = via(n)
+    t = "A" if re.match(r"(avenida|ave|av|autopista|aut|autovia|carretera|carr|boulevard|bulevar|blvd|expreso|marginal|prolongacion|prol)\b", x) else "C" if re.match(r"(calle|callejon|paseo|camino)\b|c/", x) else ""
+    return (t + ":" + b) if t else b
 def clave(n):
     s = sin(n); s = re.sub(r"\bvalor promedio\b.*$", "", s); s = re.sub(r"^(sector|ensanche|ens\.?|urbanizacion|urb\.?|residencial|res\.?|barrio|bo\.?)\s+", "", s); s = re.sub(r"^(de|del)\s+", "", s)
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
@@ -19,19 +24,17 @@ C = json.load(open(R + "/data/out/catastro.json")); G = json.load(open(R + "/geo
 def pol(rs):
     ps = [Polygon(r) for r in rs if len(r) >= 4]; return unary_union([q if q.is_valid else q.buffer(0) for q in ps])
 def tk(n): return {t for t in re.sub(r"[^a-z0-9]+", " ", sin(n)).split() if len(t) > 2 and t not in ("del", "las", "los")}
-MU = [(m["n"], m["p"], pol(m["r"])) for m in RD["mun"]]
+MU = [(m["n"] + " " + m.get("a", ""), m["p"], pol(m["r"])) for m in RD["mun"]]
 def munde(nombre, prov):
-    A = tk(nombre)
-    for n, p, g in MU:
-        if p == prov and A and tk(n) and (A <= tk(n) or tk(n) <= A): return g
-    return None
+    A = tk(nombre); c = [(len(tk(n) ^ A), g) for n, p, g in MU if p == prov and A and tk(n) and (A <= tk(n) or tk(n) <= A)]
+    return min(c, key=lambda x: x[0])[1] if c else None
 D = C["docs"]; dic = C["dic"]; vig = {i for i, d in enumerate(D) if d["cat"] == "vig"}
 S = set(); VV = collections.defaultdict(set)
 for d, mun, zona, cod, sector, cat, nom, tramo, v, dud in C["filas"]:
     if d not in vig: continue
     p = D[d]["prov"]; m = dic[mun]
     if cat == "S": S.add((p, m, nom))
-    elif cat == "V" and sector is not None: VV[(p, m, dic[sector])].add(via(nom))
+    elif cat == "V" and sector is not None: VV[(p, m, dic[sector])].add(viak(nom))
 for p in G["prov"]: G["prov"][p] = [o for o in G["prov"][p] if o.get("e") != "l"]
 n = 0; log = []
 for (p, m, s) in sorted(S):
