@@ -244,13 +244,13 @@ for p,D in NOM.items():
                 c=CX[pp];g=munde(mun,pp) if pi==0 else None
                 qs=[]
                 if k0 in c.O: qs.append((k0,2))
-                if pi==0 and any(len(t)>=4 for t in A_):
+                if (pi==0 or len(orden)>1) and any(len(t)>=4 for t in A_):
                     for q in c.keys:
                         if q!=k0 and (A_<=c.tks[q] or c.tks[q]<=A_) and any(len(t)>=4 for t in (A_&c.tks[q])) and abs(len(c.tks[q])-len(A_))<=2: qs.append((q,1))
                     qf=c.flex(k0,g)
                     if qf and all(qf!=q for q,_ in qs): qs.append((qf,0))
                 for q,ex in qs[:14]:
-                    segs=c.enmun(q,g) if pi==0 else c.O[q]
+                    segs=(c.enmun(q,g) or (c.O[q] if len(orden)>1 else [])) if pi==0 else c.O[q]
                     if not segs: continue
                     es=0
                     if sb: es=1 if any(sb[0]<=pt_[0]<=sb[2] and sb[1]<=pt_[1]<=sb[3] for x_ in segs for pt_ in x_) else 0
