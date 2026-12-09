@@ -45,7 +45,7 @@ def sin(s):
 
 def limpio(s): return re.sub(r"\s+", " ", str(s or "")).strip(" .:;-–\t")
 RUIDO = re.compile(r"^(rep[uú]blica dominicana|ministerio de hacienda|direcci[oó]n (general|t[eé]cnica)|departamento de|secci[oó]n de estudio|divisi[oó]n de|levantamiento y estudios|resoluci[oó]n\s*(no|n[uú]m)?\b.*\d|decreto del poder|\W*-?\s*\d{1,3}\s*-?\W*$|p[aá]gina \d|[ií]ndice de precios?\b)", re.I)
-NUM = r"(\d{1,3}(?:[.,]\d{3,4})*(?:[.,]\d{1,2})?|\d+(?:\.\d{1,2})?)"
+NUM = r"(\d{1,3}(?:[.,]\d{3,4})*(?:[.,]\d{1,2})?|\d+(?:\.\d{1,2})?|\d{1,3},\d{2}\.\d{2})"
 V_RD = re.compile(r"^(.*?)\s*R\s?D\s?\$\s*\.?\s*" + r"(?:" + NUM + r"|(N\s*/\s*A|S\s*/\s*P|n/d))?\s*(?:/?\s*m[²2t]s?\.?)?\s*\.?$", re.I)
 V_FIN = re.compile(r"^(.*?\D)\s+" + r"(\d{1,3}(?:,\d{3})*\.\d{2})\s*$")
 def valor(t):
@@ -57,6 +57,12 @@ def valor(t):
     if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d{1,2})?", t): return float(t.split(",")[0].replace(".", "")), False  # 1.200,00
     d = re.sub(r"[.,]\d{2}$", "", t); d = re.sub(r"\D", "", d)
     return (float(d) if d else None), True
+TIPO_VIA = re.compile(r"^(avenida|ave?|calle|c/|carretera|carr|autopista|aut|autovia|prolongacion|prol|boulevard|bulevar|blvd|paseo|camino|callejon|via|malecon|marginal|circunvalacion|expreso|peatonal)(\b|\.|/)")
+DESDE = re.compile(r"^(desde|de la|del|entre|hasta)\b")
+# encabezados de columna sueltos: no son lugares ni esperan valor
+CABEZA = re.compile(r"^(r\s?d\s?\$\s*/\s*m\s?[²2t]s?\.?(\s+sector)?|nombre|categor[ií]a)\s*:?$", re.I)
+SOLO_VALOR = re.compile(r"^(r\s?d\s?\$)?\s*\.?\s*(\d[\d.,]*)?\s*$", re.I)
+VARIANTE = re.compile(r"^(?:(con frente|frente a|(con )?interior\w*|con playa|con vista|primera linea|segunda linea|resto|rural a borde|a borde de)\b|poblado$)")
 NO_LUGAR = re.compile(r"^(promedio|valor( promedio)?|valor/m2|total|blocks?|cemento|granito|ceramica|mosaicos?|ladrillos?|hormigon|marmol|madera|concreto|zinc)\b")
 # municipio cabecera: en los índices provinciales la zona urbana de la capital va antes de cualquier encabezado de municipio
 CABECERA = {"Peravia": "Baní", "Valverde": "Mao", "Sánchez Ramírez": "Cotuí", "Duarte": "San Francisco De Macoris", "Espaillat": "Moca", "Hermanas Mirabal": "Salcedo",
@@ -72,7 +78,14 @@ def parsea(pags, mun0=""):
     espera = []  # filas que esperan su número (RD$ y valor en líneas separadas, a veces en tanda)
     mun_cont = False
     def emite(cat, nom, v, dud, tramo=""):
-        nom = limpio(re.sub(r"\s+valor(\s+promedio)?(\s+en\s+r\s?d\s?\$.*)?$", "", limpio(nom), flags=re.I))
+        nom = limpio(re.sub(r"\s+valor(\s+promedio)?(\s+en(\s+r\s?d\s?\$.*)?)?$", "", limpio(nom), flags=re.I))
+        nom = re.sub(r"^\d{1,2},?(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{3})", "", nom)          # «6Residencial Amapola», «2,Urbanización Mirador»
+        nom = re.sub(r"^no\.\s+(?=[A-ZÁÉÍÓÚÑ])", "", nom, flags=re.I)             # «No. Las Malvinas»
+        nom = limpio(re.sub(r"(?<=\w)\(", " (", nom))
+        if nom.count(")") > nom.count("("): nom = limpio(nom.replace(")", "")); dud = True   # resto de un nombre partido en dos líneas
+        if cat == "V" and not limpio(tramo) and TIPO_VIA.match(sin(nom)):                # «Av. X hasta la Carretera Y» en una sola línea
+            mh = re.match(r"^(.*?\S)\s+((?:desde\s.+\s)?hasta\s+.+)$", nom, re.I)
+            if mh: nom = limpio(mh.group(1)); tramo = mh.group(2)[0].upper() + mh.group(2)[1:]
         # filas que no son un lugar: un número suelto, la palabra «promedio» o los materiales de la tarifa de construcción
         if cat != "S" or nom:
             sn = sin(nom)
@@ -84,10 +97,21 @@ def parsea(pags, mun0=""):
         if f["dud"]: diag["dudosas"] += 1
         F.append(f); diag["leidas"] += 1
         return f
-    for pg in pags or []:
-        for raw in pg.split("\n"):
-            l = re.sub(r"\s+", " ", raw.replace("\xa0", " ")).strip()
+    LS = [re.sub(r"\s+", " ", raw.replace("\xa0", " ")).strip() for pg in pags or [] for raw in pg.split("\n")]
+    def sig(i):
+        for j in range(i + 1, min(i + 12, len(LS))):
+            if LS[j] and not RUIDO.match(LS[j]): return LS[j]
+        return ""
+    pre_v = None; via_fresca = False; ult_tramo = False; v_tit = 0; cod_pend = False
+    if True:
+        for i, l in enumerate(LS):
             if not l or RUIDO.match(l): continue
+            l = re.sub(r"(\d{1,3}),\s+(\d{3}\.\d{2})\b", r"\1,\2", l)                     # «RD$ 1, 350.00»
+            l2 = re.sub(r"\s*valor(?:\s+promedio)?\s+en\s+r\s?d\s?\$\s*/\s*m\s?[²2]?\.?\s*$", "", l, flags=re.I)   # «SECCION: X  VALOR EN RD$/M²»
+            if l2 != l:
+                l = l2.strip()
+                if not l: continue
+            if CABEZA.match(l): continue
             s = sin(l)
             if re.search(r"r\s?d\s?\$", s): diag["rd"] += 1
             # valor suelto esperado
@@ -111,28 +135,41 @@ def parsea(pags, mun0=""):
                 zona = "D. M. " + limpio(m.group(2)).title(); cod = sector = ""; modo = "S"; pend = []; continue
             m = re.match(r"^secci[oó]n\s*:?\s*(.*)$", l, re.I)
             if m and len(l) < 80 and "rd$" not in s and not re.search(r"\d{2,}", l):
-                sector = limpio(m.group(1)).title(); cod = ""; modo = "P"; pend = []; ult_par = ""; continue
+                sector = limpio(m.group(1)).title(); cod = ""; modo = "P"; pend = []; ult_par = sector; continue
             if re.match(r"^parajes?\s*:?", s) and len(l) < 60: modo = "P"; pend = []; continue
-            m = re.match(r"^zona\s+(urbana|rural|sub-?urbana|tur[ií]stica|costera)\b", l, re.I)
+            m = re.match(r"^(.{3,40}?)\s+parajes\s*:$", l, re.I)
+            if m and "rd$" not in s: sector = limpio(m.group(1)).title(); cod = ""; modo = "P"; pend = []; ult_par = sector; continue
+            m = re.match(r"^zona\s+(urban[ao]|rural|sub-?urbana|tur[ií]stica|costera)\b", l, re.I)
             if m and len(l) < 60:
-                zona = ("Zona " + m.group(1)).capitalize(); modo = "S"; pend = []; continue
-            m = re.match(r"^c[oó]digo\s*(?:no\.?|n[uú]m\.?)?\s*:?\s*([\d-]+)\s*(.*)$", l, re.I)
+                zona = ("Zona " + re.sub(r"(?i)urbano", "urbana", m.group(1))).capitalize(); modo = "S"; pend = []; continue
+            m = re.match(r"^c[oó]digo\s*(?:(?:no\.?|n[uú]m\.?)\s*)*:?\s*([\d-]+)\s*(.*)$", l, re.I)
             if m:
-                cod = m.group(1); sector = ""; modo = "S"; pend = []; l = m.group(2).strip(); s = sin(l)
+                cod = m.group(1); sector = ""; modo = "S"; pend = []; l = m.group(2).strip(); s = sin(l); pre_v = None
                 if not l: continue
-            m = re.match(r"^sector\s*:?\s*(.+?)\s*(?:valor\s+promedio\s*(?:r\s?d\s?\$)?\s*" + NUM + r"?)?$", l, re.I)
+            if re.match(r"^sector(es)?\s*:?$", s): modo = "S"; pend = []; continue      # encabezado de columna, no un sector
+            m = re.match(r"^sector\s*:?\s*(?:sector\s*:?\s*)*(.+?)\s*(?:valor\s+promedio\s*(?:r\s?d\s?\$)?\s*" + NUM + r"?|r\s?d\s?\$\s*" + NUM + r"|(\d{1,3}(?:,\d{3})*\.\d{2}))?$", l, re.I)
+            mc = m and re.match(r"^no\.?\s*([\d-]{3,})$", limpio(re.sub(r"\s*valor\s+promedio.*$", "", m.group(1), flags=re.I)), re.I)
+            if mc:
+                # «SECTOR: NO. 32-05-001 Valor promedio RD$ 2000.00» es el código; el nombre del sector viene en la línea siguiente
+                cod = mc.group(1); sector = ""; modo = "S"; pend = []; cod_pend = True
+                num = m.group(2) or m.group(3) or m.group(4); pre_v = valor(num) if num else None
+                continue
             if m and not re.match(r"^sectores?\s+(de|que)\b", l, re.I):
                 sector = limpio(re.sub(r"\s*valor\s+promedio.*$", "", m.group(1), flags=re.I)).title(); modo = "S"; pend = []
                 f = emite("S", sector, None, False)
-                if m.group(2): f["v"], d = valor(m.group(2)); f["dud"] = d
+                num = m.group(2) or m.group(3) or m.group(4)
+                if num: f["v"], d = valor(num); f["dud"] = f["dud"] or d
+                elif pre_v: f["v"], d = pre_v; f["dud"] = f["dud"] or d      # «CÓDIGO … Valor promedio RD$ 1,500.00» y el sector en la línea siguiente
                 else: f["_esp"] = True
+                pre_v = None
                 continue
-            m = re.match(r"^valor\s+promedio\s*(?:r\s?d\s?\$)?\s*" + NUM + r"?\s*$", l, re.I)
+            m = re.match(r"^valor\s+promedio\s*(?:r\s?d\s?\$)?\s*(?:/\s*m\s?[²2]\.?)?\s*" + NUM + r"?\s*$", l, re.I)
             if m:
                 tgt = next((f for f in reversed(F) if f["cat"] == "S" and f["sector"] == sector and f.get("_esp")), None)
                 if tgt is not None:
                     if m.group(1): tgt["v"], d = valor(m.group(1)); tgt["dud"] = tgt["dud"] or d; tgt.pop("_esp", None)
                     else: espera.append(tgt)
+                elif m.group(1): pre_v = valor(m.group(1))
                 continue
             if re.match(r"^comprende\b.*sub-?\s?sector(es)?\b", s) or re.match(r"^sub-?sectores", s):
                 modo = "SS"; pend = []
@@ -140,7 +177,8 @@ def parsea(pags, mun0=""):
                 if not r: continue
                 l = r; s = sin(l)
             elif re.match(r"^comprende\b.*sectores", s): modo = "S"; pend = []; continue
-            elif re.match(r"^v[ií]as?\s+principal(es)?\b", s): modo = "V"; pend = []; via = ""; continue
+            elif re.match(r"^comprende\b", s) and not re.search(r"\d", s): pend = []; continue
+            elif re.match(r"^v[ií]as?\s+principal(es)?\b", s): modo = "V"; pend = []; via = ""; via_fresca = False; ult_tramo = False; v_tit = 0; continue
             elif re.match(r"^l[ií]mites?\b", s): modo = "L"; pend = []; continue
             if modo == "L":
                 if re.match(r"^(al\s+)?(norte|sur|este|oeste)\b", s) or "rd$" not in s: continue
@@ -151,6 +189,7 @@ def parsea(pags, mun0=""):
                 if m2: m = m2
             if m:
                 nom = m.group(1); num = m.group(2); na = m.group(3) if m.re is V_RD else None
+                pre_v = None; extra = []
                 v, d = (valor(num) if num else (None, False))
                 cat = {"SS": "SS", "V": "V", "P": "P"}.get(modo, "S")
                 # «Valor Promedio» en una línea y «RD$ 4,000.00» en la siguiente
@@ -161,28 +200,62 @@ def parsea(pags, mun0=""):
                         elif not na and tgt not in espera: espera.append(tgt)
                         pend = []; continue
                 # variantes de un paraje o sector: con frente a la carretera, interior, con playa…
-                if re.match(r"^(con frente|frente a|interior|con playa|con vista|primera l[ií]nea|segunda l[ií]nea|resto)\b", sin(nom)):
+                if VARIANTE.match(sin(limpio(nom))):
                     if pend: ult_par = limpio(pend[-1])
                     f = emite("T", ult_par, v, d, nom); pend = []
                     if num is None and not (m.re is V_RD and m.group(3)): espera.append(f)
                     continue
+                sn = sin(limpio(nom))
+                # tras unas vías «Calle X / Desde…», una lista en MAYÚSCULAS sin tipo de vía ni tramo es una lista de barrios, no de vías
+                # tras las vías, una fila con valor que empieza por «Bo.», «Urb.», «Res.», «Centro»… y sin tramo abre la lista de barrios
+                if cat == "V" and not pend and not via_fresca and " hasta " not in sn and re.match(r"^(bo\.?|barrio|urb\.?|urbanizacion|res\.?|residencial|ens\.?|ensanche|centro|reparto|proyecto|habitacional|batey|villa)\b", sn):
+                    modo = cat = "S"; sector = ""
+                if cat == "V" and re.match(r"^seccion\b", sn): modo = cat = "P"       # una sección rural con su valor cierra la lista de vías
+                if cat == "V" and sn and v_tit >= 2 and not pend and not via_fresca and nom == nom.upper() and not TIPO_VIA.match(sn) and not DESDE.match(sn) and " hasta " not in sn:
+                    modo = cat = "S"; sector = ""
                 if cat == "V":
-                    if re.match(r"^(desde|de la|del|entre|hasta)\b", sin(nom)): f = emite("V", via or " ".join(pend), v, d, nom)
+                    trs = [p for p in pend if re.match(r"^(desde|de la|hasta)", sin(p))]
+                    m3 = re.match(r"^(.*?\S)\s+(desde\s+.+\bhasta\b.+)$", limpio(nom), re.I)
+                    if DESDE.match(sn): f = emite("V", via or " ".join(pend), v, d, nom)
+                    elif m3: via = limpio(m3.group(1)); f = emite("V", via, v, d, m3.group(2))            # «Autopista Duarte desde Laguna Salada hasta Jaibón»
+                    elif " hasta " in sn and via and (via_fresca or ult_tramo): f = emite("V", via, v, d, nom)   # tramo sin «Desde»
+                    elif " hasta " in sn and TIPO_VIA.match(sn):
+                        a, b = re.split(r"\s+hasta\s+", limpio(nom), 1, flags=re.I); via = limpio(a); f = emite("V", via, v, d, "Hasta " + b)
+                    elif not sn and len(trs) > 1:
+                        # varios tramos en tanda y sus valores después: una fila por tramo, que se emparejan en orden
+                        filas_t = [emite("V", via, v if k == 0 else None, d if k == 0 else False, t) for k, t in enumerate(trs)]
+                        f = filas_t[0]; extra = filas_t[1:]
                     else:
                         if nom: via = limpio(" ".join(pend + [nom])) if pend and not re.match(r"^(desde|de la)", sin(pend[-1])) else limpio(nom)
-                        f = emite("V", via if not nom else limpio(nom) if not pend else via, v, d, " ".join(p for p in pend if re.match(r"^(desde|de la|hasta)", sin(p))))
+                        f = emite("V", via if not nom else limpio(nom) if not pend else via, v, d, " ".join(trs))
+                    ult_tramo = bool(f.get("tramo")); via_fresca = False
+                    if via and via != via.upper() and TIPO_VIA.match(sin(via)): v_tit += 1
                 else:
                     if not limpio(nom) and pend: nom = pend.pop(0)      # nombres en una tanda y valores en otra: se emparejan en orden
                     else: pend = []
                     f = emite(cat, nom, v, d); ult_par = f["nom"]
+                    if cod_pend and cat == "S" and f["nom"]: sector = f["nom"]; f["sector"] = sector
+                    cod_pend = False
+                    ms = re.match(r"^secci[oó]n\s*:?\s+(.+?)(\s*\(?poblado\)?)?$", limpio(nom), re.I)
+                    if ms and cat in ("S", "P"): sector = limpio(ms.group(1)).title(); modo = "P"
                 if num is None and not na: espera.append(f)
+                espera.extend(extra)
                 if na: f["na"] = True
                 if cat == "V": pend = []
                 continue
             # línea sin valor: nombre pendiente (vía o nombre partido)
             if modo == "V":
-                if re.match(r"^(desde|de la|del|hasta|entre)\b", s): pend.append(l)
-                else: via = limpio(l); pend = []
+                if re.match(r"^(desde|de la|del|hasta|entre)\b", s) and not (pend and re.match(r"^(de la|del)\b", s) and len(l.split()) <= 4): pend.append(l)
+                elif pend and DESDE.match(sin(pend[-1])) and not TIPO_VIA.match(s) and len(l.split()) <= 5 and (re.match(r"^[a-záéíóúñ]", l) or SOLO_VALOR.match(sig(i))):
+                    pend[-1] = pend[-1] + " " + l                                  # el tramo sigue en la línea siguiente («… hasta la Avenida Juan» / «XXIII»)
+                elif via_fresca and via and not pend and (via.count("(") > via.count(")") or re.match(r"^[a-záéíóúñ]", l)):
+                    via = limpio(via + ("" if re.match(r"^[a-záéíóúñ]", l) and not re.match(r"^(de|del|la|las|los|el|y|e|a)\b", s) else " ") + l)   # el nombre sigue en la línea siguiente
+                else: via = limpio(l); pend = []; via_fresca = True
+            elif cod_pend and modo == "S" and len(l) < 70:
+                sector = limpio(l).title(); f = emite("S", sector, None, False); cod_pend = False
+                if pre_v: f["v"], d = pre_v; f["dud"] = f["dud"] or d
+                else: f["_esp"] = True
+                pre_v = None
             elif modo in ("SS", "S", "P"):
                 if len(l) < 70 and not re.match(r"^(al\s+)?(norte|sur|este|oeste)\b", s): pend = (pend + [l])[-12:]
     F = [f for f in F if not f.get("_fuera")]
@@ -374,6 +447,10 @@ def construye(DOC, CSV):
         for k, n in L:
             c = [n2 for k2, n2 in L if k2 != k and k2.startswith(k + " ")]
             if len(k.split()) == 1 and len(c) == 1 and sin(p) != k: mejor[(p, k)] = c[0]
+        # el nombre largo y el corto de un mismo municipio («Santa Cruz de Barahona» y «Barahona»): queda el corto
+        for k, n in L:
+            c = [n2 for k2, n2 in L if k2 != k and k.endswith(" de " + k2)]
+            if len(c) == 1: mejor[(p, k)] = c[0]
     for f in filas:
         if f.get("mun"): f["mun"] = mejor[(docs[f["d"]]["prov"], sin(f["mun"]))]
     return docs, filas
