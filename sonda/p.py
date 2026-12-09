@@ -206,6 +206,10 @@ def arbol(p):
         TREE[p]=(STRtree(G_),G_,K_)
     return TREE[p]
 UT=None
+SECT=json.load(open("sonda/sect_pub.json"))
+def clave_s(n):
+    x=sin(n);x=re.sub(r"\bvalor promedio\b.*$","",x);x=re.sub(r"\s+valor$","",x);x=re.sub(r"^(sector|ensanche|ens\.?|urbanizacion|urb\.?|residencial|res\.?|barrio|bo\.?)\s+","",x);x=re.sub(r"^(de|del)\s+","",x)
+    return re.sub(r"[^a-z0-9]+"," ",x).strip()
 OUT={};APR={};ST=collections.Counter();LOG=[]
 for p,D in NOM.items():
     R={};F={}
@@ -225,30 +229,60 @@ for p,D in NOM.items():
         tk=tkey(tramo) if tramo else ""
         tc=tipo(nom);k0=k;k=(tc+":"+k0) if tc else k0
         base=None;otro=False
-        for paso_,CX in ([(0,CTT[tc])] if tc else [])+[(1,CT)]:
+        # candidatos: mismo nombre (exacto, contenido o parecido), del mismo tipo de vía y de cualquier tipo
+        sb=None
+        ks_=clave_s(sec)
+        for cn,cm,x0_,y0_,x1_,y1_ in SECT.get(p,[]):
+            if cn==ks_ and (not cm or cm==mun):
+                mg=max(0.0025,0.25*max(x1_-x0_,y1_-y0_));sb=(x0_-mg,y0_-mg,x1_+mg,y1_+mg);break
+        Yr=Zr=None
+        if y and z:
+            Yr,qy_=refer(CT[p],y,munde(mun,p));Zr,qz_=refer(CT[p],z,munde(mun,p))
+        A_=set(k0.split());pool=[]
+        for same,CX in ([(1,CTT[tc])] if tc else [])+[(0,CT)]:
             for pi,pp in enumerate(orden):
                 c=CX[pp];g=munde(mun,pp) if pi==0 else None
-                q=c.viejo(k0) if pi==0 else (k0 if k0 in c.O else None)
-                if q and (pi or not g or c.enmun(q,g) or paso_==1): base=(c,q,g,pp,"ok" if pi==0 else "vecina");break
-            if not base:
+                qs=[]
+                if k0 in c.O: qs.append((k0,2))
+                if pi==0 and any(len(t)>=4 for t in A_):
+                    for q in c.keys:
+                        if q!=k0 and (A_<=c.tks[q] or c.tks[q]<=A_) and any(len(t)>=4 for t in (A_&c.tks[q])) and abs(len(c.tks[q])-len(A_))<=2: qs.append((q,1))
+                    qf=c.flex(k0,g)
+                    if qf and all(qf!=q for q,_ in qs): qs.append((qf,0))
+                for q,ex in qs[:14]:
+                    segs=c.enmun(q,g) if pi==0 else c.O[q]
+                    if not segs: continue
+                    es=0
+                    if sb: es=1 if any(sb[0]<=pt_[0]<=sb[2] and sb[1]<=pt_[1]<=sb[3] for x_ in segs for pt_ in x_) else 0
+                    ec=0
+                    if Yr or Zr:
+                        try:
+                            mx_=mls(segs)
+                            for R_ in (Yr,Zr):
+                                if R_:
+                                    a_=nearest_points(mx_,mls(R_))
+                                    if a_[0].distance(a_[1])<0.0007: ec+=1
+                        except Exception: pass
+                    pool.append(((es,ec,same,ex,-abs(len(c.tks.get(q,()))-len(A_)),sum(len(x_) for x_ in segs)),c,q,g,pp,pi,same,ex))
+        if pool:
+            pool.sort(key=lambda r:r[0],reverse=True)
+            sc,c,q,g,pp,pi,same,ex=pool[0]
+            if sb and sc[0]==0 and sc[1]==0: ST["sin_evidencia_sector"]+=1;LOG.append(f"FUERASECTOR {p} | {mun} | {sec} | {nom}  ->  {c.N.get(q,q)}")
+            base=(c,q,g,pp,("ok" if ex==2 else "flex") if pi==0 else "vecina");otro=bool(tc) and not same
+        if not base:
+            pt=partes(nom)
+            if pt and pt[0] and via(pt[0]):
+                kb=via(pt[0])
                 for pi,pp in enumerate(orden):
-                    c=CX[pp];g=munde(mun,pp) if pi==0 else None
-                    q=c.flex(k0,g)
-                    if q: base=(c,q,g,pp,"flex");break
-            if not base:
-                pt=partes(nom)
-                if pt and pt[0] and via(pt[0]):
-                    kb=via(pt[0])
-                    for pi,pp in enumerate(orden):
-                        c=CX[pp];g=munde(mun,pp) if pi==0 else None
-                        qb=kb if kb in c.O else c.flex(kb,g)
-                        if qb and c.enmun(qb,g): base=(c,qb,g,pp,"tramo");break
-            if base:
+                    c=CT[pp];g=munde(mun,pp) if pi==0 else None
+                    qb=kb if kb in c.O else c.flex(kb,g)
+                    if qb and c.enmun(qb,g): base=(c,qb,g,pp,"tramo");break
+        if base:
                 otro=bool(tc) and paso_==1
                 break
         if base:
             c,q,g,pp,how=base;ST["V_"+how+("_otro_tipo" if otro else "")]+=1
-            X=c.O[q] if how in("ok","vecina") else (c.enmun(q,g) or c.O[q])
+            X=(c.enmun(q,g) or c.O[q]) if pp==p else c.O[q]
             pon(k,X)
             if how!="ok" or otro:
                 F[k]=c.N.get(q,q)+(" · "+pp if how=="vecina" else "")+(" · otro tipo de vía" if otro else "")
