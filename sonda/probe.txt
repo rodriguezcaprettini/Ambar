@@ -1,28 +1,15 @@
-aduanas: archivos 385 otros 0 tops ['fuente', 'titulo', 'ver', 'compacto', 'grupos', 'archivos', 'ultimo', 'notas', 'hash', 'actualizado']
-aduanas_det: archivos 0 otros 0 tops ['fuente', 'titulo', 'ver', 'compacto', 'grupos', 'archivos', 'ultimo', 'hash', 'actualizado']
-banca: archivos 0 otros 2 tops ['fuente', 'titulo', 'grupos', 'ultimo', 'pendientes', 'tipos', 'compacto', 'entidades', 'archivos', 'hash', 'actualizado']
-banca_det: archivos 0 otros 0 tops ['fuente', 'titulo', 'grupos', 'ultimo', 'pendientes', 'tipos', 'compacto', 'hash', 'actualizado']
-banca_ent: archivos 0 otros 0 tops ['fuente', 'titulo', 'grupos', 'ultimo', 'pendientes', 'tipos', 'compacto', 'hash', 'actualizado']
-banca_ind: archivos 0 otros 0 tops ['fuente', 'titulo', 'grupos', 'ultimo', 'pendientes', 'tipos', 'compacto', 'hash', 'actualizado']
-bancos_eeff: archivos 1456 otros 42 tops ['grupos', 'archivos', 'sitios', 'actualizado']
-bcpub: archivos 1088 otros 1 tops ['fuente', 'cats', 'items', 'hash']
-catastro: archivos 0 otros 56 tops ['fuente', 'titulo', 'url', 'docs', 'dic', 'cols', 'filas', 'prov', 'series', 'tarifa', 'tarifa_url', 'hash']
-dgii: archivos 518 otros 0 tops ['fuente', 'titulo', 'ver', 'compacto', 'grupos', 'archivos', 'ultimo', 'hash', 'actualizado']
-emdocs: archivos 3378 otros 74 tops ['actualizado', 'ents']
-externo: archivos 101 otros 0 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'mod', 'actualizado']
-feller: archivos 0 otros 774 tops ['fuente', 'actualizado', 'ents']
-fiscal: archivos 35 otros 0 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'mod', 'actualizado']
-fx: archivos 0 otros 0 tops ['fuente', 'ref', 'ef', 'ag', 'otras', 'sondeo', 'vol', 'der', 'may', 'mayvol', 'volumen', 'actualizado']
-hacienda: archivos 388 otros 0 tops ['fuente', 'titulo', 'ver', 'compacto', 'grupos', 'archivos', 'ultimo', 'hash', 'actualizado']
-macro: archivos 32 otros 0 tops ['fuente', 'meta', 'fechas', 'series', 'nombres', 'grupos', 'art', 'pond_grupos', 'archivos', 'hash', 'actualizado']
-micm: archivos 416 otros 23 tops ['fuente', 'titulo', 'ver', 'grupos', 'archivos', 'semana', 'hash', 'actualizado']
-monetario: archivos 294 otros 0 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'mod', 'sub_ult', 'actualizado']
-one: archivos 27 otros 14 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'actualizado']
-pagos: archivos 269 otros 0 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'actualizado']
-ratios_emisores: archivos 33 otros 0 tops ['actualizado', 'ents']
-simv: archivos 0 otros 1 tops ['fuente', 'actualizado', 'rf', 'rv', 'cust_emi', 'cust_ins', 'cust_n', 'grupos', 'bcrd_venc']
-sipen: archivos 2813 otros 1 tops ['fuente', 'titulo', 'ver', 'compacto', 'grupos', 'archivos', 'ultimo', 'hash', 'actualizado']
-sreal: archivos 48 otros 1 tops ['fuente', 'grupos', 'archivos', 'hash', 'mod', 'actualizado']
-trabajo: archivos 83 otros 0 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'mod', 'actualizado']
-turismo: archivos 222 otros 1 tops ['fuente', 'titulo', 'grupos', 'archivos', 'hash', 'mod', 'actualizado']
-viviendas: archivos 79 otros 17 tops ['fuente', 'titulo', 'grupos', 'archivos', 'notas', 'icdv_url', 'lic_sec', 'lic_info', 'roe_bar', 'roe_info', 'hash', 'actualizado']
+ral-america/dominican_republic-latest.osm.pbf 0 
+Traceback (most recent call last):
+  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 64, in <module>
+    H().apply_file("/tmp/dr.pbf",locations=True,idx="flex_mem")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/osmium/simple_handler.py", line 61, in apply_file
+    self._apply_object(filename, locations, idx, filters)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/osmium/simple_handler.py", line 96, in _apply_object
+    apply(rd, *handlers)
+    ~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 48, in way
+    for i in tp.query(mid):
+             ^^
+UnboundLocalError: cannot access local variable 'tp' where it is not associated with a value
