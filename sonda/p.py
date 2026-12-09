@@ -1,6 +1,6 @@
 import sys,json,gzip,re,collections
 sys.path.insert(0,"scripts");import supa
-FILES="aduanas aduanas_det banca banca_det banca_ent banca_ind bancos_eeff bcpub catastro dgii emdocs externo feller fiscal fx hacienda macro micm monetario one pagos ratios_emisores simv sipen sreal trabajo turismo viviendas data".split()
+FILES="aduanas aduanas_det banca banca_det banca_ent banca_ind bancos_eeff bcpub catastro dgii emdocs externo feller fiscal fx hacienda macro micm monetario one pagos ratios_emisores simv sipen sreal trabajo turismo viviendas".split()
 EXT=re.compile(r"\.(xlsx?|xlsm|pdf|csv|zip|ods|rar)(\?|$|#)",re.I)
 LAB=("t","n","titulo","nombre","tit","name","g","nom","d","desc","label","arch","fte","f","p","periodo","e","ed")
 OUT={};log=[]
@@ -29,7 +29,7 @@ for f in FILES:
                 elif isinstance(x,(dict,list)): walk(x,path,lab or ctx)
     walk(J,"","")
     arch=[(u,)+v for u,v in U.items() if EXT.search(u)];otros=[(u,)+v for u,v in U.items() if not EXT.search(u)]
-    OUT[f]={"tops":tops,"n_arch":len(arch),"n_otros":len(otros),"arch":arch[:1500],"otros":otros[:150],"dom":collections.Counter(re.sub(r"^https?://([^/]+).*",r"\1",u) for u in U).most_common(8),"paths":collections.Counter(a[1] for a in arch).most_common(25)}
+    OUT[f]={"tops":tops,"n_arch":len(arch),"n_otros":len(otros),"arch":arch[:8000],"otros":otros[:900],"dom":collections.Counter(re.sub(r"^https?://([^/]+).*",r"\1",u) for u in U).most_common(8),"paths":collections.Counter(a[1] for a in arch).most_common(25)}
     log.append(f"{f}: archivos {len(arch)} otros {len(otros)} tops {tops[:12]}")
 open("sonda/probe.txt","w").write("\n".join(log))
 gzip.open("sonda/fuentes.json.gz","wt",encoding="utf-8").write(json.dumps(OUT,ensure_ascii=False))
