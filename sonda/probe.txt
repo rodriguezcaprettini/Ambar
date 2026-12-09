@@ -1,15 +1,4 @@
 ral-america/dominican_republic-latest.osm.pbf 0 
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 64, in <module>
-    H().apply_file("/tmp/dr.pbf",locations=True,idx="flex_mem")
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/osmium/simple_handler.py", line 61, in apply_file
-    self._apply_object(filename, locations, idx, filters)
-    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/osmium/simple_handler.py", line 96, in _apply_object
-    apply(rd, *handlers)
-    ~~~~~^^^^^^^^^^^^^^^
-  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 48, in way
-    for i in tp.query(mid):
-             ^^
-UnboundLocalError: cannot access local variable 'tp' where it is not associated with a value
+vías OSM con nombre 49996 provincias 32
+{'V': 2253, 'V_ok': 1663, 'tramo_sin_ref': 603, 'tramo_recortado': 557, 'tramo_cruce_lejos': 642, 'V_ok_otro_tipo': 188, 'V_cruces': 16, 'V_vecina': 70, 'no_sin_ref': 28, 'V_no': 204, 'V_flex_otro_tipo': 13, 'V_tramo': 3, 'V_flex': 41, 'cruces_sin_calle': 17, 'cruces_ambiguo': 14, 'basura': 53, 'V_vecina_otro_tipo': 2, 'tramo_sin_largo': 2} {'ways': 49996, 'costa': 1477} ríos 293 sin nombre 98542
+geo_vias MB 0.807106
