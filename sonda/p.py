@@ -1,3 +1,6 @@
+import subprocess,sys,site,importlib
+subprocess.run([sys.executable,"-m","pip","install","-q","--user","pypdf","requests","beautifulsoup4"],check=False)
+sys.path.append(site.getusersitepackages());importlib.invalidate_caches()
 import sys,json,gzip
 sys.path.insert(0,"sonda");import catastro as c
 DOC=c.listado();log=[f"docs {len(DOC)}"]
