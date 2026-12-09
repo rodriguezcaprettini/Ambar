@@ -12,7 +12,6 @@ LEJOS Santo Domingo | Santo Domingo Este | Los Trinitarios | Carretera Mella (Bo
 LEJOS Santo Domingo | Santo Domingo Este | Los Trinitarios | Av. Charles de Gaulle [Desde la Carretera Mella (Boulevard Pedro Lama) hasta la Carretera de Mendoza]  ->  Avenida Charles de Gaulle
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida Las Américas [Desde el Río Ozama hasta la Avenida Faro a Colón]  ->  Autopista Las Américas
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida 25 de Febrero [Desde el Río Ozama hasta la Avenida Faro a Colón]  ->  Avenida 25 de Febrero
-LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida España [Desde la Avenida Mirador del Este hasta la Avenida Las Américas]  ->  Boulevard Johnny Pacheco
 OTROTIPO Santo Domingo | Santo Domingo Este | Calle Jacinto de los Santos  ->  Calle Jacinto de los Santos
 OTROTIPO Santo Domingo | Santo Domingo Este | Autopista de San Isidro  ->  Calle San Isidro
 LEJOS Santo Domingo | Santo Domingo Este | Los Tres Ojos | Autopista de San Isidro [Desde la Autopista Las Américas hasta la Avenida Charles de Gaulle]  ->  Calle San Isidro
@@ -60,7 +59,7 @@ LEJOS Santo Domingo | Santo Domingo Norte | Mirador Norte | Av. Presidente Jacob
 LEJOS Santo Domingo | Santo Domingo Norte | Colonia De Los Doctores | Av. Hermanas Mirabal [Desde la Av. Jacobo Majluta hasta la Av. Emma Balaguer]  ->  Avenida Hermanas Mirabal
 FLEX Santo Domingo | Santo Domingo Norte | Av. Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte | Salome Ureña De Henriquez | Avenida Los Restauradores [Desde el río Ozama hasta la calle Héctor J. Díaz]  ->  Avenida Los Restauradores
-LEJOS Santo Domingo | Santo Domingo Norte | Salome Ureña De Henriquez | Calle Héctor J. Díaz [Desde la avenida Los Restauradores hasta la Av. Charles de Gaulle]  ->  Calle Héctor J. Díaz
+VECINA Santo Domingo | Santo Domingo Norte | Calle Héctor J. Díaz  ->  Calle Héctor J. Díaz
 OTROTIPO Santo Domingo | Santo Domingo Norte | Carretera a La Victoria  ->  Calle Victoria
 LEJOS Santo Domingo | Santo Domingo Norte | Lotes Y Servicios | Carretera a La Victoria [Desde la Av. Charles de Gaulle hasta el Arroyo Yuca]  ->  Calle Victoria
 OTROTIPO Santo Domingo | Santo Domingo Norte | Carretera a La Victoria  ->  Calle Victoria
@@ -100,13 +99,10 @@ LEJOS Santo Domingo | Los Alcarrizos | No. 32-05-003 | CALLE DUARTE [Desde la En
 NO Santo Domingo | Los Alcarrizos | Mercasid []
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida Las Américas [Desde el Río Ozama hasta la avenida Faro a Colón]  ->  Autopista Las Américas
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida 25 de Febrero [Desde el Río Ozama hasta la avenida Faro a Colón]  ->  Avenida 25 de Febrero
-LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida España [Desde la avenida Mirador del Este hasta la avenida Las Américas]  ->  Boulevard Johnny Pacheco
-LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida Mirador del Este [Desde la avenida España hasta la avenida Boulevard del Faro]  ->  Avenida Mirador del Este
 FLEX Santo Domingo | Santo Domingo Este | Carretera Mella  ->  Carretera Ramón Matías Mella
 FLEX Santo Domingo | Santo Domingo Este | Avenida Presidente. Rafael Estrella Ureña  ->  Avenida Presidente Estrella Ureña
 LEJOS Santo Domingo | Santo Domingo Este | Los Mina Sur | Avenida San Vicente de Paúl [Desde la avenida Fernández de Navarrete hasta el Río Ozama]  ->  Avenida San Vicente de Paúl
 FLEX Santo Domingo | Santo Domingo Este | Carretera Mella  ->  Carretera Ramón Matías Mella
-LEJOS Santo Domingo | Santo Domingo Este | Los Tres Brazos | Prolongación Avenida Venezuela [Desde avenida San Vicente de Paúl hasta la Calle Pablo Neruda]  ->  Avenida Venezuela
 FLEX Santo Domingo | Santo Domingo Este | Carretera Mella  ->  Carretera Ramón Matías Mella
 LEJOS Santo Domingo | Santo Domingo Este | Cancino | Carretera Mella [Desde la calle Diego de Ocampo hasta la avenida Charles de Gaulle]  ->  Carretera Ramón Matías Mella
 FLEX Santo Domingo | Santo Domingo Este | Prolongacón Avenida Charles de Gaulle  ->  Avenida Charles de Gaulle
@@ -136,7 +132,6 @@ LEJOS Santo Domingo | Santo Domingo Este | Los Tres Ojos | Autopista Las Améric
 OTROTIPO Santo Domingo | Santo Domingo Este | Autopista de San Isidro  ->  Calle San Isidro
 LEJOS Santo Domingo | Santo Domingo Este | Los Tres Ojos | Autopista de San Isidro [Desde la avenida San Vicente de Paúl hasta la avenida Charles de Gaulle]  ->  Calle San Isidro
 LEJOS Santo Domingo | Santo Domingo Este | Los Tres Ojos | Av. Mirador del Este (Ecológica) [Desde la autopista de San Isidro hasta la avenida Charles de Gaulle]  ->  Avenida Mirador del Este
-LEJOS Santo Domingo | Santo Domingo Este |  | Avenida España [Desde la avenida Mirador del Este hasta la Terminal Esso]  ->  Boulevard Johnny Pacheco
 LEJOS Santo Domingo | Santo Domingo Este |  | Calle 4ta [Desde la avenida 26 de Enero hasta la avenida Mirador del Este]  ->  Calle 4ta
 FLEX Santo Domingo | Santo Domingo Este | Carretera Mella  ->  Carretera Ramón Matías Mella
 FLEX Santo Domingo | Santo Domingo Este | Carretera de Mendoza  ->  Carretera A Mendoza
@@ -206,17 +201,13 @@ FLEX Santo Domingo | Santo Domingo Este | Carretera de Mendoza  ->  Carretera A 
 LEJOS Santo Domingo | Santo Domingo Este | Mendoza | Carretera de Mendoza [Desde la AV. San Vicente de Paúl hasta el Camino de Mandinga]  ->  Carretera A Mendoza
 TRAMO Santo Domingo | Santo Domingo Este | Carretera Mella (Boulevard Pedro Lama)Desde la AV. San Vicente de Paúl hasta la Camino de Mandinga  ->  Carretera Mella
 FLEX Santo Domingo | Santo Domingo Este | Avenida Faro a Colón Avenida 25 de Febrero  ->  Avenida Faro a Colón
-LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida España [Desde la A: Mirador del Este hasta la avenida Las Américas]  ->  Boulevard Johnny Pacheco
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida Faro a Colon [Desde la A: Las Américas hasta la Av. Boulevard del Faro]  ->  Avenida Faro a Colón
 FLEX Santo Domingo | Santo Domingo Este | Avenida Mirador  ->  Avenida Mirador del Este
-LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida Mirador [del Este Desde la avenida España hasta la avenida Boulevard del Faro]  ->  Avenida Mirador del Este
-LEJOS Santo Domingo | Santo Domingo Este | Los Mameyes | Avenida España [Desde la Av. Mirador del Este hasta la Terminal Esso (Norte)]  ->  Boulevard Johnny Pacheco
 LEJOS Santo Domingo | Santo Domingo Este | Los Mameyes | Calle 4ta. [Desde la avenida 26 de Enero hasta la avenida Mirador del Este]  ->  Calle 4ta
 LEJOS Santo Domingo | Santo Domingo Este | Los Mameyes | Avenida 26 de Enero [Desde la Av. España hasta la calle 4ta (Jacinto de los Santos)]  ->  Avenida 26 de Enero
 OTROTIPO Santo Domingo | Santo Domingo Este | Autopista de San Isidro  ->  Calle San Isidro
 FLEX Santo Domingo | Santo Domingo Este | Av. Mirador  ->  Avenida Mirador del Este
 LEJOS Santo Domingo | Santo Domingo Este | Los Tres Ojos | Av. Mirador [del Este (Ecológica) Desde la autopista de San Isidro hasta la Av. Charles de Gaulle]  ->  Avenida Mirador del Este
-LEJOS Santo Domingo | Santo Domingo Este | Reparto Los Tres Brazos | Prolongación Avenida Venezuela [Desde Prol. Av. San Vicente de Paul hasta la Calle Pablo Neruda]  ->  Avenida Venezuela
 FLEX Santo Domingo | Santo Domingo Este | Carretera Mella  ->  Carretera Ramón Matías Mella
 FLEX Santo Domingo | Santo Domingo Este | Carretera Mella  ->  Carretera Ramón Matías Mella
 FLEX Santo Domingo | Santo Domingo Este | Avenida Presidente. Rafael Estrella Ureña  ->  Avenida Presidente Estrella Ureña
@@ -275,16 +266,17 @@ LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | av. Hermanas mirabal [
 LEJOS Santo Domingo | Santo Domingo Norte | Carlos Alvarez | av. Hermanas mirabal [desde jacobo majluta hasta carretera san felipe]  ->  Avenida Hermanas Mirabal
 NO Santo Domingo | Santo Domingo Norte | desde arroyo licey a carretera mata san juan []
 FLEX Santo Domingo | Santo Domingo Norte | carretera san felipe a yamasa  ->  Carretera San Felipe
-FLEX Sánchez Ramírez | Sánchez Ramírez | Calle Sánchez  ->  Calle Juan Sánchez Ramírez
-BASURA Sánchez Ramírez | Sánchez Ramírez | combustible a la salida hacia la cueva
+OTROTIPO Sánchez Ramírez | Cotuí | Calle Sánchez  ->  Sánchez
+BASURA Sánchez Ramírez | Cotuí | combustible a la salida hacia la cueva
 FLEX Sánchez Ramírez | Fantino | Av. DUARTE  ->  Avenida Juan Pablo Duarte
 OTROTIPO Sánchez Ramírez | Fantino | Av. Juan Sánchez Ramírez  ->  Juan Sánchez Ramírez
 LEJOS Sánchez Ramírez | Fantino |  | Av. Juan Sánchez Ramírez [Desde la Av. Duarte hasta La Calle Mercedes]  ->  Juan Sánchez Ramírez
 BASURA Sánchez Ramírez | Villa La Mata | 
-FLEX Sánchez Ramírez | Sánchez Ramírez | Calle Sánchez  ->  Calle Juan Sánchez Ramírez
-TRAMO Sánchez Ramírez | Sánchez Ramírez | Av. DUARTE, Todo el tamos de dicha avenida entrada y salida  ->  Duarte
-OTROTIPO Sánchez Ramírez | Sánchez Ramírez | Av. Juan Sánchez Ramirez,  ->  Juan Sánchez Ramírez
-LEJOS Sánchez Ramírez | Sánchez Ramírez | Municipio Fantino | Av. Juan Sánchez Ramirez, [Desde la avenida Duarte hasta la calle Mercedes]  ->  Juan Sánchez Ramírez
+OTROTIPO Sánchez Ramírez | Cotuí | Avenida María Trinidad Sánchez  ->  Calle María Trinidad Sánchez
+OTROTIPO Sánchez Ramírez | Cotuí | Calle Sánchez  ->  Sánchez
+TRAMO Sánchez Ramírez | Cotuí | Av. DUARTE, Todo el tamos de dicha avenida entrada y salida  ->  Duarte
+OTROTIPO Sánchez Ramírez | Cotuí | Av. Juan Sánchez Ramirez,  ->  Sánchez
+LEJOS Sánchez Ramírez | Cotuí | Municipio Fantino | Av. Juan Sánchez Ramirez, [Desde la avenida Duarte hasta la calle Mercedes]  ->  Sánchez
 FLEX Monseñor Nouel | Bonao | Carretera Duarte Vieja  ->  Avenida Duarte
 FLEX Monseñor Nouel | Bonao | Av. Juan Bosch (Av. Libertad)  ->  Avenida Profesor Juan Bosch / Avenida Libertad
 FLEX Monseñor Nouel | Bonao | Avenida La Hortensia  ->  Avenida de las Hortensias
@@ -292,7 +284,6 @@ FLEX Monseñor Nouel | Bonao | Av. Juan Bosch (Av. Libertad)  ->  Avenida Profes
 OTROTIPO Monseñor Nouel | Bonao | Av. Juan Bosch (Av. Libertad)  ->  Calle San Juan
 LEJOS Monseñor Nouel | Bonao | Santa Rosa | Av. Juan Bosch (Av. Libertad) [Desde la Av. Aniana Vargas hasta la Av. Duarte]  ->  Calle San Juan
 FLEX Monseñor Nouel | Bonao | Carretera Duarte Vieja (Av. Duarte)  ->  Avenida Duarte
-FUERASECTOR Monseñor Nouel | Bonao | La Fe | Carretera Duarte Vieja  ->  Avenida Duarte
 FLEX Monseñor Nouel | Bonao | Carretera Duarte Vieja  ->  Avenida Duarte
 VECINA Distrito Nacional | Distrito Nacional | Carretera La Isabela  ->  Avenida Alfonso Moreno Martínez
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Manzano | Carretera La Isabela [Desde la Calle Alfonso Moreno Martínez hasta la Calle Florencia]  ->  Avenida Alfonso Moreno Martínez
@@ -317,22 +308,19 @@ LEJOS Distrito Nacional | Distrito Nacional | Villas Agrícolas | Avenida Nicola
 VECINA Distrito Nacional | Distrito Nacional | Avenida Paseo de Los Reyes Católicos  ->  Avenida Paseo de los Reyes Católicos
 LEJOS Distrito Nacional | Distrito Nacional | Cristo Rey | Avenida Pedro Livio Cedeño [Desde la Av. Máximo Gómez hasta la calle 39]  ->  Avenida Pedro Livio Cedeño
 LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Avenida República de Colombia [Desde la Av. Jacobo Majluta hasta la Av. Monumental]  ->  Avenida República de Colombia
-FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Carretera Duarte Vieja
-LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Autopista Duarte [Desde la Calle Santo Cerro hasta la Av. Monumental]  ->  Carretera Duarte Vieja
-LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Avenida Monumental [Desde la Autopista Duarte hasta el Arroyo Manzano]  ->  Avenida Monumental
+LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Autopista Duarte [Desde la Calle Santo Cerro hasta la Av. Monumental]  ->  Autopista Duarte
 FUERASECTOR Distrito Nacional | Distrito Nacional | Los Ríos | Avenida Sol Poniente (Coronel Juan María Lora Fernández)  ->  Avenida Sol Poniente
 VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente (Coronel Juan María Lora Fernández)  ->  Avenida Sol Poniente
 LEJOS Distrito Nacional | Distrito Nacional | Los Ríos | Avenida Sol Poniente (Coronel Juan María Lora Fernández) [Desde la Av. República de Colombia hasta la Av. De Los Próceres]  ->  Avenida Sol Poniente
 LEJOS Distrito Nacional | Distrito Nacional | Los Ríos | Avenida de Los Próceres [Desde la Av. República de Colombia hasta la Autopista Duarte]  ->  Avenida de los Próceres
-FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Carretera Duarte Vieja
-LEJOS Distrito Nacional | Distrito Nacional | Los Ríos | Autopista Duarte [Desde la Av. de Los Próceres hasta la Av. Principal]  ->  Carretera Duarte Vieja
+FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Avenida Juan Pablo Duarte
+LEJOS Distrito Nacional | Distrito Nacional | Los Ríos | Autopista Duarte [Desde la Av. de Los Próceres hasta la Av. Principal]  ->  Avenida Juan Pablo Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Ensanche La Fe | Avenida Pedro Livio Cedeño [Desde la Av. Máximo Gómez hasta la Av. Lope de Vega]  ->  Avenida Pedro Livio Cedeño
 FLEX Distrito Nacional | Distrito Nacional | Avenida Ortega y Gasset  ->  Avenida José Ortega y Gasset
 FLEX Distrito Nacional | Distrito Nacional | Avenida Ortega y Gasset  ->  Avenida José Ortega y Gasset
 LEJOS Distrito Nacional | Distrito Nacional | Villa Juana | Avenida Pedro Livio Cedeño [Desde la Av. Máximo Gómez hasta la Av. Duarte]  ->  Avenida Pedro Livio Cedeño
 FLEX Distrito Nacional | Distrito Nacional | Avenida Duarte  ->  Avenida Juan Pablo Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Villa Consuelo | Avenida 27 de Febrero [Desde la Av. San Martín hasta la Av. Duarte]  ->  Expreso 27 de Febrero
-BASURA Distrito Nacional | Distrito Nacional | RD
 FLEX Distrito Nacional | Distrito Nacional | Avenida Duarte  ->  Avenida Juan Pablo Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Mejoramiento Social | Avenida 27 de Febrero [Desde la Av. Josefa Brea hasta la Av. Duarte]  ->  Expreso 27 de Febrero
 LEJOS Distrito Nacional | Distrito Nacional | María Auxiliadora | Avenida Padre Castellanos [Desde la Calle Albert Thomas hasta la Ave. Francisco del Rosario Sanchez]  ->  Avenida Padre Castellanos
@@ -346,26 +334,22 @@ LEJOS Distrito Nacional | Distrito Nacional | San Carlos | Avenida 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | Avenida Mella  ->  Avenida Ramón Matías Mella
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle 30 de Marzo  ->  Avenida 30 de Marzo
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | San Gerónimo | Avenida Núñez de Cáceres [Desde la Av. John F. Kennedy hasta la Av. Gustavo Mejía]  ->  Avenida José Núñez de Cáceres
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | San Gerónimo | Avenida Luperón [Desde la Av. Gustavo Mejía Ricart hasta la Av. John F. Kennedy]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Los Prados | Avenida Núñez de Cáceres [Desde la Av. Gustavo Mejía Ricart hasta la Av. John F. Kennedy]  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Julieta Morales | Avenida Gustavo Mejía Ricart [Desde la Av. Winston Churchill hasta la Calle Doctor Fernando A. Defilló]  ->  Avenida Gustavo Mejía Ricart
 LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida 27 de Febrero [Desde la Calle Teodoro Chasseriau hasta la Av. Luperón]  ->  Expreso 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida Luperón [Desde la Av. 27 de Febrero hasta la Av. Gustavo Mejía Ricart]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Los Millones | Avenida Núñez de Cáceres [Desde la Av. 27 de Febrero hasta la Av. Gustavo Mejía Ricart]  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Ensanche Quisqueya | Avenida Gustavo Mejía Ricart [Desde la calle Doctor Fernando A. Defilló hasta la Av. Winston Churchill]  ->  Avenida Gustavo Mejía Ricart
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle Doctor Fernando A. Defilló  ->  Av. Dr. Fernando Arturo Defilló
-LEJOS Distrito Nacional | Distrito Nacional | Ensanche Quisqueya | Calle Doctor Fernando A. Defilló [Desde la Av. 27 de Febrero hasta la Av. Gustavo Mejía Ricart]  ->  Av. Dr. Fernando Arturo Defilló
 LEJOS Distrito Nacional | Distrito Nacional | La Julia | Avenida José Contreras [Desde la Av. Alma Mater hasta la Av. Winston Churchill]  ->  Avenida José Contreras
 LEJOS Distrito Nacional | Distrito Nacional | La Julia | Avenida Winston Churchill [Desde la Av. José Contreras hasta la Av. 27 de Febrero]  ->  Avenida Winston Churchill
 CRUCES Distrito Nacional | Distrito Nacional | Avenida Abram Lincoln [Desde la Av. José Contreras hasta la Av. 27 de Febrero]  ->  Avenida Abraham Lincoln  (candidatas 7, por nombre 1)
 FLEX Distrito Nacional | Distrito Nacional | Avenida Bolívar  ->  Avenida Simón Bolívar
+LEJOS Distrito Nacional | Distrito Nacional | Gascue | Avenida George Washington [Desde la Av. Pte. Vicini Burgos hasta la Av. Máximo Gómez]  ->  Avenida George Washington
+LEJOS Distrito Nacional | Distrito Nacional | Gascue | Avenida Máximo Gómez [Desde la Av. George Washington hasta la Av. México]  ->  Avenida Máximo Gómez
 FLEX Distrito Nacional | Distrito Nacional | Avenida Mella  ->  Avenida Ramón Matías Mella
 LEJOS Distrito Nacional | Distrito Nacional | Ciudad Colonial | Calle Palo Hincado [Desde la Calle Mella hasta la Paseo Presidente Billini]  ->  Calle Palo Hincado
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria Rd$25,000.00 | Avenida Máximo Gómez [Desde la Av. George Washington hasta la Av. José Contreras]  ->  Avenida Máximo Gómez
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria Rd$25,000.00 | Avenida George Washington [Desde la Av. Máximo Gómez hasta la Av. Abraham Lincoln]  ->  Avenida George Washington
 FLEX Distrito Nacional | Distrito Nacional | Avenida Jiménez Moya  ->  Avenida Comandante Enrique Jiménez Moya
 FLEX Distrito Nacional | Distrito Nacional | Bienvenido Diaz)  ->  Calle Ramón Bienvenido Díaz
 LEJOS Distrito Nacional | Distrito Nacional | Bella Vista | Avenida Winston Churchill [Desde la Av. 27 de Febrero hasta la Av. Mirador Sur]  ->  Avenida Winston Churchill
@@ -376,12 +360,11 @@ LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida 27 de Febre
 FLEX Distrito Nacional | Distrito Nacional | Avenida Presidente Antonio Guzmán (Privada)  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida Enriquillo [Desde la Av. Pte. Antonio Guzmán (Privada) hasta la Av. Luperón]  ->  Avenida Enriquillo
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida Luperón [Desde la Av. Enriquillo hasta la Av. 27 de Febrero]  ->  Avenida Gregorio Luperón
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida Rómulo Betancourt [Desde la Av. Pte. Antonio Guzmán (Privada) hasta la Av. Luperón]  ->  Avenida Rómulo Betancourt
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | Avenida Enriquillo [Desde la Av. Luperón hasta la Av. Pte. Antonio Guzmán (Privada)]  ->  Avenida Enriquillo
 FLEX Distrito Nacional | Distrito Nacional | Avenida Presidente Antonio Guzmán (Privada)  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | Avenida Anacaona [Desde la Av. Presidente Antonio Guzmán (Privada) hasta la Av. Luperón]  ->  Avenida Anacaona
-FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
+VECINA Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | Avenida Luperón [Desde la Av. Anacaona hasta la Av. Enriquillo]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
 FLEX Distrito Nacional | Distrito Nacional | Avenida Presidente Antonio Guzmán (Privada)  ->  Avenida Presidente Antonio Guzmán Fernández
@@ -401,8 +384,11 @@ LEJOS Distrito Nacional | Distrito Nacional | Ciudad Colonial | Calle Palo Hinca
 LEJOS Distrito Nacional | Distrito Nacional | Ciudad Colonial | Avenida George Washington [Desde la Calle Palo Hincado hasta la Calle Arzobispo Meriño]  ->  Avenida George Washington
 FUERASECTOR Distrito Nacional | Distrito Nacional | Ciudad Colonial | Avenida Francisco A. Caamaño (Avenida del Puerto)  ->  Calle Caamaño
 OTROTIPO Distrito Nacional | Distrito Nacional | Avenida Francisco A. Caamaño (Avenida del Puerto)  ->  Calle Caamaño
+LEJOS Distrito Nacional | Distrito Nacional | Gazcue | Avenida George Washington [Desde la Ave. Máximo Gómez hasta la Ave. Pte. Vicini Burgos]  ->  Avenida George Washington
 FLEX Distrito Nacional | Distrito Nacional | Avenida Bolívar  ->  Avenida Simón Bolívar
+LEJOS Distrito Nacional | Distrito Nacional | Gazcue | Avenida Máximo Gómez [Desde la Avenida George Washington hasta la Avenida México]  ->  Avenida Máximo Gómez
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle 30 de Marzo  ->  Avenida 30 de Marzo
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria | Avenida George Washington [Desde la Ave. Abraham Lincoln hasta la Ave. Máximo Gómez]  ->  Avenida George Washington
 FLEX Distrito Nacional | Distrito Nacional | Avenida Bolívar  ->  Avenida Simón Bolívar
 LEJOS Distrito Nacional | Distrito Nacional | Mata Hambre | Avenida Independencia [Desde la Avenida Jiménez Moya hasta la Avenida Abraham Lincoln]  ->  Avenida Independencia
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle Correa y Cidrón  ->  Avenida Doctor Bernardo Correa y Cidrón
@@ -451,31 +437,22 @@ FLEX Distrito Nacional | Distrito Nacional | Avenida Antonio Guzmán (Avenida Pr
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | Avenida Anacaona [Desde la Avenida Luperón hasta la Avenida Antonio Guzmán]  ->  Avenida Anacaona
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | Avenida Enriquillo [Desde la Avenida Luperón hasta la Avenida Antonio Guzmán]  ->  Avenida Enriquillo
-FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
+VECINA Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | Avenida Luperón [Desde la Avenida Anacaona hasta la Avenida Enriquillo]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Antonio Guzmán (Avenida Privada)  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida Enriquillo [Desde la Avenida Luperón hasta la Avenida Antonio Guzmán]  ->  Avenida Enriquillo
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida Ave. Rómulo Betancourt [Desde la Avenida Luperón Hasta la Avenida Antonio Guzmán]  ->  Avenida Rómulo Betancourt
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida 27 de Febrero [Desde la Avenida Enriquillo hasta la Avenida Antonio Guzmán]  ->  Expreso 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | Avenida Luperón [Desde la Avenida Enriquillo hasta la Avenida 27 de Febrero]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Antonio Guzmán (Calle Privada)  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida 27 de Febrero [Desde la Avenida Luperón hasta la Avenida Antonio Guzmán]  ->  Expreso 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida Luperón [Desde la Ave. 27 de Febrero hasta la Ave. Gustavo Mejía Ricart]  ->  Avenida Gregorio Luperón
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle Palacio de los Deportes  ->  Avenida Teodoro Chasseriau
-LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Calle Palacio de los Deportes [Desde la Ave. 27 de Febrero hasta la Ave. Gustavo Mejía Ricart]  ->  Avenida Teodoro Chasseriau
-LEJOS Distrito Nacional | Distrito Nacional | Julieta Morales | Avenida Gustavo Mejía Ricart [Desde la Calle Fernando A. Defilló hasta la Ave. Winston Churchill]  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Los Prados | Avenida Núñez de Cáceres [Desde la Ave. Gustavo Mejía Ricart hasta la Ave. John F. Kennedy]  ->  Avenida José Núñez de Cáceres
 LEJOS Distrito Nacional | Distrito Nacional | Ensanche Quisqueya | Avenida Gustavo Mejía Ricart [Desde la Calle Cotubanama hasta la Avenida Winston Churchill]  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | San Geronimo | Avenida Luperón [Desde la Ave. Gustavo Mejía Ricart hasta la Ave. John F. Kennedy]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | San Geronimo | Avenida Núñez de Cáceres [Desde la Ave. Gustavo Mejía Ricart hasta la Ave. John F. Kennedy]  ->  Avenida José Núñez de Cáceres
-FUERASECTOR Distrito Nacional | Distrito Nacional | San Geronimo | Avenida Gustavo Mejía Ricart  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Los Millones | Avenida Núñez de Cáceres [Desde la Ave. 27 de Febrero hasta la Avenida Gustavo Mejía Ricart]  ->  Avenida José Núñez de Cáceres
 LEJOS Distrito Nacional | Distrito Nacional | Los Millones | Avenida Gustavo Mejía Ricart [Desde la Calle Palacio de los Deportes hasta la Calle Cotubanamá]  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Bolívar  ->  Avenida Simón Bolívar
 FLEX Distrito Nacional | Distrito Nacional | Avenida Mella  ->  Avenida Ramón Matías Mella
@@ -535,7 +512,6 @@ FLEX Distrito Nacional | Distrito Nacional | Avenida Ortega y Gasset  ->  Avenid
 VECINA Distrito Nacional | Distrito Nacional | Avenida de Los Reyes Católicos  ->  Avenida Paseo de los Reyes Católicos
 VECINA Distrito Nacional | Distrito Nacional | Avenida de los Reyes Católicos  ->  Avenida Paseo de los Reyes Católicos
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Viejo | Avenida Lope de Vega [Desde la Avenida San Martín hasta el Camino Chiquito]  ->  Avenida Lope de Vega
-LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Avenida Monumental [Desde la Autopista Duarte hasta la Avenida República de Colombia]  ->  Avenida Monumental
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Avenida República de Colombia [Desde la Autopista Duarte hasta la Avenida Carlos Pérez Ricart]  ->  Avenida República de Colombia
 VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Avenida Sol Poniente
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Avenida Sol Poniente [Desde la Avenida Principal hasta la Avenida República de Colombia]  ->  Avenida Sol Poniente
@@ -553,10 +529,12 @@ FUERASECTOR Distrito Nacional | Distrito Nacional | Los Rios | Avenida Sol Ponie
 VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Avenida Sol Poniente
 LEJOS Distrito Nacional | Distrito Nacional | Los Rios | Avenida Sol Poniente [Desde Los Próceres hasta la Ave. República de Colombia]  ->  Avenida Sol Poniente
 LEJOS Distrito Nacional | Distrito Nacional | Los Rios | Avenida de Los Próceres [Desde la Autopista Duarte hasta Ave. República de Colombia]  ->  Avenida de los Próceres
-FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Carretera Duarte Vieja
-LEJOS Distrito Nacional | Distrito Nacional | Los Rios | Autopista Duarte [Desde la Avenida de Los Próceres hasta la Avenida Principal]  ->  Carretera Duarte Vieja
+FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Avenida Juan Pablo Duarte
+LEJOS Distrito Nacional | Distrito Nacional | Los Rios | Autopista Duarte [Desde la Avenida de Los Próceres hasta la Avenida Principal]  ->  Avenida Juan Pablo Duarte
 FUERASECTOR Distrito Nacional | Distrito Nacional | Ciudad Colonial | Avenida Francisco. A. Caamaño (Avenida del Puerto)  ->  Calle Caamaño
 OTROTIPO Distrito Nacional | Distrito Nacional | Avenida Francisco. A. Caamaño (Avenida del Puerto)  ->  Calle Caamaño
+LEJOS Distrito Nacional | Distrito Nacional | Gazcue | Avenida George Washington [Desde la Avenida Máximo Gómez hasta la Avenida Pte. Vicini Burgos]  ->  Avenida George Washington
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria | Avenida George Washington [Desde la Avenida Abraham Lincoln hasta la Avenida Máximo Gómez]  ->  Avenida George Washington
 LEJOS Distrito Nacional | Distrito Nacional | Centro De Los Heroes | Avenida George Washington [Desde la Avenida Héroes de Luperón hasta la Avenida Abraham Lincoln]  ->  Avenida George Washington
 LEJOS Distrito Nacional | Distrito Nacional | Miramar | Autopista 30 de Mayo [Desde la Calle Perimetral Este hasta la Calle Progreso]  ->  Autopista 30 de Mayo
 VECINA Distrito Nacional | Distrito Nacional | Avenida Independencia  ->  Avenida Independencia
@@ -572,18 +550,11 @@ LEJOS Distrito Nacional | Distrito Nacional | Bella Vista | Avenida Winston Chur
 FLEX Distrito Nacional | Distrito Nacional | Avenida Antonio Guzmán (Calle Privada)  ->  Avenida Presidente Antonio Guzmán Fernández
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida Luperón [Desde la Avenida 27 de Febrero hasta la Avenida Gustavo Mejía Ricart]  ->  Avenida Gregorio Luperón
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle Palacio de los Deportes  ->  Avenida Teodoro Chasseriau
-LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Calle Palacio de los Deportes [Desde la Avenida 27 de Febrero hasta la Avenida Gustavo Mejía Ricart]  ->  Avenida Teodoro Chasseriau
-LEJOS Distrito Nacional | Distrito Nacional | Julieta Morales | Avenida Gustavo Mejía Ricart [Desde la Calle Fernando A. Defilló hasta la Avenida Winston Churchill]  ->  Avenida Gustavo Mejía Ricart
 LEJOS Distrito Nacional | Distrito Nacional | Los Prados | Avenida John F. Kennedy [Desde la Avenida Gustavo Mejía Ricart hasta la Calle Fernando A. Defilló]  ->  Expreso John F. Kennedy
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Los Prados | Avenida Núñez de Cáceres [Desde la Avenida Gustavo Mejía Ricart hasta la Avenida John F. Kennedy]  ->  Avenida José Núñez de Cáceres
 FLEX Distrito Nacional | Distrito Nacional | Avenida Luperón  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | San Gerónimo | Avenida Luperón [Desde la Avenida Gustavo Mejía Ricart hasta la Avenida John F. Kennedy]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | San Gerónimo | Avenida Núñez de Cáceres [Desde la Avenida Gustavo Mejía Ricart hasta la Avenida John F. Kennedy]  ->  Avenida José Núñez de Cáceres
-FUERASECTOR Distrito Nacional | Distrito Nacional | San Gerónimo | Avenida Gustavo Mejía Ricart  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
 LEJOS Distrito Nacional | Distrito Nacional | Los Millones | Avenida Núñez de Cáceres [Desde la Calle Palacio de los Deportes hasta la Calle Cotubanamá]  ->  Avenida José Núñez de Cáceres
 FLEX Distrito Nacional | Distrito Nacional | Avenida Bolívar  ->  Avenida Simón Bolívar
@@ -649,17 +620,19 @@ LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Carretera de 
 VECINA Distrito Nacional | Distrito Nacional | Carretera de La Isabela  ->  Avenida Alfonso Moreno Martínez
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Carretera de La Isabela [Desde la Avenida Presidente Jacobo Majluta hasta el Arroyo Manzano]  ->  Avenida Alfonso Moreno Martínez
 VECINA Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Autopista Duarte
+VECINA Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Autopista Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Autopista Duarte [Desde la Avenida Principal hasta la Avenida República de Colombia]  ->  Autopista Duarte
 FLEX Distrito Nacional | Distrito Nacional | Avenida Principal  ->  Avenida Principal de Santo Cerro
 FUERASECTOR Distrito Nacional | Distrito Nacional | Los Rios | Avenida Sol Poniente  ->  Avenida Sol Poniente
 VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Avenida Sol Poniente
-FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Carretera Duarte Vieja
-LEJOS Distrito Nacional | Distrito Nacional | Los Rios | Autopista Duarte [Desde la Autopista Duarte hasta la Avenida República de Colombia]  ->  Carretera Duarte Vieja
 FLEX Distrito Nacional | Distrito Nacional | ARZOBISPO NOEL  ->  Calle Arzobispo Nouel
 FLEX Distrito Nacional | Distrito Nacional | AVENIDA MELLA  ->  Avenida Ramón Matías Mella
 FLEX Distrito Nacional | Distrito Nacional | AVENIDA MELLA  ->  Avenida Ramón Matías Mella
+LEJOS Distrito Nacional | Distrito Nacional | De Gazcue | AVE. GEORGE WASHINGTON [DESDE LA AVE. MAXIMO GOMEZ HASTA LA CALLE PTE. VICINI BURGOS]  ->  Avenida George Washington
 FLEX Distrito Nacional | Distrito Nacional | AVE. BOLIVAR  ->  Avenida Simón Bolívar
+LEJOS Distrito Nacional | Distrito Nacional | De Gazcue | AVE. MAXIMO GOMEZ [DESDE LA AVE. GEORGE WASHINGTON HASTA LA AVE. MEXICO]  ->  Avenida Máximo Gómez
 OTROTIPO Distrito Nacional | Distrito Nacional | CALLE 30 DE MARZO  ->  Avenida 30 de Marzo
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria | AVE. GEORGE WASHINGTON [DESDE LA AVE. ABRAHAM LINCOLN HASTA LA AVE. MAXIMO GOMEZ]  ->  Avenida George Washington
 FLEX Distrito Nacional | Distrito Nacional | AVE. BOLIVAR  ->  Avenida Simón Bolívar
 LEJOS Distrito Nacional | Distrito Nacional | De Mata Hambre | AVE. INDEPENDENCIA [DESDE LA AVE. JIMENEZ MOYA HASTA LA AVE. ABRAHAM LINCOLN]  ->  Avenida Independencia
 OTROTIPO Distrito Nacional | Distrito Nacional | CALLE. CORREA Y CIDRON  ->  Avenida Doctor Bernardo Correa y Cidrón
@@ -704,8 +677,6 @@ FLEX Distrito Nacional | Distrito Nacional | AVE. BOLIVAR  ->  Avenida Simón Bo
 LEJOS Distrito Nacional | Distrito Nacional | La Esperilla | AVE. BOLIVAR [DESDE LA AVE. ABRAHAM LINCOLN HASTA LA AVE. TIRADENTES]  ->  Avenida Simón Bolívar
 FLEX Distrito Nacional | Distrito Nacional | AVE. BOLIVAR  ->  Avenida Simón Bolívar
 LEJOS Distrito Nacional | Distrito Nacional | La Esperilla | AVE. BOLIVAR [DESDE LA AVE. TIRADENTES HASTA LA AVE. MAXIMO GOMEZ]  ->  Avenida Simón Bolívar
-BASURA Distrito Nacional | Distrito Nacional | 3,500.00
-BASURA Distrito Nacional | Distrito Nacional | 1,300.00
 LEJOS Distrito Nacional | Distrito Nacional | La Julia | AVE. SARASOTA [DESDE LA AVE. WINSTON CHURCHILL HASTA LA CALLE ROMA]  ->  Avenida Sarasota
 FLEX Distrito Nacional | Distrito Nacional | AVE. BOLIVAR  ->  Avenida Simón Bolívar
 LEJOS Distrito Nacional | Distrito Nacional | La Julia | AVE. WINSTON CHURCHILL [DESDE LA AVE. JOSE CONTRERAS HASTA LA AVE. SARASOTA]  ->  Avenida Winston Churchill
@@ -717,14 +688,13 @@ FLEX Distrito Nacional | Distrito Nacional | AVE. ANTONIO GUZMAN (PRIVADA)  ->  
 FLEX Distrito Nacional | Distrito Nacional | AVE. NUÑEZ DE CACERES  ->  Avenida José Núñez de Cáceres
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | AVE. ANACAONA [DESDE LA AVE. LUPERON HASTA LA AVE. ANTONIO GUZMAN (PRIVADA)]  ->  Avenida Anacaona
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | AVE. ENRIQUILLO [DESDE LA AVE. LUPERON HASTA LA AVE. ANTONIO GUZMAN (PRIVADA)]  ->  Avenida Enriquillo
-FLEX Distrito Nacional | Distrito Nacional | AVE. LUPERON  ->  Avenida Gregorio Luperón
+VECINA Distrito Nacional | Distrito Nacional | AVE. LUPERON  ->  Avenida Gregorio Luperón
 LEJOS Distrito Nacional | Distrito Nacional | Los Cacicazgos | AVE. LUPERON [DESDE LA AVE. ANACAONA HASTA LA AVE. ENRIQUILLO]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | AVE. ANTONIO GUZMAN (PRIVADA)  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | AVE. ENRIQUILLO [DESDE LA AVE. LUPERON HASTA LA AVE. ANTONIO GUZMAN (PRIVADA)]  ->  Avenida Enriquillo
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | AVE. ROMULO BETANCOURT [DESDE LA AVE. LUPERON HASTA LA AVE. ANTONIO GUZMAN (PRIVADA)]  ->  Avenida Rómulo Betancourt
 LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | AVE. 27 DE FEBRERO [DESDE LA AVE. LUPERON HASTA LA AVE. ANTONIO GUZMAN (PRIVADA)]  ->  Expreso 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | AVE. LUPERON  ->  Avenida Gregorio Luperón
-LEJOS Distrito Nacional | Distrito Nacional | Renacimiento | AVE. LUPERON [DESDE LA AVE. ENRIQUILLO HASTA LA AVE. 27 DE FEBRERO]  ->  Avenida Gregorio Luperón
 FLEX Distrito Nacional | Distrito Nacional | AVE. ANTONIO GUZMAN (PRIVADA)  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | AVE. 27 DE FEBRERO [DESDE LA AVE. LUPERON HASTA LA AVE. ANTONIO GUZMAN (PRIVADA)]  ->  Expreso 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy
@@ -749,7 +719,6 @@ FLEX Distrito Nacional | Distrito Nacional | CALLE MARCOS RUIZ  ->  Calle 20 Mar
 LEJOS Distrito Nacional | Distrito Nacional | Villa Consuelo | CALLE MARCOS RUIZ [DESDE LA CALLE MANUEL UBALDO GOMEZ HASTA LA AVE. DUARTE]  ->  Calle 20 Marcos Ruiz
 LEJOS Distrito Nacional | Distrito Nacional | Ens. Luperon | AVE. PADRE CASTELLANOS [DESDE LA AVE. DUARTE HASTA LA CALLE ALBERT THOMAS]  ->  Avenida Padre Castellanos
 OTROTIPO Distrito Nacional | Distrito Nacional | CALLE BARNEY MORGAN  ->  Avenida Barney N. Morgan
-BASURA Distrito Nacional | Distrito Nacional | _________________________________________________________________________
 OTROTIPO Distrito Nacional | Distrito Nacional | CALLE BARNEY MORGAN  ->  Avenida Barney N. Morgan
 OTROTIPO Distrito Nacional | Distrito Nacional | CALLE BARNEY MORGAN  ->  Avenida Barney N. Morgan
 FUERASECTOR Distrito Nacional | Distrito Nacional | Villa Juana | CALLE LUIS ML. CACERES (TUNTI)  ->  Calle San Luis
@@ -769,7 +738,6 @@ LEJOS Distrito Nacional | Distrito Nacional | Villa Agricolas | CALLE SAN JUAN D
 VECINA Distrito Nacional | Distrito Nacional | AVE. DE LOS MARTIRES  ->  Avenida de los Mártires
 VECINA Distrito Nacional | Distrito Nacional | AVE. DUARTE  ->  Avenida Juan Pablo Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Ens. Capotillo | AVE. NICOLAS DE OVANDO [DESDE LA AVE. DUARTE HASTA LA CALLE ALBERT THOMAS]  ->  Avenida Nicolás de Ovando
-BASURA Distrito Nacional | Distrito Nacional | 3,000.00
 FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy
 OTROTIPO Distrito Nacional | Distrito Nacional | CALLE PEDRO LIVIO CEDEÑO  ->  Avenida Pedro Livio Cedeño
 LEJOS Distrito Nacional | Distrito Nacional | Ens. La Fe | CALLE PEDRO LIVIO CEDEÑO [DESDE LA AVE. LOPE DE VEGA HASTA LA AVE. MAXIMO GOMEZ]  ->  Avenida Pedro Livio Cedeño
@@ -782,18 +750,19 @@ OTROTIPO Distrito Nacional | Distrito Nacional | CALLE PEDRO LIVIO CEDEÑO  ->  
 LEJOS Distrito Nacional | Distrito Nacional | Cristo Rey | CALLE PEDRO LIVIO CEDEÑO [DESDE LA CALLE 39 HASTA LA AVE. MAXIMO GOMEZ]  ->  Avenida Pedro Livio Cedeño
 FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Viejo | AVE. LOPE DE VEGA [DESDE LA AVE. SAN MARTIN HASTA LA AVE. SAN CRISTOBAL]  ->  Avenida Lope de Vega
-VECINA Distrito Nacional | Distrito Nacional | AUTOPISTA DUARTE  ->  Autopista Duarte
+LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | AUTOPISTA DUARTE [DESDE LA AVE. PRINCIPAL HASTA LA AVE. MONUMENTAL]  ->  Autopista Duarte
 FLEX Distrito Nacional | Distrito Nacional | AVE. JHON F. KENNEDY  ->  Expreso John F. Kennedy
 LEJOS Distrito Nacional | Distrito Nacional | Los Jardines | AVE. JHON F. KENNEDY [DESDE LA AVE. LUPERON HASTA LA AVE. WINSTON CHURCHILL]  ->  Expreso John F. Kennedy
-FLEX Distrito Nacional | Distrito Nacional | AUTOPISTA DUARTE  ->  Carretera Duarte Vieja
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO  ->  Carretera Quitasueño - Manoguayabo
 LEJOS Distrito Nacional | Distrito Nacional | Alameda | CARRETERA DE MANOGUAYABO [DESDE LA CARRETERA DE SAN MIGUEL HASTA LA AUTOPISTA DUARTE]  ->  Carretera Quitasueño - Manoguayabo
 LEJOS Distrito Nacional | Distrito Nacional | Barrio Enriquillo ( Herrera ) | AVE. ISABEL AGUIAR [DESDE LA CARRETERA DUARTE VIEJA HASTA LA AUTOPISTA DUARTE]  ->  Avenida Isabel Aguiar
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO  ->  Carretera Quitasueño - Manoguayabo
 LEJOS Distrito Nacional | Distrito Nacional | Barrio Enriquillo ( Herrera ) | CARRETERA DE MANOGUAYABO [DESDE LA CARRETERA DUARTE VIEJA HASTA LA AUTOPISTA DUARTE]  ->  Carretera Quitasueño - Manoguayabo
-LEJOS Distrito Nacional | Distrito Nacional | Barrio Juan Pablo Duarte (Herrera) | CARRETERA DUARTE VIEJA [DESDE LA AVE. DE LAS PALMAS HASTA LA AVE. ISABEL AGUIAR]  ->  Carretera Duarte Vieja
+FLEX Distrito Nacional | Distrito Nacional | CARRETERA DUARTE VIEJA  ->  Autopista Duarte
+LEJOS Distrito Nacional | Distrito Nacional | Barrio Juan Pablo Duarte (Herrera) | CARRETERA DUARTE VIEJA [DESDE LA AVE. DE LAS PALMAS HASTA LA AVE. ISABEL AGUIAR]  ->  Autopista Duarte
 VECINA Distrito Nacional | Distrito Nacional | AVE. DE LAS PALMAS  ->  Avenida Las Palmas
 LEJOS Distrito Nacional | Distrito Nacional | Barrio Juan Pablo Duarte (Herrera) | AVE. DE LAS PALMAS [DESDE LA CALLE CAOBA HASTA LA CARRETERA DUARTE VIEJA]  ->  Avenida Las Palmas
+VECINA Distrito Nacional | Distrito Nacional | AVE. ISABEL AGUIAR  ->  Avenida Isabel Aguiar
 LEJOS Distrito Nacional | Distrito Nacional | Barrio Juan Pablo Duarte (Herrera) | AVE. ISABEL AGUIAR [DESDE LA CALLE SAN JUAN HASTA LA CARRETERA DUARTE VIEJA]  ->  Avenida Isabel Aguiar
 VECINA Distrito Nacional | Distrito Nacional | CALLE MEXICO  ->  Calle México
 LEJOS Distrito Nacional | Distrito Nacional | Buenos Aires (Herrera) | CALLE MEXICO [DESDE LA CALLE RESPALDO 4 HASTA LA AVE. ISABEL AGUIAR]  ->  Calle México
@@ -807,7 +776,7 @@ LEJOS Distrito Nacional | Distrito Nacional | Las Caobas | AVE. LAS CAOBAS [DESD
 VECINA Distrito Nacional | Distrito Nacional | AVE. LAS PALMAS  ->  Avenida Las Palmas
 LEJOS Distrito Nacional | Distrito Nacional | Las Caobas | AVE. LAS PALMAS [DESDE LA AVE. LAS CAOBAS HASTA LA CARRETERA DUARTE VIEJA]  ->  Avenida Las Palmas
 LEJOS Distrito Nacional | Distrito Nacional | Los Peralejos | AVE. MONUMENTAL [DESDE LA AUTOPISTA DUARTE HASTA LA AVE. JACOBO MAJLUTA]  ->  Avenida Monumental
-VECINA Distrito Nacional | Distrito Nacional | AUTOPISTA DUARTE  ->  Autopista Duarte
+LEJOS Distrito Nacional | Distrito Nacional | Los Peralejos | AUTOPISTA DUARTE [DESDE LA AVE. MONUMENTAL HASTA LA AVE. JACOBO MAJLUTA]  ->  Autopista Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Engombe | AVE. PROL. 27 DE FEBRERO [DESDE LA CALLE MEXICO HASTA LA AVE. ISABEL AGUIAR]  ->  Expreso 27 de Febrero
 VECINA Distrito Nacional | Distrito Nacional | AVE. ISABEL AGUIAR  ->  Avenida Isabel Aguiar
 LEJOS Distrito Nacional | Distrito Nacional | Engombe | AVE. ISABEL AGUIAR [DESDE LA CALLE 2DA. HASTA LA AVE. PROL. 27 DE FEBRERO]  ->  Avenida Isabel Aguiar
@@ -863,14 +832,12 @@ OTROTIPO Distrito Nacional | Distrito Nacional | AUTOPISTA SAN ISIDRO  ->  Calle
 LEJOS Distrito Nacional | Distrito Nacional | Alma Rosa | AUTOPISTA SAN ISIDRO [DESDE LA AVE. SAN PEDRO HASTA LA AVE. JARDINES DEL ESTE]  ->  Calle San Isidro
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA MELLA  ->  Carretera Mella
 LEJOS Distrito Nacional | Distrito Nacional | Alma Rosa | CARRETERA MELLA [DESDE LA AVE. SABANA LARGA HASTA LA AVE. SAN VICENTE DE PAUL]  ->  Carretera Mella
-BASURA Distrito Nacional | Distrito Nacional | 1,500.00
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA DE MENDOZA  ->  Carretera de Mendoza
 LEJOS Distrito Nacional | Distrito Nacional | Villa Faro | CARRETERA DE MENDOZA [DESDE LA CALLE 23 HASTA LA AVE. CHARLES DE GAULLE]  ->  Carretera de Mendoza
 VECINA Distrito Nacional | Distrito Nacional | AVE. SAN VICENTE DE PAUL  ->  Avenida San Vicente de Paúl
 LEJOS Distrito Nacional | Distrito Nacional | Mendoza | AVE. SAN VICENTE DE PAUL [DESDE LA CARRETERA DE MENDOZA HASTA LA CARRETERA MELLA]  ->  Avenida San Vicente de Paúl
 VECINA Distrito Nacional | Distrito Nacional | CHARLES DE GAULLE  ->  Avenida Charles de Gaulle
 LEJOS Distrito Nacional | Distrito Nacional | Mendoza | CHARLES DE GAULLE [DESDE LA CARRETERA DE MENDOZA HASTA LA CARRETERA MELLA]  ->  Avenida Charles de Gaulle
-BASURA Distrito Nacional | Distrito Nacional | 1,500.00
 VECINA Distrito Nacional | Distrito Nacional | AVE. SAN VICENTE DE PAUL  ->  Avenida San Vicente de Paúl
 LEJOS Distrito Nacional | Distrito Nacional | Cansino | AVE. SAN VICENTE DE PAUL [DESDE LA CARRETERA MELLA HASTA LA CALLE ISABEL DE TORRES]  ->  Avenida San Vicente de Paúl
 VECINA Distrito Nacional | Distrito Nacional | PROL. AVE. CHARLES DE GAULLE  ->  Avenida Charles de Gaulle
@@ -881,8 +848,6 @@ OTROTIPO Distrito Nacional | Distrito Nacional | AUTOPISTA SAN ISIDRO  ->  Calle
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA DE MENDOZA  ->  Carretera de Mendoza
 LEJOS Distrito Nacional | Distrito Nacional | Villa Carmen | CARRETERA DE MENDOZA [DESDE LA AVE. CHARLES DE GAULLE HASTA LA AVE. A LA PISTA]  ->  Carretera de Mendoza
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA MELLA  ->  Carretera Mella
-BASURA Distrito Nacional | Distrito Nacional | 1,000.00
-BASURA Distrito Nacional | Distrito Nacional | 500.00
 VECINA Distrito Nacional | Distrito Nacional | AVE. CHARLES DE GAULLE  ->  Avenida Charles de Gaulle
 LEJOS Distrito Nacional | Distrito Nacional | Los Frailes | AVE. CHARLES DE GAULLE [DESDE LA AUTOPISTA LAS AMERICAS HASTA EL FARALLON]  ->  Avenida Charles de Gaulle
 VECINA Distrito Nacional | Distrito Nacional | AVE. HERMANAS MIRABAL  ->  Avenida Hermanas Mirabal
@@ -895,49 +860,9 @@ LEJOS Distrito Nacional | Distrito Nacional | Villa Mella | CARRETERA SABANA PER
 VECINA Distrito Nacional | Distrito Nacional | CARRETERA DE MANOGUAYABO  ->  Carretera Quitasueño - Manoguayabo
 LEJOS Distrito Nacional | Distrito Nacional | Manoguayabo | CARRETERA DE MANOGUAYABO [DESDE LA AVE. PROL. 27 DE FEBRERO HASTA EL RIO HAINA]  ->  Carretera Quitasueño - Manoguayabo
 VECINA Distrito Nacional | Distrito Nacional | AUTOPISTA DUARTE  ->  Autopista Duarte
-BASURA Distrito Nacional | Distrito Nacional | Hormigón Mármol Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito Concreto Viidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Concreto Concreto (Parqueos)
-BASURA Distrito Nacional | Distrito Nacional | Blocks Mármol Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mármol Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Tejas/Concreto Vidrio-Metálica
-BASURA Distrito Nacional | Distrito Nacional | Ladrillo Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Madera Tejas Madera
-BASURA Distrito Nacional | Distrito Nacional | madera Madera Tejas Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Granito Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Tejas/Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Concreto Vidrio-Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Concreto Concreto Parqueos
-BASURA Distrito Nacional | Distrito Nacional | Blocks Granito Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cerámica Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Tejas/Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Concreto Metálica-Madera
-BASURA Distrito Nacional | Distrito Nacional | Blocks Mosaicos Concreto Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Concreto Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera/Blocks Granito (I) Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Cemento Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera/Blocks Mosaicos Asbesto-Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Granito (I) Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Granito (I) Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Mosaicos Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Asbesto Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Zinc Madera
-BASURA Distrito Nacional | Distrito Nacional | Madera Mosaicos Asbesto Madera
 NO Distrito Nacional | Distrito Nacional | Tabla de Palma Cemento Asbesto-Zinc Madera []
 NO Distrito Nacional | Distrito Nacional | Tierra Cana-Yagua Madera []
-BASURA Distrito Nacional | Distrito Nacional | Madera Rústica Cemento Asbesto-Zinc Madera
 NO Distrito Nacional | Distrito Nacional | Tejamaní Cemento Zinc Madera []
-BASURA Distrito Nacional | Distrito Nacional | Hormigón Hormigón Concreto
-BASURA Distrito Nacional | Distrito Nacional | Blocks Hormigón Aluzín
 NO Distrito Nacional | Distrito Nacional | Metálica Hormigón Aluzín []
 BASURA Distrito Nacional | Distrito Nacional | Granja En Blocks
 NO Distrito Nacional | Distrito Nacional | En Madera []
@@ -981,11 +906,9 @@ LEJOS Distrito Nacional | Distrito Nacional | Nuevo Arroyo Hondo | Carretera La 
 NO Distrito Nacional | Distrito Nacional | Desde el Arroyo Manzano hasta Carretera La Isabela []
 NO Distrito Nacional | Distrito Nacional | Desde La Carretera La Isabela hasta la Autopista Duarte []
 LEJOS Distrito Nacional | Distrito Nacional | Los Peralejos | Avenida República de Colombia [Desde la Av. Monumental hasta la Autopista Duarte]  ->  Avenida República de Colombia
-LEJOS Distrito Nacional | Distrito Nacional | Los Peralejos | Avenida Monumental [Desde la Autopista Duarte hasta la Av. República de Colombia]  ->  Avenida Monumental
-VECINA Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Autopista Duarte
+LEJOS Distrito Nacional | Distrito Nacional | Los Peralejos | Autopista Duarte [Desde la Av. Monumental hasta la Av. República de Colombia]  ->  Autopista Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Avenida Presidente Jacobo Majluta Azar [Desde la Av. República de Colombia hasta la Av. Carlos Pérez Ricart]  ->  Avenida Presidente Jacobo Majluta Azar
-FLEX Distrito Nacional | Distrito Nacional | Autopista Duarte  ->  Carretera Duarte Vieja
-LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Autopista Duarte [Desde la Av. Principal hasta la Av. Monumental]  ->  Carretera Duarte Vieja
+LEJOS Distrito Nacional | Distrito Nacional | Altos De Arroyo Hondo | Autopista Duarte [Desde la Av. Principal hasta la Av. Monumental]  ->  Autopista Duarte
 VECINA Distrito Nacional | Distrito Nacional | Avenida Paseo de Los Reyes Católicos  ->  Avenida Paseo de los Reyes Católicos
 LEJOS Distrito Nacional | Distrito Nacional | Viejo Arroyo Hondo | Avenida Paseo de Los Reyes Católicos [Desde la Av. Padre Ignacio Ozmee hasta la Av. República de Colombia]  ->  Avenida Paseo de los Reyes Católicos
 LEJOS Distrito Nacional | Distrito Nacional | Viejo Arroyo Hondo | Avenida Carlos Pérez Ricart [Desde la Av. Luis Amiama Tió hasta la Av. República de Colombia]  ->  Avenida Carlos Pérez Ricart
@@ -1006,20 +929,19 @@ LEJOS Distrito Nacional | Distrito Nacional | Domingo Sabio | Avenida Francisco 
 LEJOS Distrito Nacional | Distrito Nacional | Villa Francisca | Avenida 27 de Febrero [Desde la Av. Duarte hasta la Av. Francisco del Rosario Sánchez]  ->  Expreso 27 de Febrero
 CRUCES Distrito Nacional | Distrito Nacional | Desde la Av. José Martí hasta la Calle Isabel la Católica []  ->  Avenida México  (candidatas 1, por nombre 0)
 LEJOS Distrito Nacional | Distrito Nacional | Villa Francisca | Avenida México [Desde la Calle Altagracia hasta la Calle Vicente Noble]  ->  Avenida México
-FUERASECTOR Distrito Nacional | Distrito Nacional | San Gerónimo | Avenida Gustavo Mejia Ricart  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Doctor Fernando A. Defilló  ->  Av. Dr. Fernando Arturo Defilló
-LEJOS Distrito Nacional | Distrito Nacional | Los Prados | Avenida Doctor Fernando A. Defilló [Desde la Av John F. Kennedy hasta la Av. Gustavo Mejía Ricart]  ->  Av. Dr. Fernando Arturo Defilló
 FLEX Distrito Nacional | Distrito Nacional | Avenida Doctor Fernando A. Defilló  ->  Av. Dr. Fernando Arturo Defilló
-LEJOS Distrito Nacional | Distrito Nacional | Julieta Morales | Avenida Doctor Fernando A. Defilló [Desde la Av. Gustavo Mejía Ricart hasta la John F. Kennedy]  ->  Av. Dr. Fernando Arturo Defilló
 LEJOS Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida 27 de Febrero [Desde la Calle Palacio de Los Deportes hasta la Av. Luperón]  ->  Expreso 27 de Febrero
-FUERASECTOR Distrito Nacional | Distrito Nacional | Los Restauradores | Avenida Gustavo Mejía Ricart  ->  Avenida Gustavo Mejía Ricart
 FLEX Distrito Nacional | Distrito Nacional | Avenida Nuñez de Cáceres  ->  Avenida José Núñez de Cáceres
-LEJOS Distrito Nacional | Distrito Nacional | Los Millones | Avenida Nuñez de Cáceres [Desde la Av. 27 de Febrero hasta la Av. Gustavo Mejía Ricart]  ->  Avenida José Núñez de Cáceres
 NO Distrito Nacional | Distrito Nacional | Desde la Av. Abram Lincoln hasta la Av. Winston Churchill []
 FLEX Distrito Nacional | Distrito Nacional | Avenida Bolívar  ->  Avenida Simón Bolívar
+LEJOS Distrito Nacional | Distrito Nacional | Gazcue | Avenida George Washington [Desde la Av. Pte. Vicini Burgos hasta la Av. Máximo Gómez]  ->  Avenida George Washington
+LEJOS Distrito Nacional | Distrito Nacional | Gazcue | Avenida Máximo Gómez [Desde la Av. George Washington hasta la Av. México]  ->  Avenida Máximo Gómez
 FLEX Distrito Nacional | Distrito Nacional | Avenida Mella  ->  Avenida Ramón Matías Mella
 CRUCES Distrito Nacional | Distrito Nacional | Desde la Calle José Martí hasta Calle Isabel La Católica []  ->  Avenida México  (candidatas 1, por nombre 0)
 NO Distrito Nacional | Distrito Nacional | Desde Av. Alma Mater hasta Av. Máximo Gómez []
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria | Avenida Máximo Gómez [Desde la Av. George Washington hasta la Av. José Contreras]  ->  Avenida Máximo Gómez
+LEJOS Distrito Nacional | Distrito Nacional | Ciudad Universitaria | Avenida George Washington [Desde la Av. Máximo Gómez hasta la Av. Abraham Lincoln]  ->  Avenida George Washington
 LEJOS Distrito Nacional | Distrito Nacional | Mata Hambre | Avenida José Contreras [Desde la Av. Jiménez Moya hasta la Av. Abraham Lincoln]  ->  Avenida José Contreras
 LEJOS Distrito Nacional | Distrito Nacional | Mata Hambre | Avenida Independencia [Desde la Av. Abraham Lincoln hasta la Av. Jiménez Moya]  ->  Avenida Independencia
 FLEX Distrito Nacional | Distrito Nacional | Avenida Jiménez Moya  ->  Avenida Comandante Enrique Jiménez Moya
@@ -1055,7 +977,7 @@ NO Espaillat | Moca | Residencial Caroli []
 NO Espaillat | Moca | Villa Esmeralda []
 NO Espaillat | Moca | Residencial Eurípides []
 NO Espaillat | Moca | La Milagrosa []
-FLEX Espaillat | Moca | Bo. Juana Saltitopa  ->  Calle Juana Saltitopa
+NO Espaillat | Moca | Bo. Juana Saltitopa []
 NO Espaillat | Moca | Habitacinal Los Maestro []
 NO Espaillat | Moca | Villa Estela []
 NO Espaillat | Moca | Don Bosco []
@@ -1067,7 +989,6 @@ FLEX Espaillat | Moca | Residencial Los Profesionales  ->  Calle Los Profesional
 NO Espaillat | Moca | Residencial Primavera []
 NO Espaillat | Moca | Corozo Sur []
 FLEX Espaillat | Moca | Lolita  ->  Calle La Lomita
-FLEX Espaillat | Moca | Carretera Duarte  ->  Avenida Juan Pablo Duarte
 NO Espaillat | Moca | Villa Elsa []
 FLEX Espaillat | Moca | Bo. La Piragua  ->  Calle La Piragua
 NO Espaillat | Moca | Urb. Graciela []
@@ -1080,13 +1001,12 @@ NO Espaillat | Moca | Residencial Perla []
 NO Espaillat | Moca | Residencial Beverly Hills []
 NO Espaillat | Moca | Urb. Villas Hernández []
 NO Espaillat | Moca | Urb. Jardín del Este []
-FLEX Espaillat | Moca | Carretera Duarte  ->  Avenida Juan Pablo Duarte
-NO Espaillat | Espaillat | Carretera Duarte hacia Moca - Santiago [Desde C/ José María Rodríguez hasta Zona Franca]
-NO Espaillat | Espaillat | Carretera Duarte Hacia Moca - Santiago [Desde La Zona Franca hasta el Cruce Perú]
-NO Espaillat | Espaillat | Carretera a Salcedo [Desde la entrada de Juan López hasta la entrada de Quebrada Honda]
-FLEX Espaillat | Espaillat | C/ Duarte  ->  Calle Duarte
-LEJOS Espaillat | Espaillat | Zona Urbana | C/ Duarte [Desde la Juan Bosch hasta la C/ José María Rodríguez]  ->  Calle Duarte
-FLEX Espaillat | Espaillat | C/ Duarte  ->  Calle Duarte
+NO Espaillat | Moca | Carretera Duarte hacia Moca - Santiago [Desde C/ José María Rodríguez hasta Zona Franca]
+NO Espaillat | Moca | Carretera Duarte Hacia Moca - Santiago [Desde La Zona Franca hasta el Cruce Perú]
+NO Espaillat | Moca | Carretera a Salcedo [Desde la entrada de Juan López hasta la entrada de Quebrada Honda]
+FLEX Espaillat | Moca | C/ Duarte  ->  Calle Duarte
+LEJOS Espaillat | Moca | Zona Urbana | C/ Duarte [Desde la Juan Bosch hasta la C/ José María Rodríguez]  ->  Calle Duarte
+FLEX Espaillat | Moca | C/ Duarte  ->  Calle Duarte
 FLEX La Vega | La Vega | Calle Núñez de Cáceres  ->  Calle José Núñez de Cáceres
 FLEX La Vega | La Vega | Avenida Rivas  ->  Avenida Gregorio Rivas
 LEJOS La Vega | La Vega |  | Avenida Profesor Juan Bosch [Desde la Calle Padre Billini hasta la Calle Balilo Gómez]  ->  Carretera Presidente Profesor Juan Bosch
@@ -1177,7 +1097,6 @@ FLEX La Vega | La Vega | Avenida Rivas  ->  Avenida Gregorio Rivas
 FLEX La Vega | La Vega | Avenida Rivas (Carretera a Villa Tapia)  ->  Avenida Gregorio Rivas
 FLEX La Vega | La Vega | Avenida Rivas  ->  Avenida Gregorio Rivas
 NO La Vega | La Vega | C/ Luperón []
-FLEX Santiago | Santiago De Los Caballeros | Autopista Duarte  ->  Avenida Juan Pablo Duarte
 LEJOS Santiago | Santiago De Los Caballeros | Centro De La Ciudad | Av. Salvador Estrella Sadhalá [Desde la Autopista Duarte hasta el Arroyo Nibaje]  ->  Avenida Salvador Estrella Sadhalá
 NO Santiago | Santiago De Los Caballeros | Tardif (Av. Circunvalación) [Desde Av. Presidente Antonio Guzmán Fernández hasta Av. Padre Emiliano]
 LEJOS Santiago | Santiago De Los Caballeros | Mejoramiento Social | Av. Bartolomé Colón [Desde la Av. J. Armando Bermúdez hasta la C/ 20]  ->  Avenida Bartolomé Colón
@@ -1188,6 +1107,7 @@ LEJOS Santiago | Santiago De Los Caballeros |  | Av. Padre Emiliano Tardif (Av. 
 LEJOS Santiago | Santiago De Los Caballeros |  | Av. Salvador Estrella Sadhalá [Desde la Av. 27 de febrero hasta el Arroyo Gurabo]  ->  Avenida Salvador Estrella Sadhalá
 OTROTIPO Santiago | Santiago De Los Caballeros | Av. Mirador del Yaque (Av. Circunvalación)  ->  Calle Mirador
 LEJOS Santiago | Santiago De Los Caballeros | Ensanche Libertad | Av. Mirador del Yaque (Av. Circunvalación) [Desde la C/ 1 hasta la Autopista Joaquín Balaguer]  ->  Calle Mirador
+LEJOS Santiago | Santiago De Los Caballeros |  | Av. Tamboril [Desde la Av. Circunvalación hasta C/ 8]  ->  Avenida Tamboril
 OTROTIPO Santiago | Santiago De Los Caballeros | Av. Mirador del Yaque (Av. Circunvalación)  ->  Calle Mirador
 LEJOS Santiago | Santiago De Los Caballeros | Gregorio Luperón | Av. Salvador Estrella Sadhalá [Desde Arroyo Gurabo hasta la Av. Presidente Profesor Juan Bosch (Av. Hatuey)]  ->  Avenida Salvador Estrella Sadhalá
 FUERASECTOR Santiago | Santiago De Los Caballeros | Gregorio Luperón | Av. Presidente Profesor Juan Bosch (Av. Hatuey)  ->  Av. Presidente Profesor Juan Bosch
@@ -1218,106 +1138,114 @@ OTROTIPO Santiago | Santiago De Los Caballeros | Av. Los Jazmines  ->  Calle Los
 LEJOS Santiago | Santiago De Los Caballeros | Pekín | Av. Yapur Dumit [Desde la Av. Hispanoamericana (Av. Circunvalación) hasta la Av. Los Jazmines]  ->  Avenida Yapur Dumit
 LEJOS Santiago | Santiago De Los Caballeros | Arroyo Hondo | Av. Hispanoamericana (Av. Circunvalación) [Desde Río Yaque del Norte hasta Av. Yapur Dumit]  ->  Avenida Hispanoamericana
 LEJOS Santiago | Santiago De Los Caballeros | Arroyo Hondo | Av. Yapur Dumit [Desde la Av. Hispanoamericana (Av. Circunvalación) hasta Río Yaque del Norte]  ->  Avenida Yapur Dumit
-LEJOS Santiago | Santiago | Centro De La Ciudad | Avenida Salvador Estrella Sadhalá [Desde la Ave. Las Carreras hasta el Arroyo Nibaje]  ->  Avenida Salvador Estrella Sadhalá
-LEJOS Santiago | Santiago | Centro De La Ciudad | Avenida Presidente Antonio Guzmán Fernández [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Las Carreras]  ->  Avenida Presidente Antonio Guzmán Fernández
-LEJOS Santiago | Santiago | Centro De La Ciudad | Avenida Francia [Desde el Arroyo Nibaje hasta la Ave. Las Carreras]  ->  Avenida Francia
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Centro De La Ciudad | Avenida Padre Emiliano Tardif (Circunvalación) [Desde el Arroyo Nibaje hasta la Ave. Presidente Antonio Guzmán Fernández]  ->  Calle Padre Emiliano Tardiff
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | La Joya | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Presidente Antonio Guzmán Fernández hasta Av. Imbert]  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | La Joya | Avenida Presidente Antonio Guzmán Fernández [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Hermanas Mirabal]  ->  Avenida Presidente Antonio Guzmán Fernández
-LEJOS Santiago | Santiago | La Joya | Avenida Valerio [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Restauración]  ->  Avenida Valerio
-LEJOS Santiago | Santiago | Pueblo Nuevo | Avenida Salvador Estrella Sadhalá [Desde el Arroyo Gurabo hasta la Ave. Bartolomé Colón]  ->  Avenida Salvador Estrella Sadhalá
-LEJOS Santiago | Santiago | Altos De Virella | Avenida Imbert [Desde Ave. Padre Emiliano Tardif (Circunvalación) hasta Ave. 27 de Febrero]  ->  Avenida Imbert
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Altos De Virella | Avenida Padre Emiliano Tardif (Circunvalación) [Desde el Arroyo Gurabo hasta la Calle 1]  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Las Colinas | Avenida Salvador Estrella Sadhalá [Desde la Ave. 27 de Febrero hasta el Arroyo Gurabo]  ->  Avenida Salvador Estrella Sadhalá
-FLEX Santiago | Santiago | Carretera a Jacagua  ->  Carretera Jacagua
-LEJOS Santiago | Santiago | Las Colinas | Carretera a Jacagua [Desde la Ave. Imbert hasta la Ave. Salvador Estrella Sadhalá]  ->  Carretera Jacagua
-LEJOS Santiago | Santiago | Ensanche Libertad | Avenida Salvador Estrella Sadhalá [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. 27 de Febrero]  ->  Avenida Salvador Estrella Sadhalá
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Ensanche Libertad | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Calle 1 hasta la Ave. Jánico]  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Ensanche Libertad | Avenida Jánico [Desde la Ave. Padre Emiliano Tardif hasta la Autopista Dr. Joaquín Balaguer]  ->  Avenida Jánico
-LEJOS Santiago | Santiago | Ensanche Espaillat | Avenida Tamboril [Desde la Ave. Hermanas Mirabal hasta la Ave. Padre Emiliano Tardif (Circunvalación)]  ->  Avenida Tamboril
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Ensanche Espaillat | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Tamboril hasta el Arroyo Gurabo]  ->  Calle Padre Emiliano Tardiff
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Cienfuegos | Avenida Tamboril [Desde Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Sabana Iglesia]  ->  Avenida Tamboril
-FLEX Santiago | Santiago | Carretera a La Ciénaga  ->  Carretera de la Ciénaga
-FLEX Santiago | Santiago | Carretera San Francisco de Jacagua  ->  Carretera San Francisco
-NO Santiago | Santiago | Carretera a Jacagua al Medio [Desde la Carretera a San Francisco de Jacagua hasta el Río Jacagua]
-LEJOS Santiago | Santiago | Buenos Aires | Avenida Salvador Estrella Sadhalá [Desde la Ave. 27 de Febrero hasta el Arroyo Gurabo]  ->  Avenida Salvador Estrella Sadhalá
-FLEX Santiago | Santiago | Carretera a Jacagua  ->  Carretera Jacagua
-TRAMO Santiago | Santiago | Avenida Circunvalación Norte (en construcción)Desde el Río Jacagua hasta el Arroyo Gurabo  ->  Avenida Circunvalación Norte
-OTROTIPO Santiago | Santiago | Carretera Luperón  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | La Ermita | Carretera Luperón [Desde el Arroyo Gurabo hasta la Ave. Circunvalación Norte (en construcción)]  ->  Calle General Gregorio Luperón
-FLEX Santiago | Santiago | Carretera Padres Las Casas  ->  Avenida Padre Las Casas
-LEJOS Santiago | Santiago | Buena Vista | Carretera Padres Las Casas [Desde la Ave. Salvador Estrella Sadhalá hasta el Arroyo Gurabo]  ->  Avenida Padre Las Casas
-OTROTIPO Santiago | Santiago | Carretera Buena Vista  ->  Calle Buena Vista
-LEJOS Santiago | Santiago | Buena Vista | Carretera Buena Vista [Desde la Ave. Salvador Estrella Sadhalá hasta el Arroyo Gurabo]  ->  Calle Buena Vista
-OTROTIPO Santiago | Santiago | Carretera Luperón  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | Buena Vista | Carretera Luperón [Desde la Ave. Salvador Estrella Sadhalá hasta la C/ 8]  ->  Calle General Gregorio Luperón
-OTROTIPO Santiago | Santiago | Carretera Luperón  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | Cerros De Gurabo | Carretera Luperón [Desde la Ave. Salvador Estrella Sadhalá hasta la Calle 9]  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | Cerros De Gurabo | Avenida 27 de Febrero [Desde la Ave. Salvador Estrella Sadhalá hasta la Ave. Los Rieles]  ->  Avenida 27 de Febrero
-OTROTIPO Santiago | Santiago | Carretera Luperón  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | Gurabo | Carretera Luperón [Desde la calle 7 hasta la Circunvalación Norte]  ->  Calle General Gregorio Luperón
-OTROTIPO Santiago | Santiago | Avenida Los Román  ->  Calle Román Franco
-OTROTIPO Santiago | Santiago | Carretera Luperón  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | Llanos De Gurabo | Carretera Luperón [Desde la Ave. 9 hasta la Calle 20]  ->  Calle General Gregorio Luperón
-LEJOS Santiago | Santiago | Llanos De Gurabo | Avenida 27 de Febrero [Desde la Ave. Los Rieles hasta el Arroyo Pontezuela]  ->  Avenida 27 de Febrero
-LEJOS Santiago | Santiago | El Dorado | Avenida Juan Pablo Duarte (a Licey) [Desde la Carretera a Don Pedro hasta el Arroyo Pontezuela]  ->  Avenida Juan Pablo Duarte
-FLEX Santiago | Santiago | Carretera a Don Pedro  ->  Carretera Don Pedro
-LEJOS Santiago | Santiago | Nibaje | Avenida Salvador Estrella Sadhalá [Desde el Arroyo Pontezuela hasta la Ave. Padre Emiliano Tardif (Circunvalación)]  ->  Avenida Salvador Estrella Sadhalá
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Nibaje | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Salvador Estrella Sadhalá hasta el Arroyo Nibaje]  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Nibaje | Avenida Francia [Desde la Ave. Calle 7 hasta el Arroyo Nibaje]  ->  Avenida Francia
-OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Arroyo Hondo | Avenida Padre Emiliano Tardif (Circunvalación) [Desde el Río Yaque del Norte hasta la Ave. Yapur Dumit]  ->  Calle Padre Emiliano Tardiff
-LEJOS Santiago | Santiago | Arroyo Hondo | Avenida Yapur Dumit [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta el río Yaque del Norte]  ->  Avenida Yapur Dumit
-LEJOS Santiago | Santiago | Invivienda | Avenida Salvador Estrella Sadhalá [Desde la Ave. Hispanoamericana (Circunvalación) hasta el Arroyo Pontezuela]  ->  Avenida Salvador Estrella Sadhalá
-LEJOS Santiago | Santiago | Invivienda | Avenida Hispanoamericana (Circunvalación) [Desde la Ave. Salvador Estrella Sadhalá hasta la Cañada]  ->  Avenida Hispanoamericana
-LEJOS Santiago | Santiago | Pekin | Avenida Yapur Dumit [Desde la Ave. Hispanoamericana hasta el Arroyo Hondo]  ->  Avenida Yapur Dumit
-LEJOS Santiago | Santiago | Pekin | Avenida Hispanoamericana (Circunvalación) [Desde la Carretera a Matanzas hasta la Ave. Yapur Dumit]  ->  Avenida Hispanoamericana
-FLEX Santiago | Santiago | Carretera a Matanzas  ->  Carretera Matanza
-OTROTIPO Santiago | Santiago | Avenida Los Jazmines (Carretera a El Papayo)  ->  Calle Los Jazmines
-LEJOS Santiago | Santiago | Pekin | Avenida Los Jazmines (Carretera a El Papayo) [Desde la Ave. Yapur Dumit hasta la Calle Rafael Pérez]  ->  Calle Los Jazmines
-FLEX Santiago | Santiago | Carretera a Matanzas  ->  Carretera Matanza
-LEJOS Santiago | Santiago | Los Alamos | Autopista Duarte [Desde el Arroyo Pontezuela hasta la Ave. Hispanoamericana (Circunvalación)]  ->  Autopista Duarte
-LEJOS Santiago | Santiago | Los Alamos | Avenida Hispanoamericana (Circunvalación) [Desde la Cañada hasta la autopista Duarte]  ->  Avenida Hispanoamericana
-FLEX Santiago | Santiago | Carretera Santiago - Licey al Medio  ->  Carretera Licey al Medio - Santiago de los Caballeros
-LEJOS Santiago | Santiago | Villa María | Autopista Duarte [Desde el arroyo Pontezuela hasta la Carretera a Limonar Abajo]  ->  Autopista Duarte
-FLEX Santiago | Santiago | Carretera Cirscunvalación Norte  ->  Avenida Circunvalación Norte
-FLEX Santiago | Santiago | Carretera a Don Pedro  ->  Carretera Don Pedro
-LEJOS Santiago | Santiago | Monte Adentro | Carretera a Don Pedro [Desde el Arroyo Pontezuela hasta la Ave. La Altagracia]  ->  Carretera Don Pedro
-FLEX Santiago | Santiago | Carretera Santiago - Licey al Medio  ->  Carretera Licey al Medio - Santiago de los Caballeros
-LEJOS Santiago | Santiago | Monte Adentro | Carretera Santiago - Licey al Medio [Desde el Arroyo Pontezuela hasta la Ave. La Altagracia]  ->  Carretera Licey al Medio - Santiago de los Caballeros
-LEJOS Santiago | Santiago | Monte Adentro | Avenida Circunvalación Norte [Desde la Ave. La Altagracia hasta Carretera a Don Pedro]  ->  Avenida Circunvalación Norte
-LEJOS Santiago | Santiago | La Otra Banda | Avenida Francisco Augusto Lora [Desde la Ave. Presidente Antonio Guzmán Fernández hasta el camino a La Otra Banda]  ->  Avenida Francisco Augusto Lora
-NO Santiago | Santiago | Carretera a Hato [del Yaque Desde la Ave. Villa Liberación hasta el Arroyo Dicayagua]
-FLEX Santiago | Santiago | Carretera a Jánico  ->  Avenida Jánico
-LEJOS Santiago | Santiago | Bella Vista | Carretera a Jánico [Desde la Ave. Presidente Antonio Guzmán Fernández hasta la Ave. Yapur Dumit]  ->  Avenida Jánico
-FLEX Valverde | Valverde | Calle Duarte  ->  Calle Juan Pablo Duarte
-LEJOS Valverde | Valverde | Centro De La Ciudad | Calle 27 de febrero [Desde la Av. Estanislao Reyes hasta el Canal Mayor]  ->  Calle 27 de Febrero
-OTROTIPO Valverde | Valverde | Av. Hermanas Mirabal  ->  Calle Hermanas Mirabal
-TRAMO Valverde | Valverde | Av. Estanislao Reyes hasta C/ Desiderio Arias  ->  Avenida Estanislao Reyes
-NO Valverde | Valverde | Carretera Amina-Guatapanal [Desde el Canal Bogaert hasta el Club Gallístico]
-LEJOS Valverde | Valverde | Las Trescientas | Calle Desiderio Arias [Desde el Canal Mao hasta la Calle Cerro Melón]  ->  Calle Desiderio Arias
-FLEX Valverde | Valverde | Calle Duarte  ->  Calle Juan Pablo Duarte
-LEJOS Valverde | Valverde | Sibila | Calle Duarte [Desde la C/ Santa Ana hasta el Hospital]  ->  Calle Juan Pablo Duarte
-FLEX Valverde | Valverde | Calle Duarte  ->  Calle Juan Pablo Duarte
-LEJOS Valverde | Valverde | Bello Atardecer | Calle Duarte [Desde la C/ Santa Ana hasta el Hospital]  ->  Calle Juan Pablo Duarte
-OTROTIPO Valverde | Valverde | Av. Desiderio Arias  ->  Calle Desiderio Arias
-FUERASECTOR Valverde | Valverde | Desiderio Arias | Av. Desiderio Arias  ->  Calle Desiderio Arias
-OTROTIPO Valverde | Valverde | Av. Desiderio Arias  ->  Calle Desiderio Arias
+LEJOS Santiago | Santiago De Los Caballeros | Centro De La Ciudad | Avenida Salvador Estrella Sadhalá [Desde la Ave. Las Carreras hasta el Arroyo Nibaje]  ->  Avenida Salvador Estrella Sadhalá
+LEJOS Santiago | Santiago De Los Caballeros | Centro De La Ciudad | Avenida Presidente Antonio Guzmán Fernández [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Las Carreras]  ->  Avenida Presidente Antonio Guzmán Fernández
+LEJOS Santiago | Santiago De Los Caballeros | Centro De La Ciudad | Avenida Francia [Desde el Arroyo Nibaje hasta la Ave. Las Carreras]  ->  Avenida Francia
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Centro De La Ciudad | Avenida Padre Emiliano Tardif (Circunvalación) [Desde el Arroyo Nibaje hasta la Ave. Presidente Antonio Guzmán Fernández]  ->  Calle Padre Emiliano Tardiff
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | La Joya | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Presidente Antonio Guzmán Fernández hasta Av. Imbert]  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | La Joya | Avenida Presidente Antonio Guzmán Fernández [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Hermanas Mirabal]  ->  Avenida Presidente Antonio Guzmán Fernández
+LEJOS Santiago | Santiago De Los Caballeros | La Joya | Avenida Valerio [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Restauración]  ->  Avenida Valerio
+LEJOS Santiago | Santiago De Los Caballeros | Pueblo Nuevo | Avenida Salvador Estrella Sadhalá [Desde el Arroyo Gurabo hasta la Ave. Bartolomé Colón]  ->  Avenida Salvador Estrella Sadhalá
+LEJOS Santiago | Santiago De Los Caballeros | Altos De Virella | Avenida Imbert [Desde Ave. Padre Emiliano Tardif (Circunvalación) hasta Ave. 27 de Febrero]  ->  Avenida Imbert
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Altos De Virella | Avenida Padre Emiliano Tardif (Circunvalación) [Desde el Arroyo Gurabo hasta la Calle 1]  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Las Colinas | Avenida Salvador Estrella Sadhalá [Desde la Ave. 27 de Febrero hasta el Arroyo Gurabo]  ->  Avenida Salvador Estrella Sadhalá
+FLEX Santiago | Santiago De Los Caballeros | Carretera a Jacagua  ->  Carretera Jacagua
+LEJOS Santiago | Santiago De Los Caballeros | Las Colinas | Carretera a Jacagua [Desde la Ave. Imbert hasta la Ave. Salvador Estrella Sadhalá]  ->  Carretera Jacagua
+LEJOS Santiago | Santiago De Los Caballeros | Ensanche Libertad | Avenida Salvador Estrella Sadhalá [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. 27 de Febrero]  ->  Avenida Salvador Estrella Sadhalá
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Ensanche Libertad | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Calle 1 hasta la Ave. Jánico]  ->  Calle Padre Emiliano Tardiff
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Jánico  ->  Calle Boca de Jánico
+LEJOS Santiago | Santiago De Los Caballeros | Ensanche Libertad | Avenida Jánico [Desde la Ave. Padre Emiliano Tardif hasta la Autopista Dr. Joaquín Balaguer]  ->  Calle Boca de Jánico
+LEJOS Santiago | Santiago De Los Caballeros | Ensanche Espaillat | Avenida Tamboril [Desde la Ave. Hermanas Mirabal hasta la Ave. Padre Emiliano Tardif (Circunvalación)]  ->  Avenida Tamboril
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Ensanche Espaillat | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Tamboril hasta el Arroyo Gurabo]  ->  Calle Padre Emiliano Tardiff
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Jánico  ->  Calle Boca de Jánico
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Cienfuegos | Avenida Tamboril [Desde Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Sabana Iglesia]  ->  Avenida Tamboril
+FLEX Santiago | Santiago De Los Caballeros | Carretera a La Ciénaga  ->  Carretera de la Ciénaga
+FLEX Santiago | Santiago De Los Caballeros | Carretera San Francisco de Jacagua  ->  Carretera San Francisco
+NO Santiago | Santiago De Los Caballeros | Carretera a Jacagua al Medio [Desde la Carretera a San Francisco de Jacagua hasta el Río Jacagua]
+LEJOS Santiago | Santiago De Los Caballeros | Buenos Aires | Avenida Salvador Estrella Sadhalá [Desde la Ave. 27 de Febrero hasta el Arroyo Gurabo]  ->  Avenida Salvador Estrella Sadhalá
+FLEX Santiago | Santiago De Los Caballeros | Carretera a Jacagua  ->  Carretera Jacagua
+TRAMO Santiago | Santiago De Los Caballeros | Avenida Circunvalación Norte (en construcción)Desde el Río Jacagua hasta el Arroyo Gurabo  ->  Avenida Circunvalación Norte
+OTROTIPO Santiago | Santiago De Los Caballeros | Carretera Luperón  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | La Ermita | Carretera Luperón [Desde el Arroyo Gurabo hasta la Ave. Circunvalación Norte (en construcción)]  ->  Calle General Gregorio Luperón
+FLEX Santiago | Santiago De Los Caballeros | Carretera Padres Las Casas  ->  Avenida Padre Las Casas
+LEJOS Santiago | Santiago De Los Caballeros | Buena Vista | Carretera Padres Las Casas [Desde la Ave. Salvador Estrella Sadhalá hasta el Arroyo Gurabo]  ->  Avenida Padre Las Casas
+OTROTIPO Santiago | Santiago De Los Caballeros | Carretera Buena Vista  ->  Calle Buena Vista
+LEJOS Santiago | Santiago De Los Caballeros | Buena Vista | Carretera Buena Vista [Desde la Ave. Salvador Estrella Sadhalá hasta el Arroyo Gurabo]  ->  Calle Buena Vista
+FUERASECTOR Santiago | Santiago De Los Caballeros | Buena Vista | Carretera Luperón  ->  Calle General Gregorio Luperón
+OTROTIPO Santiago | Santiago De Los Caballeros | Carretera Luperón  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | Buena Vista | Carretera Luperón [Desde la Ave. Salvador Estrella Sadhalá hasta la C/ 8]  ->  Calle General Gregorio Luperón
+OTROTIPO Santiago | Santiago De Los Caballeros | Carretera Luperón  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | Cerros De Gurabo | Carretera Luperón [Desde la Ave. Salvador Estrella Sadhalá hasta la Calle 9]  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | Cerros De Gurabo | Avenida 27 de Febrero [Desde la Ave. Salvador Estrella Sadhalá hasta la Ave. Los Rieles]  ->  Avenida 27 de Febrero
+FUERASECTOR Santiago | Santiago De Los Caballeros | Gurabo | Carretera Luperón  ->  Calle General Gregorio Luperón
+OTROTIPO Santiago | Santiago De Los Caballeros | Carretera Luperón  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | Gurabo | Carretera Luperón [Desde la calle 7 hasta la Circunvalación Norte]  ->  Calle General Gregorio Luperón
+FUERASECTOR Santiago | Santiago De Los Caballeros | Gurabo | Avenida Los Román  ->  Calle Román Franco
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Los Román  ->  Calle Román Franco
+OTROTIPO Santiago | Santiago De Los Caballeros | Carretera Luperón  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | Llanos De Gurabo | Carretera Luperón [Desde la Ave. 9 hasta la Calle 20]  ->  Calle General Gregorio Luperón
+LEJOS Santiago | Santiago De Los Caballeros | Llanos De Gurabo | Avenida 27 de Febrero [Desde la Ave. Los Rieles hasta el Arroyo Pontezuela]  ->  Avenida 27 de Febrero
+LEJOS Santiago | Santiago De Los Caballeros | El Dorado | Avenida Juan Pablo Duarte (a Licey) [Desde la Carretera a Don Pedro hasta el Arroyo Pontezuela]  ->  Avenida Juan Pablo Duarte
+FLEX Santiago | Santiago De Los Caballeros | Carretera a Don Pedro  ->  Carretera Don Pedro
+LEJOS Santiago | Santiago De Los Caballeros | Nibaje | Avenida Salvador Estrella Sadhalá [Desde el Arroyo Pontezuela hasta la Ave. Padre Emiliano Tardif (Circunvalación)]  ->  Avenida Salvador Estrella Sadhalá
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Nibaje | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Salvador Estrella Sadhalá hasta el Arroyo Nibaje]  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Nibaje | Avenida Francia [Desde la Ave. Calle 7 hasta el Arroyo Nibaje]  ->  Avenida Francia
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Arroyo Hondo | Avenida Padre Emiliano Tardif (Circunvalación) [Desde el Río Yaque del Norte hasta la Ave. Yapur Dumit]  ->  Calle Padre Emiliano Tardiff
+LEJOS Santiago | Santiago De Los Caballeros | Arroyo Hondo | Avenida Yapur Dumit [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta el río Yaque del Norte]  ->  Avenida Yapur Dumit
+LEJOS Santiago | Santiago De Los Caballeros | Invivienda | Avenida Salvador Estrella Sadhalá [Desde la Ave. Hispanoamericana (Circunvalación) hasta el Arroyo Pontezuela]  ->  Avenida Salvador Estrella Sadhalá
+LEJOS Santiago | Santiago De Los Caballeros | Invivienda | Avenida Hispanoamericana (Circunvalación) [Desde la Ave. Salvador Estrella Sadhalá hasta la Cañada]  ->  Avenida Hispanoamericana
+LEJOS Santiago | Santiago De Los Caballeros | Pekin | Avenida Yapur Dumit [Desde la Ave. Hispanoamericana hasta el Arroyo Hondo]  ->  Avenida Yapur Dumit
+LEJOS Santiago | Santiago De Los Caballeros | Pekin | Avenida Hispanoamericana (Circunvalación) [Desde la Carretera a Matanzas hasta la Ave. Yapur Dumit]  ->  Avenida Hispanoamericana
+FLEX Santiago | Santiago De Los Caballeros | Carretera a Matanzas  ->  Carretera Matanza
+FUERASECTOR Santiago | Santiago De Los Caballeros | Pekin | Avenida Los Jazmines (Carretera a El Papayo)  ->  Calle Los Jazmines
+OTROTIPO Santiago | Santiago De Los Caballeros | Avenida Los Jazmines (Carretera a El Papayo)  ->  Calle Los Jazmines
+LEJOS Santiago | Santiago De Los Caballeros | Pekin | Avenida Los Jazmines (Carretera a El Papayo) [Desde la Ave. Yapur Dumit hasta la Calle Rafael Pérez]  ->  Calle Los Jazmines
+FLEX Santiago | Santiago De Los Caballeros | Carretera a Matanzas  ->  Carretera Matanza
+LEJOS Santiago | Santiago De Los Caballeros | Los Alamos | Autopista Duarte [Desde el Arroyo Pontezuela hasta la Ave. Hispanoamericana (Circunvalación)]  ->  Autopista Duarte
+FUERASECTOR Santiago | Santiago De Los Caballeros | Los Alamos | Avenida Hispanoamericana (Circunvalación)  ->  Avenida Hispanoamericana
+LEJOS Santiago | Santiago De Los Caballeros | Los Alamos | Avenida Hispanoamericana (Circunvalación) [Desde la Cañada hasta la autopista Duarte]  ->  Avenida Hispanoamericana
+FLEX Santiago | Santiago De Los Caballeros | Carretera Santiago - Licey al Medio  ->  Carretera Licey al Medio - Santiago de los Caballeros
+FLEX Santiago | Santiago De Los Caballeros | Carretera Cirscunvalación Norte  ->  Avenida Circunvalación Norte
+FLEX Santiago | Santiago De Los Caballeros | Carretera a Don Pedro  ->  Carretera Don Pedro
+LEJOS Santiago | Santiago De Los Caballeros | Monte Adentro | Carretera a Don Pedro [Desde el Arroyo Pontezuela hasta la Ave. La Altagracia]  ->  Carretera Don Pedro
+FLEX Santiago | Santiago De Los Caballeros | Carretera Santiago - Licey al Medio  ->  Carretera Licey al Medio - Santiago de los Caballeros
+LEJOS Santiago | Santiago De Los Caballeros | Monte Adentro | Carretera Santiago - Licey al Medio [Desde el Arroyo Pontezuela hasta la Ave. La Altagracia]  ->  Carretera Licey al Medio - Santiago de los Caballeros
+LEJOS Santiago | Santiago De Los Caballeros | Monte Adentro | Avenida Circunvalación Norte [Desde la Ave. La Altagracia hasta Carretera a Don Pedro]  ->  Avenida Circunvalación Norte
+LEJOS Santiago | Santiago De Los Caballeros | La Otra Banda | Avenida Francisco Augusto Lora [Desde la Ave. Presidente Antonio Guzmán Fernández hasta el camino a La Otra Banda]  ->  Avenida Francisco Augusto Lora
+NO Santiago | Santiago De Los Caballeros | Carretera a Hato [del Yaque Desde la Ave. Villa Liberación hasta el Arroyo Dicayagua]
+NO Santiago | Santiago De Los Caballeros | Carretera a Jánico [Desde la Ave. Presidente Antonio Guzmán Fernández hasta la Ave. Yapur Dumit]
+FLEX Valverde | Mao | Calle Duarte  ->  Calle Juan Pablo Duarte
+OTROTIPO Valverde | Mao | Calle 27 de febrero  ->  Avenida 27 de Febrero
+OTROTIPO Valverde | Mao | Av. Hermanas Mirabal  ->  Calle Hermanas Mirabal
+TRAMO Valverde | Mao | Av. Estanislao Reyes hasta C/ Desiderio Arias  ->  Avenida Estanislao Reyes
+NO Valverde | Mao | Carretera Amina-Guatapanal [Desde el Canal Bogaert hasta el Club Gallístico]
+LEJOS Valverde | Mao | Las Trescientas | Calle Desiderio Arias [Desde el Canal Mao hasta la Calle Cerro Melón]  ->  Calle Desiderio Arias
+FLEX Valverde | Mao | Calle Duarte  ->  Calle Juan Pablo Duarte
+LEJOS Valverde | Mao | Sibila | Calle Duarte [Desde la C/ Santa Ana hasta el Hospital]  ->  Calle Juan Pablo Duarte
+FLEX Valverde | Mao | Calle Duarte  ->  Calle Juan Pablo Duarte
+LEJOS Valverde | Mao | Bello Atardecer | Calle Duarte [Desde la C/ Santa Ana hasta el Hospital]  ->  Calle Juan Pablo Duarte
+OTROTIPO Valverde | Mao | Av. Desiderio Arias  ->  Calle Desiderio Arias
+FUERASECTOR Valverde | Mao | Desiderio Arias | Av. Desiderio Arias  ->  Calle Desiderio Arias
+OTROTIPO Valverde | Mao | Av. Desiderio Arias  ->  Calle Desiderio Arias
+OTROTIPO Valverde | Mao | AV. DUARTE  ->  Calle Juan Pablo Duarte
 TRAMO Valverde | Laguna Salada | AUTOPISTA DUARTE DESDE LAGUNA SALADA HASTA JAIBON  ->  Carretera Duarte
-FLEX Valverde | Valverde | Desiderio Arias:Desde la Calle Heroe  ->  Calle Desiderio Arias
-FLEX Valverde | Valverde | Calle Duarte,  ->  Calle Juan Pablo Duarte
-LEJOS Valverde | Valverde | Las Trescientas | Desiderio Arias, [Desde Heroe de La Barranquita hasta la Calle 16 de Agosto]  ->  Calle Desiderio Arias
-NO Valverde | Valverde | Tramo Cruce de Esperanza- Aut. Duarte []
-NO Valverde | Valverde | Desde Estación de Gasolina hasta el Puente []
-FLEX Valverde | Valverde | C/ Teófilo Pérez  ->  Callejón Pérez
-OTROTIPO Valverde | Valverde | Av. Principal 10 de Septiembre  ->  Calle Principal
+FLEX Valverde | Mao | Desiderio Arias:Desde la Calle Heroe  ->  Calle Desiderio Arias
+FLEX Valverde | Mao | Calle Duarte,  ->  Calle Juan Pablo Duarte
+OTROTIPO Valverde | Mao | Av. Duarte,  ->  Calle Juan Pablo Duarte
+LEJOS Valverde | Mao | Las Trescientas | Desiderio Arias, [Desde Heroe de La Barranquita hasta la Calle 16 de Agosto]  ->  Calle Desiderio Arias
+NO Valverde | Mao | Tramo Cruce de Esperanza- Aut. Duarte []
+NO Valverde | Mao | Desde Estación de Gasolina hasta el Puente []
+NO Valverde | Mao | C/ Teófilo Pérez []
+OTROTIPO Valverde | Mao | Av. Principal 10 de Septiembre  ->  Calle Principal
+OTROTIPO Valverde | Mao | Autopista Duarte,  ->  Calle Juan Pablo Duarte
 FLEX Barahona | Santa Cruz De Barahona | Av. Luperón  ->  Avenida General Gregorio Luperón
 NO Barahona | Santa Cruz De Barahona | Av. Luis E. Del Monte [Desde La Av. Casandra Damirón Hasta La Av. Enriquillo]
 NO Barahona | Santa Cruz De Barahona | Urbanización Los Maestros []
@@ -1362,26 +1290,27 @@ NO Elías Piña | Comendador | BO. LOS PAULINOS []
 FLEX Elías Piña | Comendador | Carreteras Sánchez  ->  Sanchez
 FLEX Bahoruco | Neiba | Avenida Apolinar Perdomo  ->  Avenida Apolimar Perdomo
 FLEX Bahoruco | Neiba | Avenida Mella  ->  Avenida Ramón Matías Mella
-FUERASECTOR Peravia | Peravia | El Mani | Central  ->  Calle Central
-FLEX Peravia | Peravia | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
-FLEX Peravia | Peravia | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
-FLEX Peravia | Peravia | Calle Duarte  ->  Calle Juan Pablo Duarte
-FLEX Peravia | Peravia | Calle Duverge  ->  Calle Antonio Duvergé
-FLEX Peravia | Peravia | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
-FLEX Peravia | Peravia | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
-NO Peravia | Peravia | Guázuma []
-FLEX Peravia | Peravia | Av. Presidente Billini  ->  Avenida Presidente Francisco Gregorio Billini
-LEJOS Peravia | Peravia | Centro | Av. Presidente Billini [Desde la Calle Gastón F. Deligne hasta el Rio Bani]  ->  Avenida Presidente Francisco Gregorio Billini
-FLEX Peravia | Peravia | Calle Duverge  ->  Calle Antonio Duvergé
-LEJOS Peravia | Peravia | Centro | Calle Wladislao Guerrero [Desde la Calle Duarte hasta la Calle Presidente Billini]  ->  Calle Wladislao Guerrero
-FLEX Peravia | Peravia | Cabral  ->  Calle Marcos A. Cabral
-FLEX Peravia | Peravia | Francisco A.Caamaño  ->  Calle Francisco Alberto Caamaño Deñó
-NO Peravia | Peravia | Caribe []
-FLEX Peravia | Peravia | Carretera Sánchez  ->  Autopista San Cristóbal - Baní
-LEJOS Peravia | Peravia | Mata Gorda | Carretera Sánchez [Desde el Canal Marcos A. Cabral hasta el Rio Baní]  ->  Autopista San Cristóbal - Baní
-NO Peravia | Peravia | Carretera Al Limonar []
-NO Peravia | Peravia | Carretera Al Limonar [Desde Carretera Sánchez hasta Fundación de Peravia]
-OTROTIPO Pedernales | De Pedernales | Calle Santo Domingo  ->  Avenida Santo Domingo
+FUERASECTOR Peravia | Baní | El Mani | Central  ->  Calle Central
+FLEX Peravia | Baní | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
+FLEX Peravia | Baní | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
+FLEX Peravia | Baní | Calle Duarte  ->  Calle Juan Pablo Duarte
+FLEX Peravia | Baní | Calle Duverge  ->  Calle Antonio Duvergé
+FLEX Peravia | Baní | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
+FLEX Peravia | Baní | Calle Gastón F. Deligne  ->  Calle Gastón Fernando Deligne
+NO Peravia | Baní | Guázuma []
+LEJOS Peravia | Baní | Centro | Avenida Máximo Gómez [Desde la Carretera Sanchez hasta la Calle Gastón F. Deligne]  ->  Carretera Máximo Gómez
+FLEX Peravia | Baní | Av. Presidente Billini  ->  Avenida Presidente Francisco Gregorio Billini
+LEJOS Peravia | Baní | Centro | Av. Presidente Billini [Desde la Calle Gastón F. Deligne hasta el Rio Bani]  ->  Avenida Presidente Francisco Gregorio Billini
+FLEX Peravia | Baní | Calle Duverge  ->  Calle Antonio Duvergé
+LEJOS Peravia | Baní | Centro | Calle Wladislao Guerrero [Desde la Calle Duarte hasta la Calle Presidente Billini]  ->  Calle Wladislao Guerrero
+FLEX Peravia | Baní | Cabral  ->  Calle Marcos A. Cabral
+FLEX Peravia | Baní | Francisco A.Caamaño  ->  Calle Francisco Alberto Caamaño Deñó
+NO Peravia | Baní | Caribe []
+FLEX Peravia | Baní | Carretera Sánchez  ->  Autopista San Cristóbal - Baní
+LEJOS Peravia | Baní | Mata Gorda | Carretera Sánchez [Desde el Canal Marcos A. Cabral hasta el Rio Baní]  ->  Autopista San Cristóbal - Baní
+NO Peravia | Baní | Carretera Al Limonar []
+NO Peravia | Baní | Carretera Al Limonar [Desde Carretera Sánchez hasta Fundación de Peravia]
+OTROTIPO Pedernales | Pedernales | Calle Santo Domingo  ->  Avenida Santo Domingo
 OTROTIPO San Juan | San Juan De La Maguana | Calle 16 de Agosto  ->  Avenida 16 de Agosto
 LEJOS San Juan | San Juan De La Maguana | El Centro | Calle 16 de Agosto [Desde la Calle Eusebio Puello hasta Calle Sánchez]  ->  Avenida 16 de Agosto
 OTROTIPO San Juan | San Juan De La Maguana | Calle Anacaona  ->  Anacaona
@@ -1470,7 +1399,9 @@ NO La Altagracia | Higuey | Docoudray []
 FLEX La Altagracia | Higuey | Humberto Docoudray  ->  Calle Humberto Ducoudray
 FLEX La Altagracia | Higuey | Duran  ->  Calle Bienvenido Durán
 FLEX La Altagracia | Higuey | Avenida Hermanos Trejos  ->  Av. Hermanos Trejo
+FUERASECTOR La Altagracia | Higuey | El Naranjo Valor | XXIII  ->  Avenida Juan XXIII
 FLEX La Altagracia | Higuey | XXIII  ->  Avenida Juan XXIII
+FUERASECTOR La Altagracia | Higuey | El Naranjo Valor | Libertad  ->  Avenida Libertad
 NO La Altagracia | Higuey | Verdad []
 FLEX La Altagracia | Higuey | Este  ->  Bulevar Turístico del Este
 NO La Altagracia | Higuey | Avenida Gastón Fernández Deligne []
@@ -1478,10 +1409,10 @@ LEJOS La Romana | La Romana | Centro De La Ciudad | Av. Libertad [Desde la Av. S
 OTROTIPO La Romana | La Romana | Calle Francisco Richiez  ->  Francisco Richiez
 OTROTIPO La Romana | La Romana | Calle Francisco Richiez  ->  Francisco Richiez
 LEJOS La Romana | La Romana |  | Av. Gregorio Luperón [Desde la Av. Padre Abreu (Av. Circunvalación) hasta Calle Sagrario Díaz]  ->  Avenida General Gregorio Luperón
-FLEX La Romana | La Romana | Diaz  ->  Héctor J. Díaz
+FLEX La Romana | La Romana | Diaz  ->  Sagrario E. Díaz
 LEJOS La Romana | La Romana | Instalaciones Del Central Romana | Av. Libertad [Desde la Av. Santa Rosa hasta el río Dulce]  ->  Avenida Libertad
-NO La Romana | La Romana | Av. Francisco A. Caamaño (Av. Circunvalación) [Desde los Rieles hasta la Carretera Vieja]
-NO La Romana | La Romana | Carretera a Guaymate(Calle Eugenio Michell) [Desde la Av. Padre Abreu hasta la Autovía del Este]
+FLEX La Romana | La Romana | Av. Francisco A. Caamaño (Av. Circunvalación)  ->  Av. Francisco A. Caamaño Deñó
+CRUCES La Romana | La Romana | Carretera a Guaymate(Calle Eugenio Michell) [Desde la Av. Padre Abreu hasta la Autovía del Este]  ->  San Pedro de Macorís - La Romana  (candidatas 1, por nombre 0)
 OTROTIPO La Romana | Villa Hermosa | Av. Juan Bosch  ->  Prof. Juan Bosch
 OTROTIPO La Romana | Villa Hermosa | Av. Juan Bosch  ->  Prof. Juan Bosch
 OTROTIPO La Romana | Villa Hermosa | Av. Juan Bosch  ->  Prof. Juan Bosch
@@ -1509,6 +1440,7 @@ FLEX San Pedro de Macorís | San Pedro de Macorís | Avenida Francisco Alberto C
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Blanco | Avenida Francisco Alberto Caamaño [Desde Río Higuamo hasta la calle General Cabral]  ->  Avenida Francisco Alberto Caamaño Deñó
 FLEX San Pedro de Macorís | San Pedro de Macorís | Avenida Francisco A. Caamaño  ->  Avenida Francisco Alberto Caamaño Deñó
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Evangelina Rodriguez Valor | Avenida Francisco A. Caamaño [Desde Calle Maximiliano Gómez hasta la Carretera Mella]  ->  Avenida Francisco Alberto Caamaño Deñó
+FUERASECTOR San Pedro de Macorís | San Pedro de Macorís | Evangelina Rodriguez Valor | Carretera Mella  ->  Carretera Mella
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Evangelina Rodriguez Valor | Carretera Mella [Desde la avenida Francisco A. Caamaño hasta la calle El Molino]  ->  Carretera Mella
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Villa Progreso | Calle El Molino [Desde la Carretera Mella hasta la calle Mauricio Báez]  ->  Calle El Molino
 OTROTIPO San Pedro de Macorís | San Pedro de Macorís | Carretera a la Romana (Calle Luis Amiama Tió)  ->  A La Romana
@@ -1525,20 +1457,24 @@ LEJOS San Pedro de Macorís | San Pedro de Macorís | Zona Franca Valor | Avenid
 FLEX San Pedro de Macorís | San Pedro de Macorís | Arredondo  ->  Calle Mariano Arredondo
 FLEX San Pedro de Macorís | San Pedro de Macorís | Arredondo  ->  Calle Mariano Arredondo
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Sarmiento Valor | Ave. Independencia [Desde la calle María Trinidad Sánchez hasta la Circunvalación]  ->  Avenida Independencia
+FUERASECTOR San Pedro de Macorís | San Pedro de Macorís | Sarmiento Valor | Ave. Circunvalación  ->  Avenida Circunvalación
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Sarmiento Valor | Ave. Circunvalación [Desde la Ave. Independencia hasta la Ave. Luís Amiama Tió]  ->  Avenida Circunvalación
 FLEX San Pedro de Macorís | San Pedro de Macorís | Avenida Francisco Alberto Caamaño  ->  Avenida Francisco Alberto Caamaño Deñó
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Villa Velazquez Valor | Avenida Francisco Alberto Caamaño [Desde Avenida Maximiliano Gómez hasta la Ave. Circunvalación]  ->  Avenida Francisco Alberto Caamaño Deñó
+FUERASECTOR San Pedro de Macorís | San Pedro de Macorís | Villa Velazquez Valor | Ave. Circunvalación  ->  Avenida Circunvalación
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Villa Velazquez Valor | Ave. Circunvalación [Desde Avenida. Francisco A. Caamaño hasta la Ave. Independencia]  ->  Avenida Circunvalación
 LEJOS San Pedro de Macorís | San Pedro de Macorís | Villa Velazquez Valor | Avenida Independencia [Desde Ave. Maximiliano Gómez hasta la Ave. Circunvalación]  ->  Avenida Independencia
+FUERASECTOR San Pedro de Macorís | San Pedro de Macorís | Villa Velazquez Valor | Ave. Maximiliano Gómez (General Cabral)  ->  Calle Maximiliano Gómez
 OTROTIPO San Pedro de Macorís | San Pedro de Macorís | Ave. Maximiliano Gómez (General Cabral)  ->  Calle Maximiliano Gómez
 NO Monte Cristi | Villa Vasquez | Av. Libertad desde la C/ Patria Garcia hasta la C/ Beler []
 FLEX Monte Cristi | Villa Vasquez | Rodriguez  ->  Calle Santiago Rodríguez
 OTROTIPO Samaná | Samana | CARRETERA DE SAMANA A SANCHEZ  ->  Sánchez - Samaná
 OTROTIPO Samaná | Samana | CARRETERA DE SAMANA A SANCHEZ  ->  Sánchez - Samaná
 NO Dajabón | Dajabón | Calle Pablo Reyes [Desde la C/Beller hasta la C/Gastón Fernando Deligne]
-FLEX Dajabón | Dajabon | Carretera Duarte  ->  Avenida Juan Pablo Duarte
-FLEX Dajabón | Dajabon | Carretera Duarte  ->  Avenida Juan Pablo Duarte
-FLEX Dajabón | Dajabon | Carretera Duarte  ->  Avenida Juan Pablo Duarte
+FLEX Dajabón | Loma De Cabrera | Carretera Duarte  ->  Avenida Juan Pablo Duarte
+OTROTIPO Dajabón | Partido | Carretera Duarte  ->  Avenida Juan Pablo Duarte
+OTROTIPO Dajabón | Restauracion | Carretera Duarte  ->  Calle Duarte
+NO Dajabón | El Pino | Carretera Duarte []
 LEJOS Duarte | San Francisco De Macoris | Centro | Avenida Libertad [Desde la calle Duarte hasta el río Jaya]  ->  Avenida Libertad
 FLEX Duarte | San Francisco De Macoris | Calle Duarte  ->  Calle Juan Pablo Duarte
 FLEX Duarte | San Francisco De Macoris | Calle Colón  ->  Camino Genimo - Colón
@@ -1618,6 +1554,6 @@ FLEX San Cristóbal | Bajos De Haina | CALLE DUARTE  ->  Camino Juan Pablo Duart
 FLEX San Cristóbal | Yaguate | CARRETERA SÁNCHEZ  ->  Autopista San Cristóbal - Baní
 NO San Cristóbal | Yaguate | AV. LIBERTAD []
 FLEX San Cristóbal | Yaguate | CARRETERA SANCHEZ  ->  Autopista San Cristóbal - Baní
-FLEX San Cristóbal | San Gregorio De Nigua | CARRETERA SANCHEZ VIEJA NORTE  ->  Carretera Sánchez Vieja
-FLEX San Cristóbal | San Gregorio De Nigua | CARRETERA SANCHEZ VIEJA SUR  ->  Carretera Sánchez Vieja
+NO San Cristóbal | San Gregorio De Nigua | CARRETERA SANCHEZ VIEJA NORTE []
+NO San Cristóbal | San Gregorio De Nigua | CARRETERA SANCHEZ VIEJA SUR []
 FLEX San Cristóbal | San Gregorio De Nigua | CALLE DUARTE  ->  Camino Juan Pablo Duarte
