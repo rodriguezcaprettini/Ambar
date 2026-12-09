@@ -93,8 +93,9 @@ FLEX Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana  ->  
 FLEX Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana  ->  Avenida Panamericana
 FLEX Santo Domingo | Pedro Brand | VACACIONA ISABELA  ->  Avenida Alfonso Moreno Martínez
 FLEX Santo Domingo | Pedro Brand | VACACIONA ISABELA  ->  Avenida Alfonso Moreno Martínez
-LEJOS Santo Domingo | Los Alcarrizos | No. 32-05-001 | CALLE DUARTE [Desde la Entrada Hasta la Calle 22 (El Puente Blanco)]  ->  Calle Duarte
-LEJOS Santo Domingo | Los Alcarrizos | No. 32-05-003 | CALLE DUARTE [Desde la Entrada Hasta la Calle Puente Blanco]  ->  Calle Duarte
+LEJOS Santo Domingo | Los Alcarrizos | Savica | CALLE DUARTE [Desde la Entrada Hasta la Calle 22 (El Puente Blanco)]  ->  Calle Duarte
+OTROTIPO Santo Domingo | Los Alcarrizos | AUTOPISTA DUARTE  ->  Autopista Duarte
+LEJOS Santo Domingo | Los Alcarrizos | Pueblo Nuevo Valor Promedio | CALLE DUARTE [Desde la Entrada Hasta la Calle Puente Blanco]  ->  Calle Duarte
 VECINA Santo Domingo | Los Alcarrizos | Autopista Duarte  ->  Autopista Duarte
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida Las Américas [Desde el Río Ozama hasta la avenida Faro a Colón]  ->  Autopista Las Américas
 LEJOS Santo Domingo | Santo Domingo Este | Villa Duarte | Avenida 25 de Febrero [Desde el Río Ozama hasta la avenida Faro a Colón]  ->  Avenida 25 de Febrero
