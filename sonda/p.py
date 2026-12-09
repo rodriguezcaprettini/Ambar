@@ -263,11 +263,11 @@ for p,D in NOM.items():
                                     a_=nearest_points(mx_,mls(R_))
                                     if a_[0].distance(a_[1])<0.0007: ec+=1
                         except Exception: pass
-                    pool.append(((es,ec,same,ex,-abs(len(c.tks.get(q,()))-len(A_)),sum(len(x_) for x_ in segs)),c,q,g,pp,pi,same,ex))
+                    pool.append(((es,same if tc else 1,ec,ex,-abs(len(c.tks.get(q,()))-len(A_)),sum(len(x_) for x_ in segs)),c,q,g,pp,pi,same,ex))
         if pool:
             pool.sort(key=lambda r:r[0],reverse=True)
             sc,c,q,g,pp,pi,same,ex=pool[0]
-            if sb and sc[0]==0 and sc[1]==0: ST["sin_evidencia_sector"]+=1;LOG.append(f"FUERASECTOR {p} | {mun} | {sec} | {nom}  ->  {c.N.get(q,q)}")
+            if sb and sc[0]==0 and sc[2]==0: ST["sin_evidencia_sector"]+=1;LOG.append(f"FUERASECTOR {p} | {mun} | {sec} | {nom}  ->  {c.N.get(q,q)}")
             base=(c,q,g,pp,("ok" if ex==2 else "flex") if pi==0 else "vecina");otro=bool(tc) and not same
         if not base:
             pt=partes(nom)
