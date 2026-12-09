@@ -454,5 +454,13 @@
   "rama": "respaldo-2026-12-07-1",
   "fecha": "2026-12-07",
   "resumen": "VIV · Suelo y oferta: una sola subsección con el mapa de valor del suelo (Catastro), el mapa de precio de oferta (ROE de la ONE) y las series del ROE. ROE: precio de oferta por m² de apartamentos por barrio (5 ediciones, 2023-2 a 2026-1) y obras, metros cuadrados y unidades por municipio (9 ediciones). Mapa de oferta: la isla en gris y solo Santo Domingo activa, tabla y buscador que centran el barrio, gráfica y enlace a la página del informe. Mapa catastral: todos los sectores, subsectores, parajes y vías dibujados en todas las provincias (límites de la ONE donde existen; el resto por premisa, marcado con línea punteada), color propio por tipo de lugar en nombres y pestañas, tarjeta reducida y una sola barra de desplazamiento."
+ },
+ {
+  "version": "57",
+  "nombre": "v2026.12.08-1",
+  "commit": "6efebcb",
+  "rama": "respaldo-2026-12-08-1",
+  "fecha": "2026-12-08",
+  "resumen": "VIV · Mapa de valor del suelo revisado de punta a punta con una auditoría de todas sus vistas. Vías: solo se dibujan las que tienen trazado real de OpenStreetMap (cruce flexible de nombres, calles de la provincia vecina, tramos recortados entre sus dos cruces y cada tramo con su valor); las que no tienen trazado quedan en la tabla. Colores por tipo de lugar en nombres y pestañas (sectores ámbar, subsectores verde, vías azul). Resultado de la búsqueda resaltado y centrado; preguntas por región (Cibao, Sur, Este, Gran Santo Domingo) y respuesta más corta. Clic en un subsector lo resalta y acerca el mapa. Sin tablas repetidas en el detalle. 155 lugares ubicados con Overture Maps y 5 sectores ubicados por sus vías."
  }
 ]

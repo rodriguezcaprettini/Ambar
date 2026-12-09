@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ámbar · Guía de uso · v2026.12.07-1</title>
+<title>Ámbar · Guía de uso · v2026.12.08-1</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--nav:#14233b;--oro:#c7861f;--tx:#0a1628;--ln:#dde3ec;--fondo:#f3f5f9}
@@ -36,7 +36,7 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 <body>
 <header>
  <div><div class="logo">ÁMBAR</div><div class="tag">Terminal financiera para la República Dominicana</div></div>
- <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 56 · v2026.12.07-1<br><span data-l="es">Actualizada el 07-DIC-2026</span><span data-l="en">Updated 07-DEC-2026</span><br><br>
+ <div class="ver"><span data-l="es">Guía de uso · versión</span><span data-l="en">User guide · version</span> 57 · v2026.12.08-1<br><span data-l="es">Actualizada el 08-DIC-2026</span><span data-l="en">Updated 08-DEC-2026</span><br><br>
  <button id="bes" class="on" onclick="document.body.classList.remove('en');this.classList.add('on');ben.classList.remove('on')">ES</button> <button id="ben" onclick="document.body.classList.add('en');this.classList.add('on');bes.classList.remove('on')">EN</button></div>
 </header>
 <div class="wrap">
@@ -257,21 +257,21 @@ footer{text-align:center;font-size:12px;color:#53627a;padding-bottom:30px}
 </section>
 
 <section id="novedades">
-<h2 data-l="es">11. Novedades de esta versión (56 · v2026.12.07-1)</h2><h2 data-l="en">11. What's new (56 · v2026.12.07-1)</h2>
+<h2 data-l="es">11. Novedades de esta versión (57 · v2026.12.08-1)</h2><h2 data-l="en">11. What's new (57 · v2026.12.08-1)</h2>
 <div data-l="es"><ul>
-<li><b>VIV · Suelo y oferta:</b> una sola pestaña reúne el mapa de valor del suelo (Catastro), el mapa de precio de oferta (ROE), las series del ROE, la calculadora de construcción y los documentos de Catastro.</li>
-<li><b>ROE de la ONE (Registro de Oferta de Edificaciones):</b> precio de oferta por m² de apartamentos por barrio del Distrito Nacional y Santo Domingo en 5 ediciones (2023-2 a 2026-1; no hubo 2024-2), transcrito de los gráficos de los informes, con enlace a la página de cada cifra. Además, obras, metros cuadrados y unidades por municipio en 9 ediciones (2021-2 a 2026-1). Son precios de oferta, no de cierre; la serie tiene un cambio de escala en 2023-2 que no se empalma.</li>
-<li><b>Mapa de oferta · ROE:</b> la isla completa en gris y solo la provincia Santo Domingo (con el Distrito Nacional) activa. La tabla y el buscador centran el mapa en el barrio elegido y muestran su gráfica por edición.</li>
-<li><b>Mapa de valor del suelo:</b> todos los sectores, subsectores, parajes y vías de Catastro quedan dibujados en todas las provincias. Línea continua = límite publicado (Catastro en el Distrito Nacional; barrios y parajes de la ONE, DPA 2022, en el resto); línea discontinua = límite estimado; punteado fino = área o línea asignada por premisa, que no es su límite ni su recorrido real. La tarjeta al pasar el mouse lo indica.</li>
-<li><b>Colores por tipo de lugar:</b> sectores en ámbar, subsectores y parajes en verde, vías en azul; los nombres del mapa y las pestañas Sectores · Subsectores · Vías usan el mismo color. El sector abierto se marca con un contorno naranja.</li>
-<li><b>Otros:</b> fondo de calles por defecto (satélite opcional), mapas que se arrastran con el mouse, tarjetas reducidas a lo esencial, explicación del mapa plegada y una sola barra de desplazamiento en las tablas.</li></ul></div>
+<li><b>Mapa de valor del suelo · vías:</b> solo se dibujan las vías con trazado real de OpenStreetMap. Las que no tienen trazado conocido no se dibujan y quedan en la tabla con su valor; una nota sobre el mapa dice cuántas son. Cuando Catastro describe un tramo («desde la calle X hasta la calle Y») y los dos cruces están en el mapa, se dibuja solo ese tramo, con su propio valor y color.</li>
+<li><b>Colores por tipo de lugar:</b> sectores en ámbar, subsectores y parajes en verde, vías en azul, tanto en los nombres del mapa como en las pestañas Sectores · Subsectores · Vías.</li>
+<li><b>Búsqueda:</b> el resultado se marca con borde magenta, un anillo y su nombre destacado, y el mapa se centra en él. Se puede preguntar por región: Cibao (Norte, Central, Nordeste, Noroeste), Sur, Este y Gran Santo Domingo. La respuesta es una línea; los cinco siguientes quedan plegados.</li>
+<li><b>Clic en el mapa:</b> el primer clic en un subsector lo resalta y acerca el mapa a su tamaño; el segundo lleva a las vías de su sector. La pestaña Sectores vuelve a la provincia con el sector resaltado.</li>
+<li><b>Límites:</b> línea continua = límite publicado; discontinua = estimado (por nombre parecido, por sus vías principales o alrededor de un punto de referencia); punteado fino = área asignada por premisa. La tarjeta al pasar el mouse dice cuál es.</li>
+<li><b>Detalle del sector:</b> ya no repite las listas de subsectores y vías; están en la tabla de valores.</li></ul></div>
 <div data-l="en"><ul>
-<li><b>VIV · Land and supply:</b> a single tab holds the land-value map (Cadastre), the asking-price map (ROE), the ROE series, the construction calculator and the Cadastre documents.</li>
-<li><b>ONE's ROE (Register of Building Supply):</b> asking price per m² of apartments by neighbourhood in the Distrito Nacional and Santo Domingo across 5 editions (2023-2 to 2026-1; there was no 2024-2), transcribed from the report charts, with a link to the page of each figure. Also works, square metres and units by municipality across 9 editions (2021-2 to 2026-1). These are asking prices, not closing prices; the series has a scale break at 2023-2 that is not spliced.</li>
-<li><b>Supply map · ROE:</b> the whole island in grey with only Santo Domingo province (and the Distrito Nacional) active. The table and the search box centre the map on the chosen neighbourhood and show its chart by edition.</li>
-<li><b>Land-value map:</b> every Cadastre sector, subsector, locality and road is drawn in every province. Solid line = published boundary (Cadastre in the Distrito Nacional; ONE neighbourhoods and localities, DPA 2022, elsewhere); dashed line = estimated boundary; fine dots = area or line assigned by assumption, which is neither its boundary nor its actual course. The hover card says which.</li>
-<li><b>Colours by place type:</b> sectors in amber, subsectors and localities in green, roads in blue; map names and the Sectors · Subsectors · Roads tabs use the same colour. The open sector is outlined in orange.</li>
-<li><b>Other:</b> streets background by default (satellite optional), maps draggable with the mouse, hover cards reduced to the essentials, map explanation folded and a single scrollbar in tables.</li></ul></div>
+<li><b>Land-value map · roads:</b> only roads with a real OpenStreetMap route are drawn. Roads with no known route are not drawn and stay in the table with their value; a note above the map says how many. When the Cadastre describes a stretch ("from street X to street Y") and both crossings are on the map, only that stretch is drawn, with its own value and colour.</li>
+<li><b>Colours by place type:</b> sectors in amber, subsectors and localities in green, roads in blue, both in map names and in the Sectors · Subsectors · Roads tabs.</li>
+<li><b>Search:</b> the result is marked with a magenta border, a ring and a highlighted name, and the map centres on it. You can ask by region: Cibao (North, Central, Northeast, Northwest), South, East and Greater Santo Domingo. The answer is one line; the next five are folded.</li>
+<li><b>Clicking the map:</b> the first click on a subsector highlights it and zooms to its size; the second goes to its sector's roads. The Sectors tab returns to the province with the sector highlighted.</li>
+<li><b>Boundaries:</b> solid line = published boundary; dashed = estimated (similar name, its main roads, or around a reference point); fine dots = area assigned by assumption. The hover card says which.</li>
+<li><b>Sector detail:</b> no longer repeats the subsector and road lists; they are in the values table.</li></ul></div>
 </section>
 </main>
 </div>
