@@ -278,9 +278,6 @@ for p,D in NOM.items():
                     qb=kb if kb in c.O else c.flex(kb,g)
                     if qb and c.enmun(qb,g): base=(c,qb,g,pp,"tramo");break
         if base:
-                otro=bool(tc) and paso_==1
-                break
-        if base:
             c,q,g,pp,how=base;ST["V_"+how+("_otro_tipo" if otro else "")]+=1
             X=(c.enmun(q,g) or c.O[q]) if pp==p else c.O[q]
             pon(k,X)
