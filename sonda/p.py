@@ -1,5 +1,5 @@
 import sys,json,gzip
-sys.path.insert(0,"scripts");import catastro as c
+sys.path.insert(0,"sonda");import catastro as c
 DOC=c.listado();log=[f"docs {len(DOC)}"]
 for i,d in DOC.items():
     if d["cat"]=="res" or i in c.ESCANEADOS: continue
