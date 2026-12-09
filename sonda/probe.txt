@@ -1,7 +1,4 @@
 ral-america/dominican_republic-latest.osm.pbf 0 
 vías OSM con nombre 49996 provincias 32
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 281, in <module>
-    otro=bool(tc) and paso_==1
-                      ^^^^^
-NameError: name 'paso_' is not defined
+{'V': 2253, 'V_ok': 1246, 'tramo_sin_ref': 596, 'tramo_recortado': 616, 'V_flex': 381, 'V_ok_otro_tipo': 121, 'tramo_cruce_lejos': 578, 'V_tramo': 8, 'sin_evidencia_sector': 45, 'V_cruces': 14, 'V_no': 229, 'V_flex_otro_tipo': 77, 'cruces_sin_calle': 20, 'no_sin_ref': 41, 'V_vecina': 107, 'cruces_ambiguo': 15, 'basura': 53, 'V_vecina_otro_tipo': 17, 'tramo_sin_largo': 2} {'ways': 49996, 'costa': 1477} ríos 293 sin nombre 98542
+geo_vias MB 0.775721
