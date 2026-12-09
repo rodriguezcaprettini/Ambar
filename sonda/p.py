@@ -59,8 +59,8 @@ class H(osmium.SimpleHandler):
         for k in ks:
             if k:
                 OSM[p][k].append(pts);ONM[p].setdefault(k,t.get("name") or n)
-                tp=tipo(t.get("name") or n)
-                if tp: OSMT[tp][p][k].append(pts);ONMT[tp][p].setdefault(k,t.get("name") or n)
+                tpo=tipo(t.get("name") or n)
+                if tpo: OSMT[tpo][p][k].append(pts);ONMT[tpo][p].setdefault(k,t.get("name") or n)
 H().apply_file("/tmp/dr.pbf",locations=True,idx="flex_mem")
 print("vías OSM con nombre",C["ways"],"provincias",len(OSM))
 def munde(nombre,prov):
