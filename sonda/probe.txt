@@ -1,4 +1,4 @@
 ral-america/dominican_republic-latest.osm.pbf 0 
 vías OSM con nombre 49996 provincias 32
-{'V': 2205, 'V_ok': 1267, 'tramo_sin_ref': 591, 'tramo_recortado': 632, 'V_flex': 385, 'V_ok_otro_tipo': 107, 'tramo_cruce_lejos': 579, 'V_tramo': 8, 'sin_evidencia_sector': 42, 'V_cruces': 15, 'V_no': 219, 'V_vecina': 123, 'V_flex_otro_tipo': 70, 'V_vecina_otro_tipo': 7, 'no_sin_ref': 34, 'cruces_sin_calle': 16, 'cruces_ambiguo': 13, 'basura': 4, 'tramo_sin_largo': 2} {'ways': 49996, 'costa': 1477} ríos 293 sin nombre 98542
-geo_vias MB 0.772055
+{'V': 2046, 'V_ok': 1267, 'tramo_sin_ref': 602, 'tramo_recortado': 634, 'V_flex': 357, 'V_ok_otro_tipo': 108, 'tramo_cruce_lejos': 584, 'sin_evidencia_sector': 44, 'V_cruces': 15, 'V_no': 92, 'V_vecina': 124, 'V_flex_otro_tipo': 70, 'V_vecina_otro_tipo': 7, 'no_sin_ref': 35, 'V_tramo': 4, 'cruces_sin_calle': 16, 'cruces_ambiguo': 13, 'basura': 2, 'tramo_sin_largo': 2} {'ways': 49996, 'costa': 1477} ríos 293 sin nombre 98542
+geo_vias MB 0.734731
