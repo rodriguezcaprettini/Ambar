@@ -26,7 +26,7 @@ LEJOS Santo Domingo | Santo Domingo Este | Los Mina Sur | Avenida San Vicente de
 LEJOS Santo Domingo | Santo Domingo Este | Los Mina Sur | Avenida Sabana Larga [Desde la Calle Francisco Segura Sandoval hasta la Carretera Mella]  ->  Avenida Sabana Larga
 LEJOS Santo Domingo | Santo Domingo Este | Cancino | Carretera Mella (Boulevard Pedro Lama) [Desde la Avenida San Vicente de Paúl hasta la Avenida Charles de Gaulle]  ->  Carretera Mella
 LEJOS Santo Domingo | Santo Domingo Este | Cancino | Avenida Charles de Gaulle [Desde la Carretera Mella (Boulevard Pedro Lama) hasta el Río Ozama]  ->  Avenida Charles de Gaulle
-OTROTIPO Santo Domingo | Santo Domingo Este | Calle Central  ->  Calle Central
+LEJOS Santo Domingo | Santo Domingo Este | Cancino | Calle Central [Desde la Carretera Mella (Boulevard Pedro Lama) hasta la Calle Horizontal]  ->  Calle Central
 FLEX Santo Domingo | Santo Domingo Este | Avenida al Avenida Hipódromo  ->  Avenida Freddy Beras Goico
 LEJOS Santo Domingo | Santo Domingo Este | Los Frailes | Avenida Charles de Gaulle [Desde la Autopista Las Américas hasta la calle Las Damas]  ->  Avenida Charles de Gaulle
 LEJOS Santo Domingo | Santo Domingo Este | Brisas Del Este | Avenida Hípica [Desde la Avenida Charles de Gaulle hasta la Calle 10]  ->  Avenida Hípica
@@ -53,12 +53,10 @@ LEJOS Santo Domingo | Santo Domingo Norte | Parque Mirador Del Norte | Av. Herma
 FLEX Santo Domingo | Santo Domingo Norte | Avenida Presidente Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte | Parque Mirador Del Norte | Avenida Presidente Jacobo Majluta [Desde el río Isabela hasta la avenida Mirador Norte]  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte | Mirador Norte | Yaguasa [Desde la Av. Presidente Jacobo Majluta hasta el Arroyo]  ->  Calle Yaguasa
-OTROTIPO Santo Domingo | Santo Domingo Norte | Av. Principal  ->  Calle Principal
+LEJOS Santo Domingo | Santo Domingo Norte | Mirador Norte | Av. Principal [Desde la Av. Presidente Jacobo Majluta hasta la Av. Emma Balaguer]  ->  Avenida Principal
 FLEX Santo Domingo | Santo Domingo Norte | Av. Presidente Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte | Mirador Norte | Av. Presidente Jacobo Majluta [Desde la Av. Mirador Norte hasta la Av. Presidente Guzmán]  ->  Avenida Presidente Jacobo Majluta Azar
-OTROTIPO Santo Domingo | Santo Domingo Norte | Av. Presidente Jacobo Majluta  ->  Calle Jacobo Majluta
-LEJOS Santo Domingo | Santo Domingo Norte | Mirador Norte | Av. Presidente Jacobo Majluta [Desde la Av. Presidente Guzmán Hasta La Av. Emma Balaguer]  ->  Calle Jacobo Majluta
-OTROTIPO Santo Domingo | Santo Domingo Norte | Av. Presidente Jacobo Majluta  ->  Calle Jacobo Majluta
+LEJOS Santo Domingo | Santo Domingo Norte | Mirador Norte | Av. Presidente Jacobo Majluta [Desde la Av. Presidente Guzmán Hasta La Av. Emma Balaguer]  ->  Avenida Jacobo Majluta
 LEJOS Santo Domingo | Santo Domingo Norte | Colonia De Los Doctores | Av. Hermanas Mirabal [Desde la Av. Jacobo Majluta hasta la Av. Emma Balaguer]  ->  Avenida Hermanas Mirabal
 FLEX Santo Domingo | Santo Domingo Norte | Av. Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte | Salome Ureña De Henriquez | Avenida Los Restauradores [Desde el río Ozama hasta la calle Héctor J. Díaz]  ->  Avenida Los Restauradores
@@ -72,8 +70,8 @@ OTROTIPO Santo Domingo | Santo Domingo Norte | Carretera a La Victoria  ->  Entr
 LEJOS Santo Domingo | Santo Domingo Norte | Los Palmares Valor | Carretera a La Victoria [Desde la Av. Konrad Adenauer hasta la avenida Los Restauradores]  ->  Entrada a la Granja La Victoria
 LEJOS Santo Domingo | Santo Domingo Norte | Los Palmares Valor | Avenida Los Restauradores [Desde la Calle Héctor J. Díaz hasta la Av. Hermanas Mirabal]  ->  Avenida Los Restauradores
 LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | Avenida Hermanas Mirabal [Desde la Av. Konrad Adenauer hasta la carretera San Felipe]  ->  Avenida Hermanas Mirabal
-OTROTIPO Santo Domingo | Santo Domingo Norte | Av. Ramón Matías Mella  ->  Carretera Ramón Matías Mella
-LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | Av. Ramón Matías Mella [Desde la Av. Hermanas Mirabal hasta la Arroyo Yuca]  ->  Carretera Ramón Matías Mella
+VECINA Santo Domingo | Santo Domingo Norte | Av. Ramón Matías Mella  ->  Avenida Ramón Matías Mella
+LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | Av. Ramón Matías Mella [Desde la Av. Hermanas Mirabal hasta la Arroyo Yuca]  ->  Avenida Ramón Matías Mella
 LEJOS Santo Domingo | Santo Domingo Norte | Carlos Alvarez | Avenida Hermanas Mirabal [Desde la Av. Jacobo Majluta hasta la carretera a San Felipe]  ->  Avenida Hermanas Mirabal
 FLEX Santo Domingo | Santo Domingo Norte | Carretera a San Felipe  ->  Carretera San Felipe
 FLEX Santo Domingo | Santo Domingo Norte | Avenida Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
@@ -171,7 +169,6 @@ FLEX Santo Domingo | Boca Chica | Avenida Entrada de la Villa Panamericana  ->  
 LEJOS Santo Domingo | Boca Chica | Parque Cibernetico | Avenida Entrada de la Villa Panamericana [Desde la avenida Las Américas hasta Contry Club]  ->  Avenida Panamericana
 LEJOS Santo Domingo | Santo Domingo Norte | Parque Mirador Del Norte | Avenida Mirador Norte [Desde la avenida Pte. Jacobo Majluta hasta la avenida Hermanas Mirabal]  ->  Avenida Ecológica Profesor Juan Bosch
 LEJOS Santo Domingo | Santo Domingo Norte | Parque Mirador Del Norte | Avenida Hermanas Mirabal [Desde el río Isabela hasta la avenida Mirador Norte]  ->  Avenida Hermanas Mirabal
-OTROTIPO Santo Domingo | Santo Domingo Norte | Avenida Principal  ->  Calle Principal
 FLEX Santo Domingo | Santo Domingo Norte | Avenida Presidente Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte |  | Avenida Presidente Jacobo Majluta [Desde la avenida Mirador Norte hasta la avenida Principal]  ->  Avenida Presidente Jacobo Majluta Azar
 NO Santo Domingo | Santo Domingo Norte | Carretera del Vertedero de Duquesa [Desde la avenida Sanchez hasta el camino a Mata San Juan]
@@ -191,8 +188,8 @@ OTROTIPO Santo Domingo | Santo Domingo Norte | Carretera a La Victoria  ->  Entr
 LEJOS Santo Domingo | Santo Domingo Norte | Los Palmares | Carretera a La Victoria [Desde la avenida Jacobo Majluta hasta la avenida Los Restauradores]  ->  Entrada a la Granja La Victoria
 FLEX Santo Domingo | Santo Domingo Norte | Avenida Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | Avenida Jacobo Majluta [Desde la avenida Hermanas Mirabal hasta la Cañada]  ->  Avenida Presidente Jacobo Majluta Azar
-OTROTIPO Santo Domingo | Santo Domingo Norte | Carretera Ramón Matías Mella  ->  Carretera Ramón Matías Mella
-LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | Carretera Ramón Matías Mella [Desde la avenida Hermanas Mirabal hasta el arroyo Yuca]  ->  Carretera Ramón Matías Mella
+VECINA Santo Domingo | Santo Domingo Norte | Carretera Ramón Matías Mella  ->  Avenida Ramón Matías Mella
+LEJOS Santo Domingo | Santo Domingo Norte | Villa Mella | Carretera Ramón Matías Mella [Desde la avenida Hermanas Mirabal hasta el arroyo Yuca]  ->  Avenida Ramón Matías Mella
 LEJOS Santo Domingo | Santo Domingo Norte | Carlos Alvarez | Avenida Hermanas Mirabal [Desde la avenida Jacobo Majluta hasta la carretera a San Felipe]  ->  Avenida Hermanas Mirabal
 FLEX Santo Domingo | Santo Domingo Norte | Carretera a San Felipe  ->  Carretera San Felipe
 FLEX Santo Domingo | Santo Domingo Norte | Avenida Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
@@ -279,7 +276,6 @@ NO Santo Domingo | Santo Domingo Norte | desde arroyo licey a carretera mata san
 FLEX Santo Domingo | Santo Domingo Norte | carretera san felipe a yamasa  ->  Carretera San Felipe
 FLEX Sánchez Ramírez | Sánchez Ramírez | Calle Sánchez  ->  Calle Juan Sánchez Ramírez
 BASURA Sánchez Ramírez | Sánchez Ramírez | combustible a la salida hacia la cueva
-OTROTIPO Sánchez Ramírez | Sánchez Ramírez | Avenida María Trinidad Sánchez  ->  Calle María Trinidad Sánchez
 FLEX Sánchez Ramírez | Fantino | Av. DUARTE  ->  Avenida Juan Pablo Duarte
 OTROTIPO Sánchez Ramírez | Fantino | Av. Juan Sánchez Ramírez  ->  Juan Sánchez Ramírez
 LEJOS Sánchez Ramírez | Fantino |  | Av. Juan Sánchez Ramírez [Desde la Av. Duarte hasta La Calle Mercedes]  ->  Juan Sánchez Ramírez
@@ -345,7 +341,7 @@ LEJOS Distrito Nacional | Distrito Nacional | Villa Francisca | Avenida 27 de Fe
 FLEX Distrito Nacional | Distrito Nacional | Avenida Duarte  ->  Avenida Juan Pablo Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Villa Francisca | Avenida Duarte [Desde la Av. 27 de Febrero hasta la Av. Mella]  ->  Avenida Juan Pablo Duarte
 FLEX Distrito Nacional | Distrito Nacional | Avenida Mella  ->  Avenida Ramón Matías Mella
-OTROTIPO Distrito Nacional | Distrito Nacional | Avenida 27 de Febrero  ->  Elevado 27 de Febrero
+LEJOS Distrito Nacional | Distrito Nacional | San Carlos | Avenida 27 de Febrero [Desde la Calle 30 de Marzo hasta la Calle Juan Bautista Vicini]  ->  Expreso 27 de Febrero
 FLEX Distrito Nacional | Distrito Nacional | Avenida Mella  ->  Avenida Ramón Matías Mella
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle 30 de Marzo  ->  Avenida 30 de Marzo
 FLEX Distrito Nacional | Distrito Nacional | Avenida Núñez de Cáceres  ->  Avenida José Núñez de Cáceres
@@ -514,7 +510,8 @@ FLEX Distrito Nacional | Distrito Nacional | Calle Marcos Ruiz  ->  Calle 20 Mar
 OTROTIPO Distrito Nacional | Distrito Nacional | Calle Pedro Livio Cedeño  ->  Avenida Pedro Livio Cedeño
 FLEX Distrito Nacional | Distrito Nacional | Calle María Montés  ->  Calle María Montez
 LEJOS Distrito Nacional | Distrito Nacional | Villa Juana | Expreso V Centenario [Desde la Avenida San Martín hasta la Calle Hermanos Pinzón]  ->  Expreso V Centenario
-OTROTIPO Distrito Nacional | Distrito Nacional | Calle Pedro Livio Cedeño  ->  Avenida Pedro Livio Cedeño
+VECINA Distrito Nacional | Distrito Nacional | Calle Pedro Livio Cedeño  ->  Calle Pedro Livio Cedeño
+LEJOS Distrito Nacional | Distrito Nacional | Villas Agricolas | Calle Pedro Livio Cedeño [Desde la Avenida Máximo Gómez hasta la Calle Marcos Adón]  ->  Calle Pedro Livio Cedeño
 FLEX Distrito Nacional | Distrito Nacional | Calle María Montés  ->  Calle María Montez
 FLEX Distrito Nacional | Distrito Nacional | Avenida Duarte  ->  Avenida Juan Pablo Duarte
 VECINA Distrito Nacional | Distrito Nacional | Avenida de Los Mártires  ->  Avenida de los Mártires
@@ -645,8 +642,7 @@ VECINA Distrito Nacional | Distrito Nacional | Avenida Sol Poniente  ->  Avenida
 FLEX Distrito Nacional | Distrito Nacional | Avenida Presidente Jacobo Majluta  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Avenida Presidente Jacobo Majluta [Desde la Avenida Principal hasta la Avenida República de Colombia]  ->  Avenida Presidente Jacobo Majluta Azar
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Avenida Carlos Pérez Ricart [Desde la Avenida República de Colombia hasta el Rio Isabela]  ->  Avenida Carlos Pérez Ricart
-OTROTIPO Distrito Nacional | Distrito Nacional | Avenida de Los Arroyos  ->  Calle Paseo del Arroyo
-LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Avenida de Los Arroyos [Desde la Avenida República de Colombia hasta la Calle Luis Amiama Tió (Camino Chiquito)]  ->  Calle Paseo del Arroyo
+VECINA Distrito Nacional | Distrito Nacional | Avenida de Los Arroyos  ->  Avenida de la Vega Real
 VECINA Distrito Nacional | Distrito Nacional | Carretera de La Isabela  ->  Avenida Alfonso Moreno Martínez
 LEJOS Distrito Nacional | Distrito Nacional | Arroyo Hondo Nuevo | Carretera de La Isabela [Desde la Avenida de Los Arroyos hasta la Avenida Presidente Jacobo Majluta]  ->  Avenida Alfonso Moreno Martínez
 VECINA Distrito Nacional | Distrito Nacional | Carretera de La Isabela  ->  Avenida Alfonso Moreno Martínez
@@ -802,12 +798,12 @@ VECINA Distrito Nacional | Distrito Nacional | AVE. DE LAS PALMAS  ->  Avenida L
 LEJOS Distrito Nacional | Distrito Nacional | Barrio Juan Pablo Duarte (Herrera) | AVE. DE LAS PALMAS [DESDE LA CALLE CAOBA HASTA LA CARRETERA DUARTE VIEJA]  ->  Avenida Las Palmas
 VECINA Distrito Nacional | Distrito Nacional | AVE. ISABEL AGUIAR  ->  Avenida Isabel Aguiar
 LEJOS Distrito Nacional | Distrito Nacional | Barrio Juan Pablo Duarte (Herrera) | AVE. ISABEL AGUIAR [DESDE LA CALLE SAN JUAN HASTA LA CARRETERA DUARTE VIEJA]  ->  Avenida Isabel Aguiar
-OTROTIPO Distrito Nacional | Distrito Nacional | CALLE MEXICO  ->  Avenida México
-LEJOS Distrito Nacional | Distrito Nacional | Buenos Aires (Herrera) | CALLE MEXICO [DESDE LA CALLE RESPALDO 4 HASTA LA AVE. ISABEL AGUIAR]  ->  Avenida México
+VECINA Distrito Nacional | Distrito Nacional | CALLE MEXICO  ->  Calle México
+LEJOS Distrito Nacional | Distrito Nacional | Buenos Aires (Herrera) | CALLE MEXICO [DESDE LA CALLE RESPALDO 4 HASTA LA AVE. ISABEL AGUIAR]  ->  Calle México
 VECINA Distrito Nacional | Distrito Nacional | AVE. ISABEL AGUIAR  ->  Avenida Isabel Aguiar
 LEJOS Distrito Nacional | Distrito Nacional | Buenos Aires (Herrera) | AVE. ISABEL AGUIAR [DESDE LA CALLE MEXICO HASTA LA CALLE SAN JUAN]  ->  Avenida Isabel Aguiar
-OTROTIPO Distrito Nacional | Distrito Nacional | CALLE MEXICO  ->  Avenida México
-LEJOS Distrito Nacional | Distrito Nacional | Herrera | CALLE MEXICO [DESDE LA CALLE RESPALDO 4 HASTA LA AVE. ISABEL AGUIAR]  ->  Avenida México
+VECINA Distrito Nacional | Distrito Nacional | CALLE MEXICO  ->  Calle México
+LEJOS Distrito Nacional | Distrito Nacional | Herrera | CALLE MEXICO [DESDE LA CALLE RESPALDO 4 HASTA LA AVE. ISABEL AGUIAR]  ->  Calle México
 VECINA Distrito Nacional | Distrito Nacional | AVE. ISABEL AGUIAR  ->  Avenida Isabel Aguiar
 LEJOS Distrito Nacional | Distrito Nacional | Herrera | AVE. ISABEL AGUIAR [DESDE LA CALLE 2DA. HASTA LA CALLE MEXICO]  ->  Avenida Isabel Aguiar
 LEJOS Distrito Nacional | Distrito Nacional | Las Caobas | AVE. LAS CAOBAS [DESDE LA AVE. PROL. 27 DE FEBRERO HASTA LA AVE. DE LAS PALMAS]  ->  Avenida Las Caobas
@@ -1002,7 +998,8 @@ NO Distrito Nacional | Distrito Nacional | Desde la Av. José Ortega y Gasset ha
 LEJOS Distrito Nacional | Distrito Nacional | Mejoramiento Social | Avenida Padre Castellanos [Desde la Av. Duarte hasta la Av. Albert Thomas]  ->  Avenida Padre Castellanos
 FLEX Distrito Nacional | Distrito Nacional | Avenida Duarte  ->  Avenida Juan Pablo Duarte
 LEJOS Distrito Nacional | Distrito Nacional | Mejoramiento Social | Avenida Duarte [Desde la Av. 27 hasta la Av. Padre Castellanos]  ->  Avenida Juan Pablo Duarte
-OTROTIPO Distrito Nacional | Distrito Nacional | Calle Teniente Amado García Guerrero  ->  Avenida Teniente Amado García Guerrero
+FLEX Distrito Nacional | Distrito Nacional | Calle Teniente Amado García Guerrero  ->  Calle Teniente Amado García
+LEJOS Distrito Nacional | Distrito Nacional | Mejoramiento Social | Calle Teniente Amado García Guerrero [Desde la Av. Josefa Brea hasta la Av. Albert Thomas]  ->  Calle Teniente Amado García
 FLEX Distrito Nacional | Distrito Nacional | Avenida Francisco  ->  Avenida Francisco del Rosario Sánchez
 LEJOS Distrito Nacional | Distrito Nacional | María Auxiliadora | Avenida Francisco [del Rosario Sánchez Desde la Av. Padre Castellanos hasta la Av. Teniente Amado García Guerrero]  ->  Avenida Francisco del Rosario Sánchez
 LEJOS Distrito Nacional | Distrito Nacional | María Auxiliadora | Avenida Albert Thomas [Desde la Calle Teniente Amado García hasta la Av. Padre Castellanos]  ->  Avenida Albert Thomas
@@ -1094,7 +1091,6 @@ LEJOS Espaillat | Espaillat | Zona Urbana | C/ Duarte [Desde la Juan Bosch hasta
 FLEX Espaillat | Espaillat | C/ Duarte  ->  Calle Duarte
 FLEX La Vega | La Vega | Calle Núñez de Cáceres  ->  Calle José Núñez de Cáceres
 FLEX La Vega | La Vega | Avenida Rivas  ->  Avenida Gregorio Rivas
-OTROTIPO La Vega | La Vega | Avenida Profesor Juan Bosch  ->  Carretera Presidente Profesor Juan Bosch
 LEJOS La Vega | La Vega |  | Avenida Profesor Juan Bosch [Desde la Calle Padre Billini hasta la Calle Balilo Gómez]  ->  Carretera Presidente Profesor Juan Bosch
 OTROTIPO La Vega | La Vega | Avenida José M. Rodríguez  ->  Camino Los Rodríguez
 LEJOS La Vega | La Vega |  | Avenida José M. Rodríguez [Desde la Calle Duverge hasta la Calle Balilo Gómez]  ->  Camino Los Rodríguez
@@ -1172,7 +1168,6 @@ OTROTIPO La Vega | Jarabacoa | Av. Hermanas Mirabal  ->  Calle Hermanas Mirabal
 LEJOS La Vega | Jarabacoa |  | Av. Hermanas Mirabal [Desde la calle Duarte hasta la calle Mella]  ->  Calle Hermanas Mirabal
 FLEX La Vega | La Vega | Calle Núñez de Cáceres  ->  Calle José Núñez de Cáceres
 FLEX La Vega | La Vega | Avenida Rivas  ->  Avenida Gregorio Rivas
-OTROTIPO La Vega | La Vega | Avenida Profesor Juan Bosch  ->  Carretera Presidente Profesor Juan Bosch
 LEJOS La Vega | La Vega | Centro De La Ciudad | Avenida Profesor Juan Bosch [Desde la Calle Padre Billini hasta la Calle Balilo Gómez]  ->  Carretera Presidente Profesor Juan Bosch
 OTROTIPO La Vega | La Vega | Avenida José M. Rodríguez  ->  Camino Los Rodríguez
 LEJOS La Vega | La Vega | Centro De La Ciudad | Avenida José M. Rodríguez [Desde la Calle Duverge hasta la Calle Balilo Gómez]  ->  Camino Los Rodríguez
@@ -1234,7 +1229,6 @@ OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  
 LEJOS Santiago | Santiago | La Joya | Avenida Padre Emiliano Tardif (Circunvalación) [Desde la Ave. Presidente Antonio Guzmán Fernández hasta Av. Imbert]  ->  Calle Padre Emiliano Tardiff
 LEJOS Santiago | Santiago | La Joya | Avenida Presidente Antonio Guzmán Fernández [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Hermanas Mirabal]  ->  Avenida Presidente Antonio Guzmán Fernández
 LEJOS Santiago | Santiago | La Joya | Avenida Valerio [Desde la Ave. Padre Emiliano Tardif (Circunvalación) hasta la Ave. Restauración]  ->  Avenida Valerio
-OTROTIPO Santiago | Santiago | Avenida Hermanas Mirabal  ->  Avenida Hermanas Mirabal
 LEJOS Santiago | Santiago | Pueblo Nuevo | Avenida Salvador Estrella Sadhalá [Desde el Arroyo Gurabo hasta la Ave. Bartolomé Colón]  ->  Avenida Salvador Estrella Sadhalá
 LEJOS Santiago | Santiago | Altos De Virella | Avenida Imbert [Desde Ave. Padre Emiliano Tardif (Circunvalación) hasta Ave. 27 de Febrero]  ->  Avenida Imbert
 OTROTIPO Santiago | Santiago | Avenida Padre Emiliano Tardif (Circunvalación)  ->  Calle Padre Emiliano Tardiff
@@ -1306,7 +1300,7 @@ NO Santiago | Santiago | Carretera a Hato [del Yaque Desde la Ave. Villa Liberac
 FLEX Santiago | Santiago | Carretera a Jánico  ->  Avenida Jánico
 LEJOS Santiago | Santiago | Bella Vista | Carretera a Jánico [Desde la Ave. Presidente Antonio Guzmán Fernández hasta la Ave. Yapur Dumit]  ->  Avenida Jánico
 FLEX Valverde | Valverde | Calle Duarte  ->  Calle Juan Pablo Duarte
-OTROTIPO Valverde | Valverde | Calle 27 de febrero  ->  Avenida 27 de Febrero
+LEJOS Valverde | Valverde | Centro De La Ciudad | Calle 27 de febrero [Desde la Av. Estanislao Reyes hasta el Canal Mayor]  ->  Calle 27 de Febrero
 OTROTIPO Valverde | Valverde | Av. Hermanas Mirabal  ->  Calle Hermanas Mirabal
 TRAMO Valverde | Valverde | Av. Estanislao Reyes hasta C/ Desiderio Arias  ->  Avenida Estanislao Reyes
 NO Valverde | Valverde | Carretera Amina-Guatapanal [Desde el Canal Bogaert hasta el Club Gallístico]
@@ -1396,18 +1390,21 @@ OTROTIPO San Juan | San Juan De La Maguana | Calle Anacaona  ->  Anacaona
 OTROTIPO San Juan | San Juan De La Maguana | Calle Anacaona  ->  Anacaona
 OTROTIPO San Juan | San Juan De La Maguana | Calle Capotillo  ->  Capotillo
 OTROTIPO San Juan | San Juan De La Maguana | Calle Trinitaria  ->  Trinitaria
-OTROTIPO San Juan | San Juan De La Maguana | Calle General Cabral  ->  Dr. Cabral
+FLEX San Juan | San Juan De La Maguana | Calle General Cabral  ->  Calle José María Cabral
+LEJOS San Juan | San Juan De La Maguana | El Centro | Calle General Cabral [Desde la Calle Pedro J. Heyaime hasta Calle Sánchez]  ->  Calle José María Cabral
 OTROTIPO San Juan | San Juan De La Maguana | Calle Santomé  ->  Santomé
-OTROTIPO San Juan | San Juan De La Maguana | Calle 19 de Abril  ->  19 de Abril
-OTROTIPO San Juan | San Juan De La Maguana | Calle Duarte  ->  Duarte
+LEJOS San Juan | San Juan De La Maguana | El Centro | Calle 19 de Abril [Desde la Calle Sánchez hasta Calle Eusebio Puello]  ->  Calle 19 de Abril
+FLEX San Juan | San Juan De La Maguana | Calle Duarte  ->  Calle Juan Pablo Duarte
+LEJOS San Juan | San Juan De La Maguana | El Centro | Calle Duarte [Desde la Calle General Cabral hasta Calle 19 de Abril]  ->  Calle Juan Pablo Duarte
 OTROTIPO San Juan | San Juan De La Maguana | Calle 27 de Febrero  ->  27 de Febrero
-OTROTIPO San Juan | San Juan De La Maguana | Calle Doctor Cabral  ->  Dr. Cabral
+FLEX San Juan | San Juan De La Maguana | Calle Doctor Cabral  ->  Calle José María Cabral
+LEJOS San Juan | San Juan De La Maguana | El Centro | Calle Doctor Cabral [Desde la Calle General Cabral hasta Calle 16 de Agosto]  ->  Calle José María Cabral
 OTROTIPO San Juan | San Juan De La Maguana | Calle San Juan Bautista  ->  San Juan Bautista
 LEJOS San Juan | San Juan De La Maguana | El Centro | Calle San Juan Bautista [Desde la Calle General Cabral hasta Calle Capotillo]  ->  San Juan Bautista
 OTROTIPO San Juan | San Juan De La Maguana | Calle Pedro J. Heyaime  ->  Pedro J. Heyaime
 OTROTIPO San Juan | San Juan De La Maguana | Calle Gastón Fernández Deligne  ->  Gastón F. Deligne
 OTROTIPO San Juan | San Juan De La Maguana | Calle Colón  ->  Colón
-OTROTIPO San Juan | San Juan De La Maguana | Calle Eusebio Puello  ->  Calle Eusebio Puello
+LEJOS San Juan | San Juan De La Maguana | El Centro | Calle Eusebio Puello [Desde la Avenida Independencia hasta Calle 19 de Abril]  ->  Calle Eusebio Puello
 NO San Juan | San Juan De La Maguana | GUALEY (centro) []
 NO San Juan | San Juan De La Maguana | QUIJA QUIETA []
 NO San Juan | San Juan De La Maguana | LA JABILLA []
@@ -1612,12 +1609,10 @@ NO San Cristóbal | San Cristóbal | Carretera de Medina [Desde la Rotonda del 6
 FLEX San Cristóbal | San Cristóbal | Carretera Sánchez  ->  Autopista San Cristóbal - Baní
 FLEX San Cristóbal | San Cristóbal | Carretera Sánchez  ->  Carretera Sánchez Vieja
 LEJOS San Cristóbal | San Cristóbal |  | Carretera Sánchez [Desde el rio Yubazo hasta Camino a Hatillo]  ->  Carretera Sánchez Vieja
-OTROTIPO San Cristóbal | San Cristóbal | Carretera Sánchez Vieja  ->  La Sanchez
-LEJOS San Cristóbal | San Cristóbal |  | Carretera Sánchez Vieja [Desde el rio Yubazo hasta Calle Duarte]  ->  La Sanchez
-OTROTIPO San Cristóbal | San Cristóbal | Carretera Sánchez Vieja  ->  La Sanchez
-LEJOS San Cristóbal | San Cristóbal |  | Carretera Sánchez Vieja [Desde la Calle Duarte hasta Camino a Hatillo]  ->  La Sanchez
-OTROTIPO San Cristóbal | San Cristóbal | Calle Duarte  ->  Autopista Duarte
-LEJOS San Cristóbal | San Cristóbal |  | Calle Duarte [Desde la Carretera Sánchez hasta la Carretera Sánchez Vieja]  ->  Autopista Duarte
+LEJOS San Cristóbal | San Cristóbal |  | Carretera Sánchez Vieja [Desde el rio Yubazo hasta Calle Duarte]  ->  Carretera Sánchez Vieja
+LEJOS San Cristóbal | San Cristóbal |  | Carretera Sánchez Vieja [Desde la Calle Duarte hasta Camino a Hatillo]  ->  Carretera Sánchez Vieja
+FLEX San Cristóbal | San Cristóbal | Calle Duarte  ->  Calle Rosa Duarte
+LEJOS San Cristóbal | San Cristóbal |  | Calle Duarte [Desde la Carretera Sánchez hasta la Carretera Sánchez Vieja]  ->  Calle Rosa Duarte
 FLEX San Cristóbal | Sabana Grande De Palenque | AVE. DUARTE  ->  Autopista Juan Pablo Duarte
 FLEX San Cristóbal | Bajos De Haina | CARRETERA SANCHEZ  ->  Autopista San Cristóbal - Baní
 NO San Cristóbal | Bajos De Haina | CARRETERA SÁNCHEZ VIEJA []
