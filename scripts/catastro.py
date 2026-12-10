@@ -491,6 +491,28 @@ def resumen(docs, filas):
     return P, S
 
 
+# Correcciones puntuales a un valor publicado con un error evidente. Cada una dice qué publica Catastro y con qué se sustituye.
+# Solo se aplica al índice vigente y mientras siga publicando ese mismo valor (si Catastro lo corrige, la corrección deja de actuar),
+# y queda anotada en «ajustes» para que la terminal muestre el valor publicado junto al usado.
+AJUSTES = [
+    {"prov": "Distrito Nacional", "sector": "Piantini", "cat": "V", "nom": "Avenida Abraham Lincoln", "publicado": 5000.0, "regla": "media_ss",
+     "motivo": "Las demás vías de Piantini van de RD$40,000 a RD$60,000 por m² y la edición de 2017 daba RD$35,000 a esta avenida."},
+]
+
+def ajusta(docs, filas):
+    """Aplica AJUSTES. «media_ss»: promedio simple de los subsectores del mismo sector en el mismo documento."""
+    A = []
+    for a in AJUSTES:
+        for f in filas:
+            d = docs[f["d"]]
+            if d.get("cat") != "vig" or d.get("prov") != a["prov"] or f["cat"] != a["cat"] or f["sector"] != a["sector"] or f["nom"] != a["nom"] or f["v"] != a["publicado"]: continue
+            base = [g["v"] for g in filas if g["d"] == f["d"] and g["cat"] == "SS" and g["sector"] == a["sector"] and g["v"] and not g["dud"]]
+            if len(base) < 3: continue
+            v = float(round(sum(base) / len(base)))
+            A.append({"d": f["d"], "sector": f["sector"], "nom": f["nom"], "tramo": f["tramo"], "publicado": a["publicado"], "v": v, "n": len(base), "regla": a["regla"], "motivo": a["motivo"]})
+            f["v"] = v
+    return A
+
 def main():
     subir = "--no-subir" not in sys.argv
     cache = sys.argv[sys.argv.index("--cache") + 1] if "--cache" in sys.argv else None
@@ -517,6 +539,8 @@ def main():
             except Exception as e: print("No se pudo leer", i, d["tit"], e)
         CSV = abiertos()
     docs, filas = construye(DOC, CSV)
+    AJ = ajusta(docs, filas)
+    for a in AJ: print("ajuste:", a["sector"], "·", a["nom"], "·", a["tramo"], "· publicado", a["publicado"], "→", a["v"], f"(promedio de {a['n']} subsectores)")
     P, S = resumen(docs, filas)
     tar = next((tarifa(d["pags"]) for d in DOC.values() if d["cat"] == "tarifa" and d.get("pags")), [])
     tar_u = next((B + "?download=" + i for i, d in DOC.items() if d["cat"] == "tarifa"), None)
@@ -531,7 +555,7 @@ def main():
         return ix[s]
     R = [[f["d"], k(f["mun"]), k(f["zona"]), f["cod"], k(f["sector"]), f["cat"], f["nom"], f["tramo"], f["v"], 1 if f["dud"] else 0] for f in filas if f["v"] is not None or f.get("na")]
     M = {"fuente": FTE, "titulo": "Valor del suelo (Catastro)", "url": B, "docs": docs, "dic": dic, "cols": ["d", "mun", "zona", "cod", "sector", "cat", "nom", "tramo", "v", "dud"],
-         "filas": R, "prov": P, "series": S, "tarifa": tar, "tarifa_url": tar_u}
+         "filas": R, "prov": P, "series": S, "tarifa": tar, "tarifa_url": tar_u, "ajustes": AJ}
     M["hash"] = hashlib.sha1(json.dumps(M, sort_keys=True).encode()).hexdigest()
     M["actualizado"] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime("%Y-%m-%d %H:%M")
     os.makedirs("data/out", exist_ok=True)
