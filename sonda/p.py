@@ -76,4 +76,23 @@ for f in F[-60:]:
         b="0-2" if an<2 else "2-4" if an<4 else "4-6" if an<6 else "6+"
         C2[(b,v[5],"dentro" if (v[6] if len(v)>6 else 0) else "fuera")].append(v[2])
 out.append("SOB ultimos 60 dias votos por tramo/rueda: "+" · ".join(f"{k[0]} {k[1]} {k[2]} n {len(v)} med {st.median(v):.2f}" for k,v in sorted(C2.items())))
+out=out[:2]
+for t in P:
+    z=d["series"][f"SOB_DOP|{t}|mer"]["z"][-21:];out.append(f"SOB {t}A motivos ultimas 21: "+str(dict(collections.Counter(z))))
+B=collections.defaultdict(lambda:[0,set(),[]])
+for f in F[-30:]:
+    mk=((d["dias"].get(f) or {}).get("SOB_DOP") or {}).get("mk")
+    if not mk:continue
+    for v in mk.get("v",[]):
+        an=(int(v[1][:4])-int(f[:4]))+(int(v[1][5:7])-int(f[5:7]))/12
+        b="5-8" if 5<=an<8 else "8-12" if 8<=an<=12 else "12+" if an>12 else None
+        if not b:continue
+        k=(b,"d10" if ((v[6] if len(v)>6 else 0)&2) else "f10")
+        B[k][0]+=1;B[k][1].add(v[0]);B[k][2].append(v[2])
+out.append("SOB ultimas 30 sesiones votos largos (ventana 10): "+" · ".join(f"{k[0]} {k[1]} votos {v[0]} titulos {len(v[1])} med {st.median(v[2]):.2f}" for k,v in sorted(B.items())))
+mx=[]
+for f in F[-30:]:
+    mk=((d["dias"].get(f) or {}).get("SOB_DOP") or {}).get("mk")
+    if mk and mk.get("c",{}).get("10"):c=mk["c"]["10"];mx.append((round(c[4],1),round(c[5],1)))
+out.append("rango admitido ventana 10 (a,b) ultimas 30: "+str(mx)[:700])
 open("sonda/probe.txt","w").write("\n".join(out))
