@@ -46,4 +46,34 @@ for t in P:
     for f,x in o[t].items():
         if x<8 and f>="2025-03":bajos[f[:7]]=bajos.get(f[:7],0)+1
 out.append(f"SOB mer valores <8% por mes (desde 2025-03): {dict(sorted(bajos.items()))}")
+def tri(f):return f[:4]+"T"+str((int(f[5:7])-1)//3+1)
+for gid in ("SOB_DOP","GLOB_USD"):
+    oo={t:serie(f"{gid}|{t}|mer") for t in P};Q=sorted({tri(f) for f in F})
+    for q in Q:
+        out.append(f"{gid} {q} mediana "+" ".join(f"{t}A {st.median([x for f,x in oo[t].items() if tri(f)==q]):.2f}({sum(1 for f in oo[t] if tri(f)==q)})" if any(tri(f)==q for f in oo[t]) else f"{t}A -" for t in P))
+# en los dias con 5A y 10A: diferencia 10A-5A
+df=[(f,o[10 if 10 in o else "10"][f]-x) for f,x in o[5 if 5 in o else "5"].items() if f in o[10 if 10 in o else "10"]]
+if df:
+    v=sorted(x for _,x in df);out.append(f"SOB 10A-5A: n {len(v)} min {v[0]:.2f} p10 {v[int(.1*(len(v)-1))]:.2f} med {st.median(v):.2f} p90 {v[int(.9*(len(v)-1))]:.2f} max {v[-1]:.2f} · ultimos 12M n {sum(1 for f,_ in df if f>=F[-250])} med {st.median([x for f,x in df if f>=F[-250]]):.2f}")
+# detalle agregado de los votos largos admitidos (>6 anos) en los ultimos 60 dias: cuantos, por prefijo y rendimiento mediano
+import collections
+C=collections.defaultdict(list);NV=0
+for f in F[-60:]:
+    mk=((d["dias"].get(f) or {}).get("SOB_DOP") or {}).get("mk")
+    if not mk:continue
+    NV+=1
+    for v in mk.get("v",[]):
+        tit,ven,y=v[0],v[1],v[2];fl=v[6] if len(v)>6 else 0
+        an=(int(ven[:4])-int(f[:4]))+(int(ven[5:7])-int(f[5:7]))/12
+        if an>6:C[("".join(ch for ch in tit if ch.isalpha())[:4],"dentro" if fl else "fuera")].append(y)
+out.append(f"SOB ultimos 60 dias ({NV} con curva) votos >6 anos: "+" · ".join(f"{k[0]} {k[1]} n {len(v)} med {st.median(v):.2f}" for k,v in sorted(C.items())))
+C2=collections.defaultdict(list)
+for f in F[-60:]:
+    mk=((d["dias"].get(f) or {}).get("SOB_DOP") or {}).get("mk")
+    if not mk:continue
+    for v in mk.get("v",[]):
+        an=(int(v[1][:4])-int(f[:4]))+(int(v[1][5:7])-int(f[5:7]))/12
+        b="0-2" if an<2 else "2-4" if an<4 else "4-6" if an<6 else "6+"
+        C2[(b,v[5],"dentro" if (v[6] if len(v)>6 else 0) else "fuera")].append(v[2])
+out.append("SOB ultimos 60 dias votos por tramo/rueda: "+" · ".join(f"{k[0]} {k[1]} {k[2]} n {len(v)} med {st.median(v):.2f}" for k,v in sorted(C2.items())))
 open("sonda/probe.txt","w").write("\n".join(out))
