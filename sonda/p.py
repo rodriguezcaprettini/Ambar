@@ -15,5 +15,5 @@ for a in (2023,2024,2025,2026,2027):
         if a in (2023,2024,2027) and m not in (1,6,12): continue
         if baja("ops/"+k,"/tmp/d/ops/"+k): n+=1
 print("archivos de operaciones:",n)
-for c in (["python3","sonda/cmt_analisis.py","/tmp/d"],["node","sonda/cmt_sim.js","sonda/cmt_bloques.js","/tmp/d"]):
+for c in (["node","sonda/cmt_sim3.js","sonda/cmt_bloques.js","/tmp/d"],):
     r=subprocess.run(c,capture_output=True,text=True); print(r.stdout); print(r.stderr[-1500:])
