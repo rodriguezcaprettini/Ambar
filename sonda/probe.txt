@@ -1,5 +1,13 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 30, in <module>
-    a=(d.get("ant") or [{}])[0];out.append("ant "+str({k:(v if not isinstance(v,(dict,list)) else len(v)) for k,v in a.items()})[:300])
-      ~~~~~~~~~~~~~~~~~~~~~~^^^
-KeyError: 0
+http 200 bytes_gz 272091
+cfgId cf0e15316 ver 2 generado 2026-12-11T01:43:15.455Z sesiones 484 2025-01-02..2026-12-10 metodos ['mer', 'lin', 'spline', 'nss'] aud 2
+[SOB_DOP mer] 1A cob 237/250=95% 1M 18/21 dmed 11 p90 59 saltos>100 11/231 max 430 ult 2026-12-10 9.949 | 2A cob 208/250=83% 1M 14/21 dmed 10 p90 35 saltos>100 1/193 max 131 ult 2026-12-10 10.335 | 3A cob 228/250=91% 1M 8/21 dmed 8 p90 31 saltos>100 5/219 max 138 ult 2026-12-10 10.677 | 5A cob 226/250=90% 1M 18/21 dmed 9 p90 45 saltos>100 10/215 max 240 ult 2026-12-10 11.212 | 7A cob 164/250=66% 1M 0/21 dmed 5 p90 22 saltos>100 2/156 max 117 ult 2026-10-19 8.395 | 10A cob 122/250=49% 1M 0/21 dmed 5 p90 25 saltos>100 1/113 max 188 ult 2026-10-19 8.310
+[SOB_DOP lin] 1A cob 37/250=15% 1M 2/21 dmed 26 p90 92 saltos>100 1/10 max 100 ult 2026-12-07 10.165 | 2A cob 28/250=11% 1M 2/21 dmed 2 p90 36 saltos>100 0/9 max 60 ult 2026-12-09 8.103 | 3A cob 12/250=5% 1M 4/21 dmed 3 p90 3 saltos>100 0/3 max 33 ult 2026-11-18 9.683 | 5A cob 9/250 | 7A cob 0/250 | 10A cob 0/250
+[GLOB_USD mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 5/250=2% 1M 0/21 dmed 8 p90 12 saltos>100 0/4 max 20 ult 2026-08-27 5.441 | 7A cob 45/250=18% 1M 20/21 dmed 4 p90 17 saltos>100 0/42 max 33 ult 2026-12-10 6.309 | 10A cob 100/250=40% 1M 11/21 dmed 4 p90 22 saltos>100 0/90 max 40 ult 2026-12-10 5.433
+[GLOB_USD lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_DOP lin] 1A cob 0/250 | 2A cob 1/250 | 3A cob 0/250 | 5A cob 3/250 | 7A cob 0/250 | 10A cob 0/250
+[BCRD_DOP lin] 1A cob 28/250=11% 1M 2/21 dmed 26 p90 67 saltos>100 1/8 max 100 ult 2026-12-07 10.165 | 2A cob 24/250=10% 1M 2/21 dmed 2 p90 6 saltos>100 0/9 max 36 ult 2026-12-09 8.103 | 3A cob 11/250=4% 1M 4/21 dmed 3 p90 3 saltos>100 0/3 max 33 ult 2026-11-18 9.683 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_USD lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+ant tipo dict ['c1c1e2fb7']
+  c1c1e2fb7 ['cfg', 'hasta', 'fechas', 'series']
+SOB mer fuera de 2-20%: 0 · saltos >300 pb entre plazos vecinos el mismo dia: 2/1672 · por mes {'2025-02': 1, '2025-03': 1}
+SOB mer valores <8% por mes (desde 2025-03): {'2025-04': 9, '2025-05': 2, '2025-07': 2, '2025-08': 11, '2026-01': 3, '2026-02': 2, '2026-05': 2, '2026-06': 3, '2026-07': 18}
