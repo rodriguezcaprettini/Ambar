@@ -1,4 +1,194 @@
-ral-america/dominican_republic-latest.osm.pbf 0 
-vías OSM con nombre 49996 provincias 32
-{'V': 2046, 'V_ok': 1266, 'tramo_sin_ref': 602, 'tramo_recortado': 634, 'V_flex': 357, 'V_ok_otro_tipo': 109, 'tramo_cruce_lejos': 584, 'sin_evidencia_sector': 44, 'V_cruces': 15, 'V_no': 92, 'V_vecina': 124, 'V_flex_otro_tipo': 70, 'V_vecina_otro_tipo': 7, 'no_sin_ref': 35, 'V_tramo': 4, 'cruces_sin_calle': 16, 'cruces_ambiguo': 13, 'basura': 2, 'tramo_sin_largo': 2} {'ways': 49996, 'costa': 1477} ríos 293 sin nombre 98542
-geo_vias MB 0.736272
+no se pudo bajar ops/2023-01.json 400
+no se pudo bajar ops/2023-06.json 400
+no se pudo bajar ops/2023-12.json 400
+no se pudo bajar ops/2024-01.json 400
+no se pudo bajar ops/2024-06.json 400
+no se pudo bajar ops/2024-12.json 400
+no se pudo bajar ops/2027-01.json 400
+no se pudo bajar ops/2027-06.json 400
+no se pudo bajar ops/2027-12.json 400
+archivos de operaciones: 24
+DATOS: operaciones de renta fija 12263 · sesiones con operaciones de renta fija 484 de 484 sesiones · 2025-01-02 a 2026-12-10
+
+=== A. PARTICIPACIÓN POR SESIÓN (nº de operaciones de renta fija) ===
+-- último mes (21 ses.): 389 ops RF en 21 de 21 sesiones (18.5 por sesión)
+   globales pedidos / toda la renta fija          ops    89 · por sesión   4.2 · agregado  22.9% · media diaria  27.4% · mediana  30.0% · sesiones >50%: 2/21 (10%)
+   elegibles hoy (MH,NO,MHUS) / toda la RF        ops   256 · por sesión  12.2 · agregado  65.8% · media diaria  58.1% · mediana  62.5% · sesiones >50%: 14/21 (67%)
+   elegibles propuestos (hoy+globales) / toda RF  ops   345 · por sesión  16.4 · agregado  88.7% · media diaria  85.5% · mediana  88.9% · sesiones >50%: 20/21 (95%)
+   globales pedidos / soberano (Hacienda+BCRD)    ops    89 · por sesión   4.2 · agregado  25.8% · media diaria  33.8% · mediana  30.0% · sesiones >50%: 5/21 (24%)
+   elegibles hoy / soberano                       ops   256 · por sesión  12.2 · agregado  74.2% · media diaria  66.2% · mediana  70.0% · sesiones >50%: 16/21 (76%)
+-- 3 meses (63): 1673 ops RF en 63 de 63 sesiones (26.6 por sesión)
+   globales pedidos / toda la renta fija          ops   266 · por sesión   4.2 · agregado  15.9% · media diaria  19.2% · mediana  15.4% · sesiones >50%: 3/63 (5%)
+   elegibles hoy (MH,NO,MHUS) / toda la RF        ops  1165 · por sesión  18.5 · agregado  69.6% · media diaria  65.4% · mediana  70.0% · sesiones >50%: 52/63 (83%)
+   elegibles propuestos (hoy+globales) / toda RF  ops  1431 · por sesión  22.7 · agregado  85.5% · media diaria  84.6% · mediana  87.2% · sesiones >50%: 61/63 (97%)
+   globales pedidos / soberano (Hacienda+BCRD)    ops   266 · por sesión   4.2 · agregado  18.6% · media diaria  24.1% · mediana  17.9% · sesiones >50%: 7/63 (11%)
+   elegibles hoy / soberano                       ops  1165 · por sesión  18.5 · agregado  81.4% · media diaria  75.9% · mediana  82.1% · sesiones >50%: 56/63 (89%)
+-- 6 meses (126): 3273 ops RF en 126 de 126 sesiones (26.0 por sesión)
+   globales pedidos / toda la renta fija          ops   625 · por sesión   5.0 · agregado  19.1% · media diaria  21.1% · mediana  17.7% · sesiones >50%: 6/126 (5%)
+   elegibles hoy (MH,NO,MHUS) / toda la RF        ops  2105 · por sesión  16.7 · agregado  64.3% · media diaria  61.7% · mediana  65.1% · sesiones >50%: 95/126 (75%)
+   elegibles propuestos (hoy+globales) / toda RF  ops  2730 · por sesión  21.7 · agregado  83.4% · media diaria  82.8% · mediana  85.7% · sesiones >50%: 123/126 (98%)
+   globales pedidos / soberano (Hacienda+BCRD)    ops   625 · por sesión   5.0 · agregado  22.9% · media diaria  26.1% · mediana  21.6% · sesiones >50%: 15/126 (12%)
+   elegibles hoy / soberano                       ops  2105 · por sesión  16.7 · agregado  77.1% · media diaria  73.9% · mediana  78.4% · sesiones >50%: 110/126 (87%)
+-- 12 meses (252): 6856 ops RF en 252 de 252 sesiones (27.2 por sesión)
+   globales pedidos / toda la renta fija          ops  1538 · por sesión   6.1 · agregado  22.4% · media diaria  24.5% · mediana  21.8% · sesiones >50%: 17/252 (7%)
+   elegibles hoy (MH,NO,MHUS) / toda la RF        ops  3960 · por sesión  15.7 · agregado  57.8% · media diaria  54.9% · mediana  57.5% · sesiones >50%: 148/252 (59%)
+   elegibles propuestos (hoy+globales) / toda RF  ops  5498 · por sesión  21.8 · agregado  80.2% · media diaria  79.3% · mediana  81.6% · sesiones >50%: 238/252 (94%)
+   globales pedidos / soberano (Hacienda+BCRD)    ops  1538 · por sesión   6.1 · agregado  28.0% · media diaria  31.7% · mediana  28.6% · sesiones >50%: 49/252 (19%)
+   elegibles hoy / soberano                       ops  3960 · por sesión  15.7 · agregado  72.0% · media diaria  68.3% · mediana  71.4% · sesiones >50%: 198/252 (79%)
+-- todo: 12263 ops RF en 484 de 484 sesiones (25.3 por sesión)
+   globales pedidos / toda la renta fija          ops  3125 · por sesión   6.5 · agregado  25.5% · media diaria  26.1% · mediana  23.5% · sesiones >50%: 43/484 (9%)
+   elegibles hoy (MH,NO,MHUS) / toda la RF        ops  6473 · por sesión  13.4 · agregado  52.8% · media diaria  51.3% · mediana  50.0% · sesiones >50%: 241/484 (50%)
+   elegibles propuestos (hoy+globales) / toda RF  ops  9598 · por sesión  19.8 · agregado  78.3% · media diaria  77.4% · mediana  80.0% · sesiones >50%: 437/484 (90%)
+   globales pedidos / soberano (Hacienda+BCRD)    ops  3125 · por sesión   6.5 · agregado  32.6% · media diaria  33.8% · mediana  32.0% · sesiones >50%: 108/483 (22%)
+   elegibles hoy / soberano                       ops  6473 · por sesión  13.4 · agregado  67.4% · media diaria  66.2% · mediana  68.0% · sesiones >50%: 356/483 (74%)
+
+=== B. POR PREFIJO (todo el periodo y últimos 12 meses) ===
+-- todo · sesiones 484
+   NO     ops  3301 (26.9%) · sesiones con operación  457 ( 94%) · títulos  27 · fuera de mercado  630 (19.1%) · sin rendimiento 0 · monto DOP MM    494,075 · BCRD DOP
+   MH     ops  2866 (23.4%) · sesiones con operación  393 ( 81%) · títulos  25 · fuera de mercado  566 (19.7%) · sin rendimiento 0 · monto DOP MM  1,840,533 · SEH DOP
+   BSRD   ops  1958 (16.0%) · sesiones con operación  393 ( 81%) · títulos  19 · fuera de mercado  408 (20.8%) · sin rendimiento 0 · monto DOP MM    494,859 · SEH USD
+   BC     ops  1853 (15.1%) · sesiones con operación  409 ( 85%) · títulos 112 · fuera de mercado  502 (27.1%) · sin rendimiento 0 · monto DOP MM     29,268 · ACEST/ALPHA/BLAFISE DOP/USD
+   BSDR   ops   935 ( 7.6%) · sesiones con operación  239 ( 49%) · títulos   6 · fuera de mercado  207 (22.1%) · sin rendimiento 0 · monto DOP MM    565,946 · SEH DOP/USD
+   BS     ops   362 ( 3.0%) · sesiones con operación  169 ( 35%) · títulos  21 · fuera de mercado  132 (36.5%) · sin rendimiento 0 · monto DOP MM     12,882 · ACIBAO/ALNAP/APAP DOP
+   MHUS   ops   306 ( 2.5%) · sesiones con operación  170 ( 35%) · títulos   4 · fuera de mercado   72 (23.5%) · sin rendimiento 0 · monto DOP MM     83,431 · SEH USD
+   FOVER  ops   251 ( 2.0%) · sesiones con operación  100 ( 21%) · títulos   5 · fuera de mercado   36 (14.3%) · sin rendimiento 0 · monto DOP MM      3,518 · FOPLARI USD
+   VF     ops   168 ( 1.4%) · sesiones con operación   82 ( 17%) · títulos  17 · fuera de mercado   44 (26.2%) · sin rendimiento 0 · monto DOP MM     18,109 · FOMERDV/FOPBON/FOPINMACRO DOP/USD
+   COV    ops   121 ( 1.0%) · sesiones con operación   89 ( 18%) · títulos   3 · fuera de mercado   31 (25.6%) · sin rendimiento 0 · monto DOP MM     19,697 · SEH DOP
+   LE     ops    96 ( 0.8%) · sesiones con operación   45 (  9%) · títulos   6 · fuera de mercado    0 ( 0.0%) · sin rendimiento 0 · monto DOP MM      4,699 · BCRD DOP
+   PC     ops    26 ( 0.2%) · sesiones con operación   19 (  4%) · títulos   7 · fuera de mercado    2 ( 7.7%) · sin rendimiento 0 · monto DOP MM         42 · ALPHA/CCI DOP
+   INF    ops    10 ( 0.1%) · sesiones con operación    8 (  2%) · títulos   1 · fuera de mercado    7 (70.0%) · sin rendimiento 0 · monto DOP MM      2,813 · SEH DOP
+   CI     ops     5 ( 0.0%) · sesiones con operación    5 (  1%) · títulos   2 · fuera de mercado    0 ( 0.0%) · sin rendimiento 0 · monto DOP MM      1,083 · BCRD DOP
+   BSC    ops     5 ( 0.0%) · sesiones con operación    2 (  0%) · títulos   1 · fuera de mercado    1 (20.0%) · sin rendimiento 0 · monto DOP MM          1 · BFSA DOP
+-- 12 meses · sesiones 252
+   MH     ops  2007 (29.3%) · sesiones con operación  201 ( 80%) · títulos  24 · fuera de mercado  287 (14.3%) · sin rendimiento 0 · monto DOP MM  1,526,038 · SEH DOP
+   NO     ops  1805 (26.3%) · sesiones con operación  237 ( 94%) · títulos  22 · fuera de mercado  209 (11.6%) · sin rendimiento 0 · monto DOP MM    205,265 · BCRD DOP
+   BSRD   ops   987 (14.4%) · sesiones con operación  213 ( 85%) · títulos  17 · fuera de mercado  207 (21.0%) · sin rendimiento 0 · monto DOP MM    238,803 · SEH USD
+   BC     ops   918 (13.4%) · sesiones con operación  215 ( 85%) · títulos 104 · fuera de mercado  279 (30.4%) · sin rendimiento 0 · monto DOP MM      9,938 · ACEST/BLAFISE/CCI DOP/USD
+   BSDR   ops   378 ( 5.5%) · sesiones con operación   94 ( 37%) · títulos   6 · fuera de mercado   85 (22.5%) · sin rendimiento 0 · monto DOP MM    195,369 · SEH DOP/USD
+   BS     ops   198 ( 2.9%) · sesiones con operación   92 ( 37%) · títulos  21 · fuera de mercado   69 (34.8%) · sin rendimiento 0 · monto DOP MM      6,027 · ACIBAO/ALNAP/APAP DOP
+   MHUS   ops   148 ( 2.2%) · sesiones con operación   79 ( 31%) · títulos   4 · fuera de mercado   21 (14.2%) · sin rendimiento 0 · monto DOP MM     41,480 · SEH USD
+   VF     ops   109 ( 1.6%) · sesiones con operación   50 ( 20%) · títulos  15 · fuera de mercado   25 (22.9%) · sin rendimiento 0 · monto DOP MM     13,427 · FOMERDV/FOPBON/FOPINMACRO DOP/USD
+   FOVER  ops   106 ( 1.5%) · sesiones con operación   45 ( 18%) · títulos   4 · fuera de mercado    9 ( 8.5%) · sin rendimiento 0 · monto DOP MM      1,385 · FOPLARI USD
+   COV    ops    86 ( 1.3%) · sesiones con operación   63 ( 25%) · títulos   3 · fuera de mercado   20 (23.3%) · sin rendimiento 0 · monto DOP MM     15,023 · SEH DOP
+   LE     ops    77 ( 1.1%) · sesiones con operación   36 ( 14%) · títulos   4 · fuera de mercado    0 ( 0.0%) · sin rendimiento 0 · monto DOP MM      3,433 · BCRD DOP
+   PC     ops    22 ( 0.3%) · sesiones con operación   15 (  6%) · títulos   4 · fuera de mercado    2 ( 9.1%) · sin rendimiento 0 · monto DOP MM         29 · ALPHA/CCI DOP
+   INF    ops    10 ( 0.1%) · sesiones con operación    8 (  3%) · títulos   1 · fuera de mercado    7 (70.0%) · sin rendimiento 0 · monto DOP MM      2,813 · SEH DOP
+   BSC    ops     5 ( 0.1%) · sesiones con operación    2 (  1%) · títulos   1 · fuera de mercado    1 (20.0%) · sin rendimiento 0 · monto DOP MM          1 · BFSA DOP
+
+=== C. FUERA DE MERCADO ===
+   elegibles hoy: 1268 de 6473 (19.6%)
+   globales pedidos: 653 de 3125 (20.9%)
+   resto: 717 de 2665 (26.9%)
+
+
+
+=== ACTUAL (MH, NO, MHUS) ===  sesiones con valor publicado (método lineal) de N sesiones
+grupo     plazo            1M          3M          6M         12M        todo
+SEH_DOP     1A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_DOP     2A       0/21 0%     0/63 0%    0/126 0%    1/252 0%    1/484 0%
+SEH_DOP     3A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+SEH_DOP     5A       0/21 0%     0/63 0%    3/126 2%    3/252 1%   16/484 3%
+SEH_DOP     7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    3/484 1%
+SEH_DOP    10A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+BCRD_DOP    1A      2/21 10%    7/63 11%  12/126 10%  28/252 11%  55/484 11%
+BCRD_DOP    2A      2/21 10%     5/63 8%  13/126 10%  24/252 10%  48/484 10%
+BCRD_DOP    3A      4/21 19%     4/63 6%    5/126 4%   11/252 4%   16/484 3%
+BCRD_DOP    5A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+BCRD_DOP    7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+BCRD_DOP   10A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SOB_DOP     1A      2/21 10%    7/63 11%  17/126 13%  37/252 15%  64/484 13%
+SOB_DOP     2A      2/21 10%     5/63 8%  14/126 11%  28/252 11%  58/484 12%
+SOB_DOP     3A      4/21 19%     5/63 8%    6/126 5%   12/252 5%   32/484 7%
+SOB_DOP     5A       0/21 0%     0/63 0%    5/126 4%    9/252 4%   27/484 6%
+SOB_DOP     7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    3/484 1%
+SOB_DOP    10A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+SEH_USD     1A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     2A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     3A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     5A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD    10A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+insumo medio por sesión (12M): SEH_DOP: 6.8 ops válidas, 1.3 vencimientos, ≥3 venc. en 13% de sesiones | BCRD_DOP: 6.3 ops válidas, 3.0 vencimientos, ≥3 venc. en 56% de sesiones | SOB_DOP: 13.2 ops válidas, 4.3 vencimientos, ≥3 venc. en 79% de sesiones | SEH_USD: 0.5 ops válidas, 0.3 vencimientos, ≥3 venc. en 0% de sesiones
+motivos sin valor (12M, suma de los 6 plazos): SEH_DOP {a:408 b:905 c:87 d:10 e:98}  BCRD_DOP {a:126 b:546 c:40 d:464 e:273}  SOB_DOP {a:36 b:276 c:111 d:208 e:795}  SEH_USD {a:1110 b:396 e:6}   a=sin operaciones b=<3 vencimientos c=sin ancla inferior d=sin ancla superior e=anclas separadas f=conflicto
+
+=== PROPUESTA (+BSRD, BSDR, LE, INF, COV, CI) ===  sesiones con valor publicado (método lineal) de N sesiones
+grupo     plazo            1M          3M          6M         12M        todo
+SEH_DOP     1A       0/21 0%     0/63 0%    1/126 1%    1/252 0%    1/484 0%
+SEH_DOP     2A       0/21 0%     0/63 0%    0/126 0%    1/252 0%    1/484 0%
+SEH_DOP     3A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+SEH_DOP     5A       0/21 0%     0/63 0%    4/126 3%    6/252 2%   21/484 4%
+SEH_DOP     7A       0/21 0%     0/63 0%    0/126 0%    6/252 2%   16/484 3%
+SEH_DOP    10A       0/21 0%     1/63 2%    1/126 1%   13/252 5%  55/484 11%
+BCRD_DOP    1A      2/21 10%    7/63 11%  12/126 10%  31/252 12%  58/484 12%
+BCRD_DOP    2A      2/21 10%     5/63 8%  13/126 10%  24/252 10%  49/484 10%
+BCRD_DOP    3A      4/21 19%     4/63 6%    5/126 4%   11/252 4%   16/484 3%
+BCRD_DOP    5A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+BCRD_DOP    7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+BCRD_DOP   10A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SOB_DOP     1A      2/21 10%    7/63 11%  17/126 13%  40/252 16%  67/484 14%
+SOB_DOP     2A      2/21 10%     5/63 8%  14/126 11%  28/252 11%  58/484 12%
+SOB_DOP     3A      4/21 19%     5/63 8%    6/126 5%   12/252 5%   32/484 7%
+SOB_DOP     5A       0/21 0%     0/63 0%    5/126 4%    9/252 4%   28/484 6%
+SOB_DOP     7A       0/21 0%     0/63 0%    0/126 0%    6/252 2%   16/484 3%
+SOB_DOP    10A       0/21 0%     1/63 2%    1/126 1%   14/252 6%  59/484 12%
+SEH_USD     1A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+SEH_USD     2A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     3A       0/21 0%     0/63 0%    1/126 1%    1/252 0%    1/484 0%
+SEH_USD     5A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD    10A       0/21 0%     0/63 0%    0/126 0%    2/252 1%    3/484 1%
+insumo medio por sesión (12M): SEH_DOP: 8.2 ops válidas, 1.9 vencimientos, ≥3 venc. en 31% de sesiones | BCRD_DOP: 6.6 ops válidas, 3.1 vencimientos, ≥3 venc. en 58% de sesiones | SOB_DOP: 14.9 ops válidas, 5.0 vencimientos, ≥3 venc. en 85% de sesiones | SEH_USD: 3.6 ops válidas, 2.0 vencimientos, ≥3 venc. en 33% de sesiones
+motivos sin valor (12M, suma de los 6 plazos): SEH_DOP {a:264 b:780 c:250 d:12 e:179}  BCRD_DOP {a:114 b:522 c:36 d:485 e:289}  SOB_DOP {a:24 b:204 c:129 d:152 e:894}  SEH_USD {a:252 b:762 c:335 e:160}   a=sin operaciones b=<3 vencimientos c=sin ancla inferior d=sin ancla superior e=anclas separadas f=conflicto
+
+=== PROPUESTA sin LE ===  sesiones con valor publicado (método lineal) de N sesiones
+grupo     plazo            1M          3M          6M         12M        todo
+SEH_DOP     1A       0/21 0%     0/63 0%    1/126 1%    1/252 0%    1/484 0%
+SEH_DOP     2A       0/21 0%     0/63 0%    0/126 0%    1/252 0%    1/484 0%
+SEH_DOP     3A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+SEH_DOP     5A       0/21 0%     0/63 0%    4/126 3%    6/252 2%   21/484 4%
+SEH_DOP     7A       0/21 0%     0/63 0%    0/126 0%    6/252 2%   16/484 3%
+SEH_DOP    10A       0/21 0%     1/63 2%    1/126 1%   13/252 5%  55/484 11%
+BCRD_DOP    1A      2/21 10%    7/63 11%  12/126 10%  28/252 11%  55/484 11%
+BCRD_DOP    2A      2/21 10%     5/63 8%  13/126 10%  24/252 10%  48/484 10%
+BCRD_DOP    3A      4/21 19%     4/63 6%    5/126 4%   11/252 4%   16/484 3%
+BCRD_DOP    5A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+BCRD_DOP    7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+BCRD_DOP   10A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SOB_DOP     1A      2/21 10%    7/63 11%  17/126 13%  37/252 15%  64/484 13%
+SOB_DOP     2A      2/21 10%     5/63 8%  14/126 11%  28/252 11%  58/484 12%
+SOB_DOP     3A      4/21 19%     5/63 8%    6/126 5%   12/252 5%   32/484 7%
+SOB_DOP     5A       0/21 0%     0/63 0%    5/126 4%    9/252 4%   28/484 6%
+SOB_DOP     7A       0/21 0%     0/63 0%    0/126 0%    6/252 2%   16/484 3%
+SOB_DOP    10A       0/21 0%     1/63 2%    1/126 1%   14/252 6%  59/484 12%
+SEH_USD     1A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    1/484 0%
+SEH_USD     2A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     3A       0/21 0%     0/63 0%    1/126 1%    1/252 0%    1/484 0%
+SEH_USD     5A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD     7A       0/21 0%     0/63 0%    0/126 0%    0/252 0%    0/484 0%
+SEH_USD    10A       0/21 0%     0/63 0%    0/126 0%    2/252 1%    3/484 1%
+insumo medio por sesión (12M): SEH_DOP: 8.2 ops válidas, 1.9 vencimientos, ≥3 venc. en 31% de sesiones | BCRD_DOP: 6.3 ops válidas, 3.0 vencimientos, ≥3 venc. en 56% de sesiones | SOB_DOP: 14.6 ops válidas, 4.8 vencimientos, ≥3 venc. en 84% de sesiones | SEH_USD: 3.6 ops válidas, 2.0 vencimientos, ≥3 venc. en 33% de sesiones
+motivos sin valor (12M, suma de los 6 plazos): SEH_DOP {a:264 b:780 c:250 d:12 e:179}  BCRD_DOP {a:126 b:546 c:40 d:464 e:273}  SOB_DOP {a:36 b:204 c:137 d:149 e:880}  SEH_USD {a:252 b:762 c:335 e:160}   a=sin operaciones b=<3 vencimientos c=sin ancla inferior d=sin ancla superior e=anclas separadas f=conflicto
+
+BSDR (global en DOP) menos MH de vencimiento a ≤1 año, mismo día, sin fuera de mercado: n=34 · mediana -13 pb · p25 -27 · p75 234 · |dif|>50 pb en 47%
+BSRD/BSDR (global en USD) menos MHUS a ≤1 año, mismo día: n=27 · mediana 231 pb · p25 219 · p75 262
+LE (tal como la publica la BVRD) menos NO a ≤6 meses, mismo día: n=61 · mediana -12 pb · min -350 · max 302
+
+=== VENTANA MÓVIL: % de sesiones con valor (lineal), últimos 12 meses (252 sesiones) ===
+-- elegibles de hoy
+   ventana 1 ses.   SEH_DOP   0   0   0   1   0   0  |  BCRD_DOP  11  10   4   0   0   0  |  SOB_DOP  15  11   5   4   0   0  |  SEH_USD   0   0   0   0   0   0   (plazos 1 2 3 5 7 10)
+   ventana 3 ses.   SEH_DOP   1   2   1   8   4   0  |  BCRD_DOP  38  33  25   0   0   0  |  SOB_DOP  44  35  26  12   4   0  |  SEH_USD   0   0   0   0   0   0   (plazos 1 2 3 5 7 10)
+   ventana 5 ses.   SEH_DOP   3   3   2  13   9   0  |  BCRD_DOP  60  51  40   0   0   0  |  SOB_DOP  65  52  42  17  10   0  |  SEH_USD   0   0   0   0   0   0   (plazos 1 2 3 5 7 10)
+   ventana 10 ses.  SEH_DOP   9   7   4  21  19   0  |  BCRD_DOP  88  76  58   0   0   0  |  SOB_DOP  90  76  63  24  19   0  |  SEH_USD   2   0   0   0   0   0   (plazos 1 2 3 5 7 10)
+   ventana 20 ses.  SEH_DOP  20  15   8  35  44   0  |  BCRD_DOP  98  93  72   0   0   0  |  SOB_DOP  98  93  75  37  44   0  |  SEH_USD   6   0   0   0   0   0   (plazos 1 2 3 5 7 10)
+-- con los globales
+   ventana 1 ses.   SEH_DOP   0   0   0   2   2   5  |  BCRD_DOP  12  10   4   0   0   0  |  SOB_DOP  16  11   5   4   2   6  |  SEH_USD   0   0   0   0   0   1   (plazos 1 2 3 5 7 10)
+   ventana 3 ses.   SEH_DOP   1   2   1  12  15  18  |  BCRD_DOP  38  33  25   0   0   0  |  SOB_DOP  44  35  26  13  15  18  |  SEH_USD   0   0   3   0   0   6   (plazos 1 2 3 5 7 10)
+   ventana 5 ses.   SEH_DOP   3   3   2  21  27  29  |  BCRD_DOP  60  51  40   0   0   0  |  SOB_DOP  65  52  42  22  27  29  |  SEH_USD   0   0   6   0   0  14   (plazos 1 2 3 5 7 10)
+   ventana 10 ses.  SEH_DOP   9   7   4  39  50  45  |  BCRD_DOP  88  76  58   0   0   0  |  SOB_DOP  90  76  63  39  50  45  |  SEH_USD   4   1  12   0   0  35   (plazos 1 2 3 5 7 10)
+   ventana 20 ses.  SEH_DOP  20  15   8  56  79  67  |  BCRD_DOP  98  93  72   0   0   0  |  SOB_DOP  98  93  75  57  79  67  |  SEH_USD   8   5  24   0   0  59   (plazos 1 2 3 5 7 10)
+cambio absoluto del rendimiento de un título entre operaciones separadas ≤1 sesiones: n=989 · mediana 6 pb · p75 26 · p90 51
+cambio absoluto del rendimiento de un título entre operaciones separadas ≤5 sesiones: n=2232 · mediana 7 pb · p75 26 · p90 52
+cambio absoluto del rendimiento de un título entre operaciones separadas ≤10 sesiones: n=2636 · mediana 9 pb · p75 30 · p90 58
+cambio absoluto del rendimiento de un título entre operaciones separadas ≤20 sesiones: n=2881 · mediana 10 pb · p75 32 · p90 70
+
+
