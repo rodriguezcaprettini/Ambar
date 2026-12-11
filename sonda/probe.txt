@@ -1,80 +1,23 @@
-no se pudo bajar ops/2023-01.json 400
-no se pudo bajar ops/2023-06.json 400
-no se pudo bajar ops/2023-12.json 400
-no se pudo bajar ops/2024-01.json 400
-no se pudo bajar ops/2024-06.json 400
-no se pudo bajar ops/2024-12.json 400
-no se pudo bajar ops/2027-01.json 400
-no se pudo bajar ops/2027-06.json 400
-no se pudo bajar ops/2027-12.json 400
-archivos de operaciones: 24
-Datos: 484 sesiones, 2025-01-02 a 2026-12-10
-
-##### SOB_DOP · Hacienda + Banco Central en DOP (MH, NO, BSDR, COV, INF, LE, CI)
-votos (rendimientos distintos por título y día): 3922 de 7314 operaciones
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 2891/3705 ops dentro (78%), monto dentro 71% · SHRF 2115/3600 ops dentro (59%), monto dentro 53%
--- ventana 10 sesiones · banda ±100 pb: operaciones 7305 · dentro del mercado 5006 (68.5%) · el filtro actual admite 80.5% · ambos coinciden en 70% · días con curva 481/484 · votos dentro por curva (mediana) 50
-   cobertura 12M: 1A  97%  2A  98%  3A 100%  5A 100%  7A 100%  10A  97%   | todo:  98%  98%  99%  99%  99%  93%   | cambio diario |Δ| mediana/p90 pb: 6/28 6/26 5/24 5/33 5/31 5/35
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A  96%  2A  96%  3A  98%  5A 100%  7A  68%  10A  53% | cambio diario mediana/p90: 6/28 5/23 5/24 5/29 5/29 5/31
-   serie mensual CON APOYO CERCANO: 2025-01=11.16,10.53,10.04,9.41,9.14,9.23 ; 2025-02=11.16,9.92,9.91,9.64,9.43,9.27 ; 2025-03=11.99,11.85,11.40,10.71,10.34,10.05 ; 2025-04=13.12,12.48,11.56,9.71,8.24,6.75 ; 2025-05=14.03,13.08,12.11,10.22,8.49,9.61 ; 2025-06=13.10,12.19,11.50,10.65,10.29,10.30 ; 2025-07=10.51,11.25,11.16,10.46,9.87,9.32 ; 2025-08=9.61,9.68,9.65,9.56,9.51,9.47 ; 2025-09=9.38,10.01,10.11,9.91,9.68,9.46 ; 2025-10=8.72,9.46,9.71,9.56,9.70,9.62 ; 2025-11=9.53,9.78,9.84,9.72,9.53,9.31 ; 2025-12=9.65,9.86,9.76,9.60,9.53,9.48 ; 2026-01=7.88,9.38,9.83,9.78,9.54,9.27 ; 2026-02=8.45,9.19,9.45,9.37,9.08,8.69 ; 2026-03=9.42,9.61,9.76,9.98,10.13,10.26 ; 2026-04=9.52,9.97,10.13,10.25,10.20,10.34 ; 2026-05=9.96,10.29,10.36,10.11,9.68,9.02 ; 2026-06=8.29,9.41,9.78,10.06,10.17,8.79 ; 2026-07=8.38,9.44,9.79,10.06,10.17,10.33 ; 2026-08=9.18,9.78,9.57,9.01,8.67,8.16 ; 2026-09=9.04,9.56,9.65,9.69,9.71,8.03 ; 2026-10=9.61,10.11,10.49,10.93,8.39,8.31 ; 2026-11=9.94,10.37,10.62,11.09,-,- ; 2026-12=10.08,10.48,10.78,11.15,-,-
-   frente a las operaciones admitidas del día cerca del plazo (cubeta), |dif| mediana pb: 1A 24 (n=246)  2A 19 (n=202)  3A 21 (n=190)  5A 32 (n=87)  7A 30 (n=110)  10A 21 (n=153)
-   serie mensual (último día del mes con valor) 1A,2A,3A,5A,7A,10A: 2025-01=11.16,10.53,10.04,9.41,9.14,9.23 ; 2025-02=11.16,10.59,10.11,9.64,9.43,9.27 ; 2025-03=11.99,11.85,11.40,10.71,10.34,10.05 ; 2025-04=13.12,12.48,11.56,9.71,8.24,6.75 ; 2025-05=14.03,13.08,12.11,10.22,8.49,9.61 ; 2025-06=13.10,12.19,11.50,10.65,10.29,10.30 ; 2025-07=10.51,11.25,11.16,10.46,9.87,9.32 ; 2025-08=9.61,9.68,9.65,9.56,9.51,9.47 ; 2025-09=9.38,10.01,10.11,9.91,9.68,9.46 ; 2025-10=8.72,9.46,9.71,9.76,9.70,9.62 ; 2025-11=9.53,9.78,9.84,9.72,9.53,9.31 ; 2025-12=9.65,9.86,9.76,9.60,9.53,9.48 ; 2026-01=7.88,9.38,9.83,9.78,9.54,9.27 ; 2026-02=8.45,9.19,9.45,9.37,9.08,8.69 ; 2026-03=9.42,9.61,9.76,9.98,10.13,10.26 ; 2026-04=9.52,9.97,10.13,10.25,10.30,10.34 ; 2026-05=9.96,10.29,10.36,10.11,9.68,9.02 ; 2026-06=8.29,9.41,9.78,10.06,10.17,10.26 ; 2026-07=8.38,9.44,9.79,10.06,10.17,10.25 ; 2026-08=9.18,9.78,9.57,9.01,8.67,8.40 ; 2026-09=9.04,9.56,9.65,9.69,9.71,9.72 ; 2026-10=9.61,10.11,10.49,10.93,11.06,10.82 ; 2026-11=9.94,10.61,10.96,11.09,10.91,10.49 ; 2026-12=10.08,10.48,10.78,11.15,11.26,11.09
-   últimas 5 sesiones: 2026-12-04: 10.02 / 10.63 / 10.94 / 11.08 / 10.93 / 10.57  ·  2026-12-07: 10.27 / 10.61 / 10.86 / 11.13 / 11.16 / 10.90  ·  2026-12-08: 10.28 / 10.58 / 10.80 / 11.04 / 11.08 / 10.85  ·  2026-12-09: 10.15 / 10.52 / 10.80 / 11.12 / 11.20 / 10.99  ·  2026-12-10: 10.08 / 10.48 / 10.78 / 11.15 / 11.26 / 11.09
-   operaciones grandes (>DOP 300 MM) que quedan FUERA: 400 votos · ejemplos [fecha, título, rendimiento, curva, monto MM, tickets]: 2026-05-21 MH12041 10.25 8.53 21034 24 | 2026-05-19 MH12041 10.25 8.58 16272 20 | 2026-05-25 MH12041 10.25 8.35 14462 22 | 2025-07-11 NO170726 4.34 12.07 13831 2 | 2026-06-03 MH12031 5.79 10.14 13553 2 | 2026-05-18 MH12041 10.25 8.57 13385 18 | 2025-04-10 BSDR2035 10.25 6.56 13050 12 | 2026-06-29 MH12041 8.16 10.14 12838 5
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 2578/3705 ops dentro (70%), monto dentro 61% · SHRF 1718/3600 ops dentro (48%), monto dentro 43%
--- ventana 10 sesiones · banda ±75 pb: operaciones 7305 · dentro del mercado 4296 (58.8%) · el filtro actual admite 80.5% · ambos coinciden en 64% · días con curva 481/484 · votos dentro por curva (mediana) 45
-   cobertura 12M: 1A  99%  2A  99%  3A 100%  5A 100%  7A 100%  10A  98%   | todo:  99%  99%  99%  99%  99%  96%   | cambio diario |Δ| mediana/p90 pb: 4/30 4/26 4/23 5/31 5/37 4/41
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A  98%  2A  95%  3A  95%  5A 100%  7A  49%  10A  42% | cambio diario mediana/p90: 4/30 4/22 4/21 5/24 5/22 5/32
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 2672/3705 ops dentro (72%), monto dentro 68% · SHRF 2266/3600 ops dentro (63%), monto dentro 57%
--- ventana 20 sesiones · banda ±100 pb: operaciones 7305 · dentro del mercado 4938 (67.6%) · el filtro actual admite 80.5% · ambos coinciden en 69% · días con curva 481/484 · votos dentro por curva (mediana) 100
-   cobertura 12M: 1A 100%  2A 100%  3A 100%  5A 100%  7A 100%  10A 100%   | todo:  99%  99%  99%  99%  99%  99%   | cambio diario |Δ| mediana/p90 pb: 3/18 3/12 3/13 3/19 3/19 3/17
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A 100%  2A 100%  3A 100%  5A 100%  7A  84%  10A  75% | cambio diario mediana/p90: 3/18 3/12 3/13 3/18 3/19 3/17
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 2959/3705 ops dentro (80%), monto dentro 71% · SHRF 1842/3600 ops dentro (51%), monto dentro 46%
--- ventana 5 sesiones · banda ±100 pb: operaciones 7305 · dentro del mercado 4801 (65.7%) · el filtro actual admite 80.5% · ambos coinciden en 66% · días con curva 481/484 · votos dentro por curva (mediana) 25
-   cobertura 12M: 1A  95%  2A  99%  3A 100%  5A  99%  7A  97%  10A  88%   | todo:  95%  99%  99%  98%  96%  86%   | cambio diario |Δ| mediana/p90 pb: 11/58 10/49 9/52 11/65 10/79 8/89
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A  94%  2A  84%  3A  91%  5A  90%  7A  52%  10A  37% | cambio diario mediana/p90: 11/57 9/34 8/35 10/50 8/52 8/52
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 3200/3705 ops dentro (86%), monto dentro 78% · SHRF 2389/3600 ops dentro (66%), monto dentro 60%
--- ventana 10 sesiones · banda ±150 pb: operaciones 7305 · dentro del mercado 5589 (76.5%) · el filtro actual admite 80.5% · ambos coinciden en 73% · días con curva 481/484 · votos dentro por curva (mediana) 57
-   cobertura 12M: 1A  99%  2A 100%  3A 100%  5A 100%  7A 100%  10A  97%   | todo:  99%  99%  99%  99%  99%  96%   | cambio diario |Δ| mediana/p90 pb: 8/30 7/27 6/28 6/37 6/41 6/60
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A  98%  2A  99%  3A  98%  5A 100%  7A  80%  10A  56% | cambio diario mediana/p90: 8/30 6/26 6/27 6/36 6/36 6/44
-   [referencia del mercado: todas las ruedas] por rueda: MSRF 2685/3705 ops dentro (72%), monto dentro 72% · SHRF 2624/3600 ops dentro (73%), monto dentro 64%
--- ventana 10 sesiones · banda ±100 pb: operaciones 7305 · dentro del mercado 5309 (72.7%) · el filtro actual admite 80.5% · ambos coinciden en 72% · días con curva 481/484 · votos dentro por curva (mediana) 51
-   cobertura 12M: 1A  96%  2A 100%  3A 100%  5A 100%  7A 100%  10A  98%   | todo:  95%  99%  99%  99%  99%  95%   | cambio diario |Δ| mediana/p90 pb: 6/40 6/37 5/35 5/33 6/34 6/35
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A  96%  2A  98%  3A  99%  5A 100%  7A  73%  10A  54% | cambio diario mediana/p90: 6/40 6/30 5/33 5/33 5/30 6/30
-
-##### GLOB_USD · globales de Hacienda en USD (BSRD, BSDR)
-votos (rendimientos distintos por título y día): 1147 de 1978 operaciones
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 956/1053 ops dentro (91%), monto dentro 80% · SHRF 719/800 ops dentro (90%), monto dentro 87%
--- ventana 10 sesiones · banda ±100 pb: operaciones 1853 · dentro del mercado 1675 (90.4%) · el filtro actual admite 78.0% · ambos coinciden en 83% · días con curva 454/484 · votos dentro por curva (mediana) 20.5
-   cobertura 12M: 1A  26%  2A  37%  3A  38%  5A  47%  7A  77%  10A  88%   | todo:  20%  32%  34%  42%  62%  79%   | cambio diario |Δ| mediana/p90 pb: 3/55 3/68 5/94 6/90 5/39 5/37
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A   1%  2A   0%  3A   0%  5A   5%  7A  18%  10A  40% | cambio diario mediana/p90: 2/5 1/7 1/11 3/15 3/17 3/21
-   serie mensual CON APOYO CERCANO: 2025-01=-,-,-,-,-,- ; 2025-02=4.95,4.65,6.31,5.91,-,- ; 2025-03=-,-,-,-,3.66,- ; 2025-04=-,-,-,-,-,- ; 2025-05=-,-,-,-,-,- ; 2025-06=-,-,-,-,-,- ; 2025-07=5.29,5.59,5.84,6.19,-,- ; 2025-08=5.32,4.82,5.94,6.34,-,- ; 2025-09=-,-,-,-,5.76,- ; 2025-10=-,-,-,-,5.83,- ; 2025-11=-,-,-,-,-,5.97 ; 2025-12=-,-,-,-,-,5.72 ; 2026-01=-,-,-,-,-,6.07 ; 2026-02=-,-,-,-,-,5.92 ; 2026-03=-,-,-,-,-,5.72 ; 2026-04=-,-,-,-,-,5.80 ; 2026-05=-,-,-,-,-,6.14 ; 2026-06=-,-,-,-,-,- ; 2026-07=5.07,-,-,-,-,5.64 ; 2026-08=-,-,-,5.46,-,- ; 2026-09=-,-,-,5.75,6.21,6.24 ; 2026-10=-,-,-,-,6.46,5.91 ; 2026-11=-,-,-,-,6.51,5.81 ; 2026-12=-,-,-,-,6.31,5.43
-   frente a las operaciones admitidas del día cerca del plazo (cubeta), |dif| mediana pb: 1A 21 (n=11)  2A 8 (n=11)  3A 20 (n=1)  5A 10 (n=3)  7A 14 (n=43)  10A 15 (n=59)
-   serie mensual (último día del mes con valor) 1A,2A,3A,5A,7A,10A: 2025-01=-,6.30,6.74,7.12,7.18,7.07 ; 2025-02=4.88,4.65,8.32,7.78,7.21,6.77 ; 2025-03=6.08,6.00,5.94,5.87,5.85,5.89 ; 2025-04=6.09,6.04,4.28,9.61,9.43,8.31 ; 2025-05=-,7.16,9.33,9.54,8.76,7.85 ; 2025-06=-,-,-,-,-,- ; 2025-07=5.29,5.59,5.84,6.19,6.42,6.61 ; 2025-08=5.32,4.82,5.16,5.67,6.01,6.34 ; 2025-09=-,-,-,-,5.76,5.90 ; 2025-10=-,-,-,-,5.83,5.86 ; 2025-11=-,-,-,-,5.73,5.97 ; 2025-12=2.92,3.86,4.54,5.21,5.50,5.72 ; 2026-01=5.03,5.22,5.40,5.67,5.87,6.07 ; 2026-02=4.96,4.65,5.17,5.45,5.74,5.92 ; 2026-03=-,-,-,5.43,6.71,5.72 ; 2026-04=-,5.29,5.49,5.80,6.04,6.26 ; 2026-05=4.81,5.17,5.41,5.69,5.84,5.95 ; 2026-06=4.84,5.26,5.37,5.57,5.73,5.92 ; 2026-07=3.35,2.24,2.36,3.36,4.22,5.02 ; 2026-08=-,-,-,5.46,5.84,6.20 ; 2026-09=5.63,6.29,6.49,6.49,6.47,6.24 ; 2026-10=-,6.98,7.48,6.83,6.46,6.17 ; 2026-11=-,7.19,7.66,6.91,6.51,5.81 ; 2026-12=-,-,-,-,6.31,5.43
-   últimas 5 sesiones: 2026-12-04: — / — / — / — / 6.44 / 5.77  ·  2026-12-07: — / — / — / — / 6.30 / 5.38  ·  2026-12-08: — / — / — / — / 6.29 / 5.38  ·  2026-12-09: — / — / — / — / 6.32 / 5.42  ·  2026-12-10: — / — / — / — / 6.31 / 5.43
-   operaciones grandes (>DOP 300 MM) que quedan FUERA: 66 votos · ejemplos [fecha, título, rendimiento, curva, monto MM, tickets]: 2026-06-10 BSRD2055 6.09 5.05 4653 10 | 2025-08-28 BSRD2055 5.37 6.44 3231 4 | 2025-06-05 BSRD2048 3.33 6.48 2812 2 | 2025-06-05 BSRD2055 3.73 6.27 2812 2 | 2026-10-19 BSRD2041 7.74 5.97 2772 4 | 2025-03-05 BSRD2041 4.04 5.79 2144 2 | 2025-03-05 BSRD2060 4.81 6.99 2144 2 | 2026-01-29 BSRD2049 4.14 6.23 1712 1
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 884/1053 ops dentro (84%), monto dentro 71% · SHRF 684/800 ops dentro (86%), monto dentro 83%
--- ventana 10 sesiones · banda ±75 pb: operaciones 1853 · dentro del mercado 1568 (84.6%) · el filtro actual admite 78.0% · ambos coinciden en 83% · días con curva 454/484 · votos dentro por curva (mediana) 19
-   cobertura 12M: 1A  26%  2A  33%  3A  34%  5A  42%  7A  78%  10A  89%   | todo:  19%  31%  32%  38%  62%  78%   | cambio diario |Δ| mediana/p90 pb: 2/41 2/114 4/126 4/105 3/43 4/37
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A   1%  2A   0%  3A   0%  5A   4%  7A  17%  10A  39% | cambio diario mediana/p90: 2/5 1/6 3/16 3/20 2/15 3/27
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 952/1059 ops dentro (90%), monto dentro 76% · SHRF 836/892 ops dentro (94%), monto dentro 91%
--- ventana 20 sesiones · banda ±100 pb: operaciones 1951 · dentro del mercado 1788 (91.6%) · el filtro actual admite 78.7% · ambos coinciden en 85% · días con curva 470/484 · votos dentro por curva (mediana) 41
-   cobertura 12M: 1A  42%  2A  52%  3A  54%  5A  64%  7A  96%  10A  99%   | todo:  33%  49%  50%  58%  80%  88%   | cambio diario |Δ| mediana/p90 pb: 1/11 2/18 2/20 2/19 2/14 2/12
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A   5%  2A   0%  3A   4%  5A  17%  7A  22%  10A  71% | cambio diario mediana/p90: 1/6 1/18 1/23 3/19 2/9 2/7
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 884/968 ops dentro (91%), monto dentro 81% · SHRF 554/615 ops dentro (90%), monto dentro 87%
--- ventana 5 sesiones · banda ±100 pb: operaciones 1583 · dentro del mercado 1438 (90.8%) · el filtro actual admite 76.4% · ambos coinciden en 81% · días con curva 358/484 · votos dentro por curva (mediana) 11
-   cobertura 12M: 1A  13%  2A  20%  3A  21%  5A  26%  7A  56%  10A  66%   | todo:   9%  17%  18%  22%  41%  57%   | cambio diario |Δ| mediana/p90 pb: 2/128 5/62 7/91 8/93 5/44 7/52
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A   0%  2A   0%  3A   0%  5A   2%  7A  14%  10A  16% | cambio diario mediana/p90: 0/0 7/11 0/0 5/33 4/33 5/21
-   [referencia del mercado: solo rueda MSRF] por rueda: MSRF 1003/1053 ops dentro (95%), monto dentro 86% · SHRF 772/800 ops dentro (97%), monto dentro 94%
--- ventana 10 sesiones · banda ±150 pb: operaciones 1853 · dentro del mercado 1775 (95.8%) · el filtro actual admite 78.0% · ambos coinciden en 81% · días con curva 454/484 · votos dentro por curva (mediana) 22
-   cobertura 12M: 1A  26%  2A  41%  3A  42%  5A  51%  7A  77%  10A  89%   | todo:  20%  36%  39%  46%  64%  79%   | cambio diario |Δ| mediana/p90 pb: 3/46 3/48 7/80 6/75 5/36 5/34
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A   1%  2A   0%  3A   0%  5A   5%  7A  18%  10A  41% | cambio diario mediana/p90: 2/5 1/4 1/11 3/19 3/19 3/14
-   [referencia del mercado: todas las ruedas] por rueda: SHRF 856/912 ops dentro (94%), monto dentro 92% · MSRF 961/1064 ops dentro (90%), monto dentro 79%
--- ventana 10 sesiones · banda ±100 pb: operaciones 1976 · dentro del mercado 1817 (92.0%) · el filtro actual admite 79.0% · ambos coinciden en 84% · días con curva 480/484 · votos dentro por curva (mediana) 20
-   cobertura 12M: 1A  27%  2A  38%  3A  39%  5A  51%  7A  81%  10A  92%   | todo:  20%  34%  35%  44%  64%  81%   | cambio diario |Δ| mediana/p90 pb: 3/33 3/50 5/77 5/62 4/34 4/29
-   con apoyo cercano (2+ títulos dentro del mercado a ≤1 año del plazo hasta 3A, ≤2 años desde 5A): cobertura 12M 1A   1%  2A   0%  3A   0%  5A   6%  7A  17%  10A  42% | cambio diario mediana/p90: 2/18 1/7 1/11 2/11 3/15 3/13
-
-frente al método actual (días en que ambos publican, Soberano DOP), |dif| mediana pb: 1A 31 (n=64)  2A 15 (n=58)  3A 68 (n=32)  5A 132 (n=27)  7A 211 (n=3)  10A 2 (n=1)
-valores del método actual a más de 100 pb de la curva robusta: 54 de 185
-
-
+http 200 bytes_gz 272091
+cfgId cf0e15316 ver 2 generado 2026-12-11T01:43:15.455Z sesiones 484 2025-01-02..2026-12-10 metodos ['mer', 'lin', 'spline', 'nss'] ant 1 aud 2
+forma SEH_DOP|1|mer {"g": "SEH_DOP", "t": 1, "m": "mer", "o": {}, "z": "llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll
+[SOB_DOP mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SOB_DOP lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SOB_DOP spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SOB_DOP nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_DOP mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_DOP lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_DOP spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_DOP nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[BCRD_DOP mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[BCRD_DOP lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[BCRD_DOP spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[BCRD_DOP nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[GLOB_USD mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[GLOB_USD lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[GLOB_USD spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[GLOB_USD nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_USD mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_USD lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_USD spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+[SEH_USD nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
