@@ -11,3 +11,22 @@ ant tipo dict ['c1c1e2fb7']
   c1c1e2fb7 ['cfg', 'hasta', 'fechas', 'series']
 SOB mer fuera de 2-20%: 0 · saltos >300 pb entre plazos vecinos el mismo dia: 2/1672 · por mes {'2025-02': 1, '2025-03': 1}
 SOB mer valores <8% por mes (desde 2025-03): {'2025-04': 9, '2025-05': 2, '2025-07': 2, '2025-08': 11, '2026-01': 3, '2026-02': 2, '2026-05': 2, '2026-06': 3, '2026-07': 18}
+SOB_DOP 2025T1 mediana 1A 11.28(53) 2A 10.85(48) 3A 10.13(40) 5A 9.33(43) 7A 9.20(53) 10A 9.31(50)
+SOB_DOP 2025T2 mediana 1A 13.23(62) 2A 12.34(60) 3A 11.87(43) 5A 10.41(25) 7A 9.85(62) 10A 9.69(46)
+SOB_DOP 2025T3 mediana 1A 9.73(59) 2A 10.25(56) 3A 9.86(65) 5A 9.57(38) 7A 9.60(61) 10A 9.54(65)
+SOB_DOP 2025T4 mediana 1A 9.27(63) 2A 9.68(62) 3A 9.75(63) 5A 9.62(38) 7A 9.52(57) 10A 9.42(64)
+SOB_DOP 2026T1 mediana 1A 8.63(59) 2A 9.34(49) 3A 9.71(59) 5A 9.73(56) 7A 9.49(53) 10A 9.11(53)
+SOB_DOP 2026T2 mediana 1A 9.49(62) 2A 9.65(57) 3A 9.82(60) 5A 9.90(54) 7A 9.79(41) 10A 9.79(33)
+SOB_DOP 2026T3 mediana 1A 8.69(61) 2A 9.51(55) 3A 9.66(59) 5A 9.71(61) 7A 9.69(45) 10A 10.29(10)
+SOB_DOP 2026T4 mediana 1A 9.87(38) 2A 10.15(31) 3A 10.56(33) 5A 10.78(41) 7A 9.04(8) 10A 9.31(9)
+GLOB_USD 2025T1 mediana 1A - 2A - 3A - 5A 5.88(4) 7A 3.75(2) 10A -
+GLOB_USD 2025T2 mediana 1A - 2A - 3A - 5A - 7A - 10A -
+GLOB_USD 2025T3 mediana 1A 5.28(3) 2A 5.59(6) 3A 5.84(3) 5A 6.20(3) 7A 5.82(18) 10A -
+GLOB_USD 2025T4 mediana 1A - 2A - 3A - 5A - 7A 5.83(1) 10A 5.89(33)
+GLOB_USD 2026T1 mediana 1A - 2A - 3A - 5A - 7A - 10A 5.93(42)
+GLOB_USD 2026T2 mediana 1A - 2A - 3A - 5A - 7A - 10A 5.85(16)
+GLOB_USD 2026T3 mediana 1A - 2A - 3A - 5A 5.47(5) 7A 6.10(5) 10A 5.91(16)
+GLOB_USD 2026T4 mediana 1A - 2A - 3A - 5A - 7A 6.33(40) 10A 5.52(15)
+SOB 10A-5A: n 234 min -2.80 p10 -1.24 med -0.36 p90 0.28 max 0.90 · ultimos 12M n 112 med -0.35
+SOB ultimos 60 dias (60 con curva) votos >6 anos: BSDR dentro n 3 med 9.57 · BSDR fuera n 11 med 6.71 · COV dentro n 5 med 8.21 · COV fuera n 3 med 8.21 · MH dentro n 96 med 9.73 · MH fuera n 24 med 8.16
+SOB ultimos 60 dias votos por tramo/rueda: 0-2 MSRF dentro n 64 med 9.26 · 0-2 MSRF fuera n 4 med 7.49 · 0-2 SHRF dentro n 8 med 9.21 · 0-2 SHRF fuera n 5 med 8.37 · 2-4 MSRF dentro n 69 med 10.58 · 2-4 MSRF fuera n 10 med 7.64 · 2-4 SHRF dentro n 13 med 9.20 · 2-4 SHRF fuera n 11 med 9.19 · 4-6 MSRF dentro n 30 med 11.14 · 4-6 MSRF fuera n 4 med 9.28 · 4-6 SHRF dentro n 2 med 8.84 · 4-6 SHRF fuera n 1 med 8.68 · 6+ MSRF dentro n 35 med 9.73 · 6+ MSRF fuera n 16 med 8.16 · 6+ SHRF dentro n 69 med 9.73 · 6+ SHRF fuera n 22 med 7.49
