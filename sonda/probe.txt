@@ -1,15 +1,25 @@
-2026-08-05 curva W5: b0 5.15 b1 -11.75 b2 42.56 tau 0.5 rango 0.35-7.52 dentro 19 ref 26 total 36 · y(0.35)=6.18 y(0.75)=11.61 y(1.2)=12.96 y(2)=11.93 y(3)=10.17 y(3.5)=9.51 y(4.5)=8.57 y(5)=8.23 y(5.6)=7.90 y(7)=7.35
-2026-08-05 referencia W5: b0 5.16 b1 -11.80 b2 42.68 tau 0.5 · y(0.35)=6.17 y(0.75)=11.63 y(1.2)=12.99 y(2)=11.96 y(3)=10.19 y(3.5)=9.53 y(4.5)=8.58 y(5)=8.24 y(5.6)=7.92 y(7)=7.36 y(10)=6.70
-2026-08-05 curva W10: b0 10.37 b1 -6.45 b2 2.54 tau 0.5 rango 0.31-14.82 dentro 49 ref 50 total 77 · y(0.35)=6.30 y(0.75)=7.78 y(1.2)=8.66 y(2)=9.36 y(3)=9.71 y(3.5)=9.81 y(4.5)=9.94 y(5)=9.98 y(5.6)=10.02 y(7)=10.09
-2026-08-05 referencia W10: b0 10.58 b1 -6.38 b2 1.39 tau 0.5 · y(0.35)=6.30 y(0.75)=7.68 y(1.2)=8.56 y(2)=9.33 y(3)=9.74 y(3.5)=9.86 y(4.5)=10.02 y(5)=10.08 y(5.6)=10.13 y(7)=10.22 y(10)=10.33
-sesion -4 peso 0.33: [0-0.6a] dentro 1 (6.11..6.11) fuera 1 (9.27..9.27) [1-2a] dentro 2 (9.05..9.86) fuera 1 (13.17..13.17) [4.25-5.75a] dentro 0 fuera 1 (8.68..8.68) [8-20a] dentro 3 (10.25..10.51) fuera 0
-sesion -3 peso 0.44: [0-0.6a] dentro 1 (7.66..7.66) fuera 0 [0.6-1a] dentro 1 (7.64..7.64) fuera 0 [1-2a] dentro 1 (9.05..9.05) fuera 0 [2-3a] dentro 1 (9.35..9.35) fuera 0 [3-4.25a] dentro 1 (9.21..9.21) fuera 0 [5.75-8a] dentro 1 (9.41..9.41) fuera 1 (7.12..7.12) [8-20a] dentro 2 (10.25..10.25) fuera 0
-sesion -2 peso 0.57: [0-0.6a] dentro 1 (8.16..8.16) fuera 0 [3-4.25a] dentro 3 (9.73..9.90) fuera 0 [8-20a] dentro 1 (10.51..10.51) fuera 0
-sesion -1 peso 0.76: [0-0.6a] dentro 2 (6.22..9.46) fuera 0 [8-20a] dentro 1 (8.21..8.21) fuera 1 (10.09..10.09)
-sesion -0 peso 1.00: [0-0.6a] dentro 1 (6.22..6.22) fuera 0 [3-4.25a] dentro 1 (9.20..9.20) fuera 0 [4.25-5.75a] dentro 4 (7.96..8.51) fuera 0 [8-20a] dentro 0 fuera 3 (8.21..10.09)
-1A valor - mediana de votos admitidos del dia a ±0.5 a: dias 126 · mediana 0 pb · |dif| mediana 15 p90 65 max 129 · |dif|>25 pb 40/126=32% · ult 12M dias 57 mediana 9 |dif|>25: 20
-2A valor - mediana de votos admitidos del dia a ±0.75 a: dias 133 · mediana 0 pb · |dif| mediana 12 p90 45 max 108 · |dif|>25 pb 37/133=28% · ult 12M dias 48 mediana 4 |dif|>25: 11
-3A valor - mediana de votos admitidos del dia a ±0.75 a: dias 136 · mediana -5 pb · |dif| mediana 13 p90 36 max 105 · |dif|>25 pb 30/136=22% · ult 12M dias 71 mediana -5 |dif|>25: 12
-5A valor - mediana de votos admitidos del dia a ±0.75 a: dias 16 · mediana 2 pb · |dif| mediana 9 p90 32 max 65 · |dif|>25 pb 4/16=25% · ult 12M dias 9 mediana 3 |dif|>25: 2
-7A valor - mediana de votos admitidos del dia a ±1.5 a: dias 43 · mediana 15 pb · |dif| mediana 20 p90 41 max 49 · |dif|>25 pb 15/43=35% · ult 12M dias 13 mediana 18 |dif|>25: 4
-10A valor - mediana de votos admitidos del dia a ±1.5 a: dias 47 · mediana -2 pb · |dif| mediana 14 p90 51 max 85 · |dif|>25 pb 14/47=30% · ult 12M dias 14 mediana 8 |dif|>25: 7
+http 200 bytes_gz 328171 cfgId cb3366790 ver 3 grupos_mer ['SEH_DOP', 'BCRD_DOP', 'GLOB_USD'] refVent 10 interp 1 sesiones 484 2025-01-02..2026-12-10 ant ['c1c1e2fb7', 'cf0e15316']
+[SEH_DOP] 1A cob 24/250=10% 1M 0/21 · cambio med 1 p90 42 max 157 · saltos>100 1/18 · interpolado 10 curva 14 · min 4.51 mediana 6.07 max 8.14 · <8%: 19 · ult 2026-08-19 6.489
+[SEH_DOP] 2A cob 15/250=6% 1M 0/21 · cambio med 0 p90 12 max 22 · saltos>100 0/10 · interpolado 15 curva 0 · min 8.39 mediana 8.48 max 9.23 · <8%: 0 · ult 2026-07-22 8.953
+[SEH_DOP] 3A cob 16/250=6% 1M 0/21 · cambio med 1 p90 15 max 167 · saltos>100 1/13 · interpolado 4 curva 12 · min 7.55 mediana 8.58 max 9.59 · <8%: 5 · ult 2026-08-14 8.519
+[SEH_DOP] 5A cob 99/250=40% 1M 3/21 · cambio med 2 p90 9 max 315 · saltos>100 1/82 · interpolado 88 curva 11 · min 5.59 mediana 8.63 max 9.66 · <8%: 4 · ult 2026-12-02 9.092
+[SEH_DOP] 7A cob 206/250=82% 1M 9/21 · cambio med 1 p90 28 max 284 · saltos>100 4/191 · interpolado 161 curva 45 · min 5.35 mediana 9.18 max 10.27 · <8%: 24 · ult 2026-12-10 9.655
+[SEH_DOP] 10A cob 143/250=57% 1M 0/21 · cambio med 1 p90 42 max 203 · saltos>100 5/134 · interpolado 134 curva 9 · min 6.80 mediana 9.30 max 9.94 · <8%: 19 · ult 2026-10-27 7.797
+[SEH_DOP] saltos>100 total 12/448
+[BCRD_DOP] 1A cob 234/250=94% 1M 17/21 · cambio med 5 p90 33 max 237 · saltos>100 8/228 · interpolado 197 curva 37 · min 6.60 mediana 9.01 max 10.89 · <8%: 32 · ult 2026-12-10 9.934
+[BCRD_DOP] 2A cob 209/250=84% 1M 13/21 · cambio med 3 p90 27 max 226 · saltos>100 1/194 · interpolado 161 curva 48 · min 6.74 mediana 9.59 max 10.68 · <8%: 4 · ult 2026-12-10 10.335
+[BCRD_DOP] 3A cob 229/250=92% 1M 7/21 · cambio med 3 p90 25 max 236 · saltos>100 4/223 · interpolado 185 curva 44 · min 7.77 mediana 9.78 max 10.83 · <8%: 4 · ult 2026-12-10 10.765
+[BCRD_DOP] 5A cob 26/250=10% 1M 16/21 · cambio med 2 p90 17 max 41 · saltos>100 0/22 · interpolado 0 curva 26 · min 10.87 mediana 11.23 max 11.55 · <8%: 0 · ult 2026-12-10 11.295
+[BCRD_DOP] 7A cob 0/250
+[BCRD_DOP] 10A cob 0/250
+[BCRD_DOP] saltos>100 total 13/667
+[GLOB_USD] 1A cob 0/250
+[GLOB_USD] 2A cob 0/250
+[GLOB_USD] 3A cob 0/250
+[GLOB_USD] 5A cob 5/250=2% 1M 0/21 · cambio med 9 p90 18 max 23 · saltos>100 0/4 · interpolado 3 curva 2 · min 5.35 mediana 5.35 max 5.58 · <8%: 5 · ult 2026-08-27 5.352
+[GLOB_USD] 7A cob 45/250=18% 1M 20/21 · cambio med 1 p90 11 max 33 · saltos>100 0/42 · interpolado 30 curva 15 · min 5.84 mediana 6.44 max 6.63 · <8%: 45 · ult 2026-12-10 6.498
+[GLOB_USD] 10A cob 100/250=40% 1M 11/21 · cambio med 0 p90 16 max 52 · saltos>100 0/90 · interpolado 90 curva 10 · min 5.32 mediana 5.92 max 6.53 · <8%: 100 · ult 2026-12-10 5.323
+[GLOB_USD] saltos>100 total 0/136
+2026-08-05 SEH_DOP: 1A j 2A k 3A k 5A 8.410(i) 7A 9.032(i) 10A k
+2026-08-05 BCRD_DOP: 1A 8.302(i) 2A 9.454(i) 3A 9.504(i) 5A j 7A j 10A j
+SEH_DOP valores <7.5% por mes: {'2025-01': 7, '2025-04': 23, '2025-05': 26, '2025-06': 5, '2025-08': 6, '2025-12': 5, '2026-02': 10, '2026-03': 1, '2026-05': 7, '2026-07': 21, '2026-08': 3, '2026-09': 5, '2026-10': 4}
