@@ -6,31 +6,42 @@ raw=r.content;out.append(f"http {r.status_code} bytes_gz {len(raw)}")
 try:d=json.loads(gzip.decompress(raw))
 except Exception:d=json.loads(raw)
 F=d["fechas"];out.append(f"cfgId {d['cfgId']} ver {d['cfg'].get('ver')} generado {d['generado']} sesiones {len(F)} {F[0]}..{F[-1]} metodos {d['cfg']['metodos']} ant {len(d.get('ant') or [])} aud {len(d.get('aud') or [])}")
-k0=next(iter(d["series"]));out.append("forma "+k0+" "+json.dumps(d["series"][k0])[:300])
+
 def serie(k):
     s=d["series"].get(k)
-    if s is None:return None
-    if isinstance(s,dict):
-        for c in ("y","v","r"):
-            if c in s:s=s[c];break
-    return s
+    return None if s is None else s.get("o") or {}
 def val(x):
-    if isinstance(x,(list,tuple)):x=x[0] if x else None
     return x if isinstance(x,(int,float)) else None
 n12=min(len(F),250)
-for g in ("SOB_DOP","SEH_DOP","BCRD_DOP","GLOB_USD","SEH_USD"):
-    for m in d["cfg"]["metodos"]:
+for g in ("SOB_DOP","GLOB_USD","SEH_DOP","BCRD_DOP","SEH_USD"):
+    for m in (["mer","lin"] if g in ("SOB_DOP","GLOB_USD") else ["lin"]):
         fila=[]
         for t in d["cfg"]["plazos"]:
             s=serie(f"{g}|{t}|{m}")
             if s is None:fila.append(f"{t}A -");continue
-            if isinstance(s,dict):v=[val(s.get(f)) for f in F]
-            else:v=[val(x) for x in s]
+            v=[val(s.get(f)) for f in F]
             u=v[-n12:];c=sum(x is not None for x in u)
             ch=[abs(u[i]-u[i-1])*100 for i in range(1,len(u)) if u[i] is not None and u[i-1] is not None]
             sal=sum(x>100 for x in ch)
             ult=[(F[i],v[i]) for i in range(len(v)) if v[i] is not None]
             q=sorted(ch)
-            fila.append(f"{t}A cob {c}/{len(u)}={100*c/len(u):.0f}% dmed {st.median(ch):.0f} p90 {q[int(.9*(len(q)-1))]:.0f} saltos>100 {sal}/{len(ch)} max {max(ch):.0f} ult {ult[-1][0]} {ult[-1][1]:.3f}" if ch else f"{t}A cob {c}/{len(u)}")
+            n1=sum(x is not None for x in v[-21:]);fila.append(f"{t}A cob {c}/{len(u)}={100*c/len(u):.0f}% 1M {n1}/21 dmed {st.median(ch):.0f} p90 {q[int(.9*(len(q)-1))]:.0f} saltos>100 {sal}/{len(ch)} max {max(ch):.0f} ult {ult[-1][0]} {ult[-1][1]:.3f}" if ch else f"{t}A cob {c}/{len(u)}")
         out.append(f"[{g} {m}] "+" | ".join(fila))
+a=(d.get("ant") or [{}])[0];out.append("ant "+str({k:(v if not isinstance(v,(dict,list)) else len(v)) for k,v in a.items()})[:300])
+# incoherencias: valores fuera de 2..20 % y cruces grandes entre plazos vecinos el mismo dia (solo conteos)
+P=d["cfg"]["plazos"];o={t:serie(f"SOB_DOP|{t}|mer") for t in P}
+raros=sum(1 for t in P for f,x in o[t].items() if not 2<x<20)
+inv=0;tot=0;porm={}
+for i in range(len(P)-1):
+    for f,x in o[P[i]].items():
+        y=o[P[i+1]].get(f)
+        if y is None:continue
+        tot+=1
+        if abs(y-x)>3:inv+=1;porm[f[:7]]=porm.get(f[:7],0)+1
+out.append(f"SOB mer fuera de 2-20%: {raros} · saltos >300 pb entre plazos vecinos el mismo dia: {inv}/{tot} · por mes {dict(sorted(porm.items()))}")
+bajos={}
+for t in P:
+    for f,x in o[t].items():
+        if x<8 and f>="2025-03":bajos[f[:7]]=bajos.get(f[:7],0)+1
+out.append(f"SOB mer valores <8% por mes (desde 2025-03): {dict(sorted(bajos.items()))}")
 open("sonda/probe.txt","w").write("\n".join(out))
