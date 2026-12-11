@@ -1,10 +1,15 @@
-http 200 bytes_gz 272091
-cfgId cf0e15316 ver 2 generado 2026-12-11T01:43:15.455Z sesiones 484 2025-01-02..2026-12-10 metodos ['mer', 'lin', 'spline', 'nss'] aud 2
-SOB 1A motivos ultimas 21: {'.': 18, 'j': 3}
-SOB 2A motivos ultimas 21: {'.': 14, 'k': 7}
-SOB 3A motivos ultimas 21: {'k': 13, '.': 8}
-SOB 5A motivos ultimas 21: {'k': 3, '.': 18}
-SOB 7A motivos ultimas 21: {'k': 21}
-SOB 10A motivos ultimas 21: {'k': 21}
-SOB ultimas 30 sesiones votos largos (ventana 10): 12+ d10 votos 22 titulos 3 med 9.73 · 12+ f10 votos 13 titulos 2 med 9.73 · 5-8 f10 votos 16 titulos 4 med 8.42 · 8-12 d10 votos 1 titulos 1 med 10.03 · 8-12 f10 votos 6 titulos 4 med 7.79
-rango admitido ventana 10 (a,b) ultimas 30: [(0.1, 14.6), (0.1, 14.6), (0.1, 14.6), (0.1, 14.6), (0.1, 14.6), (0.1, 14.6), (0.1, 14.6), (0.0, 14.6), (0.0, 13.3), (0.2, 13.3), (0.2, 13.3), (0.2, 13.3), (0.2, 13.3), (0.0, 13.3), (0.0, 13.3), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.0, 14.5), (0.1, 14.5), (0.2, 14.5), (0.1, 14.5), (0.1, 14.5)]
+2026-08-05 curva W5: b0 5.15 b1 -11.75 b2 42.56 tau 0.5 rango 0.35-7.52 dentro 19 ref 26 total 36 · y(0.35)=6.18 y(0.75)=11.61 y(1.2)=12.96 y(2)=11.93 y(3)=10.17 y(3.5)=9.51 y(4.5)=8.57 y(5)=8.23 y(5.6)=7.90 y(7)=7.35
+2026-08-05 referencia W5: b0 5.16 b1 -11.80 b2 42.68 tau 0.5 · y(0.35)=6.17 y(0.75)=11.63 y(1.2)=12.99 y(2)=11.96 y(3)=10.19 y(3.5)=9.53 y(4.5)=8.58 y(5)=8.24 y(5.6)=7.92 y(7)=7.36 y(10)=6.70
+2026-08-05 curva W10: b0 10.37 b1 -6.45 b2 2.54 tau 0.5 rango 0.31-14.82 dentro 49 ref 50 total 77 · y(0.35)=6.30 y(0.75)=7.78 y(1.2)=8.66 y(2)=9.36 y(3)=9.71 y(3.5)=9.81 y(4.5)=9.94 y(5)=9.98 y(5.6)=10.02 y(7)=10.09
+2026-08-05 referencia W10: b0 10.58 b1 -6.38 b2 1.39 tau 0.5 · y(0.35)=6.30 y(0.75)=7.68 y(1.2)=8.56 y(2)=9.33 y(3)=9.74 y(3.5)=9.86 y(4.5)=10.02 y(5)=10.08 y(5.6)=10.13 y(7)=10.22 y(10)=10.33
+sesion -4 peso 0.33: [0-0.6a] dentro 1 (6.11..6.11) fuera 1 (9.27..9.27) [1-2a] dentro 2 (9.05..9.86) fuera 1 (13.17..13.17) [4.25-5.75a] dentro 0 fuera 1 (8.68..8.68) [8-20a] dentro 3 (10.25..10.51) fuera 0
+sesion -3 peso 0.44: [0-0.6a] dentro 1 (7.66..7.66) fuera 0 [0.6-1a] dentro 1 (7.64..7.64) fuera 0 [1-2a] dentro 1 (9.05..9.05) fuera 0 [2-3a] dentro 1 (9.35..9.35) fuera 0 [3-4.25a] dentro 1 (9.21..9.21) fuera 0 [5.75-8a] dentro 1 (9.41..9.41) fuera 1 (7.12..7.12) [8-20a] dentro 2 (10.25..10.25) fuera 0
+sesion -2 peso 0.57: [0-0.6a] dentro 1 (8.16..8.16) fuera 0 [3-4.25a] dentro 3 (9.73..9.90) fuera 0 [8-20a] dentro 1 (10.51..10.51) fuera 0
+sesion -1 peso 0.76: [0-0.6a] dentro 2 (6.22..9.46) fuera 0 [8-20a] dentro 1 (8.21..8.21) fuera 1 (10.09..10.09)
+sesion -0 peso 1.00: [0-0.6a] dentro 1 (6.22..6.22) fuera 0 [3-4.25a] dentro 1 (9.20..9.20) fuera 0 [4.25-5.75a] dentro 4 (7.96..8.51) fuera 0 [8-20a] dentro 0 fuera 3 (8.21..10.09)
+1A valor - mediana de votos admitidos del dia a ±0.5 a: dias 126 · mediana 0 pb · |dif| mediana 15 p90 65 max 129 · |dif|>25 pb 40/126=32% · ult 12M dias 57 mediana 9 |dif|>25: 20
+2A valor - mediana de votos admitidos del dia a ±0.75 a: dias 133 · mediana 0 pb · |dif| mediana 12 p90 45 max 108 · |dif|>25 pb 37/133=28% · ult 12M dias 48 mediana 4 |dif|>25: 11
+3A valor - mediana de votos admitidos del dia a ±0.75 a: dias 136 · mediana -5 pb · |dif| mediana 13 p90 36 max 105 · |dif|>25 pb 30/136=22% · ult 12M dias 71 mediana -5 |dif|>25: 12
+5A valor - mediana de votos admitidos del dia a ±0.75 a: dias 16 · mediana 2 pb · |dif| mediana 9 p90 32 max 65 · |dif|>25 pb 4/16=25% · ult 12M dias 9 mediana 3 |dif|>25: 2
+7A valor - mediana de votos admitidos del dia a ±1.5 a: dias 43 · mediana 15 pb · |dif| mediana 20 p90 41 max 49 · |dif|>25 pb 15/43=35% · ult 12M dias 13 mediana 18 |dif|>25: 4
+10A valor - mediana de votos admitidos del dia a ±1.5 a: dias 47 · mediana -2 pb · |dif| mediana 14 p90 51 max 85 · |dif|>25 pb 14/47=30% · ult 12M dias 14 mediana 8 |dif|>25: 7
