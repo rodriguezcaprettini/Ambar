@@ -5,7 +5,7 @@ r=supa.pedir("GET",f"object/authenticated/{supa.BUCKET}/plazo_constante.json.gz"
 raw=r.content;out.append(f"http {r.status_code} bytes_gz {len(raw)}")
 try:d=json.loads(gzip.decompress(raw))
 except Exception:d=json.loads(raw)
-F=d["fechas"];out.append(f"cfgId {d['cfgId']} ver {d['cfg'].get('ver')} generado {d['generado']} sesiones {len(F)} {F[0]}..{F[-1]} metodos {d['cfg']['metodos']} ant {len(d.get('ant') or [])} aud {len(d.get('aud') or [])}")
+F=d["fechas"];out.append(f"cfgId {d['cfgId']} ver {d['cfg'].get('ver')} generado {d['generado']} sesiones {len(F)} {F[0]}..{F[-1]} metodos {d['cfg']['metodos']} aud {len(d.get('aud') or [])}")
 
 def serie(k):
     s=d["series"].get(k)
@@ -27,7 +27,9 @@ for g in ("SOB_DOP","GLOB_USD","SEH_DOP","BCRD_DOP","SEH_USD"):
             q=sorted(ch)
             n1=sum(x is not None for x in v[-21:]);fila.append(f"{t}A cob {c}/{len(u)}={100*c/len(u):.0f}% 1M {n1}/21 dmed {st.median(ch):.0f} p90 {q[int(.9*(len(q)-1))]:.0f} saltos>100 {sal}/{len(ch)} max {max(ch):.0f} ult {ult[-1][0]} {ult[-1][1]:.3f}" if ch else f"{t}A cob {c}/{len(u)}")
         out.append(f"[{g} {m}] "+" | ".join(fila))
-a=(d.get("ant") or [{}])[0];out.append("ant "+str({k:(v if not isinstance(v,(dict,list)) else len(v)) for k,v in a.items()})[:300])
+A=d.get("ant");out.append("ant tipo "+type(A).__name__+" "+(str(list(A.keys())[:6]) if isinstance(A,dict) else str(len(A or [])))[:200])
+if isinstance(A,dict):
+    for k,v in list(A.items())[:2]:out.append("  "+str(k)+" "+(str(list(v.keys())[:8]) if isinstance(v,dict) else type(v).__name__)[:200])
 # incoherencias: valores fuera de 2..20 % y cruces grandes entre plazos vecinos el mismo dia (solo conteos)
 P=d["cfg"]["plazos"];o={t:serie(f"SOB_DOP|{t}|mer") for t in P}
 raros=sum(1 for t in P for f,x in o[t].items() if not 2<x<20)
