@@ -1,23 +1,5 @@
-http 200 bytes_gz 272091
-cfgId cf0e15316 ver 2 generado 2026-12-11T01:43:15.455Z sesiones 484 2025-01-02..2026-12-10 metodos ['mer', 'lin', 'spline', 'nss'] ant 1 aud 2
-forma SEH_DOP|1|mer {"g": "SEH_DOP", "t": 1, "m": "mer", "o": {}, "z": "llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll
-[SOB_DOP mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SOB_DOP lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SOB_DOP spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SOB_DOP nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_DOP mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_DOP lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_DOP spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_DOP nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[BCRD_DOP mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[BCRD_DOP lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[BCRD_DOP spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[BCRD_DOP nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[GLOB_USD mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[GLOB_USD lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[GLOB_USD spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[GLOB_USD nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_USD mer] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_USD lin] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_USD spline] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
-[SEH_USD nss] 1A cob 0/250 | 2A cob 0/250 | 3A cob 0/250 | 5A cob 0/250 | 7A cob 0/250 | 10A cob 0/250
+Traceback (most recent call last):
+  File "/home/runner/work/Ambar/Ambar/sonda/p.py", line 30, in <module>
+    a=(d.get("ant") or [{}])[0];out.append("ant "+str({k:(v if not isinstance(v,(dict,list)) else len(v)) for k,v in a.items()})[:300])
+      ~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 0
